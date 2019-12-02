@@ -1,8 +1,0 @@
-C:\ODS\code\ODS\ODSEntities\bin\Release\ODSEntities.dll.config
-C:\ODS\code\ODS\ODSEntities\bin\Release\ODSEntities.dll
-C:\ODS\code\ODS\ODSEntities\bin\Release\ODSEntities.pdb
-C:\ODS\code\ODS\ODSEntities\bin\Release\EntityFramework.dll
-C:\ODS\code\ODS\ODSEntities\bin\Release\EntityFramework.xml
-C:\ODS\code\ODS\ODSEntities\obj\Release\ODSEntities.dll
-C:\ODS\code\ODS\ODSEntities\obj\Release\ODSEntities.pdb
-C:\ODS\code\ODS\ODSEntities\obj\Release\ODSEntities.csprojResolveAssemblyReference.cache
