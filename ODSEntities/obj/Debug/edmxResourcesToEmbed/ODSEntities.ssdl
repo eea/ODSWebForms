@@ -1,0 +1,483 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ODSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Companies">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="100" />
+    <Property Name="address" Type="nvarchar" MaxLength="250" />
+    <Property Name="city" Type="nvarchar" MaxLength="50" />
+    <Property Name="postalCode" Type="nvarchar" MaxLength="10" />
+    <Property Name="region" Type="nchar" MaxLength="10" />
+    <Property Name="country" Type="int" />
+    <Property Name="status" Type="int" />
+    <Property Name="EoriCode" Type="nvarchar" MaxLength="50" />
+    <Property Name="VatCode" Type="nvarchar" MaxLength="50" />
+    <Property Name="code" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="CompaniesLazy">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="country" Type="int" />
+    <Property Name="address" Type="nvarchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="ContactInfo">
+    <Key>
+      <PropertyRef Name="idContactInfo" />
+    </Key>
+    <Property Name="idContactInfo" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="idODSReporting" Type="bigint" Nullable="false" />
+    <Property Name="idCompany" Type="int" Nullable="false" />
+    <Property Name="Telephone" Type="nvarchar" MaxLength="100" />
+    <Property Name="FaxNumber" Type="nvarchar" MaxLength="100" />
+    <Property Name="Email" Type="nvarchar" MaxLength="150" />
+    <Property Name="ContactPerson" Type="nvarchar" MaxLength="1000" />
+  </EntityType>
+  <EntityType Name="Countries">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="code" Type="nvarchar" MaxLength="3" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="100" />
+    <Property Name="isEUCountry" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DestructionTechs">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="code" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="desc" Type="nvarchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="M_Status">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="status" Type="nvarchar" MaxLength="40" Nullable="false" />
+    <Property Name="inReporting" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ODSReporting">
+    <Key>
+      <PropertyRef Name="idODSReporting" />
+    </Key>
+    <Property Name="idODSReporting" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="status" Type="int" Nullable="false" />
+    <Property Name="xml_lang" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="company" Type="int" Nullable="false" />
+    <Property Name="actor_NoReporting" Type="bit" />
+    <Property Name="actor_Producer" Type="bit" />
+    <Property Name="actor_Importer" Type="bit" />
+    <Property Name="actor_Exporter" Type="bit" />
+    <Property Name="actor_ProcessAgent" Type="bit" />
+    <Property Name="actorFeedstock" Type="bit" />
+    <Property Name="actor_Destruction" Type="bit" />
+    <Property Name="submissionDate" Type="date" />
+    <Property Name="transactionYear" Type="int" Nullable="false" />
+    <Property Name="transactionYear_valid" Type="bit" />
+    <Property Name="comments" Type="nvarchar" MaxLength="2000" />
+    <Property Name="useWithinReporting" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="ProcessByQyt">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="idQty" Type="bigint" Nullable="false" />
+    <Property Name="code" Type="nvarchar" MaxLength="15" />
+    <Property Name="comment" Type="nvarchar" MaxLength="250" />
+    <Property Name="containment" Type="nvarchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="ReportSections">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="num" Type="int" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="25" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ReportSubstances">
+    <Key>
+      <PropertyRef Name="idQty" />
+    </Key>
+    <Property Name="idQty" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="idODSReporting" Type="bigint" />
+    <Property Name="idSection" Type="int" Nullable="false" />
+    <Property Name="idSubstance" Type="bigint" Nullable="false" />
+    <Property Name="useType" Type="int" Nullable="false" />
+    <Property Name="subject" Type="nvarchar" MaxLength="2000" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+    <Property Name="company" Type="int" />
+    <Property Name="comment" Type="nvarchar(max)" />
+    <Property Name="country" Type="int" />
+    <Property Name="estimatedQuantity" Type="int" />
+    <Property Name="destructionCode" Type="int" />
+    <Property Name="customProcedure" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="sessions">
+    <Key>
+      <PropertyRef Name="sessionId" />
+    </Key>
+    <Property Name="sessionId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="username" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="lastlogged" Type="datetime" Nullable="false" />
+    <Property Name="companyId" Type="int" />
+  </EntityType>
+  <EntityType Name="Substances">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="code" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="virgin" Type="bit" Nullable="false" />
+    <Property Name="common" Type="bit" Nullable="false" />
+    <Property Name="mixture" Type="bit" />
+  </EntityType>
+  <EntityType Name="SystemLog">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="level" Type="nvarchar" MaxLength="10" />
+    <Property Name="date" Type="date" />
+    <Property Name="message" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="UseTypes">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="usetype" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="export" Type="bit" />
+    <Property Name="import" Type="bit" />
+    <Property Name="industrial" Type="bit" />
+    <Property Name="production" Type="bit" />
+    <Property Name="purchase" Type="bit" />
+    <Property Name="reclaim" Type="bit" />
+    <Property Name="saleEU" Type="bit" />
+  </EntityType>
+  <EntityType Name="Validation">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="idODSReporting" Type="bigint" />
+    <Property Name="date" Type="date" />
+    <Property Name="result" Type="bit" />
+  </EntityType>
+  <EntityType Name="ValidationMessages">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="idValidation" Type="int" />
+    <Property Name="message" Type="nvarchar(max)" />
+  </EntityType>
+  <Association Name="FK_Companies_Countries">
+    <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
+    <End Role="Companies" Type="Self.Companies" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Countries">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Companies">
+        <PropertyRef Name="country" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Companies_M_Status">
+    <End Role="M_Status" Type="Self.M_Status" Multiplicity="0..1" />
+    <End Role="Companies" Type="Self.Companies" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="M_Status">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Companies">
+        <PropertyRef Name="status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompaniesLazy_Countries">
+    <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
+    <End Role="CompaniesLazy" Type="Self.CompaniesLazy" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Countries">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="CompaniesLazy">
+        <PropertyRef Name="country" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyContactInfo">
+    <End Role="Companies" Type="Self.Companies" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ContactInfo" Type="Self.ContactInfo" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Companies">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ContactInfo">
+        <PropertyRef Name="idCompany" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ODSReporting_Companies">
+    <End Role="Companies" Type="Self.Companies" Multiplicity="1" />
+    <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Companies">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ODSReporting">
+        <PropertyRef Name="company" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProcessByQyt_ReportSubstances">
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ProcessByQyt" Type="Self.ProcessByQyt" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ReportSubstances">
+        <PropertyRef Name="idQty" />
+      </Principal>
+      <Dependent Role="ProcessByQyt">
+        <PropertyRef Name="idQty" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportContactInfo">
+    <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ContactInfo" Type="Self.ContactInfo" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ODSReporting">
+        <PropertyRef Name="idODSReporting" />
+      </Principal>
+      <Dependent Role="ContactInfo">
+        <PropertyRef Name="idODSReporting" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportingStatus">
+    <End Role="M_Status" Type="Self.M_Status" Multiplicity="1" />
+    <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="M_Status">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ODSReporting">
+        <PropertyRef Name="status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportSubstances_CompaniesLazy">
+    <End Role="CompaniesLazy" Type="Self.CompaniesLazy" Multiplicity="0..1" />
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CompaniesLazy">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ReportSubstances">
+        <PropertyRef Name="company" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportSubstances_Countries">
+    <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Countries">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ReportSubstances">
+        <PropertyRef Name="country" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportSubstances_DestructionTechs">
+    <End Role="DestructionTechs" Type="Self.DestructionTechs" Multiplicity="0..1" />
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DestructionTechs">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ReportSubstances">
+        <PropertyRef Name="destructionCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportSubstances_ODSReporting">
+    <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ODSReporting">
+        <PropertyRef Name="idODSReporting" />
+      </Principal>
+      <Dependent Role="ReportSubstances">
+        <PropertyRef Name="idODSReporting" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportSubstances_ReportSections">
+    <End Role="ReportSections" Type="Self.ReportSections" Multiplicity="1" />
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ReportSections">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ReportSubstances">
+        <PropertyRef Name="idSection" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportSubstances_Substances">
+    <End Role="Substances" Type="Self.Substances" Multiplicity="1" />
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Substances">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ReportSubstances">
+        <PropertyRef Name="idSubstance" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReportSubstances_UseTypes">
+    <End Role="UseTypes" Type="Self.UseTypes" Multiplicity="1" />
+    <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UseTypes">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ReportSubstances">
+        <PropertyRef Name="useType" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Validation_ODSReporting">
+    <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Validation" Type="Self.Validation" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ODSReporting">
+        <PropertyRef Name="idODSReporting" />
+      </Principal>
+      <Dependent Role="Validation">
+        <PropertyRef Name="idODSReporting" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ValidationMessages_Validation">
+    <End Role="Validation" Type="Self.Validation" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ValidationMessages" Type="Self.ValidationMessages" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Validation">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="ValidationMessages">
+        <PropertyRef Name="idValidation" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ODSModelStoreContainer">
+    <EntitySet Name="Companies" EntityType="Self.Companies" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CompaniesLazy" EntityType="Self.CompaniesLazy" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ContactInfo" EntityType="Self.ContactInfo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DestructionTechs" EntityType="Self.DestructionTechs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="M_Status" EntityType="Self.M_Status" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ODSReporting" EntityType="Self.ODSReporting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProcessByQyt" EntityType="Self.ProcessByQyt" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ReportSections" EntityType="Self.ReportSections" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ReportSubstances" EntityType="Self.ReportSubstances" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sessions" EntityType="Self.sessions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Substances" EntityType="Self.Substances" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SystemLog" EntityType="Self.SystemLog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UseTypes" EntityType="Self.UseTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Validation" EntityType="Self.Validation" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ValidationMessages" EntityType="Self.ValidationMessages" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Companies_Countries" Association="Self.FK_Companies_Countries">
+      <End Role="Countries" EntitySet="Countries" />
+      <End Role="Companies" EntitySet="Companies" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Companies_M_Status" Association="Self.FK_Companies_M_Status">
+      <End Role="M_Status" EntitySet="M_Status" />
+      <End Role="Companies" EntitySet="Companies" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompaniesLazy_Countries" Association="Self.FK_CompaniesLazy_Countries">
+      <End Role="Countries" EntitySet="Countries" />
+      <End Role="CompaniesLazy" EntitySet="CompaniesLazy" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyContactInfo" Association="Self.FK_CompanyContactInfo">
+      <End Role="Companies" EntitySet="Companies" />
+      <End Role="ContactInfo" EntitySet="ContactInfo" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ODSReporting_Companies" Association="Self.FK_ODSReporting_Companies">
+      <End Role="Companies" EntitySet="Companies" />
+      <End Role="ODSReporting" EntitySet="ODSReporting" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProcessByQyt_ReportSubstances" Association="Self.FK_ProcessByQyt_ReportSubstances">
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+      <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportContactInfo" Association="Self.FK_ReportContactInfo">
+      <End Role="ODSReporting" EntitySet="ODSReporting" />
+      <End Role="ContactInfo" EntitySet="ContactInfo" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportingStatus" Association="Self.FK_ReportingStatus">
+      <End Role="M_Status" EntitySet="M_Status" />
+      <End Role="ODSReporting" EntitySet="ODSReporting" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportSubstances_CompaniesLazy" Association="Self.FK_ReportSubstances_CompaniesLazy">
+      <End Role="CompaniesLazy" EntitySet="CompaniesLazy" />
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportSubstances_Countries" Association="Self.FK_ReportSubstances_Countries">
+      <End Role="Countries" EntitySet="Countries" />
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportSubstances_DestructionTechs" Association="Self.FK_ReportSubstances_DestructionTechs">
+      <End Role="DestructionTechs" EntitySet="DestructionTechs" />
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportSubstances_ODSReporting" Association="Self.FK_ReportSubstances_ODSReporting">
+      <End Role="ODSReporting" EntitySet="ODSReporting" />
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportSubstances_ReportSections" Association="Self.FK_ReportSubstances_ReportSections">
+      <End Role="ReportSections" EntitySet="ReportSections" />
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportSubstances_Substances" Association="Self.FK_ReportSubstances_Substances">
+      <End Role="Substances" EntitySet="Substances" />
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReportSubstances_UseTypes" Association="Self.FK_ReportSubstances_UseTypes">
+      <End Role="UseTypes" EntitySet="UseTypes" />
+      <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Validation_ODSReporting" Association="Self.FK_Validation_ODSReporting">
+      <End Role="ODSReporting" EntitySet="ODSReporting" />
+      <End Role="Validation" EntitySet="Validation" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ValidationMessages_Validation" Association="Self.FK_ValidationMessages_Validation">
+      <End Role="Validation" EntitySet="Validation" />
+      <End Role="ValidationMessages" EntitySet="ValidationMessages" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

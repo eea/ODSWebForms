@@ -1,0 +1,92 @@
+﻿using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web.Mvc;
+using ODSEntities;
+
+namespace ODSForms.Controllers
+{
+    public class SubstanceListController : ControllerBase
+    {
+        public ActionResult Index()
+        {
+            var myModel = new Models.SubstanceList();
+            //Load the basic data
+            myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+            myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+            myModel.CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+            myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
+            myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
+            //Get substances list
+            myModel.Substances = db.Substances.ToList();
+            //If the selected substances are in the Session
+            if (((Objects.Traveler)Session["TRAVELER"]).Substances.Count() <1) {
+                //If not in the session we should load on it
+                List<long> selectedSubstances= db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId).Select(rs=> rs.idSubstance).Distinct().ToList<long>();
+                foreach (long substance in selectedSubstances)
+                {
+                    Objects.SubstanceLazy mySubstance = new Objects.SubstanceLazy();
+                    mySubstance.Id = substance;
+                    mySubstance.Code = myModel.Substances.Find(o => o.id == substance).code;
+                    mySubstance.Virgin = myModel.Substances.Find(o => o.id == substance).virgin;
+
+                    ((Objects.Traveler)Session["TRAVELER"]).Substances.Add(mySubstance);
+                }
+            }
+            myModel.SelectedSubstances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
+
+            return View(myModel);
+        }
+
+        public ActionResult navigate(FormCollection pForm)
+        {
+
+            //Get the previous substances
+            long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+            List<long> previousSubstances = db.ReportSubstances.Where(rs=>rs.idODSReporting == reportId).Select(o=> o.idSubstance).Distinct().ToList();
+            previousSubstances.Sort();
+            //Get the new list of substances
+            List<long> actualSubstances = new List<long>();
+            if (pForm.AllKeys.Where(ak => ak.Contains("hdn_")).Count() > 0)
+            {
+                ((Objects.Traveler)Session["TRAVELER"]).Substances.Clear();
+                foreach (var checkbox in pForm.AllKeys.Where(ak => ak.Contains("hdn_")))
+                {
+                    //Store the substances in the Traveler (Sesion)
+                    Substances substance = db.Substances.Find(long.Parse(pForm[checkbox]));
+                    Objects.SubstanceLazy substanceLazy = new Objects.SubstanceLazy();
+                    substanceLazy.Id = substance.id;
+                    substanceLazy.Code = substance.code;
+                    substanceLazy.Virgin = substance.virgin;
+                    ((Objects.Traveler)Session["TRAVELER"]).Substances.Add(substanceLazy);
+                    actualSubstances.Add(substanceLazy.Id);
+                }
+            }
+            actualSubstances.Sort();
+
+            List<long> notInTheNew = previousSubstances.Where(p => !actualSubstances.Any(p2 => p2 == p)).ToList();
+            foreach (int rolId in notInTheNew)
+            {
+                //Remove all records of this rol for the tables (sections)
+                List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSubstance == rolId).ToList();
+                if (records != null) db.ReportSubstances.RemoveRange(records);
+            }
+            
+
+            //Goto...
+            if (pForm["submit"].Contains("Next"))
+            {
+                return RedirectToAction("Index", "Table3");
+            }
+            else if (pForm["submit"].Contains("Previous"))
+            {
+                return RedirectToAction("Index", "ReportInfo");
+            }
+            else
+            {
+                return RedirectToAction("Index", "Errorpage");
+            }
+        }
+
+     }
+}

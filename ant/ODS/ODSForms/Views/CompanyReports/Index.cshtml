@@ -1,0 +1,78 @@
+﻿@model ODSForms.Models.CompanyReports
+@{
+    ViewBag.Title = "List of reports";
+}
+<style>
+    .tr_3 {
+        background-color: #EBFFF1;
+    }
+
+    .tr_3 {
+        background-color: #FFF3EB;
+    }
+
+    .tr_3 {
+        background-color: #E0F4FF;
+    }
+
+    .check_False {
+    }
+
+    .check_True {
+    }
+</style>
+<h2>List of reports</h2>
+<div class="container-fluid">
+    <!-- Company info -->
+    <div class="row">
+        <div class="col-lg-6"></div>
+        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)</div>
+        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
+        <div class="col-lg-2"></div>
+    </div>
+    <div>
+
+    </div>
+    <fieldset>
+        <legend>Available reports&nbsp;&nbsp;/&nbsp;&nbsp;@Html.ActionLink("New report", "Index", "ReportInfo")</legend>
+        <div class="" style="min-height:24em;">
+            <table class="table">
+                <tr>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Report</th>
+                    <th>No Reporting</th>
+                    <th>Producer</th>
+                    <th>Importer</th>
+                    <th>Exporter</th>
+                    <th>Process</th>
+                    <th>Feedstock</th>
+                    <th>Destruction</th>
+                    <th>Actions</th>
+                </tr>
+                @foreach (var item in Model.Reports)
+                {
+                    <tr class="tr_@item.status">
+                        <td style="text-align:center">@item.transactionYear</td>
+                        <td style="text-align:center">@item.M_Status.status</td>
+                        <td style="text-align:center">@((@item.submissionDate.HasValue) ? @item.submissionDate.Value.ToShortDateString() : "")</td>
+                        <td style="text-align:center">@item.idODSReporting</td>
+                        <td style="text-align:center"><span class=" @(((bool)@item.actor_NoReporting) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Producer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Importer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Exporter) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                        <td style="text-align:center"><span class=" @(((bool)@item.actor_ProcessAgent) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                        <td style="text-align:center"><span class=" @(((bool)@item.actorFeedstock) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Destruction) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                        <td>
+                            @Html.ActionLink(" ", "Edit", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-edit", @title = "Edit" }) |
+                            @Html.ActionLink(" ", "Details", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-eye-open", @title = "View" }) |
+                            @Html.ActionLink(" ", "Delete", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-trash", @title = "Delete" })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </fieldset>
+</div>

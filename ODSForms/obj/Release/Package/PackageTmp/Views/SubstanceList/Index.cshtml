@@ -1,0 +1,123 @@
+﻿@model ODSForms.Models.SubstanceList
+
+@{
+    ViewBag.Title = "Second step";
+}
+<script>
+    function selectThis(pOption) {
+        var newId = pOption.id.replace("op_", "");
+        var newVal = pOption.value;
+        var newText = pOption.text;
+        var newLi = document.createElement("li");
+        $("#selectedSubstances").append("<li id=\"li_" + newId + "\" class=\"capsule\"><input name=\"hdn_" + newId + "\" type=\"hidden\" value=\"" + newVal + "\"/><div class=\"container-fluid\"><div class=\"row\"><div class=\"col-lg-9\">" + newText + "</div><div class=\"col-lg-3\" ><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"remove('" + newId + "')\"></span></div></div></div></li>");
+        $("#" + pOption.id).attr("disabled", "disabled");
+        $("#selectedSubstances").prop("selectedIndex", -1);
+    }
+    function remove(pLi) {
+
+        $("#li_" + pLi).remove();
+        var newId = pLi.replace("li_", "op_");
+        $("#op_" + newId).removeAttr("disabled");
+    }
+
+</script>
+<style>
+    .capsule {
+        border: 1px solid #808080;
+        border-radius: 6px;
+        background-color: #ffffff;
+        display: inline-block;
+        margin: 5px;
+        padding: 5px;
+    }
+
+
+    .substances_container ul {
+        width: 100%;
+        min-height: initial;
+        height: 32em;
+        background-color: rgba(241, 241, 236, 0.80);
+        border: 0px solid #000000;
+    }
+
+    .substances_container ul {
+        list-style-type: none;
+    }
+
+        .substances_container ul li {
+            float: left;
+            width: 30%;
+        }
+</style>
+
+<h2>Edit report: Substances</h2>
+<hr style="border-color:transparent;">
+<div class="container-fluid">
+    <!-- Company info -->
+    <div class="row">
+        <div class="col-lg-6"></div>
+        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.CompanyCode)</div>
+        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
+        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+    </div>
+    @using (Html.BeginForm("navigate", "SubstanceList"))
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <fieldset>
+                    <legend>Substances</legend>
+                    <div>
+
+                        @Html.HiddenFor(model => model.ReportId)
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="substances_container" style="">
+                                    <ul id="selectedSubstances">
+                                        @foreach (var substance in Model.SelectedSubstances)
+                                        {
+                                            <li id="li_@substance.Id.ToString()" class="capsule">
+                                                <input name="hdn__@substance.Id.ToString()" type="hidden" value="@substance.Id.ToString()" />
+                                                <div class="container-fluid">
+                                                    <div class="row">
+                                                        <div class="col-lg-9">@substance.Code</div>
+                                                        <div class="col-lg-3">
+                                                            <span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="remove('@substance.Id.ToString()')"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        }
+
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <select id="selSubstances" multiple style="width:50%;min-height:initial;height:32em;">
+                                    @foreach (var substance in Model.Substances)
+                                    {
+                                        <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") onclick="selectThis(this)">@substance.code @((substance.virgin) ? "" : "(No virgin)")</option>
+                                    }
+                                </select>
+
+                            </div>
+                        </div>
+
+
+
+
+
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <hr style="border-color:transparent;">
+        <div class="row">
+            <div class="col-lg-6" style="text-align:left;padding:5px;">
+                <input type="submit" name="submit" value="&lt;&lt; Previous step" class="btn btn-default" />
+            </div>
+            <div class="col-lg-6" style="text-align:right;padding:5px;">
+                <input type="submit" name="submit" value="Next step &gt;&gt; " class="btn btn-default" />
+            </div>
+        </div>
+    }
+</div>

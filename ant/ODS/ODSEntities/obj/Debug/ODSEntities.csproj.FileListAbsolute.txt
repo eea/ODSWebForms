@@ -1,0 +1,15 @@
+C:\ODS\code\ODS\ODSEntities\bin\Debug\ODSEntities.dll.config
+C:\ODS\code\ODS\ODSEntities\bin\Debug\ODSEntities.dll
+C:\ODS\code\ODS\ODSEntities\bin\Debug\ODSEntities.pdb
+C:\ODS\code\ODS\ODSEntities\bin\Debug\EntityFramework.dll
+C:\ODS\code\ODS\ODSEntities\bin\Debug\EntityFramework.xml
+C:\ODS\code\ODS\ODSEntities\obj\Debug\ODSEntities.dll
+C:\ODS\code\ODS\ODSEntities\obj\Debug\ODSEntities.pdb
+C:\biblio\ODS\ODSEntities\bin\Debug\ODSEntities.dll.config
+C:\biblio\ODS\ODSEntities\bin\Debug\ODSEntities.dll
+C:\biblio\ODS\ODSEntities\bin\Debug\ODSEntities.pdb
+C:\biblio\ODS\ODSEntities\bin\Debug\EntityFramework.dll
+C:\biblio\ODS\ODSEntities\bin\Debug\EntityFramework.xml
+C:\biblio\ODS\ODSEntities\obj\Debug\ODSEntities.csprojResolveAssemblyReference.cache
+C:\biblio\ODS\ODSEntities\obj\Debug\ODSEntities.dll
+C:\biblio\ODS\ODSEntities\obj\Debug\ODSEntities.pdb

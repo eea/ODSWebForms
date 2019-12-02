@@ -1,0 +1,138 @@
+﻿@model ODSEntities.ODSReporting
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>ODSReporting</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.xml_lang)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.xml_lang)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.actor_NoReporting)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.actor_NoReporting)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.actor_Producer)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.actor_Producer)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.actor_Importer)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.actor_Importer)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.actor_Exporter)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.actor_Exporter)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.actor_ProcessAgent)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.actor_ProcessAgent)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.actorFeedstock)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.actorFeedstock)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.actor_Destruction)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.actor_Destruction)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.submissionDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.submissionDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.transactionYear)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.transactionYear)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.transactionYear_valid)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.transactionYear_valid)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.comments)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.comments)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.useWithinReporting)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.useWithinReporting)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Companies.name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Companies.name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.M_Status.status)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.M_Status.status)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.idODSReporting }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
