@@ -1,0 +1,13 @@
+.vs/ProjectSettings.json
+.vs/slnx.sqlite
+.vs/VSWorkspaceState.json
+.vs/ODS/v15/Server/sqlite3/db.lock
+.vs/ODS/v15/Server/sqlite3/storage.ide
+.vs/ODS/v15/Server/sqlite3/storage.ide-shm
+.vs/ODS/v15/Server/sqlite3/storage.ide-wal
+.vs/config/applicationhost.config
+ODSTests
+ODSEntities/bin
+ODSEntities/obj
+ODSForms/bin
+ODSForms/obj
