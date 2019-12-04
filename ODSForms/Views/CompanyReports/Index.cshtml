@@ -21,8 +21,21 @@
     .check_True {
     }
 </style>
-<h2>List of reports</h2>
-<div class="container-fluid">
+<script>
+    function newReport() {
+        window.location.href = '@Url.Action("Index", "ReportInfo")/';
+    }
+
+
+    function showCurrentReports() {
+        $("#currentReports").show();
+    }
+
+
+</script>
+
+<h2>Ozone-Depleting Substances Reporting</h2>
+<p class="container-fluid">
     <!-- Company info -->
     <div class="row">
         <div class="col-lg-6"></div>
@@ -30,49 +43,100 @@
         <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
         <div class="col-lg-2"></div>
     </div>
-    <div>
+     
+    <div title="info" >
+        <!--<legend>Available reports&nbsp;&nbsp;/&nbsp;&nbsp;@Html.ActionLink("New report", "Index", "ReportInfo")</legend>-->
 
-    </div>
-    <fieldset>
-        <legend>Available reports&nbsp;&nbsp;/&nbsp;&nbsp;@Html.ActionLink("New report", "Index", "ReportInfo")</legend>
-        <div class="" style="min-height:24em;">
-            <table class="table">
-                <tr>
-                    <th>Year</th>
-                    <th>Status</th>
-                    <th>Date</th>
-                    <th>Report</th>
-                    <th>No Reporting</th>
-                    <th>Producer</th>
-                    <th>Importer</th>
-                    <th>Exporter</th>
-                    <th>Process</th>
-                    <th>Feedstock</th>
-                    <th>Destruction</th>
-                    <th>Actions</th>
-                </tr>
-                @foreach (var item in Model.Reports)
-                {
-                    <tr class="tr_@item.status">
-                        <td style="text-align:center">@item.transactionYear</td>
-                        <td style="text-align:center">@item.M_Status.status</td>
-                        <td style="text-align:center">@((@item.submissionDate.HasValue) ? @item.submissionDate.Value.ToShortDateString() : "")</td>
-                        <td style="text-align:center">@item.idODSReporting</td>
-                        <td style="text-align:center"><span class=" @(((bool)@item.actor_NoReporting) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Producer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Importer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Exporter) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-                        <td style="text-align:center"><span class=" @(((bool)@item.actor_ProcessAgent) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-                        <td style="text-align:center"><span class=" @(((bool)@item.actorFeedstock) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-                        <td style="text-align:center"><span class=" @(((bool)@item.actor_Destruction) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-                        <td>
-                            @Html.ActionLink(" ", "Edit", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-edit", @title = "Edit" }) |
-                            @Html.ActionLink(" ", "Details", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-eye-open", @title = "View" }) |
-                            @Html.ActionLink(" ", "Delete", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-trash", @title = "Delete" })
-                        </td>
-                    </tr>
-                }
-            </table>
+            <h3>Introduction</h3>
+            <p>
+                This form is to be used by:
+                <ul  style="margin-left:3em;">
+                    <li>
+                        <b>Producers</b> of controlled substances;
+                    </li>
+                    <li>
+                        <b>Importers</b> of controlled and new substances, including imports for destruction;
+                    </li>
+                    <li>
+                        <b>Exporters</b> of controlled and new substances;
+                    </li>
+                    <li>
+                        <b>Destruction facilities</b> destroying controlled substances;
+                    </li>
+                    <li>
+                        <b>Feedstock and/or process agent users</b> of controlled substances;
+                    </li>
+                </ul>
+            </p>
+            <p>
+                Depending on the selected activity or activities, this form is to be used to report
+                production, sales, imports, stocks, exports, use and destruction per individual substance.
+                You only need to complete the tables that are accessible.
+            </p>
+            <p>
+                For abbreviations and definition of terms used, see the regulation available on <a href="http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2009:286:0001:0030:EN:PDF" target="_blank">http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2009:286:0001:0030:EN:PDF</a>
+            </p>
+            <p>
+                This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg. It is not necessary to provide decimals. Always round up to the next kg. Use of commas, points or spaces to indicate decimals or thousand dividers is not possible.
+            </p>
+            <p>
+                Before completing this form please read the reporting manual available on our website:<a href="https://bdr.eionet.europa.eu/help" target="_blank">https://bdr.eionet.europa.eu/help</a>
+            </p>
         </div>
-    </fieldset>
-</div>
+            <div id="currentReports" style="display:none" >
+                <h3>On Going Reports</h3>
+                <table class="table">
+                    <tr>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Report</th>
+                        <th>No Reporting</th>
+                        <th>Producer</th>
+                        <th>Importer</th>
+                        <th>Exporter</th>
+                        <th>Process</th>
+                        <th>Feedstock</th>
+                        <th>Destruction</th>
+                        <th>Actions</th>
+                    </tr>
+                    @foreach (var item in Model.Reports)
+            {
+                <tr class="tr_@item.status">
+                    <td style="text-align:center">@item.transactionYear</td>
+                    <td style="text-align:center">@item.M_Status.status</td>
+                    <td style="text-align:center">@((@item.submissionDate.HasValue) ? @item.submissionDate.Value.ToShortDateString() : "")</td>
+                    <td style="text-align:center">@item.idODSReporting</td>
+                    <td style="text-align:center"><span class=" @(((bool)@item.actor_NoReporting) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                    <td style="text-align:center"><span class=" @(((bool)@item.actor_Producer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                    <td style="text-align:center"><span class=" @(((bool)@item.actor_Importer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                    <td style="text-align:center"><span class=" @(((bool)@item.actor_Exporter) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                    <td style="text-align:center"><span class=" @(((bool)@item.actor_ProcessAgent) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                    <td style="text-align:center"><span class=" @(((bool)@item.actorFeedstock) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                    <td style="text-align:center"><span class=" @(((bool)@item.actor_Destruction) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+                    <td>
+                        @Html.ActionLink(" ", "Edit", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-edit", @title = "Edit" }) |
+                        @Html.ActionLink(" ", "Delete", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-trash", @title = "Delete" })
+                    </td>
+                </tr>
+    }
+                </table>
+     </div>
+    
+        <div id="controlButton">
+
+            <input type="button" id="newReport" value="New Report" onclick="newReport()" class="btn btn-default" style="width: 175px" />
+                
+            <input type="button" id="onGoingReport" value="On Going Reports" onclick="showCurrentReports()" class="btn btn-default" style="width: 175px" />
+                
+            <input type="button" id="prefilling" value="Prefilling" onclick="" class="btn btn-default" style="width: 175px" />
+                
+
+            <input type="button" id="uploadXML" value="Upload existing XML file" onclick="" class="btn btn-default" />
+                
+
+
+        </div>
+
+    
+</p>

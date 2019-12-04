@@ -16,6 +16,7 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
             PageId = Constants.cteScreen6;
+            ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table6Model();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
@@ -85,36 +86,22 @@ namespace ODSForms.Controllers
             //Goto...
             if (pForm["submit"].Contains("Next"))
             {
-                int page = PageId + 1;
-                while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page < 15)
-                {
-                    page++;
-                }
-                return RedirectToAction("Index", "Table" + page.ToString());
+                var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                var numTable = tables.IndexOf(6);
+                return RedirectToAction("Index", "Table" + tables[numTable + 1]);
             }
             else if (pForm["submit"].Contains("Previous"))
             {
-                int page = PageId - 1;
-                while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page > 3)
-                {
-                    page--;
-                }
-                if (page == 3 && !((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(3))
-                {
-                    return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
-                }
+                var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                var numTable = tables.IndexOf(6);
+                if (numTable >0 ) 
+                    return RedirectToAction("Index", "Table" + tables[numTable - 1]);
                 else
-                {
-                    return RedirectToAction("Index", "Table" + page.ToString());
-                }
-
-
-
-
+                    return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
             }
             else
             {
-                return RedirectToAction("Index", "Errorpage");
+                return RedirectToAction("Index");
             }
         }
 

@@ -16,7 +16,6 @@ namespace ODSForms.Objects
         /// <returns>List<ODSEntities.ContactInfo></returns>
         public List<ODSEntities.ContactInfo> getFullContactList(String pCompanyID)
         {
-
             List<ODSEntities.ContactInfo> contactList = null;
             ODSEntities.ContactInfo contact = null;
             SqlConnection conn = null;
@@ -30,8 +29,8 @@ namespace ODSForms.Objects
 
                 comm = new SqlCommand();
                 comm.CommandType = System.Data.CommandType.Text;
-                comm.CommandText = "SELECT idContactInfo,ContactPerson,Email,Telephone,FaxNumber FROM ContactInfoAUX WHERE CompanyID = @COMPANYID ORDER BY CONTACTPERSON";
-                comm.Parameters.Add(new SqlParameter("COMPANYID", pCompanyID ));
+                comm.CommandText = "SELECT idContactInfo,ContactPerson,Email,Telephone,FaxNumber FROM ContactinfoAUX WHERE CompanyID = @COMPANYID ORDER BY CONTACTPERSON";
+                comm.Parameters.Add(new SqlParameter("COMPANYID", pCompanyID));
                 comm.Connection = conn;
                 //Retrive the contacts for the selected company
                 reader = comm.ExecuteReader();

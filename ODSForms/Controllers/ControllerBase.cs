@@ -6,6 +6,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using ODSForms.Objects;
+using System.Text;
 
 namespace ODSForms.Controllers
 {
@@ -26,6 +27,9 @@ namespace ODSForms.Controllers
                 pageId = value;
             }
         }
+
+
+
 
         protected bool storeInDB()
         {
@@ -64,6 +68,46 @@ namespace ODSForms.Controllers
             }
         }
 
+        
+        protected string GetRoleNames(long idsreporting)
+        {
+            var str = new StringBuilder();
+            var rep = db.ODSReporting.Where(rp => rp.idODSReporting == idsreporting).FirstOrDefault();
+            if (rep.actor_Producer.GetValueOrDefault()) str.Append("Producer");
+
+            if (rep.actor_Importer.GetValueOrDefault())
+            {
+                if (str.Length > 0) str.Append("/");
+                str.Append("Importer");
+            }
+
+            if (rep.actor_Exporter.GetValueOrDefault())
+            {
+                if (str.Length > 0) str.Append("/");
+                str.Append("Exporter");
+            }
+
+            if (rep.actor_Destruction.GetValueOrDefault())
+            {
+                if (str.Length > 0) str.Append("/");
+                str.Append("Destructor");
+            }
+
+            if (rep.actor_ProcessAgent.GetValueOrDefault())
+            {
+                if (str.Length > 0) str.Append("/");
+                str.Append("Process Agent");
+            }
+
+
+            if (rep.actorFeedstock.GetValueOrDefault())
+            {
+                if (str.Length >0) str.Append("/");
+                str.Append("Feedstock");
+            }
+
+            return str.ToString();
+        }
 
 
         protected override void Dispose(bool disposing)

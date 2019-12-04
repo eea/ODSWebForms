@@ -18,7 +18,7 @@ namespace ODSForms.Controllers
             //At this point we should search the company in our data. If it doesn't exists, the create it with the data sent by the security of EEA
             //myModel.Company = db.Companies.Find([THECOMPANYCODE]);
             if (myModel.Company == null) {
-                //myModel.Company = createCompany([THECOMPANYCODE],[THECOMPANYNAME],[THECOMPANYCOUNTRY]);
+              // myModel.Company = createCompany([THECOMPANYCODE],[THECOMPANYNAME],[THECOMPANYCOUNTRY]);
             }
             //TODO remove this
             myModel.Company = db.Companies.First();
@@ -45,6 +45,7 @@ namespace ODSForms.Controllers
             }
             ((Objects.Traveler)Session["TRAVELER"]).ReportId = (long)id;
             ((Objects.Traveler)Session["TRAVELER"]).PreviuosScreen = PageId;
+           // ((Objects.Traveler)Session["TRAVELER"]).Screens.Add(3,2);
             return RedirectToAction("Index", "ReportInfo");
         }
 
@@ -63,6 +64,20 @@ namespace ODSForms.Controllers
             }
             return company.id;
         }
+
+
+        public ActionResult Delete (long id)
+        {
+
+            if (db.ODSReporting.Any( a=> a.idODSReporting== id ))
+            {
+                var rep = db.ODSReporting.FirstOrDefault(a => a.idODSReporting == id);
+                db.ODSReporting.Remove(rep );
+            }
+
+            return RedirectToAction("Index");
+        }
+
 
     }
 }

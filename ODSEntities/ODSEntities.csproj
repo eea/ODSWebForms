@@ -84,6 +84,9 @@
     <Compile Include="ODSReporting.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
+    <Compile Include="Process.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
     <Compile Include="ProcessByQyt.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>

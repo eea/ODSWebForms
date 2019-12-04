@@ -240,9 +240,12 @@
     <Compile Include="Objects\AuxData.cs" />
     <Compile Include="Objects\Constants.cs" />
     <Compile Include="Objects\Log.cs" />
+    <Compile Include="Objects\ProcessLazy.cs" />
     <Compile Include="Objects\Rol.cs" />
     <Compile Include="Objects\Roles.cs" />
+    <Compile Include="Objects\ScreenPerActorType.cs" />
     <Compile Include="Objects\SubstanceLazy.cs" />
+    <Compile Include="Objects\Table12Row.cs" />
     <Compile Include="Objects\TableRow.cs" />
     <Compile Include="Objects\Traveler.cs" />
     <Compile Include="Objects\UsesCompanyLazy.cs" />
@@ -265,7 +268,6 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\IISEEA.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
@@ -279,9 +281,7 @@
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.min.js" />
     <Content Include="Scripts\_references.js" />
-    <Content Include="Web.config">
-      <SubType>Designer</SubType>
-    </Content>
+    <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -386,6 +386,7 @@
     <Content Include="Views\Table12\Edit.cshtml" />
     <Content Include="Views\Table12\Index.cshtml" />
     <Content Include="Views\Shared\_TablesNav.cshtml" />
+    <Content Include="Views\Shared\_FooterButtons.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -408,7 +409,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Resources\Resource1.en.resx" />
+    <EmbeddedResource Include="Resources\Resource1.en.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Resources\Resource1.es.resx" />
   </ItemGroup>
   <PropertyGroup>

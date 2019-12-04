@@ -41,5 +41,6 @@ namespace ODSEntities
         public DbSet<UseTypes> UseTypes { get; set; }
         public DbSet<Validation> Validation { get; set; }
         public DbSet<ValidationMessages> ValidationMessages { get; set; }
+        public DbSet<Process> Process { get; set; }
     }
 }

@@ -42,6 +42,16 @@
           <Property Name="Email" Type="nvarchar" MaxLength="150" />
           <Property Name="ContactPerson" Type="nvarchar" MaxLength="1000" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="ContactInfoAUX">
+          <Property Name="idContactInfo" Type="bigint" />
+          <Property Name="ContactPerson" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Telephone" Type="nvarchar" MaxLength="100" />
+          <Property Name="FaxNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="nvarchar" MaxLength="150" />
+          <Property Name="CompanyID" Type="nvarchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="Countries">
           <Key>
             <PropertyRef Name="id" />
@@ -88,6 +98,18 @@
           <Property Name="comments" Type="nvarchar" MaxLength="2000" />
           <Property Name="useWithinReporting" Type="nvarchar(max)" />
         </EntityType>
+        <EntityType Name="Process">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="code" Type="nvarchar" MaxLength="15" />
+          <Property Name="shortdesc" Type="nvarchar" MaxLength="250" />
+          <Property Name="type" Type="nvarchar" MaxLength="250" />
+          <Property Name="SubstanceCode" Type="nvarchar" MaxLength="100" />
+          <Property Name="description" Type="nvarchar" MaxLength="550" />
+          <Property Name="needDesc" Type="nvarchar" MaxLength="250" />
+        </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
             <PropertyRef Name="id" />
@@ -116,7 +138,7 @@
           <Property Name="idSubstance" Type="bigint" Nullable="false" />
           <Property Name="useType" Type="int" Nullable="false" />
           <Property Name="subject" Type="nvarchar" MaxLength="2000" />
-          <Property Name="quantity" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="decimal" Nullable="false" />
           <Property Name="company" Type="int" />
           <Property Name="comment" Type="nvarchar(max)" />
           <Property Name="country" Type="int" />
@@ -182,6 +204,7 @@
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="idValidation" Type="int" />
           <Property Name="message" Type="nvarchar(max)" />
+          <Property Name="errorlevel" Type="nvarchar" MaxLength="15" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -407,6 +430,7 @@
           <EntitySet Name="DestructionTechs" EntityType="Self.DestructionTechs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="M_Status" EntityType="Self.M_Status" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ODSReporting" EntityType="Self.ODSReporting" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Process" EntityType="Self.Process" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProcessByQyt" EntityType="Self.ProcessByQyt" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ReportSections" EntityType="Self.ReportSections" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ReportSubstances" EntityType="Self.ReportSubstances" Schema="dbo" store:Type="Tables" />
@@ -620,7 +644,7 @@
           <Property Name="idSubstance" Type="Int64" Nullable="false" />
           <Property Name="useType" Type="Int32" Nullable="false" />
           <Property Name="subject" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="quantity" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Decimal" Nullable="false" />
           <Property Name="company" Type="Int32" />
           <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="country" Type="Int32" />
@@ -700,6 +724,7 @@
           <Property Name="idValidation" Type="Int32" />
           <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Validation" Relationship="Self.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
+          <Property Name="errorlevel" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -990,6 +1015,7 @@
             <End Role="CompaniesLazy" EntitySet="CompaniesLazy" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
           </AssociationSet>
+          <EntitySet Name="Process" EntityType="ODSModel.Process" />
         </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
           <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="0..1" />
@@ -1003,6 +1029,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="Process">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="code" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="shortdesc" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="type" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="SubstanceCode" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="550" FixedLength="false" Unicode="true" />
+          <Property Name="needDesc" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1197,9 +1235,23 @@
           <EntitySetMapping Name="ValidationMessages">
             <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
               <MappingFragment StoreEntitySet="ValidationMessages">
+                <ScalarProperty Name="errorlevel" ColumnName="errorlevel" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="idValidation" ColumnName="idValidation" />
                 <ScalarProperty Name="message" ColumnName="message" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Process">
+            <EntityTypeMapping TypeName="ODSModel.Process">
+              <MappingFragment StoreEntitySet="Process">
+                <ScalarProperty Name="needDesc" ColumnName="needDesc" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="SubstanceCode" ColumnName="SubstanceCode" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="shortdesc" ColumnName="shortdesc" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

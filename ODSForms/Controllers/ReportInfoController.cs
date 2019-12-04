@@ -43,7 +43,6 @@ namespace ODSForms.Controllers
             //Ensure that all the info is stored porperly before leave it!!
             try
             {
-
                 List<int> previousRoles = new List<int>();
                 List<int> newRoles = new List<int>();
 
@@ -71,6 +70,7 @@ namespace ODSForms.Controllers
                 //When a screen has zero hits, we sould remove any data stored in the database related with it. Also we will hide it from the navigation bar.
 
                 //If the rol selected is Niler
+                var uu = db.ReportSubstances.ToList();
                 if (!(bool)report.actor_NoReporting)
                 {
                     //Get the new roles. use the same order to insert the roles as in the previousRoles list
@@ -79,15 +79,28 @@ namespace ODSForms.Controllers
                     List<int> notInTheNew = previousRoles.Where(p => !newRoles.Any(p2 => p2 == p)).ToList();
                     foreach (int rolId in notInTheNew) {
                         //Remove all records of this rol for the tables (sections)
-                        List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
+                        List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
                         if (records != null) db.ReportSubstances.RemoveRange(records);
+                    }
+
+                    var lstScreens= ScreenPerActorType.GetActiveScreens(report.actor_Producer, report.actor_Importer, report.actor_Exporter, report.actor_Destruction, report.actor_ProcessAgent, report.actorFeedstock);
+                    for (var i = 3; i < 15; i++)
+                    {
+                        ((Objects.Traveler)Session["TRAVELER"]).Screens[i] = (lstScreens.Contains(i) ? 1 : 0);
                     }
                 }
                 else
                 {
+                    //Prepare to delete all records in the Reportsbstances and block/hidde all screens in the workflow. Set the all the screen hits  to zero                    
+                    if (uu.Count(a => a.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId) > 0)
+                    {
+                        var tt = uu.Where(a => a.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
+                        db.ReportSubstances.RemoveRange(tt);
+                    }
+
                     //Prepare to delete all records in the Reportsbstances and block/hidde all screens in the workflow. Set the all the screen hits  to zero
-                    List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
-                    if (records != null) db.ReportSubstances.RemoveRange(records);
+                    //List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
+                    //if (records != null) db.ReportSubstances.RemoveRange(records);
                     
                 }
 
@@ -95,7 +108,7 @@ namespace ODSForms.Controllers
             }
             catch (Exception ex)
             {
-                return RedirectToAction("Index", "Errorpage");
+                return RedirectToAction("Index");
             }
 
 

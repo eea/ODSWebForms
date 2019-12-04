@@ -28,6 +28,8 @@ namespace ODSEntities
         public Nullable<bool> purchase { get; set; }
         public Nullable<bool> reclaim { get; set; }
         public Nullable<bool> saleEU { get; set; }
+        //public Nullable<bool> stock { get; set; }
+        //public Nullable<bool> process { get; set; }
     
         public virtual ICollection<ReportSubstances> ReportSubstances { get; set; }
     }

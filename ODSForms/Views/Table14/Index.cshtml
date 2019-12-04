@@ -1,8 +1,10 @@
-﻿@model ODSForms.Models.Table12Model
+﻿@model ODSForms.Models.Table14Model
 @{
     //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
+    ViewBag.CurentPage = 14;
 }
+
 
 <script>
     function openOther(pStatus) {
@@ -52,33 +54,8 @@
             $(this).closest('tr').remove();
     }
 </script>
-<style>
-  .nav ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: #333;
-}
 
-.nav ul li {
-  float: left;
-}
-
-.nav ul li a {
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
-}
-
-.nav ul li a:hover {
-  background-color: #111;
-}
-
-</style>
-<h2>User producer</h2>
+<h2>User @ViewBag.RoleTitle</h2>
 <hr style="border-color:transparent;">
 <div class="container-fluid">
     <!-- Company info -->
@@ -139,8 +116,10 @@
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <th>@if (Model.TotalRow.ContainsKey(substance.Id))
-                                        {@Model.TotalRow[substance.Id]}</th>
+                                        <th>
+                                            @if (Model.TotalRow.ContainsKey(substance.Id))
+                                            {@Model.TotalRow[substance.Id]}
+                                        </th>
                                     }
                                 }
                                 <td>&nbsp;</td>
@@ -172,13 +151,6 @@
             </div>
         </fieldset>
         <hr style="border-color:transparent;">
-        <div class="row">
-            <div class="col-lg-6" style="text-align:left;padding:5px;">
-                <input type="submit" name="submit" value="&lt;&lt; Previous step" class="btn btn-default" />
-            </div>
-            <div class="col-lg-6" style="text-align:right;padding:5px;">
-                <input type="submit" name="submit" value="Next step &gt;&gt; " class="btn btn-default" />
-            </div>
-        </div>
+        @Html.Partial("_FooterButtons")
     }
 </div>

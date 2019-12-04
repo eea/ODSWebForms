@@ -1,18 +1,19 @@
-﻿<div class="row">
+﻿
+<div class="row">
     <div class="col-lg-12">
         <div class="nav">
             <ul>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen3))?" display:none;":""">@Html.ActionLink("Table 3", "Index", "Table3")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen4))?" display:none;":""">@Html.ActionLink("Table 4", "Index", "Table4")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen5))?" display:none;":""">@Html.ActionLink("Table 5", "Index", "Table5")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen6))?" display:none;":""">@Html.ActionLink("Table 6", "Index", "Table6")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen7))?" display:none;":""">@Html.ActionLink("Table 7", "Index", "Table7")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen8))?" display:none;":""">@Html.ActionLink("Table 8", "Index", "Table8")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen9))?" display:none;":""">@Html.ActionLink("Table 9", "Index", "Table9")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen10))?" display:none;":""">@Html.ActionLink("Table 10", "Index", "Table10")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen11))?" display:none;":""">@Html.ActionLink("Table 11", "Index", "Table11")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen12))?" display:none;":""">@Html.ActionLink("Table 12", "Index", "Table12")</li>
-                <li style="@(((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(ODSForms.Objects.Constants.cteScreen14))?" display:none;":""">@Html.ActionLink("Table 14", "Index", "Table14")</li>
+                <li class="@(ViewBag.CurentPage==1?"active":"")">@Html.ActionLink("Company Details", "Index", "ReportInfo")</li>
+                <li class="@(ViewBag.CurentPage==2?"active":"")">@Html.ActionLink("Substances", "Index", "SubstanceList")</li>
+                @for (var i = 3; i < 15; i++)
+                {
+                    if (i != 13) {
+                        if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
+                        {
+                            <li class="@(ViewBag.CurentPage == i ? "active" : "")">@Html.ActionLink("Table " + (i == 14 ? "13" : i.ToString()), "Index", "Table" +  i.ToString())</li>
+                        }
+                    }
+                }
             </ul>
         </div>
     </div>

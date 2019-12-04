@@ -17,6 +17,7 @@ namespace ODSEntities
         public int id { get; set; }
         public Nullable<int> idValidation { get; set; }
         public string message { get; set; }
+        public string errorlevel { get; set; }
     
         public virtual Validation Validation { get; set; }
     }

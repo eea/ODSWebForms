@@ -15,7 +15,10 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
+
+            ViewBag.RoleTitle = this.GetRoleNames( ((Traveler) Session["TRAVELER"]).ReportId);
             PageId = Constants.cteScreen3;
+            ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table3Model();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
@@ -24,6 +27,9 @@ namespace ODSForms.Controllers
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
+            // Tab list to Producer profile actor_type = actor_Producer
+            // Eventually in TAB3 but must be done in List_Substances before entering here
+            // List whose 2nd value is 1: indicates the visible tabs
 
             myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
 
@@ -85,11 +91,7 @@ namespace ODSForms.Controllers
             //Goto...
             if (pForm["submit"].Contains("Next"))
             {
-                int page = PageId + 1;
-                while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page<14) {
-                    page++;
-                }
-                return RedirectToAction("Index", "Table" + page.ToString());
+                return RedirectToAction("Index", "Table4");
             }
             else if (pForm["submit"].Contains("Previous"))
             {
@@ -97,7 +99,7 @@ namespace ODSForms.Controllers
             }
             else
             {
-                return RedirectToAction("Index", "Errorpage");
+                return RedirectToAction("Index");
             }
         }
 

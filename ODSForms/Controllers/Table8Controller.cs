@@ -16,6 +16,7 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
             PageId = Constants.cteScreen8;
+            ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table8Model();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
@@ -68,7 +69,8 @@ namespace ODSForms.Controllers
             long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
 
-            foreach (ReportSubstances substance in records) {
+            foreach (ReportSubstances substance in records)
+            {
                 //Why?
                 //Maybe the useType has been delete or maybe the quantity changed. In order to no search firts the deleted, then the changes
                 //we propose to delete all of then and create them from the new list
@@ -76,15 +78,16 @@ namespace ODSForms.Controllers
             }
 
             //Get the usetypes selected
-            foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_"))) {
+            foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
+            {
                 int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
                 int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
-                ODSEntities.ReportSubstances mySubstance =  new ODSEntities.ReportSubstances();
+                ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                 mySubstance.idODSReporting = reportId;
                 mySubstance.idSection = PageId; //To know in which section we should store
                 mySubstance.idSubstance = substance;
                 mySubstance.useType = useType;
-                mySubstance.subject = ((useType==Constants.cteUseTypeOther)? pForm["hdn_"+ useType].ToString():"");
+                mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
                 mySubstance.quantity = int.Parse(pForm[key].ToString());
                 db.ReportSubstances.Add(mySubstance);
             }
@@ -94,37 +97,24 @@ namespace ODSForms.Controllers
             //Goto...
             if (pForm["submit"].Contains("Next"))
             {
-                int page = PageId + 1;
-                while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page < 15)
-                {
-                    page++;
-                }
-                return RedirectToAction("Index", "Table" + page.ToString());
+                var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                var numTable = tables.IndexOf(8);
+                return RedirectToAction("Index", "Table" + tables[numTable + 1]);
             }
             else if (pForm["submit"].Contains("Previous"))
             {
-                int page = PageId - 1;
-                while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page > 3)
-                {
-                    page--;
-                }
-                if (page == 3 && !((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(3))
-                {
-                    return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
-                }
+                var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                var numTable = tables.IndexOf(8);
+                if (numTable > 0)
+                    return RedirectToAction("Index", "Table" + tables[numTable - 1]);
                 else
-                {
-                    return RedirectToAction("Index", "Table" + page.ToString());
-                }
-
-
-
-
+                    return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
             }
             else
-            {
-                return RedirectToAction("Index", "Errorpage");
-            }
+                return RedirectToAction("Index");
+
+
+
         }
 
 

@@ -16,6 +16,7 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
             PageId = Constants.cteScreen12;
+            ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table12Model();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
@@ -23,25 +24,31 @@ namespace ODSForms.Controllers
             myModel.CompanyName= ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
-            myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
+            myModel.Substances = new List<SubstanceLazy>(); //  ((Objects.Traveler)Session["TRAVELER"]).Substances;
 
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
+            myModel.Process = new List<Process>(); //  db.Process.Where(p => myModel.Substances.Select(s=> s.Code).ToList().Contains( p.SubstanceCode)).ToList();
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
-                Objects.UsesLazy row = new Objects.UsesLazy();
+                Objects.Table12Row  row = new Objects.Table12Row();
                 row.Id = record.idQty;
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
+                ProcessByQyt myProcess = db.ProcessByQyt.Where(pbq => pbq.idQty == row.Id).ToList().First();
+                row.ProcessDescription = myProcess.code;
+                row.ProcessComment = myProcess.comment;
+                row.ProcessContaiment = myProcess.containment;
                 //If doesn't exist in the relation of usetypes
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
-                    myModel.SelectedUseTypes.Add(row);
+                if (!myModel.SelectedProcess.Any(sut=>sut.Code == row.ProcessDescription)){
+                    ProcessLazy myProcessL = new ProcessLazy();
+                    myProcessL.Code= myProcess.code;
+                    myModel.SelectedProcess.Add(myProcessL);
                 }
                 
-                //TODO erase
+               
                 myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity);
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
@@ -83,39 +90,32 @@ namespace ODSForms.Controllers
 
 
             //Goto...
-            if (pForm["submit"].Contains("Next"))
+            try
             {
-                int page = PageId + 1;
-                while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page < 15)
+                if (pForm["submit"].Contains("Next"))
                 {
-                    page++;
+                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                    var numTable = tables.IndexOf(12);
+                    return RedirectToAction("Index", "Table" + tables[numTable + 1]);
                 }
-                return RedirectToAction("Index", "Table" + page.ToString());
-            }
-            else if (pForm["submit"].Contains("Previous"))
-            {
-                int page = PageId - 1;
-                while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page > 3)
+                else if (pForm["submit"].Contains("Previous"))
                 {
-                    page--;
-                }
-                if (page == 3 && !((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(3))
-                {
-                    return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
+                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                    var numTable = tables.IndexOf(12);
+                    if (numTable > 0)
+                        return RedirectToAction("Index", "Table" + tables[numTable - 1]);
+                    else
+                        return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
                 }
                 else
-                {
-                    return RedirectToAction("Index", "Table" + page.ToString());
-                }
-
-
-
-
+                    return RedirectToAction("Index");
             }
-            else
+            catch 
             {
-                return RedirectToAction("Index", "Errorpage");
+                return RedirectToAction("Index");
             }
+
+
         }
 
 

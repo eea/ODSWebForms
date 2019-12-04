@@ -24,7 +24,7 @@ namespace ODSEntities
         public long idSubstance { get; set; }
         public int useType { get; set; }
         public string subject { get; set; }
-        public int quantity { get; set; }
+        public decimal quantity { get; set; }
         public Nullable<int> company { get; set; }
         public string comment { get; set; }
         public Nullable<int> country { get; set; }

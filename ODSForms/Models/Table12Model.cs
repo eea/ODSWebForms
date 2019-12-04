@@ -11,14 +11,14 @@ namespace ODSForms.Models
     {
 
         private List<ODSEntities.ReportSubstances> _selectedSubstances = new List<ODSEntities.ReportSubstances>();
-        private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
+        private List<ODSEntities.Process> _process = new List<ODSEntities.Process>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
-        Dictionary<string, int> _dataTable = new Dictionary<string, int>();
+        Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
+        List<Objects.ProcessLazy> _selectedProcess= new List<Objects.ProcessLazy>();
+        Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
         List<Objects.UsesLazy> _selectedUseTypes = new List<Objects.UsesLazy>();
-        Dictionary<long, int> _totalRow = new Dictionary<long, int>();
-        
-
+        private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
 
 
         public List<ReportSubstances> SelectedSubstances
@@ -34,16 +34,16 @@ namespace ODSForms.Models
             }
         }
 
-        public List<UseTypes> UseTypes
+        public List<Process> Process
         {
             get
             {
-                return _useTypes;
+                return _process;
             }
 
             set
             {
-                _useTypes = value;
+                _process = value;
             }
         }
 
@@ -60,7 +60,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, int> DataTable
+        public Dictionary<string, decimal> DataTable
         {
             get
             {
@@ -73,7 +73,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<long, int> TotalRow
+        public Dictionary<long, decimal> TotalRow
         {
             get
             {
@@ -85,6 +85,33 @@ namespace ODSForms.Models
                 _totalRow = value;
             }
         }
+
+        public List<ProcessLazy> SelectedProcess
+        {
+            get
+            {
+                return _selectedProcess;
+            }
+
+            set
+            {
+                _selectedProcess = value;
+            }
+        }
+
+        public List<UseTypes> UseTypes
+        {
+            get
+            {
+                return _useTypes;
+            }
+
+            set
+            {
+                _useTypes = value;
+            }
+        }
+
 
         public List<UsesLazy> SelectedUseTypes
         {

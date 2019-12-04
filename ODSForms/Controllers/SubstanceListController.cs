@@ -76,7 +76,8 @@ namespace ODSForms.Controllers
             //Goto...
             if (pForm["submit"].Contains("Next"))
             {
-                return RedirectToAction("Index", "Table3");
+                var numTable = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).FirstOrDefault().Key;
+                return RedirectToAction("Index", "Table" + numTable);
             }
             else if (pForm["submit"].Contains("Previous"))
             {
@@ -84,7 +85,7 @@ namespace ODSForms.Controllers
             }
             else
             {
-                return RedirectToAction("Index", "Errorpage");
+                return RedirectToAction("Index");
             }
         }
 
