@@ -12,6 +12,7 @@ namespace ODSForms.Objects
         private String processDescription = "";
         private String processComment = "";
         private String processContaiment = "";
+        private List<ODSEntities.ReportSubstancesProcess> _reportSubstancesProcess = new List<ODSEntities.ReportSubstancesProcess>();
 
         public string ProcessDescription
         {
@@ -49,6 +50,19 @@ namespace ODSForms.Objects
             set
             {
                 processContaiment = value;
+            }
+        }
+
+        public List<ODSEntities.ReportSubstancesProcess> ReportSubstancesProcess
+        {
+            get
+            {
+                return _reportSubstancesProcess;
+            }
+
+            set
+            {
+                _reportSubstancesProcess = value;
             }
         }
 

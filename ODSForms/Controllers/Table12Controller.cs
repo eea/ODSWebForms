@@ -24,9 +24,23 @@ namespace ODSForms.Controllers
             myModel.CompanyName= ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
-            myModel.Substances = new List<SubstanceLazy>(); //  ((Objects.Traveler)Session["TRAVELER"]).Substances;
+            
+            myModel.Substances =  ((Objects.Traveler)Session["TRAVELER"]).Substances;
+            myModel.Processes = db.Process.ToList();
 
-            myModel.Process = new List<Process>(); //  db.Process.Where(p => myModel.Substances.Select(s=> s.Code).ToList().Contains( p.SubstanceCode)).ToList();
+            //get all the processes for this report 
+            var list = db.ProcessByQyt.ToList();
+
+
+            myModel.ProcessByQyts = list.Where(pbq => pbq.idODSReporting == ((Traveler)Session["TRAVELER"]).ReportId).ToList();
+            
+            //foreach (ProcessByQyt pyq in myModel.ProcessByQyts)
+            //{
+            //    myModel.
+            //}
+
+
+            
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
@@ -37,7 +51,7 @@ namespace ODSForms.Controllers
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
-                ProcessByQyt myProcess = db.ProcessByQyt.Where(pbq => pbq.idQty == row.Id).ToList().First();
+                ProcessByQyt myProcess = db.ProcessByQyt.Where(pbq => pbq.idODSReporting  == row.Id).ToList().First();
                 row.ProcessDescription = myProcess.code;
                 row.ProcessComment = myProcess.comment;
                 row.ProcessContaiment = myProcess.containment;
@@ -49,11 +63,11 @@ namespace ODSForms.Controllers
                 }
                 
                
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity);
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += record.quantity;
+                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
             }
 
             return View(myModel);

@@ -7,6 +7,8 @@ using System.Web;
 using System.Web.Mvc;
 using ODSForms.Objects;
 using System.Text;
+using System.Threading;
+using System.Globalization;
 
 namespace ODSForms.Controllers
 {
@@ -14,6 +16,21 @@ namespace ODSForms.Controllers
     {
         protected ODSDB db = new ODSDB();
         private int pageId = -1;
+
+        /*
+        public ActionResult ChangeLanguage(string language)
+        {
+            if (!string.IsNullOrEmpty(language))
+            {
+                Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(language);
+                Thread.CurrentThread.CurrentUICulture = new CultureInfo(language);
+            }
+            HttpCookie cookie = new HttpCookie("Language");
+            cookie.Value = language;
+            Response.Cookies.Add(cookie);
+            return RedirectToAction("Index");
+        }
+        */    
 
         protected int PageId
         {

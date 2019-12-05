@@ -42,12 +42,12 @@ namespace ODSForms.Controllers
                     myModel.SelectedUseTypes.Add(row);
                 }
                 //Value
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity);
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
                 //Total
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += record.quantity;
+                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
             }
             if (myModel.SelectedUseTypes.Count == 0) {
                 foreach (UseTypes record in myModel.UseTypes)

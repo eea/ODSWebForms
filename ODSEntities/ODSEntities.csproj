@@ -97,10 +97,16 @@
     <Compile Include="ReportSubstances.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
+    <Compile Include="ReportSubstancesProcess.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
     <Compile Include="sessions.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Substances.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="SystemLog.cs">

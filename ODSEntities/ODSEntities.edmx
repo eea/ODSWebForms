@@ -42,8 +42,8 @@
           <Property Name="Email" Type="nvarchar" MaxLength="150" />
           <Property Name="ContactPerson" Type="nvarchar" MaxLength="1000" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'ODSReporting.dbo.ContactInfoAUX' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
         <EntityType Name="ContactInfoAUX">
           <Property Name="idContactInfo" Type="bigint" />
           <Property Name="ContactPerson" Type="nvarchar" MaxLength="1000" />
@@ -115,7 +115,8 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="idQty" Type="bigint" Nullable="false" />
+          <Property Name="idODSReporting" Type="bigint" />
+          <Property Name="idProcessCode" Type="int" />
           <Property Name="code" Type="nvarchar" MaxLength="15" />
           <Property Name="comment" Type="nvarchar" MaxLength="250" />
           <Property Name="containment" Type="nvarchar" MaxLength="250" />
@@ -127,6 +128,7 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="num" Type="int" Nullable="false" />
           <Property Name="name" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="ReportSubstances">
           <Key>
@@ -138,13 +140,25 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="idSubstance" Type="bigint" Nullable="false" />
           <Property Name="useType" Type="int" Nullable="false" />
           <Property Name="subject" Type="nvarchar" MaxLength="2000" />
-          <Property Name="quantity" Type="decimal" Nullable="false" />
+          <Property Name="quantity" Type="decimal" Precision="15" Scale="5" />
           <Property Name="company" Type="int" />
           <Property Name="comment" Type="nvarchar(max)" />
           <Property Name="country" Type="int" />
-          <Property Name="estimatedQuantity" Type="int" />
+          <Property Name="estimatedQuantity" Type="decimal" Precision="15" Scale="5" />
           <Property Name="destructionCode" Type="int" />
           <Property Name="customProcedure" Type="nvarchar" MaxLength="50" />
+          <Property Name="stocksDate" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="ReportSubstancesProcess">
+          <Key>
+            <PropertyRef Name="idQtyProcess" />
+          </Key>
+          <Property Name="idQtyProcess" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idProcessByQty" Type="int" />
+          <Property Name="idSection" Type="int" Nullable="false" />
+          <Property Name="idSubstance" Type="bigint" Nullable="false" />
+          <Property Name="quantity" Type="decimal" Precision="15" Scale="5" />
+          <Property Name="estimatedQuantity" Type="decimal" Precision="15" Scale="5" />
         </EntityType>
         <EntityType Name="sessions">
           <Key>
@@ -164,6 +178,16 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="virgin" Type="bit" Nullable="false" />
           <Property Name="common" Type="bit" Nullable="false" />
           <Property Name="mixture" Type="bit" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
         <EntityType Name="SystemLog">
           <Key>
@@ -205,6 +229,9 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="idValidation" Type="int" />
           <Property Name="message" Type="nvarchar(max)" />
           <Property Name="errorlevel" Type="nvarchar" MaxLength="15" />
+          <Property Name="errCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="idSubstance" Type="bigint" />
+          <Property Name="idSection" Type="int" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -268,17 +295,29 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ProcessByQyt_ReportSubstances">
-          <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="1">
+        <Association Name="FK_ProcessByQyt_ODSReporting">
+          <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="0..1">
             <OnDelete Action="Cascade" />
           </End>
           <End Role="ProcessByQyt" Type="Self.ProcessByQyt" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="ReportSubstances">
-              <PropertyRef Name="idQty" />
+            <Principal Role="ODSReporting">
+              <PropertyRef Name="idODSReporting" />
             </Principal>
             <Dependent Role="ProcessByQyt">
-              <PropertyRef Name="idQty" />
+              <PropertyRef Name="idODSReporting" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProcessByQyt_Process">
+          <End Role="Process" Type="Self.Process" Multiplicity="0..1" />
+          <End Role="ProcessByQyt" Type="Self.ProcessByQyt" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Process">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ProcessByQyt">
+              <PropertyRef Name="idProcessCode" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -358,6 +397,20 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ReportSubstances_ProcessByQty">
+          <End Role="ProcessByQyt" Type="Self.ProcessByQyt" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ReportSubstancesProcess" Type="Self.ReportSubstancesProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProcessByQyt">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstancesProcess">
+              <PropertyRef Name="idProcessByQty" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_ReportSubstances_ReportSections">
           <End Role="ReportSections" Type="Self.ReportSections" Multiplicity="1" />
           <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
@@ -391,6 +444,30 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             </Principal>
             <Dependent Role="ReportSubstances">
               <PropertyRef Name="useType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReportSubstancesProcess_ReportSections">
+          <End Role="ReportSections" Type="Self.ReportSections" Multiplicity="1" />
+          <End Role="ReportSubstancesProcess" Type="Self.ReportSubstancesProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReportSections">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstancesProcess">
+              <PropertyRef Name="idSection" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReportSubstancesProcess_Substances">
+          <End Role="Substances" Type="Self.Substances" Multiplicity="1" />
+          <End Role="ReportSubstancesProcess" Type="Self.ReportSubstancesProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Substances">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstancesProcess">
+              <PropertyRef Name="idSubstance" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -434,8 +511,10 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <EntitySet Name="ProcessByQyt" EntityType="Self.ProcessByQyt" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ReportSections" EntityType="Self.ReportSections" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ReportSubstances" EntityType="Self.ReportSubstances" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReportSubstancesProcess" EntityType="Self.ReportSubstancesProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sessions" EntityType="Self.sessions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Substances" EntityType="Self.Substances" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SystemLog" EntityType="Self.SystemLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UseTypes" EntityType="Self.UseTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Validation" EntityType="Self.Validation" Schema="dbo" store:Type="Tables" />
@@ -460,8 +539,12 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             <End Role="Companies" EntitySet="Companies" />
             <End Role="ODSReporting" EntitySet="ODSReporting" />
           </AssociationSet>
-          <AssociationSet Name="FK_ProcessByQyt_ReportSubstances" Association="Self.FK_ProcessByQyt_ReportSubstances">
-            <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+          <AssociationSet Name="FK_ProcessByQyt_ODSReporting" Association="Self.FK_ProcessByQyt_ODSReporting">
+            <End Role="ODSReporting" EntitySet="ODSReporting" />
+            <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProcessByQyt_Process" Association="Self.FK_ProcessByQyt_Process">
+            <End Role="Process" EntitySet="Process" />
             <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
           </AssociationSet>
           <AssociationSet Name="FK_ReportContactInfo" Association="Self.FK_ReportContactInfo">
@@ -488,6 +571,10 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             <End Role="ODSReporting" EntitySet="ODSReporting" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
           </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstances_ProcessByQty" Association="Self.FK_ReportSubstances_ProcessByQty">
+            <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
+            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
+          </AssociationSet>
           <AssociationSet Name="FK_ReportSubstances_ReportSections" Association="Self.FK_ReportSubstances_ReportSections">
             <End Role="ReportSections" EntitySet="ReportSections" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
@@ -499,6 +586,14 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <AssociationSet Name="FK_ReportSubstances_UseTypes" Association="Self.FK_ReportSubstances_UseTypes">
             <End Role="UseTypes" EntitySet="UseTypes" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstancesProcess_ReportSections" Association="Self.FK_ReportSubstancesProcess_ReportSections">
+            <End Role="ReportSections" EntitySet="ReportSections" />
+            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstancesProcess_Substances" Association="Self.FK_ReportSubstancesProcess_Substances">
+            <End Role="Substances" EntitySet="Substances" />
+            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
           </AssociationSet>
           <AssociationSet Name="FK_Validation_ODSReporting" Association="Self.FK_Validation_ODSReporting">
             <End Role="ODSReporting" EntitySet="ODSReporting" />
@@ -614,17 +709,21 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <NavigationProperty Name="M_Status" Relationship="Self.FK_ReportingStatus" FromRole="ODSReporting" ToRole="M_Status" />
           <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_ODSReporting" FromRole="ODSReporting" ToRole="ReportSubstances" />
           <NavigationProperty Name="Validation" Relationship="Self.FK_Validation_ODSReporting" FromRole="ODSReporting" ToRole="Validation" />
+          <NavigationProperty Name="ProcessByQyt" Relationship="ODSModel.FK_ProcessByQyt_ODSReporting" FromRole="ODSReporting" ToRole="ProcessByQyt" />
         </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="idQty" Type="Int64" Nullable="false" />
           <Property Name="code" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
           <Property Name="comment" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="containment" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ProcessByQyt_ReportSubstances" FromRole="ProcessByQyt" ToRole="ReportSubstances" />
+          <Property Name="idODSReporting" Type="Int64" />
+          <Property Name="idProcessCode" Type="Int32" />
+          <NavigationProperty Name="ODSReporting" Relationship="ODSModel.FK_ProcessByQyt_ODSReporting" FromRole="ProcessByQyt" ToRole="ODSReporting" />
+          <NavigationProperty Name="Process" Relationship="ODSModel.FK_ProcessByQyt_Process" FromRole="ProcessByQyt" ToRole="Process" />
+          <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstances_ProcessByQty" FromRole="ProcessByQyt" ToRole="ReportSubstancesProcess" />
         </EntityType>
         <EntityType Name="ReportSections">
           <Key>
@@ -634,6 +733,8 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="num" Type="Int32" Nullable="false" />
           <Property Name="name" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_ReportSections" FromRole="ReportSections" ToRole="ReportSubstances" />
+          <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSections" ToRole="ReportSubstancesProcess" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ReportSubstances">
           <Key>
@@ -644,7 +745,7 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="idSubstance" Type="Int64" Nullable="false" />
           <Property Name="useType" Type="Int32" Nullable="false" />
           <Property Name="subject" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="quantity" Type="Decimal" Nullable="false" />
+          <Property Name="quantity" Type="Decimal" Precision="15" Scale="5" />
           <Property Name="company" Type="Int32" />
           <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="country" Type="Int32" />
@@ -655,11 +756,11 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <NavigationProperty Name="Countries" Relationship="Self.FK_ReportSubstances_Countries" FromRole="ReportSubstances" ToRole="Countries" />
           <NavigationProperty Name="DestructionTechs" Relationship="Self.FK_ReportSubstances_DestructionTechs" FromRole="ReportSubstances" ToRole="DestructionTechs" />
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_ReportSubstances_ODSReporting" FromRole="ReportSubstances" ToRole="ODSReporting" />
-          <NavigationProperty Name="ProcessByQyt" Relationship="Self.FK_ProcessByQyt_ReportSubstances" FromRole="ReportSubstances" ToRole="ProcessByQyt" />
           <NavigationProperty Name="ReportSections" Relationship="Self.FK_ReportSubstances_ReportSections" FromRole="ReportSubstances" ToRole="ReportSections" />
           <NavigationProperty Name="Substances" Relationship="Self.FK_ReportSubstances_Substances" FromRole="ReportSubstances" ToRole="Substances" />
           <NavigationProperty Name="UseTypes" Relationship="Self.FK_ReportSubstances_UseTypes" FromRole="ReportSubstances" ToRole="UseTypes" />
           <NavigationProperty Name="CompaniesLazy1" Relationship="ODSModel.FK_ReportSubstances_CompaniesLazy" FromRole="ReportSubstances" ToRole="CompaniesLazy" />
+          <Property Name="stocksDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="sessions">
           <Key>
@@ -680,6 +781,7 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="common" Type="Boolean" Nullable="false" />
           <Property Name="mixture" Type="Boolean" />
           <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_Substances" FromRole="Substances" ToRole="ReportSubstances" />
+          <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_Substances" FromRole="Substances" ToRole="ReportSubstancesProcess" />
         </EntityType>
         <EntityType Name="SystemLog">
           <Key>
@@ -725,6 +827,9 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Validation" Relationship="Self.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
           <Property Name="errorlevel" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="errCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="idSubstance" Type="Int64" />
+          <Property Name="idSection" Type="Int32" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -866,20 +971,6 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ProcessByQyt_ReportSubstances">
-          <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="ProcessByQyt" Type="Self.ProcessByQyt" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ReportSubstances">
-              <PropertyRef Name="idQty" />
-            </Principal>
-            <Dependent Role="ProcessByQyt">
-              <PropertyRef Name="idQty" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ReportSubstances_ReportSections">
           <End Role="ReportSections" Type="Self.ReportSections" Multiplicity="1" />
           <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
@@ -991,10 +1082,6 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             <End Role="ODSReporting" EntitySet="ODSReporting" />
             <End Role="Validation" EntitySet="Validation" />
           </AssociationSet>
-          <AssociationSet Name="FK_ProcessByQyt_ReportSubstances" Association="Self.FK_ProcessByQyt_ReportSubstances">
-            <End Role="ReportSubstances" EntitySet="ReportSubstances" />
-            <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
-          </AssociationSet>
           <AssociationSet Name="FK_ReportSubstances_ReportSections" Association="Self.FK_ReportSubstances_ReportSections">
             <End Role="ReportSections" EntitySet="ReportSections" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
@@ -1016,6 +1103,28 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
           </AssociationSet>
           <EntitySet Name="Process" EntityType="ODSModel.Process" />
+          <EntitySet Name="ReportSubstancesProcess" EntityType="ODSModel.ReportSubstancesProcess" />
+          <EntitySet Name="sysdiagrams" EntityType="ODSModel.sysdiagrams" />
+          <AssociationSet Name="FK_ProcessByQyt_ODSReporting" Association="ODSModel.FK_ProcessByQyt_ODSReporting">
+            <End Role="ODSReporting" EntitySet="ODSReporting" />
+            <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProcessByQyt_Process" Association="ODSModel.FK_ProcessByQyt_Process">
+            <End Role="Process" EntitySet="Process" />
+            <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstances_ProcessByQty" Association="ODSModel.FK_ReportSubstances_ProcessByQty">
+            <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
+            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstancesProcess_ReportSections" Association="ODSModel.FK_ReportSubstancesProcess_ReportSections">
+            <End Role="ReportSections" EntitySet="ReportSections" />
+            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstancesProcess_Substances" Association="ODSModel.FK_ReportSubstancesProcess_Substances">
+            <End Role="Substances" EntitySet="Substances" />
+            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
+          </AssociationSet>
         </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
           <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="0..1" />
@@ -1040,7 +1149,96 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <Property Name="SubstanceCode" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="description" Type="String" MaxLength="550" FixedLength="false" Unicode="true" />
           <Property Name="needDesc" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ProcessByQyt" Relationship="ODSModel.FK_ProcessByQyt_Process" FromRole="Process" ToRole="ProcessByQyt" />
         </EntityType>
+        <EntityType Name="ReportSubstancesProcess">
+          <Key>
+            <PropertyRef Name="idQtyProcess" />
+          </Key>
+          <Property Name="idQtyProcess" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idProcessByQty" Type="Int32" />
+          <Property Name="idSection" Type="Int32" Nullable="false" />
+          <Property Name="idSubstance" Type="Int64" Nullable="false" />
+          <Property Name="quantity" Type="Decimal" Precision="15" Scale="5" />
+          <Property Name="estimatedQuantity" Type="Decimal" Precision="15" Scale="5" />
+          <NavigationProperty Name="ProcessByQyt" Relationship="ODSModel.FK_ReportSubstances_ProcessByQty" FromRole="ReportSubstancesProcess" ToRole="ProcessByQyt" />
+          <NavigationProperty Name="ReportSections" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSubstancesProcess" ToRole="ReportSections" />
+          <NavigationProperty Name="Substances" Relationship="ODSModel.FK_ReportSubstancesProcess_Substances" FromRole="ReportSubstancesProcess" ToRole="Substances" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <Association Name="FK_ProcessByQyt_ODSReporting">
+          <End Type="ODSModel.ODSReporting" Role="ODSReporting" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ODSModel.ProcessByQyt" Role="ProcessByQyt" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ODSReporting">
+              <PropertyRef Name="idODSReporting" />
+            </Principal>
+            <Dependent Role="ProcessByQyt">
+              <PropertyRef Name="idODSReporting" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProcessByQyt_Process">
+          <End Type="ODSModel.Process" Role="Process" Multiplicity="0..1" />
+          <End Type="ODSModel.ProcessByQyt" Role="ProcessByQyt" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Process">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ProcessByQyt">
+              <PropertyRef Name="idProcessCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReportSubstances_ProcessByQty">
+          <End Type="ODSModel.ProcessByQyt" Role="ProcessByQyt" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ODSModel.ReportSubstancesProcess" Role="ReportSubstancesProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProcessByQyt">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstancesProcess">
+              <PropertyRef Name="idProcessByQty" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReportSubstancesProcess_ReportSections">
+          <End Type="ODSModel.ReportSections" Role="ReportSections" Multiplicity="1" />
+          <End Type="ODSModel.ReportSubstancesProcess" Role="ReportSubstancesProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReportSections">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstancesProcess">
+              <PropertyRef Name="idSection" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReportSubstancesProcess_Substances">
+          <End Type="ODSModel.Substances" Role="Substances" Multiplicity="1" />
+          <End Type="ODSModel.ReportSubstancesProcess" Role="ReportSubstancesProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Substances">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstancesProcess">
+              <PropertyRef Name="idSubstance" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1140,8 +1338,9 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <EntitySetMapping Name="ProcessByQyt">
             <EntityTypeMapping TypeName="ODSModel.ProcessByQyt">
               <MappingFragment StoreEntitySet="ProcessByQyt">
+                <ScalarProperty Name="idProcessCode" ColumnName="idProcessCode" />
+                <ScalarProperty Name="idODSReporting" ColumnName="idODSReporting" />
                 <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="idQty" ColumnName="idQty" />
                 <ScalarProperty Name="code" ColumnName="code" />
                 <ScalarProperty Name="comment" ColumnName="comment" />
                 <ScalarProperty Name="containment" ColumnName="containment" />
@@ -1151,6 +1350,7 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <EntitySetMapping Name="ReportSections">
             <EntityTypeMapping TypeName="ODSModel.ReportSections">
               <MappingFragment StoreEntitySet="ReportSections">
+                <ScalarProperty Name="title" ColumnName="title" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="num" ColumnName="num" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1160,6 +1360,7 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <EntitySetMapping Name="ReportSubstances">
             <EntityTypeMapping TypeName="ODSModel.ReportSubstances">
               <MappingFragment StoreEntitySet="ReportSubstances">
+                <ScalarProperty Name="stocksDate" ColumnName="stocksDate" />
                 <ScalarProperty Name="idQty" ColumnName="idQty" />
                 <ScalarProperty Name="idSection" ColumnName="idSection" />
                 <ScalarProperty Name="idSubstance" ColumnName="idSubstance" />
@@ -1235,6 +1436,9 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
           <EntitySetMapping Name="ValidationMessages">
             <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
               <MappingFragment StoreEntitySet="ValidationMessages">
+                <ScalarProperty Name="idSection" ColumnName="idSection" />
+                <ScalarProperty Name="idSubstance" ColumnName="idSubstance" />
+                <ScalarProperty Name="errCode" ColumnName="errCode" />
                 <ScalarProperty Name="errorlevel" ColumnName="errorlevel" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="idValidation" ColumnName="idValidation" />
@@ -1252,6 +1456,29 @@ warning 6013: The table/view 'ODSReporting.dbo.ContactInfoAUX' does not have a p
                 <ScalarProperty Name="shortdesc" ColumnName="shortdesc" />
                 <ScalarProperty Name="code" ColumnName="code" />
                 <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReportSubstancesProcess">
+            <EntityTypeMapping TypeName="ODSModel.ReportSubstancesProcess">
+              <MappingFragment StoreEntitySet="ReportSubstancesProcess">
+                <ScalarProperty Name="estimatedQuantity" ColumnName="estimatedQuantity" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="idSubstance" ColumnName="idSubstance" />
+                <ScalarProperty Name="idSection" ColumnName="idSection" />
+                <ScalarProperty Name="idProcessByQty" ColumnName="idProcessByQty" />
+                <ScalarProperty Name="idQtyProcess" ColumnName="idQtyProcess" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="ODSModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
