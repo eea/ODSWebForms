@@ -36,6 +36,7 @@ namespace ODSForms.Controllers
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
+            ViewBag.EmptyQty = false;
             foreach (ReportSubstances record in records) {
                 Objects.UsesLazy row = new Objects.UsesLazy();
                 row.Id = record.idQty;
@@ -63,6 +64,8 @@ namespace ODSForms.Controllers
             PageId = Constants.cteScreen3;
             //Get the previous usetype for this secction
             long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+
+
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
 
             foreach (ReportSubstances substance in records) {
@@ -72,6 +75,23 @@ namespace ODSForms.Controllers
                 db.ReportSubstances.Remove(substance);
             }
 
+            ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
+            PageId = Constants.cteScreen3;
+            ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
+
+            var myModel = new Models.Table3Model();
+            myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+            myModel.CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+            myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
+            myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+            myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
+            myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
+            // Tab list to Producer profile actor_type = actor_Producer
+            // Eventually in TAB3 but must be done in List_Substances before entering here
+            // List whose 2nd value is 1: indicates the visible tabs
+
+
+            ViewBag.EmptyQty = false;
             //Get the usetypes selected
             foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_"))) {
                 int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
@@ -82,24 +102,66 @@ namespace ODSForms.Controllers
                 mySubstance.idSubstance = substance;
                 mySubstance.useType = useType;
                 mySubstance.subject = ((useType==Constants.cteUseTypeOther)? pForm["hdn_"+ useType].ToString():"");
-                mySubstance.quantity = int.Parse(pForm[key].ToString());
-                db.ReportSubstances.Add(mySubstance);
+
+                if (string.IsNullOrEmpty(pForm[key].ToString()))
+                    ViewBag.EmptyQty = true;
+                    //error = "Campo/s de la tabla vacíos. Deben contener sus valores correspondientes.";
+                else
+                {
+                    mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                    db.ReportSubstances.Add(mySubstance);
+                }
+
             }
             storeInDB();
+            
+
+            myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
+            records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            //Get all the records for this table (idSection)
+            records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            //We create a key using the combination for each row (useType) and colunm (substance)
+            foreach (ReportSubstances record in records)
+            {
+                Objects.UsesLazy row = new Objects.UsesLazy();
+                row.Id = record.idQty;
+                row.UseType = record.useType;
+                row.Name = record.UseTypes.usetype;
+                row.OtherDescription = record.subject;
+                //If doesn't exist in the relation of usetypes
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
+                {
+                    myModel.SelectedUseTypes.Add(row);
+                }
+
+                //TODO erase
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(), record.quantity.GetValueOrDefault());
+                if (!myModel.TotalRow.ContainsKey(record.idSubstance))
+                {
+                    myModel.TotalRow.Add(record.idSubstance, 0);
+                }
+                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+            }
 
 
             //Goto...
             if (pForm["submit"].Contains("Next"))
             {
-                return RedirectToAction("Index", "Table4");
+                if (ViewBag.EmptyQty)
+                    return View("Index", myModel);
+                else
+                    return RedirectToAction("Index", "Table4");
             }
             else if (pForm["submit"].Contains("Previous"))
             {
-                return RedirectToAction("Index", "SubstanceList");
+                if (ViewBag.EmptyQty)
+                    return View("Index", myModel);
+                else
+                    return RedirectToAction("Index", "SubstanceList");
             }
             else
             {
-                return RedirectToAction("Index");
+                return RedirectToAction("Index",myModel);
             }
         }
 

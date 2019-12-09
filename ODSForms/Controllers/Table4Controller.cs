@@ -18,7 +18,7 @@ namespace ODSForms.Controllers
         {
             PageId = Constants.cteScreen4;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
-
+            ViewBag.EmptyQty = false;
             var myModel = new Models.Table4Model();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             myModel.CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
@@ -81,6 +81,7 @@ namespace ODSForms.Controllers
             }
 
             //Get the usetypes selected
+            ViewBag.EmptyQty = false;
             foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
             {
                 int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
@@ -91,7 +92,12 @@ namespace ODSForms.Controllers
                 mySubstance.idSubstance = substance;
                 mySubstance.useType = useType;
                 mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
-                mySubstance.quantity = int.Parse(pForm[key].ToString());
+                if (string.IsNullOrEmpty(pForm[key].ToString())) {
+                    ViewBag.EmptyQty = true;
+                }
+                else { 
+                    mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                }
 
                 //Store the company if doesn't exist
                 int companyId = -1;

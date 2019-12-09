@@ -6,18 +6,52 @@
 }
 
 <script>
-    function openOther(pStatus) {
+     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("readonly")
+        //    $("#addUseType").attr("enabled", "enabled");
         }
         else {
             $("#otherType").attr("readonly", "readonly");
             $("#otherType").val("");
+            $("#addUseType").attr("enabled", "enabled");
         }
     }
 
+
     function fncAddNeW() {
-        if ($("#selUseTypes option:selected").val() != "" && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
+        //check if the mandatory fields are filledç
+        allFilled = true;
+
+        if ($("#CompanyName").val() == "") {
+            $("#CompanyName").css("border", "1px solid red")
+            allFilled = false;
+        }
+        else {
+            $("#CompanyName").css("border", "");
+        }
+
+
+        if ($("#CompanyAddress").val() == "") {
+            $("#CompanyAddress").css("border", "1px solid red")
+            allFilled = false;
+        }
+        else {
+            $("#CompanyAddress").css("border", "");
+        }
+
+
+        if ($("#selUseTypes").val() == 1) {
+            $("#selUseTypes").css("border", "1px solid red")
+            allFilled = false;
+        }
+        else {
+            $("#selUseTypes").css("border", "");
+        }
+
+        if (allFilled) {
+            // if ($("#selUseTypes option:selected").val() != "" && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
+            //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
             var text = $("#selUseTypes option:selected").text();
 
             var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
@@ -42,11 +76,11 @@
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>newRow += "<td><input type=\"number\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
              }
-            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR(this)\"></span></td>";
+            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR(" + $("#selUseTypes option:selected").val()  +" )\"></span></td>";
             newRow += "</tr>";
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-            $("#selUseTypes").val(-1);
+            $("#selUseTypes").val(1);
             $("#otherType").val("");
             $("#otherType").attr("readonly", "readonly");
             $("#CompanyName").val("");
@@ -56,15 +90,30 @@
 
         }
         else {
-            alert("Fill all the fields.");
+            alert("Missing mandatory values");
             return false;
         }
     }
-    function removeTR(pThis) {
-            var useType_id = $(pThis).closest('tr')[0].id.replace("row_","");
+    function removeTR(useType_id) {
+        //check if there is any value in the current row
+        var currentRow = $("#hdn_C_" + useType_id).closest('tr');
+        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var allZeros = true;
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+        if (allZeros) {
             $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-            $(this).closest('tr').remove();
+            $("#hdn_C_" + useType_id).closest('tr').remove();
+        }
+        else {
+            alert("Before deleting the row you must delete the values already reported");
+        }
     }
+
 </script>
 
 <h2>User @ViewBag.RoleTitle</h2>
@@ -82,7 +131,7 @@
     @using (Html.BeginForm("navigate", "Table4"))
     {
         <fieldset>
-            <legend>Production under industrial rationalisation</legend>
+            <legend>4. Production under industrial rationalisation</legend>
             <div class="row">
                 <div class="col-lg-12">
                     (All quantities in kilograms, do not use any commas, points or spaces)
@@ -119,7 +168,7 @@
                                     {
                                         <td><input type="number" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this);" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.UseType);" /></td>
                                 </tr>
                             }
                         </tbody>
@@ -168,7 +217,7 @@
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();" />
+                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()"  />
                             </div>
                         </div>
                     </fieldset>

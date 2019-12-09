@@ -6,18 +6,23 @@
 }
 
 <script>
-    function openOther(pStatus) {
+       function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("readonly")
+        //    $("#addUseType").attr("enabled", "enabled");
         }
         else {
             $("#otherType").attr("readonly", "readonly");
             $("#otherType").val("");
+            $("#addUseType").attr("enabled", "enabled");
         }
     }
 
+
     function fncAddNeW() {
-        if ($("#selUseTypes option:selected").val() != "") {
+        //   if ($("#selUseTypes option:selected").val() != "") {
+        if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null)
+        {
             var text = $("#selUseTypes option:selected").text();
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
                 alert("The type other requires a description");
@@ -38,7 +43,7 @@
 
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-            $("#selUseTypes").val(-1);
+            $("#selUseTypes").val(1);
             $("#otherType").val("");
             $("#otherType").attr("readonly", "readonly");
         }
@@ -69,7 +74,7 @@
     @using (Html.BeginForm("navigate", "Table5"))
     {
         <fieldset>
-            <legend>Total production</legend>
+            <legend>5. Recycling and reclamation by producers</legend>
             <div class="row">
                 <div class="col-lg-12">
                     (All quantities in kilograms, do not use any commas, points or spaces)
@@ -87,24 +92,26 @@
                     <table id="dataTable" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="width:20%;">USE</th><!--Create the header-->
+                                <th style="width:20%;">Recycling and reclamation (for any uses inside or outside EU)</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
                                     <th style="text-align:center;">@substance.Code</th>
                                 }
-                                <th style="width:2%;">&nbsp;</th>
                             </tr>
                         </thead>
+                        @if ((bool)ViewBag.EmptyQty)
+                        {
+                            <p><label for="error">Quantities cannot be empty</label></p>  
+                        }
                         <tbody>
-                            @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
+                            @foreach (var row in Model.UseTypes)
                             {
                                 <tr>
-                                    <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
+                                    <td>@row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))?Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()].ToString():"0")" /></td>
+                                        <td><input type="number" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))?Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString():"0")" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this);" /></td>
                                 </tr>
                             }
                         </tbody>
@@ -121,7 +128,6 @@
                                         </th>
                                     }
                                 }
-                                <td>&nbsp;</td>
                             </tr>
                         </tfoot>
                     </table>
