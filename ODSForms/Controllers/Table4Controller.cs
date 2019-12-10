@@ -26,7 +26,17 @@ namespace ODSForms.Controllers
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
-            myModel.Countries = db.Countries.ToList();
+            myModel.Countries = new List<Countries>();
+            myModel.Countries.Add(new Countries()
+            {
+                code = "",
+                CompaniesLazy = null,
+                id = 0,
+                isEUCountry = false,
+                name = "",
+                ReportSubstances = null
+            });
+            myModel.Countries.AddRange(db.Countries.ToList());
             myModel.UseTypes = db.UseTypes.Where(ut=> ut.production==true).ToList();
 
             //Get all the records for this table (idSection)

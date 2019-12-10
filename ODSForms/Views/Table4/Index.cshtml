@@ -39,6 +39,13 @@
         else {
             $("#CompanyAddress").css("border", "");
         }
+        if ($("#CompanyCountry").val() == "0") {
+            $("#CompanyCountry").css("border", "1px solid red")
+            allFilled = false;
+        }
+        else {
+            $("#CompanyCountry").css("border", "");
+        }
 
 
         if ($("#selUseTypes").val() == 1) {
@@ -200,11 +207,14 @@
                         <legend>Add new</legend>
                         <div class="row">
                             <div class="col-lg-4">
+                                Company name:
                                 @Html.TextBox("CompanyName", "")
                             </div>
                             <div class="col-lg-4">
+                                Company address:
                                 @Html.TextBox("CompanyAddress", "")
                             </div><div class="col-lg-4">
+                                Country:
                                 @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries, "id", "name"))
                             </div>
                         </div>

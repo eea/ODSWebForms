@@ -110,7 +110,7 @@
                                     <td>@row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))?Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString():"0")" /></td>
+                                        <td><input type="number" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))?Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString():"")" /></td>
                                     }
                                 </tr>
                             }

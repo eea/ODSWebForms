@@ -105,12 +105,13 @@ namespace ODSForms.Controllers
                 }
 
                 return RedirectToAction("Index", "SubstanceList");
+                
             }
             catch (Exception ex)
             {
                 return RedirectToAction("Index");
             }
-
+            
 
         }
 
