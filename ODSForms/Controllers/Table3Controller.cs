@@ -18,7 +18,6 @@ namespace ODSForms.Controllers
 
             ViewBag.RoleTitle = this.GetRoleNames( ((Traveler) Session["TRAVELER"]).ReportId);
             PageId = Constants.cteScreen3;
-            ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table3Model();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;

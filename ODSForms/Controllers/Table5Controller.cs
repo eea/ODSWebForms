@@ -69,7 +69,6 @@ namespace ODSForms.Controllers
             //Get the previous usetype for this secction
             long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-            ViewBag.EmptyQty = false;
 
             foreach (ReportSubstances substance in records) {
                 //Why?
