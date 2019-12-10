@@ -5,10 +5,44 @@
 }
 
 <script>
-    function disableAllChk(pId) {
-        if ($("#" + pId).prop("checked")) $(".actions_container ul li input[id!='" + pId + "']").prop("checked", false);
-        $(".actions_container ul li input[id!='" + pId + "']").attr("disabled", $("#" + pId).prop("checked"));
-    }
+    var companyValidated = false;
+    $(document).ready(function () {
+        $(".chk_action").on("click", function (e) {
+            //if the nil is clicked
+            if (this.value == @ODSForms.Objects.Constants.cteNILer) {
+                if (this.checked) {
+                    //disable all but the NIL
+                    $(".chk_action").removeAttr("checked");
+                    $(".chk_action").prop("disabled", "disabled");
+
+                    this.checked = true;
+                    $(this).removeAttr("disabled");
+                }
+                else {
+                    //enable all 
+                    $(".chk_action").removeAttr("checked");
+                    $(".chk_action").removeAttr("disabled");
+                }
+            }
+            else {
+                if (this.checked) {
+                    //if checked uncheck disable NIL
+                    $("#chk_" + @ODSForms.Objects.Constants.cteNILer).removeAttr("checked");
+                    $("#chk_" + @ODSForms.Objects.Constants.cteNILer).prop("disabled", "disabled");
+                }
+                else {
+                    //if no actor is selected enable NIL option
+                    if ($(".chk_action:checked").length == 0)
+                    {
+                        $(".chk_action").removeAttr("disabled");
+                    }
+                }
+            }
+            $("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
+
+        });
+    });
+
 
     function showMoreInfo(pID){
         if($("#info_"+pID).is(":hidden"))
@@ -23,13 +57,19 @@
             $("#nextStep").enabled=true;
             $("#validateCompany").enabled = false;
             $("#validateCompany").val("Company validated");
+            companyValidated = true;
+
+            if ($(".chk_action:checked").length > 0) {
+                $("#btnNext").css("visibility","visible")
+            }
+
         }
         else {
+            companyValidated = false;
+            $("#btnNext").css("visibility", "hidden");
             alert("Eori or VAT code are required.");
         }
     }
-
-
 </script>
 <style>
 
@@ -168,9 +208,29 @@
             <legend>Transactions to be reported</legend>
             <div class="actions_container">
                 <ul>
-                    @foreach (var action in Model.Actions)
+                    @foreach (var action in Model.Actions.OrderBy(a => a.Value.Id ))
                     {
-                        <li><input type="checkbox" name="chk_@action.Value.Id.ToString()" id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") @((@action.Key == ODSForms.Objects.Constants.cteNILer) ? " onclick=disableAllChk(this.id);" : "") /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+                        var disabled = "";
+                        if (action.Value.Id== ODSForms.Objects.Constants.cteNILer )
+                        {
+                            //if there is at least one NON-NIL activity disable the checkbox
+                            if (!Model.Roles.Contains(ODSForms.Objects.Constants.cteNILer) &&
+                                Model.Roles.Count >0 )
+                            {
+                                disabled = "disabled";
+                            }
+                        }
+                        else
+                        {
+                            //if NIL selected disable the other ones
+                            if (Model.Roles.Contains(ODSForms.Objects.Constants.cteNILer))
+                            {
+                                disabled = "disabled";
+                            }
+
+                        }
+                        <li><input class="chk_action"  type="checkbox"  name="chk_@action.Value.Id.ToString()"  @disabled  id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "")   /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+
                     }
                 </ul>
             </div>
@@ -180,7 +240,7 @@
             <div class="col-lg-8" style="text-align:left;padding:5px;">
                 <input type="submit" name="submit" value="Save & Close" class="btn btn-default" style="width:131px" />
                 <input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />
-                <input type="submit" name="submit" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px" />
+                <input id="btnNext"   type="submit" name="submit" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px; visibility:hidden" />
             </div>
         </div> 
     }

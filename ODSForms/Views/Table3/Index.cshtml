@@ -19,54 +19,18 @@
     }
 
 
-
-    function removeTR(useType_id) {
-        //check if there is any value in the current row
-        var currentRow = $("#hdn_" + useType_id).closest('tr');
-        var inputs = $(currentRow).find($(':input[type="number"]'));
-        var allZeros = true;
-        for (var i = 0; i < inputs.length; i++) {
-            if (inputs[i].value != "") {
-                allZeros = false;
-                break;
-            }
-        }
-        if (allZeros) {
-            $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-            $("#hdn_" + useType_id).closest('tr').remove();
-        }
-        else {
-            alert("Before deleting the row you must delete the values already reported");
-        }
-
-    }
-
-
     $(document).ready(
         function () {
             var substances = @Html.Raw(Json.Encode(Model.Substances));
             var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
 
+            /*
             $(document).on('click',".glyphicon-remove", function (e) {
                 //check if there is any value in the current row
                 var useType_id = $(this).data("usertype");
-                var currentRow = $(this).closest('tr');
-                var inputs = $(currentRow).find($(':input[type="number"]'));
-                var allZeros = true;
-                for (var i = 0; i < inputs.length; i++) {
-                    if (inputs[i].value != "") {
-                        allZeros = false;
-                        break;
-                    }
-                }
-                if (allZeros) {
-                    $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-                    $(this).closest('tr').remove();
-                }
-                else {
-                    alert("Before deleting the row you must delete the values already reported");
-                }
+                removeTR(useType_id);
             });
+            */
 
 
             $("#addUseType").on("click", function () {

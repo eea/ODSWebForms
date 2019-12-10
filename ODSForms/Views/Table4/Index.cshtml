@@ -83,7 +83,7 @@
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>newRow += "<td><input type=\"number\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
              }
-            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR(" + $("#selUseTypes option:selected").val()  +" )\"></span></td>";
+            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" \"data-usertype\"=\"" + $("#selUseTypes option:selected").val() +"\"  )\"></span></td>";
             newRow += "</tr>";
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
@@ -101,9 +101,12 @@
             return false;
         }
     }
+
+    /*
     function removeTR(useType_id) {
         //check if there is any value in the current row
-        var currentRow = $("#hdn_C_" + useType_id).closest('tr');
+        var useType_id = $(this).data("usertype");
+        var currentRow = $(this).closest('tr');
         var inputs = $(currentRow).find($(':input[type="number"]'));
         var allZeros = true;
         for (var i = 0; i < inputs.length; i++) {
@@ -114,12 +117,13 @@
         }
         if (allZeros) {
             $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-            $("#hdn_C_" + useType_id).closest('tr').remove();
+            $(this).closest('tr').remove();
         }
         else {
             alert("Before deleting the row you must delete the values already reported");
         }
     }
+    */
 
 </script>
 
@@ -175,7 +179,7 @@
                                     {
                                         <td><input type="number" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.UseType);" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;"  data-usertype="@row.UseType.ToString()"/></td>
                                 </tr>
                             }
                         </tbody>
