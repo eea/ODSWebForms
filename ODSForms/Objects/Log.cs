@@ -94,12 +94,12 @@ namespace ODSForms.Objects
             SqlCommand comm = null;
             try
             {
-                conn = new SqlConnection(WebConfigurationManager.ConnectionStrings["LOG"].ConnectionString);
+                conn = new SqlConnection(WebConfigurationManager.ConnectionStrings["AUXData"].ConnectionString);
                 conn.Open();
 
                 comm = new SqlCommand();
                 comm.CommandType = System.Data.CommandType.Text;
-                comm.CommandText = "INSERT INTO SystemLog VALUES(@DATE,@LEVEL,@MESSAGE)";
+                comm.CommandText = "INSERT INTO SystemLog VALUES(@LEVEL,@DATE,@MESSAGE)";
                 comm.Parameters.Add(new SqlParameter("DATE", DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString()));
                 comm.Parameters.Add(new SqlParameter("LEVEL", pLevel));
                 comm.Parameters.Add(new SqlParameter("MESSAGE", pMessage));
