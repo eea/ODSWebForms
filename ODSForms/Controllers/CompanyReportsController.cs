@@ -73,6 +73,7 @@ namespace ODSForms.Controllers
             {
                 var rep = db.ODSReporting.FirstOrDefault(a => a.idODSReporting == id);
                 db.ODSReporting.Remove(rep );
+                storeInDB();
             }
 
             return RedirectToAction("Index");

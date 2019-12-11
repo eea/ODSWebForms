@@ -71,7 +71,7 @@ namespace ODSForms.Controllers
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSubstance == rolId).ToList();
                 if (records != null) db.ReportSubstances.RemoveRange(records);
             }
-            
+            storeInDB();
 
             //Goto...
             if (pForm["submit"].Contains("Next"))

@@ -81,7 +81,7 @@
             newRow += "</td>";
             //Each substance
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+                <text>newRow += "<td><input type=\"number\"   min=\"0\" step=\"0.001\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
              }
             newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" \"data-usertype\"=\"" + $("#selUseTypes option:selected").val() +"\"  )\"></span></td>";
             newRow += "</tr>";
@@ -177,7 +177,7 @@
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number"  min="0" step="0.001"  id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;"  data-usertype="@row.UseType.ToString()"/></td>
                                 </tr>

@@ -53,7 +53,6 @@ namespace ODSForms.Controllers
             try
             {
                 this.db.SaveChanges();
-                Log.info("Saved!");
                 return true;
             }
             catch (DbEntityValidationException e)
