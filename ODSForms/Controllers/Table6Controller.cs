@@ -77,7 +77,10 @@ namespace ODSForms.Controllers
                 mySubstance.idSubstance = substance;
                 mySubstance.useType = useType;
                 mySubstance.subject = ((useType==Constants.cteUseTypeOther)? pForm["hdn_"+ useType].ToString():"");
-                mySubstance.quantity = int.Parse(pForm[key].ToString());
+                if (string.IsNullOrEmpty(pForm[key].ToString()))
+                    mySubstance.quantity = null;
+                else
+                    mySubstance.quantity = int.Parse(pForm[key].ToString());
                 db.ReportSubstances.Add(mySubstance);
             }
             storeInDB();

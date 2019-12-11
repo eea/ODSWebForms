@@ -19,22 +19,23 @@
     }
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
-
+    var submit_clicked = false;
 
 
     $(document).ready(
         function () {
-            var substances = @Html.Raw(Json.Encode(Model.Substances));
             var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
-
+            var submit_clicked = false;
+            var submitted = "";
 
             $(document).on('submit', 'form', function (e) {
+                submitted = document.activeElement.value;
+
                 var rows = $("#dataTable tbody tr");
                 //check if there are use-type rows without quantities
                 for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
                     var inputs = $(rows[rowIndex]).find("input[type='number']");
                     var allEmpty = true;
-
                     for (j = 0; j < inputs.length; j++) {
                         if (!inputs[j].disabled && inputs[j].value !== "") {
                             allEmpty = false;
@@ -49,15 +50,26 @@
                     }
                 }
 
-                if (allEmpty) {
-                    var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                    $(".qtyError").css("display", "block");
-                    if (!btnRes) {
-                        e.preventDefault();
-                        return false;
-                    }
+                if (allEmpty && !submit_clicked) {
+                    window.setTimeout(function () {
+                        var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+                        $(".qtyError").css("display", "block");
+                        if (!btnRes) {
+                            e.preventDefault();
+                            return false;
+                        }
+                        else {
+                            submit_clicked = true;
+                            $(document).unbind('submit').submit();   
+
+                            window.setTimeout(function () {
+                                //$("form").submit();
+                                $($("input[value='" + submitted + "']")).click();
+                            }, 20);
+                        }
+                    }, 10);
+                    e.preventDefault();                        
                 }
-                return true;
             });
 
 
@@ -91,6 +103,8 @@
                     $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
                     $("#selUseTypes").val(1);
                     $("#otherType").val("");
+                    updateQuantitiesTable($("dataTable"));
+
                    
                 }
                  else {

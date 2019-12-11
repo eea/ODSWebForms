@@ -16,6 +16,10 @@ namespace ODSForms.Controllers
 
         public ActionResult Index()
         {
+
+            if (Session["TRAVELER"] == null)
+                return RedirectToAction("Index", "CompanyReports");
+
             PageId = Constants.cteScreen4;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
             ViewBag.EmptyQty = false;

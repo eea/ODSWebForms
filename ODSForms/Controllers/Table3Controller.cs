@@ -110,8 +110,8 @@ namespace ODSForms.Controllers
                 mySubstance.useType = useType;
                 mySubstance.subject = ((useType==Constants.cteUseTypeOther)? pForm["hdn_"+ useType].ToString():"");
 
-                if (string.IsNullOrEmpty(pForm[key].ToString()))
-                    ViewBag.EmptyQty = true;
+                if (string.IsNullOrEmpty(pForm[key].ToString())) 
+                    mySubstance.quantity =  null;
                     //error = "Campo/s de la tabla vacíos. Deben contener sus valores correspondientes.";
                 else
                 {
