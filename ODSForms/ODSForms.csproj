@@ -328,10 +328,6 @@
     <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
     <Content Include="Views\Shared\Lockout.cshtml" />
     <Content Include="Views\Shared\_LoginPartial.cshtml" />
-    <Content Include="Views\CompanyReports\Create.cshtml" />
-    <Content Include="Views\CompanyReports\Delete.cshtml" />
-    <Content Include="Views\CompanyReports\Details.cshtml" />
-    <Content Include="Views\CompanyReports\Edit.cshtml" />
     <Content Include="Views\CompanyReports\Index.cshtml" />
     <Content Include="Views\ReportInfo\Create.cshtml" />
     <Content Include="Views\ReportInfo\Delete.cshtml" />
