@@ -12,6 +12,9 @@ namespace ODSEntities
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using System.Data.Objects;
+    using System.Data.Objects.DataClasses;
+    using System.Linq;
     
     public partial class ODSDB : DbContext
     {
@@ -44,5 +47,14 @@ namespace ODSEntities
         public DbSet<Process> Process { get; set; }
         public DbSet<ReportSubstancesProcess> ReportSubstancesProcess { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
+    
+        public virtual int a_Validation(Nullable<long> idODSReporting)
+        {
+            var idODSReportingParameter = idODSReporting.HasValue ?
+                new ObjectParameter("idODSReporting", idODSReporting) :
+                new ObjectParameter("idODSReporting", typeof(long));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("a_Validation", idODSReportingParameter);
+        }
     }
 }

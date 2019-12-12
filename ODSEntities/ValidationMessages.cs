@@ -14,8 +14,8 @@ namespace ODSEntities
     
     public partial class ValidationMessages
     {
-        public int id { get; set; }
-        public Nullable<int> idValidation { get; set; }
+        public long id { get; set; }
+        public Nullable<long> idValidation { get; set; }
         public string message { get; set; }
         public string errorlevel { get; set; }
         public string errCode { get; set; }

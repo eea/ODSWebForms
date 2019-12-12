@@ -31,6 +31,7 @@ namespace ODSEntities
         public string EoriCode { get; set; }
         public string VatCode { get; set; }
         public string code { get; set; }
+        public string companyId { get; set; }
     
         public virtual Countries Countries { get; set; }
         public virtual M_Status M_Status { get; set; }

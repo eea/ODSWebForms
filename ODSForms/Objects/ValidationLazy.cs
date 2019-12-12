@@ -17,29 +17,29 @@ namespace ODSForms.Objects
         private string errCode;
 
         public string Message {
-            get => message;
-            set => message = value;
+            get { return message; }
+            set { message = value; }
         }
 
         public string SectionTitle
         {
-            get => sectionTitle;
-            set => sectionTitle = value;
+            get { return sectionTitle; }
+            set { sectionTitle = value; }
         }
 
         public string ErrLevel {
-            get => errLevel;
-            set => errLevel = value;
+            get { return errLevel; }
+            set { errLevel = value; }
         }
 
         public string Substance
         {
-            get => substance;
-            set => substance = value;
+            get { return substance; }
+            set { substance = value; }
         }
         public string ErrCode {
-            get => errCode;
-            set => errCode = value;
+            get { return errCode; }
+            set { errCode = value; }
         }
     }
 }

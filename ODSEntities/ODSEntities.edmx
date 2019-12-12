@@ -20,6 +20,7 @@
           <Property Name="EoriCode" Type="nvarchar" MaxLength="50" />
           <Property Name="VatCode" Type="nvarchar" MaxLength="50" />
           <Property Name="code" Type="nvarchar" MaxLength="10" />
+          <Property Name="companyId" Type="nvarchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="CompaniesLazy">
           <Key>
@@ -42,6 +43,16 @@
           <Property Name="Email" Type="nvarchar" MaxLength="150" />
           <Property Name="ContactPerson" Type="nvarchar" MaxLength="1000" />
         </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'ODSReporting.dbo.ContactInfoAUX' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="ContactInfoAUX">
+          <Property Name="idContactInfo" Type="bigint" />
+          <Property Name="ContactPerson" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Telephone" Type="nvarchar" MaxLength="100" />
+          <Property Name="FaxNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="nvarchar" MaxLength="150" />
+          <Property Name="CompanyID" Type="nvarchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="Countries">
           <Key>
             <PropertyRef Name="id" />
@@ -206,7 +217,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="idODSReporting" Type="bigint" />
           <Property Name="date" Type="date" />
           <Property Name="result" Type="bit" />
@@ -215,8 +226,8 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="idValidation" Type="int" />
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idValidation" Type="bigint" />
           <Property Name="message" Type="nvarchar(max)" />
           <Property Name="errorlevel" Type="nvarchar" MaxLength="15" />
           <Property Name="errCode" Type="nvarchar" MaxLength="10" />
@@ -489,6 +500,9 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="a_Validation" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idODSReporting" Type="bigint" Mode="In" />
+        </Function>
         <EntityContainer Name="ODSModelStoreContainer">
           <EntitySet Name="Companies" EntityType="Self.Companies" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CompaniesLazy" EntityType="Self.CompaniesLazy" Schema="dbo" store:Type="Tables" />
@@ -617,6 +631,7 @@
           <NavigationProperty Name="M_Status" Relationship="Self.FK_Companies_M_Status" FromRole="Companies" ToRole="M_Status" />
           <NavigationProperty Name="ContactInfo" Relationship="Self.FK_CompanyContactInfo" FromRole="Companies" ToRole="ContactInfo" />
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_ODSReporting_Companies" FromRole="Companies" ToRole="ODSReporting" />
+          <Property Name="companyId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="CompaniesLazy">
           <Key>
@@ -801,7 +816,7 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="idODSReporting" Type="Int64" />
           <Property Name="date" Type="DateTime" Precision="0" />
           <Property Name="result" Type="Boolean" />
@@ -812,8 +827,8 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="idValidation" Type="Int32" />
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idValidation" Type="Int64" />
           <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Validation" Relationship="Self.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
           <Property Name="errorlevel" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
@@ -1115,6 +1130,9 @@
             <End Role="Substances" EntitySet="Substances" />
             <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
           </AssociationSet>
+          <FunctionImport Name="a_Validation">
+          <Parameter Name="idODSReporting" Mode="In" Type="Int64" />
+          </FunctionImport>
         </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
           <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="0..1" />
@@ -1238,6 +1256,7 @@
           <EntitySetMapping Name="Companies">
             <EntityTypeMapping TypeName="ODSModel.Companies">
               <MappingFragment StoreEntitySet="Companies">
+                <ScalarProperty Name="companyId" ColumnName="companyId" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="address" ColumnName="address" />
@@ -1472,6 +1491,7 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="a_Validation" FunctionName="ODSModel.Store.a_Validation" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

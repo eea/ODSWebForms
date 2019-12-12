@@ -19,14 +19,26 @@ namespace ODSForms.Models
 
 
         public List<ReportSubstances> SelectedSubstances {
-            get => _selectedSubstances;
-            set => _selectedSubstances = value;
+            get
+            {
+                return _selectedSubstances;
+            }
+            set
+            {
+                _selectedSubstances = value;
+            }
         }
 
 
         public List<SubstanceLazy> Substances {
-            get => substances;
-            set => substances = value;
+            get
+            {
+                return substances;
+            }
+            set
+            {
+                substances = value;
+            }
         }
         public List<ValidationMessages> ValidationMessages {
             get
@@ -40,8 +52,8 @@ namespace ODSForms.Models
             }
         }
         public List<ValidationLazy> Validation {
-            get => validation;
-            set => validation = value;
+            get { return validation; }
+            set { validation = value; }
         }
     }
 }
