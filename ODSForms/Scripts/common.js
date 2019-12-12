@@ -6,22 +6,29 @@
         var inputs = $(rows[rowIndex]).find("input[type='number']");        
 
         for (j = 0; j < inputs.length; j++) {
+            if (rowIndex == 0) {
+                totals.push(0);
+            }
             if (!inputs[j].disabled && inputs[j].value !== "") {
-                if (rowIndex == 0) {
-                    totals.append(parseFloat(inputs[j].value));
-                }
-                else {
-                    totals[rowIndex] += parseFloat(inputs[j].value);
-                }                
+                totals[j] += parseFloat(inputs[j].value);
             }
         }
-
-
     }
+
+    var ths = $("#dataTable tfoot th");
+    for (var i = 0; i < ths.length; i++) {
+        $(ths[i]).html(totals[i]);
+    }   
 }
 
 
 $(document).ready(function () {
+    $(document).on('blur', "#dataTable input[type='number']", function (e) {
+        updateQuantitiesTable($("#dataTable"));
+        e.preventDefault();
+    });
+
+
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {
         //check if there is any value in the current row
@@ -38,6 +45,7 @@ $(document).ready(function () {
         if (allZeros) {
             $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
             $(this).closest('tr').remove();
+            updateQuantitiesTable($("dataTable"));
         }
         else {
             alert("Before deleting the row you must delete the values already reported");

@@ -17,7 +17,7 @@
             $("#addUseType").attr("enabled", "enabled");
         }
     }
-
+    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
     function fncAddNeW() {
         //   if ($("#selUseTypes option:selected").val() != "") {
@@ -52,11 +52,53 @@
             return false;
         }
     }
-    function removeTR(pThis) {
-            var useType_id = $(pThis).closest('tr')[0].id.replace("row_","");
-            $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-            $(this).closest('tr').remove();
-    }
+
+    $(document).ready(
+        function () {
+            var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
+            $(document).on('submit', 'form', function (e) {
+                anyRowEmpty = false;
+                submitted = document.activeElement.value;
+                var rows = $("#dataTable tbody tr");
+                //check if there are use-type rows without quantities
+                for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+                    var inputs = $(rows[rowIndex]).find("input[type='number']");
+                    var rowEmpty = true;
+                    for (j = 0; j < inputs.length; j++) {
+                        if (!inputs[j].disabled && inputs[j].value !== "") {
+                            rowEmpty = false;
+                            break;
+                        }
+                    }
+                    if (rowEmpty) {
+                        anyRowEmpty = true;
+                        $(rows[rowIndex]).css("border", "4px solid red");
+                    }
+                    else {
+                        $(rows[rowIndex]).css("border", "");
+                    }
+                }
+                if (anyRowEmpty) {
+                    window.setTimeout(function () {
+                        var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+                        $(".qtyError").css("display", "block");
+                        if (!btnRes) {
+                            e.preventDefault();
+                            return false;
+                        }
+                        else {
+                            $(document).unbind('submit').submit();
+                            window.setTimeout(function () {
+                                //$("form").submit();
+                                $($("input[value='" + submitted + "']")).click();
+                            }, 20);
+                        }
+                    }, 10);
+                    e.preventDefault();
+                }
+            });
+        });
+
 </script>
 
 <h2>User @ViewBag.RoleTitle</h2>
@@ -95,7 +137,7 @@
                                 <th style="width:20%;">Recycling and reclamation (for any uses inside or outside EU)</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
+                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
                             </tr>
                         </thead>

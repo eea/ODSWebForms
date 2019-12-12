@@ -16,6 +16,10 @@ namespace ODSForms.Controllers
 
         public ActionResult Index()
         {
+
+            if (Session["TRAVELER"] == null)
+                return RedirectToAction("Index", "CompanyReports");
+
             PageId = Constants.cteScreen4;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
             ViewBag.EmptyQty = false;
@@ -104,6 +108,7 @@ namespace ODSForms.Controllers
                 mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
                 if (string.IsNullOrEmpty(pForm[key].ToString())) {
                     ViewBag.EmptyQty = true;
+                    mySubstance.quantity = null;
                 }
                 else { 
                     mySubstance.quantity = decimal.Parse(pForm[key].ToString());

@@ -15,6 +15,9 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
+            if (Session["TRAVELER"] == null)
+                return RedirectToAction("Index", "CompanyReports");
+
             PageId = Constants.cteScreen5;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
             ViewBag.EmptyQty = false;
@@ -164,7 +167,7 @@ namespace ODSForms.Controllers
             }
             else
             {
-                return RedirectToAction("Index", myModel);
+                return RedirectToAction("Index");
             }
         }
 

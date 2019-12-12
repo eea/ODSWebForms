@@ -71,7 +71,7 @@
     @using (Html.BeginForm("navigate", "Table12"))
     {
         <fieldset>
-            <legend>Total production</legend>
+            <legend>12. Feedstock and process agent use within the reporting undertaking</legend>
             <div class="row">
                 <div class="col-lg-12">
                     (All quantities in kilograms, do not use any commas, points or spaces)
@@ -92,7 +92,7 @@
                                 <th style="width:40%;" colspan="2" >Process</th>
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
+                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>
