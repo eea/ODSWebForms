@@ -81,7 +81,7 @@
                                                 <input name="hdn__@substance.Id.ToString()" type="hidden" value="@substance.Id.ToString()" />
                                                 <div class="container-fluid">
                                                     <div class="row">
-                                                        <div class="col-lg-9">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</div>
+                                                        <div class="col-lg-9">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</div>
                                                         <div class="col-lg-3">
                                                             <span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="remove('@substance.Id.ToString()')"></span>
                                                         </div>
@@ -97,7 +97,7 @@
                                 <select id="selSubstances" multiple style="width:50%;min-height:initial;height:32em;">
                                     @foreach (var substance in Model.Substances)
                                     {
-                                        <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") onclick="selectThis(this)">@substance.code @((substance.virgin) ? "" : "(No virgin)")</option>
+                                        <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") onclick="selectThis(this)">@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")</option>
                                     }
                                 </select>
 

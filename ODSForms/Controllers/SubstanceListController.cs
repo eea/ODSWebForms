@@ -10,6 +10,9 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
+            if (Session["TRAVELER"] == null)
+                return RedirectToAction("Index", "CompanyReports");
+
             var myModel = new Models.SubstanceList();
             //Load the basic data
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;

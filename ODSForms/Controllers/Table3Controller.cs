@@ -162,7 +162,7 @@ namespace ODSForms.Controllers
             }
             else
             {
-                return RedirectToAction("Index",myModel);
+                return RedirectToAction("Index");
             }
         }
 

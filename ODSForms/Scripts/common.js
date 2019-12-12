@@ -10,21 +10,25 @@
                 totals.push(0);
             }
             if (!inputs[j].disabled && inputs[j].value !== "") {
-                totals[rowIndex] += parseFloat(inputs[j].value);
+                totals[j] += parseFloat(inputs[j].value);
             }
         }
     }
-    /*
+
     var ths = $("#dataTable tfoot th");
     for (var i = 0; i < ths.length; i++) {
         $(ths[i]).html(totals[i]);
-    }
-    */
-
+    }   
 }
 
 
 $(document).ready(function () {
+    $(document).on('blur', "#dataTable input[type='number']", function (e) {
+        updateQuantitiesTable($("#dataTable"));
+        e.preventDefault();
+    });
+
+
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {
         //check if there is any value in the current row
