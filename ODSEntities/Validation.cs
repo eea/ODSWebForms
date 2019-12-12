@@ -19,7 +19,7 @@ namespace ODSEntities
             this.ValidationMessages = new HashSet<ValidationMessages>();
         }
     
-        public int id { get; set; }
+        public long id { get; set; }
         public Nullable<long> idODSReporting { get; set; }
         public Nullable<System.DateTime> date { get; set; }
         public Nullable<bool> result { get; set; }
