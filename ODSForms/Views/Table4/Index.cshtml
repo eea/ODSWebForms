@@ -84,7 +84,7 @@
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>newRow += "<td><input type=\"number\"   min=\"0\" step=\"0.001\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
              }
-            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" \"data-usertype\"=\"" + $("#selUseTypes option:selected").val() +"\"  )\"></span></td>";
+            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"" + $("#selUseTypes option:selected").val() +"\"  )\"></span></td>";
             newRow += "</tr>";
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');

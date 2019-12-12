@@ -42,10 +42,8 @@ $(document).ready(function () {
                 break;
             }
         }
-        alert("67665");
         if (allZeros) {
-            debugger;
-            $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
+            $("option[value=" + useType_id + "]").removeAttr('disabled');
             $(this).closest('tr').remove();
             updateQuantitiesTable($("dataTable"));
         }
