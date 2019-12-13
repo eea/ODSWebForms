@@ -159,7 +159,10 @@ namespace ODSForms.Controllers
                 int page = PageId - 1;
                 return RedirectToAction("Index", "Table3" );
 
-
+            }
+            else if (pForm["submit"].Contains("Run QA"))
+            {
+                return RedirectToAction("Index", "RunQA");
             }
             else
             {

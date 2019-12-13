@@ -118,6 +118,10 @@ namespace ODSForms.Controllers
 
 
                 }
+                else if (pForm["submit"].Contains("Run QA"))
+                {
+                    return RedirectToAction("Index", "RunQA");
+                }
                 else
                 {
                     return RedirectToAction("Index");

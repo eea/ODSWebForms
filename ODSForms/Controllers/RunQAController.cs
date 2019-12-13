@@ -2,6 +2,7 @@
 using ODSForms.Objects;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -32,35 +33,57 @@ namespace ODSForms.Controllers
                 };
 
 
-                //lanzar el procedimiento almacenado
+                //Execute validation stored procedure wh
+                SqlParameter param1 = new SqlParameter("@idODSreporting", myModel.ReportId);
+                db.Database.ExecuteSqlCommand("a_validation @idODSreporting", param1);
 
-                var SQLString = "EXEC [dbo].[a_Validation] @idODSreporting";
-               // var procedure = myModel. (SQLString, myModel.ReportId);
-
-             //  ODSEntities.
-
-                List<ValidationMessages> records = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).First().ValidationMessages.ToList();
+                var validation = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).ToList().Last();
+                //List<ValidationMessages> records = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).First().ValidationMessages.ToList();
+                List<ValidationMessages> records = db.ValidationMessages.Where(vm => vm.idValidation == validation.id).ToList();
                 //Get all the records for this table (idSection)
-                     
-             
 
-                foreach(ValidationMessages record in records)
-                {
-                    Objects.ValidationLazy row = new Objects.ValidationLazy
+
+                if (records.Count > 0)
+                    foreach (ValidationMessages record in records)
                     {
-                        ErrLevel = record.errorlevel,
-                        ErrCode = record.errCode,
-                        Substance = string.Format("{0} ({1})", db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().code, db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().virgin ? "Virgin" : "no-virgin"),
-                        SectionTitle = db.ReportSections.Where(rs => rs.id == record.idValidation).FirstOrDefault().title,
-                        Message = record.message
-                    };
 
-                    myModel.Validation.Add(row);
-                }
+                        var substance = "";
+                        var sectionTitle = "";
+                        if (record.idSubstance == null)
+                        {
+                            substance = "No substance";
+                        }
+                        else {
+                            substance = string.Format("{0} ({1})", db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().code, db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().virgin ? "Virgin" : "no-virgin");
+                        };
 
-            
+                        if (record.idSection == null)
+                        {
+                            sectionTitle = "No section";
+                        }
+                        else
+                        {
+                            sectionTitle = db.ReportSections.Where(rs => rs.id == record.idSection).FirstOrDefault().title;
+                        }
+
+
+
+                        Objects.ValidationLazy row = new Objects.ValidationLazy
+                        {
+                            ErrLevel = record.errorlevel,
+                            ErrCode = record.errCode,
+                            Substance = substance,
+                            SectionTitle = sectionTitle,
+                            Message = record.message
+                        };
+
+                        myModel.Validation.Add(row);
+                    }
+
+
                 return View(myModel);
             }
         }
+
     }
-}
+ }

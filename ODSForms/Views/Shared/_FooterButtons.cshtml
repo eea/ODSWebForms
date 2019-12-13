@@ -1,8 +1,20 @@
 ﻿<div class="row">
     <div class="col-lg-8" style="text-align:left;padding:5px;">
-        <input type="submit" name="submit" value="&lt;&lt; Previous step" class="btn btn-default" style="width:131px" />
-        <input type="submit" name="submit" value="Save & Close" class="btn btn-default" style="width:131px" />
-        <input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />
-        <input type="submit" name="submit" value="Next step &gt;&gt; "  class="btn btn-default" style="width:131px" />
+        @if (ViewBag.CurentPage != 20)
+        {
+            <input type="submit" name="submit" value="&lt;&lt; Previous step" class="btn btn-default" style="width:131px" />
+            <input type="submit" name="submit" value="Save & Close" class="btn btn-default" style="width:131px" />
+            <input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />
+            <input type="submit" name="submit" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px" />
+        }
+        @if (ViewBag.CurentPage > 2)
+        {
+            <input type="submit" name="submit" value="Run QA" class="btn btn-default" style="width:131px" />
+        }
+        @if (ViewBag.CurrentPage = 20)
+        {
+            <input type="submit" name="submit" value="Return" class="btn btn-default" style="width:131px" />
+        }
+
     </div>
 </div>

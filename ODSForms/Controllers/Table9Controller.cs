@@ -113,6 +113,10 @@ namespace ODSForms.Controllers
                 else
                     return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
             }
+            else if (pForm["submit"].Contains("Run QA"))
+            {
+                return RedirectToAction("Index", "RunQA");
+            }
             else
                 return RedirectToAction("Index");
 
