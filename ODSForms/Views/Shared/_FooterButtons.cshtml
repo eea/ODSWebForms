@@ -7,13 +7,13 @@
             <input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />
             <input type="submit" name="submit" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px" />
         }
-        @if (ViewBag.CurentPage > 2)
+        @if (ViewBag.CurentPage > 2 && ViewBag.CurentPage != 20)
         {
             <input type="submit" name="submit" value="Run QA" class="btn btn-default" style="width:131px" />
         }
-        @if (ViewBag.CurrentPage = 20)
+        @if (ViewBag.CurentPage == 20)
         {
-            <input type="submit" name="submit" value="Return" class="btn btn-default" style="width:131px" />
+            <!-- <input type="submit" name="submit" value="Return" class="btn btn-default" style="width:131px" />-->
         }
 
     </div>

@@ -59,3 +59,11 @@ textarea {
 .nav li.active a  {
     color: black;
 }
+
+.WARNING {
+    background-color: #FFA500;
+}
+
+.BLOCKER {
+    background-color: #FF0000;
+}

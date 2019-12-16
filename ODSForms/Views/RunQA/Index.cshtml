@@ -21,50 +21,53 @@
     <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Run QA", FormMethod.Post))
     {
-        <fieldset>
-            <legend>QA result</legend>
-            <div class="row">
-                <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces)
-                </div>
+    <fieldset>
+        <legend>QA result</legend>
+        <div class="row">
+            <div class="col-lg-12">
+                Results from the QA/QC validations
             </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    To start select a use by clicking on the Add button below
-                </div>
-            </div>
-            <hr style="border-color:transparent;">
+        </div>
+        <hr style="border-color:transparent;">
 
-            <div class="row">
-                <div class="col-lg-2"></div>
+        <div class="row">
+            <div class="col-lg-2"></div>
+            <div class="col-lg-8"></div>
+            <div class="col-lg-2"></div>
+        </div>
 
-                @{
-                       
-                        foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle))
+        <div class="row">
+            <div class="col-lg-2"></div>
+            <div class="col-lg-8">
+                @{ if (Model.Validation.Count() != 0)
+                    {
+
+                        foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => g.Key))
                         {
 
 
-                            <div class="col-lg-8">
+
 
                             <table id="dataTable" border="1" style="width:100%;">
                                 <thead>
-                                    <tr >
-                                        <th style="text-align:center;" colspan="2">@group.Key</th>
+                                    <tr>
+                                        <th style="text-align:center;" colspan="3">@group.Key</th>
                                     </tr>
                                 </thead>
 
                                 <tbody>
                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                     {
+                                    {
                                         foreach (var row2 in row)
-                                         {   
-                                                <tr>
-                                                    <td>@row2.ErrCode</td>
-                                                    <td>@row2.Substance</td>
-                                                </tr>
-                                         }
-                                     } 
-                                    </tbody>
+                                        {
+                                            <tr>
+                                                <td>@row2.ErrCode</td>
+                                                <td>@row2.Substance</td>
+                                                <td class="@row2.ErrLevel">@row2.ErrLevel</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
                                 <!-- <tfoot>
                         <tr>
                             <td>&nbsp;</td>
@@ -74,13 +77,24 @@
                     </tfoot>-->
 
                             </table>
-                        </div>
+                            <br/>
+
+                        }
                     }
+                    else
+                    {
+
+                            <p class="h3">Reporting without errors</p>
+
+
+                    }
+
                 }
+            </div>
                 <div class="col-lg-2"></div>
             </div>
-        <hr style="border-color:transparent;">
-        </fieldset>
+            <hr style="border-color:transparent;">
+</fieldset>
     }
     <hr style="border-color:transparent;">
     @Html.Partial("_FooterButtons")
