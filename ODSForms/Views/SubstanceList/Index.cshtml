@@ -21,6 +21,16 @@
         $("#op_" + newId).removeAttr("disabled");
     }
 
+    $(document).on('submit', 'form', function (e) {
+
+        if ($('#selectedSubstances li').length == 0) {
+            window.setTimeout(function () {
+                alert("At least one substance to proceed to next table");
+            }, 10);
+            e.preventDefault();
+        }
+    });
+
 </script>
 <style>
     .capsule {
@@ -103,11 +113,6 @@
 
                             </div>
                         </div>
-
-
-
-
-
                     </div>
                 </fieldset>
             </div>

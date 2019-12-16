@@ -214,7 +214,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td>&nbsp;</td>
+                                <td><b>Total</b></td>
                                 <td>&nbsp;</td>
                                 @if (@Model.TotalRow != null)
                                 {
@@ -248,7 +248,7 @@
                                 @Html.TextBox("CompanyAddress", "")
                             </div><div class="col-lg-4">
                                 Country:
-                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries, "id", "name"))
+                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
                             </div>
                         </div>
                         <div class="row">
