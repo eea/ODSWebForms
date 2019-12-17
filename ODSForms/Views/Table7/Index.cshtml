@@ -5,53 +5,144 @@
     ViewBag.CurentPage = 7;
 }
 
+
 <script>
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("readonly")
+
         }
         else {
             $("#otherType").attr("readonly", "readonly");
             $("#otherType").val("");
+
         }
     }
 
-    function fncAddNeW() {
-        if ($("#selUseTypes option:selected").val() != "") {
-            var text = $("#selUseTypes option:selected").text();
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                alert("The type other requires a description");
-                return false;
-            }
-            else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
-            }
-            var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
-            }
-            newRow += "</td>";
-            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"0.001\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
-             }
-            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR(this)\"></span></td>";
+    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
+    var submit_clicked = false;
 
-            $("#dataTable tbody").append(newRow);
-            $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-            $("#selUseTypes").val(-1);
-            $("#otherType").val("");
-            $("#otherType").attr("readonly", "readonly");
+
+    $(document).ready(
+        function () {
+            var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
+            var submit_clicked = false;
+
+
+            $(document).on('submit', 'form', function (e) {
+
+
+                var rows = $("#dataTable tbody tr");
+                //check if there are use-type rows without quantities
+                for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+                    var inputs = $(rows[rowIndex]).find("input[type='number']");
+                    var allEmpty = true;
+                    for (j = 0; j < inputs.length; j++) {
+                        if (!inputs[j].disabled && inputs[j].value !== "") {
+                            allEmpty = false;
+                            break;
+                        }
+                    }
+                    if (allEmpty) {
+                        $(rows[rowIndex]).css("border", "4px solid red");
+                    }
+                    else {
+                        $(rows[rowIndex]).css("border", "");
+                    }
+                }
+
+                if (allEmpty) {
+
+					var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+                        $(".qtyError").css("display", "block");
+                        if (!btnRes) {
+                            e.preventDefault();
+                            return false;
+                        }
+
+                }
+				return true;
+            });
+
+
+
+            $("#addUseType").on("click", function () {
+                //check if the mandatory fields are filledç
+                allFilled = true;
+
+                if ($("#CustomProcedure").val() == "") {
+                    $("#CustomProcedure").css("border", "1px solid red")
+                    allFilled = false;
+                }
+                else {
+                    $("#CustomProcedure").css("border", "");
+                }
+
+
+                if ($("#CompanyCountry").val() == "0") {
+                    $("#CompanyCountry").css("border", "1px solid red")
+                    allFilled = false;
+                }
+                else {
+                    $("#CompanyCountry").css("border", "");
+                }
+                if ($("#selUseTypes").val() == 1) {
+                    $("#selUseTypes").css("border", "1px solid red")
+                    allFilled = false;
+                }
+                else {
+                    $("#selUseTypes").css("border", "");
+                }
+
+                if (allFilled) {
+                    // if ($("#selUseTypes option:selected").val() != "" && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
+                    //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
+                    var text = $("#selUseTypes option:selected").text();
+
+                    var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
+                    //CustomProcedure
+                    newRow += $("#CustomProcedure").val() + ";" + $("#CompanyCountry option:selected").text();
+                    newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" value=\";" + $("#CustomProcedure").val() + ";" + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text() + "\"/>";
+                    newRow += "</td>";
+                    //UseType
+                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
+                        alert("The type other requires a description");
+                        return false;
+                    }
+                    else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
+                        text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
+                    }
+                    newRow += "<td>" + text;
+                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
+                        newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
+                    }
+                    newRow += "</td>";
+                    //Each substance
+                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                        <text>newRow += "<td><input type=\"number\"   min=\"0\" step=\"0.001\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+                     }
+                    newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"" + $("#selUseTypes option:selected").val() +"\"  )\"></span></td>";
+                    newRow += "</tr>";
+                    $("#dataTable tbody").append(newRow);
+                    $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
+                    $("#selUseTypes").val(1);
+                    $("#otherType").val("");
+                    $("#otherType").attr("readonly", "readonly");
+                    $("#CustomProcedure").val("");
+                    $("#CompanyCountry").val(-1);
+
+
+                }
+                else {
+                    alert("Missing mandatory values");
+                    return false;
+                }
+
+            });
         }
-        else {
-            alert("Select a use type.");
-            return false;
-        }
-    }
-    function removeTR(pThis) {
-            var useType_id = $(pThis).closest('tr')[0].id.replace("row_","");
-            $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-            $(this).closest('tr').remove();
-    }
+    );
+
+
 </script>
 
 <h2>User @ViewBag.RoleTitle</h2>
@@ -66,7 +157,7 @@
     </div>
     @Html.Partial("_TablesNav")
     <hr style="border-color:transparent;">
-    @using (Html.BeginForm("navigate", "Table7"))
+    @using (Html.BeginForm("navigate", "Table7", FormMethod.Post))
     {
         <fieldset>
             <legend>7. Total imports from countries or territories outside EU.</legend>
@@ -87,30 +178,58 @@
                     <table id="dataTable" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="width:20%;">USE</th><!--Create the header-->
+                                <!--// CAUTION locate company name
+                                // Here there is a column additional (Companies' names) (before USE column)-->
+                                <th style="width:20%;">Transferring<br />Undertaking</th><!--Company name-->
+                                <th style="width:20%;">USE</th>   <!--Substance-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>
                         </thead>
+                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                         <tbody>
-                            @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
+
+                            <!--  CAUTION locate company name -->
+                            @foreach (ODSForms.Objects.Table7Row row in Model.SelectedUseTypes)
                             {
                                 <tr>
+
+                                    <td>@row.getCustomProcess() <input type="hidden" id="hdn_C_@row.UseType" name="hdn_C_@row.UseType" value="@row.getCustomProcess()" /></td>
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number"  min="0" step="0.001"  id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]" /></td>
+                                        var value = "";
+                                        var disabled = "";
+                                        if (!substance.Virgin)
+                                        {
+                                            disabled = "disabled";
+                                        }
+                                        else
+                                        {
+
+                                            if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                            {
+                                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                                {
+                                                    value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
+                                                }
+                                            }
+                                        }
+                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this);" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
                                 </tr>
+
                             }
                         </tbody>
                         <tfoot>
                             <tr>
                                 <td><b>Total</b></td>
+                                <td>&nbsp;</td>
                                 @if (@Model.TotalRow != null)
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -126,13 +245,24 @@
                         </tfoot>
                     </table>
                 </div>
-                <div class="col-lg-2"></div>
+                <div class="col-lg-2">
+                </div>
             </div>
             <hr style="border-color:transparent;">
             <div class="row">
                 <div class="col-lg-12">
                     <fieldset>
                         <legend>Add new</legend>
+                        <div class="row">
+                            <div class="col-lg-4">
+                                Customs procedure:
+                                @Html.TextBox("CustomProcedure", "")
+                            </div>
+                            <div class="col-lg-4">
+                                Country:
+                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-lg-12">
                                 <select id="selUseTypes" onchange="openOther();">
@@ -142,7 +272,7 @@
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();" />
+                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()" />
                             </div>
                         </div>
                     </fieldset>

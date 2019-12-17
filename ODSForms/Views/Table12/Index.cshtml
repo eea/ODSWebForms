@@ -71,7 +71,7 @@
     @using (Html.BeginForm("navigate", "Table12"))
     {
         <fieldset>
-            <legend>12. Feedstock and process agent use within the reporting undertaking</legend>
+            <legend>Total production</legend>
             <div class="row">
                 <div class="col-lg-12">
                     (All quantities in kilograms, do not use any commas, points or spaces)
@@ -89,83 +89,86 @@
                     <table id="dataTable" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="width:40%;" colspan="2" >Process</th>
+                                <th style="width:40%;" colspan="2">Process</th>
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var row in Model.ProcessByQyts)
-                            {   
-                                for ( var subsqty=1; subsqty < 5; subsqty++)
+                            {
+                                for (var subsqty = 1; subsqty < 5; subsqty++)
                                 {
                                     <tr>
-                                    @if (subsqty == 1)
-                                    {
-                                        <td rowspan="4"> @row.Process.description @row.comment </td>
-                                    }        
-                                    @switch (subsqty) {
-                                        case 1:
-                                            <td><b>Make-up</b></td>
-                                            break;
-                                        case 3:
-                                            <td><b>Emission</b></td>
-                                            break;
-                                        default:
-                                            <td><b>Emission</b></td>
-                                            break;
-                                    }
-
-                                    @foreach (var substance in Model.Substances)
-                                    {
-
-                                        switch (subsqty) {
+                                        @if (subsqty == 1)
+                                        {
+                                            <td rowspan="4"> @row.Process.description @row.comment </td>
+                                        }
+                                        @switch (subsqty)
+                                        {
                                             case 1:
-                                                //make-up quantity
-                                                qty = 0;
-                                                subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122);
-                                                if (subsNode != null ) {
-                                                    qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122).quantity.GetValueOrDefault();
-                                                }                                                    
-                                                break;
-                                            case 2:
-                                                //make-up estimated
-                                                qty = 0;
-                                                subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122);
-                                                if (subsNode != null)
-                                                {
-                                                    qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122).estimatedQuantity.GetValueOrDefault();
-                                                }
+                                                <td><b>Make-up</b></td>
                                                 break;
                                             case 3:
-                                                //Emissions quantity
-                                                qty = 0;
-                                                subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121);
-                                                if (subsNode != null)
-                                                {
-                                                    qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121).quantity.GetValueOrDefault();
-                                                }
+                                                <td><b>Emission</b></td>
                                                 break;
-                                            case 4:
-                                                //Emissions estimated
-                                                qty = 0;
-                                                subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121);
-                                                if (subsNode != null)
-                                                {
-                                                    qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121).estimatedQuantity.GetValueOrDefault();
-                                                }
+                                            default:
+                                                <td><b>Emission</b></td>
                                                 break;
                                         }
-                                        <td><input type="number"  min="0" step="0.001" value="@qty" /></td>
 
-                                    }
+                                        @foreach (var substance in Model.Substances)
+                                        {
+
+                                            switch (subsqty)
+                                            {
+                                                case 1:
+                                                    //make-up quantity
+                                                    qty = 0;
+                                                    subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122);
+                                                    if (subsNode != null)
+                                                    {
+                                                        qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122).quantity.GetValueOrDefault();
+                                                    }
+                                                    break;
+                                                case 2:
+                                                    //make-up estimated
+                                                    qty = 0;
+                                                    subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122);
+                                                    if (subsNode != null)
+                                                    {
+                                                        qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 122).estimatedQuantity.GetValueOrDefault();
+                                                    }
+                                                    break;
+                                                case 3:
+                                                    //Emissions quantity
+                                                    qty = 0;
+                                                    subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121);
+                                                    if (subsNode != null)
+                                                    {
+                                                        qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121).quantity.GetValueOrDefault();
+                                                    }
+                                                    break;
+                                                case 4:
+                                                    //Emissions estimated
+                                                    qty = 0;
+                                                    subsNode = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121);
+                                                    if (subsNode != null)
+                                                    {
+                                                        qty = row.ReportSubstancesProcess.FirstOrDefault(sb => sb.idSubstance == substance.Id && sb.idSection == 121).estimatedQuantity.GetValueOrDefault();
+                                                    }
+                                                    break;
+                                            }
+                                            <td><input type="number" min="0" step="0.001" value="@qty" /></td>
+
+                                        }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this)"></span></td>
-                                    </tr>                                    
+                                    </tr>
                                 }
-                            
+
                             }
                         </tbody>
                         <tfoot>
@@ -173,14 +176,14 @@
                                 <td><b>Total</b></td>
                                 @if (@Model.TotalRow != null)
                                 {
-                                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                                    {
+                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
                                         <th>
-                                        @if (Model.TotalRow.ContainsKey(substance.Id))
-                                                        {@Model.TotalRow[substance.Id]}
+                                            @if (Model.TotalRow.ContainsKey(substance.Id))
+                                            {@Model.TotalRow[substance.Id]}
                                         </th>
-                                                    }
-                                                }
+                                    }
+                                }
                                 <td>&nbsp;</td>
                             </tr>
                         </tfoot>
@@ -196,9 +199,9 @@
                         <div class="row">
                             <div class="col-lg-12">
                                 <select id="selUseTypes" onchange="openOther();">
-                                    @foreach (ODSEntities.Process process in Model.Processes )
-                                            {
-                                        <option id="optUT_@process.code" value="@process.shortdesc"   @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code)  ? " disabled=disabled" : "")>@process.description</option>
+                                    @foreach (ODSEntities.Process process in Model.Processes)
+                                    {
+                                        <option id="optUT_@process.code" value="@process.shortdesc" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code) ? " disabled=disabled" : "")>@process.description</option>
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })

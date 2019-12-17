@@ -4,7 +4,11 @@
         <div class="nav">
             <ul>
                 <li class="@(ViewBag.CurentPage == 1 ? "active" : "")">@Html.ActionLink("Company Details", "Index", "ReportInfo")</li>
-                <li class="@(ViewBag.CurentPage == 2 ? "active" : "")">@Html.ActionLink("Substances", "Index", "SubstanceList")</li>
+                @{ if (ViewBag.CurentPage > 1)
+                    {
+                        <li class="@(ViewBag.CurentPage == 2 ? "active" : "")">@Html.ActionLink("Substances", "Index", "SubstanceList")</li>
+                    }
+                }
                 @for (var i = 3; i < 15; i++)
                 {
                     if (i != 13)
@@ -17,9 +21,9 @@
                 }
                 @{ if (ViewBag.CurentPage > 2)
                     {
-                <li class="@(ViewBag.CurentPage == 20 ? "active" : "")">@Html.ActionLink("RunQA", "Index", "RunQA")</li>
+                        <li class="@(ViewBag.CurentPage == 20 ? "active" : "")">@Html.ActionLink("RunQA", "Index", "RunQA")</li>
                     }
-                  }
+                }
             </ul>
         </div>
     </div>

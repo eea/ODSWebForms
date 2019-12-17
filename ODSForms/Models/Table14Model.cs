@@ -11,11 +11,11 @@ namespace ODSForms.Models
     {
 
         private List<ODSEntities.ReportSubstances> _selectedSubstances = new List<ODSEntities.ReportSubstances>();
-        private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
+        private List<ODSEntities.DestructionTechs> _destruction = new List<ODSEntities.DestructionTechs>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
-        List<Objects.UsesLazy> _selectedUseTypes = new List<Objects.UsesLazy>();
+        List<Objects.DestructionLazy> _selectedDestruction = new List<Objects.DestructionLazy>();
         Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
         
 
@@ -34,16 +34,16 @@ namespace ODSForms.Models
             }
         }
 
-        public List<UseTypes> UseTypes
+        public List<DestructionTechs> Destruction
         {
             get
             {
-                return _useTypes;
+                return _destruction;
             }
 
             set
             {
-                _useTypes = value;
+                _destruction = value;
             }
         }
 
@@ -86,16 +86,16 @@ namespace ODSForms.Models
             }
         }
 
-        public List<UsesLazy> SelectedUseTypes
+        public List<DestructionLazy> SelectedDestruction
         {
             get
             {
-                return _selectedUseTypes;
+                return _selectedDestruction;
             }
 
             set
             {
-                _selectedUseTypes = value;
+                _selectedDestruction = value;
             }
         }
     }

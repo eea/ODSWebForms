@@ -37,6 +37,7 @@ namespace ODSForms.Objects
         public const int cteEditionMode = 1;
 
         public const int cteUseTypeOther = 15;
+        public const int cteDestructionOther = 12;
 
 
     }

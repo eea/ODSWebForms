@@ -228,7 +228,7 @@
     <Compile Include="Models\RunQAFormModel.cs" />
     <Compile Include="Models\SubstanceList.cs" />
     <Compile Include="Models\Table10Model.cs" />
-    <Compile Include="Models\Tabl11Model.cs" />
+    <Compile Include="Models\Table11Model.cs" />
     <Compile Include="Models\Table12Model.cs" />
     <Compile Include="Models\Table14Model.cs" />
     <Compile Include="Models\Table9Model.cs" />
@@ -247,10 +247,12 @@
     <Compile Include="Objects\Roles.cs" />
     <Compile Include="Objects\ScreenPerActorType.cs" />
     <Compile Include="Objects\SubstanceLazy.cs" />
+    <Compile Include="Objects\Table7Row.cs" />
     <Compile Include="Objects\Table12Row.cs" />
     <Compile Include="Objects\TableRow.cs" />
     <Compile Include="Objects\Traveler.cs" />
     <Compile Include="Objects\UsesCompanyLazy.cs" />
+    <Compile Include="Objects\DestructionLazy.cs" />
     <Compile Include="Objects\UsesLazy.cs" />
     <Compile Include="Objects\ValidationLazy.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

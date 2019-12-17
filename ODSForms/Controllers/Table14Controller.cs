@@ -29,24 +29,31 @@ namespace ODSForms.Controllers
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
 
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
+            myModel.Destruction = new List<DestructionTechs>();
+            myModel.Destruction.Add(new DestructionTechs()
+            {
+                id = 0,
+                code = "",
+                desc = "",
+                ReportSubstances = null
+            });
+            myModel.Destruction.AddRange(db.DestructionTechs.ToList());
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.destructionCode).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
-                Objects.UsesLazy row = new Objects.UsesLazy();
+                Objects.DestructionLazy row = new Objects.DestructionLazy();
                 row.Id = record.idQty;
-                row.UseType = record.useType;
-                row.Name = record.UseTypes.usetype;
-                row.OtherDescription = record.subject;
+                row.Code = record.destructionCode.Value;
+                row.Desc = record.DestructionTechs.desc;
                 //If doesn't exist in the relation of usetypes
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
-                    myModel.SelectedUseTypes.Add(row);
+                if(!myModel.SelectedDestruction.Any(sut=>sut.Code == row.Code)){
+                    myModel.SelectedDestruction.Add(row);
                 }
                 
                 //TODO erase
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
+                myModel.DataTable.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
@@ -61,7 +68,7 @@ namespace ODSForms.Controllers
             PageId = Constants.cteScreen14;
             //Get the previous usetype for this secction
             long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.destructionCode).ToList();
 
             foreach (ReportSubstances substance in records) {
                 //Why?
@@ -72,15 +79,23 @@ namespace ODSForms.Controllers
 
             //Get the usetypes selected
             foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_"))) {
-                int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
+                int destructionCode = int.Parse(key.Replace("val_", "").Split('.')[0]);
                 int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
                 ODSEntities.ReportSubstances mySubstance =  new ODSEntities.ReportSubstances();
                 mySubstance.idODSReporting = reportId;
                 mySubstance.idSection = PageId; //To know in which section we should store
                 mySubstance.idSubstance = substance;
-                mySubstance.useType = useType;
-                mySubstance.subject = ((useType==Constants.cteUseTypeOther)? pForm["hdn_"+ useType].ToString():"");
-                mySubstance.quantity = int.Parse(pForm[key].ToString());
+                mySubstance.destructionCode = destructionCode;
+                mySubstance.subject = ((destructionCode == Constants.cteUseTypeOther)? pForm["hdn_"+ destructionCode].ToString():"");
+                if (string.IsNullOrEmpty(pForm[key].ToString()))
+                {
+                    ViewBag.EmptyQty = true;
+                    mySubstance.quantity = null;
+                }
+                else
+                {
+                    mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                }
                 db.ReportSubstances.Add(mySubstance);
             }
             storeInDB();

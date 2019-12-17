@@ -29,13 +29,26 @@ namespace ODSForms.Controllers
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
 
+            // Countries are in the model 
+            myModel.Countries = new List<Countries>();
+            myModel.Countries.Add(new Countries()
+            {
+                code = "",
+                CompaniesLazy = null,
+                id = 0,
+                isEUCountry = false,
+                name = "",
+                ReportSubstances = null
+            });
+            myModel.Countries.AddRange(db.Countries.ToList());
+
             myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
-                Objects.UsesLazy row = new Objects.UsesLazy();
+                Objects.Table7Row row = new Objects.Table7Row();
                 row.Id = record.idQty;
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
@@ -80,7 +93,17 @@ namespace ODSForms.Controllers
                 mySubstance.idSubstance = substance;
                 mySubstance.useType = useType;
                 mySubstance.subject = ((useType==Constants.cteUseTypeOther)? pForm["hdn_"+ useType].ToString():"");
-                mySubstance.quantity = int.Parse(pForm[key].ToString());
+                if (string.IsNullOrEmpty(pForm[key].ToString()))
+                {
+                    ViewBag.EmptyQty = true;
+                    mySubstance.quantity = null;
+                }
+                else
+                {
+                    mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                }
+                //mySubstance.country = Countries;
+                //mySubstance.customProcedure = ;
                 db.ReportSubstances.Add(mySubstance);
             }
             storeInDB();
