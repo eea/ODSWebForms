@@ -53,8 +53,15 @@ namespace ODSForms.Controllers
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
+
+                //specific info
+                row.CustomProcess = record.customProcedure;
+                row.CPCountryId = (int)record.country;
+                row.CPCountryCode = record.Countries.code;
+                row.CPCountry = record.Countries.name;
+
                 //If doesn't exist in the relation of usetypes
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
+                if (!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
                     myModel.SelectedUseTypes.Add(row);
                 }
                 
@@ -103,7 +110,8 @@ namespace ODSForms.Controllers
                     mySubstance.quantity = decimal.Parse(pForm[key].ToString());
                 }
                 //mySubstance.country = Countries;
-                //mySubstance.customProcedure = ;
+                mySubstance.customProcedure = pForm["hdn_C_" + useType].ToString().Split(';')[0];
+                mySubstance.country = int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[1]);
                 db.ReportSubstances.Add(mySubstance);
             }
             storeInDB();

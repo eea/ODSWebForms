@@ -102,7 +102,7 @@
                     var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
                     //CustomProcedure
                     newRow += $("#CustomProcedure").val() + ";" + $("#CompanyCountry option:selected").text();
-                    newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" value=\";" + $("#CustomProcedure").val() + ";" + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text() + "\"/>";
+                    newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" value=\"" + $("#CustomProcedure").val() + ";"+ $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").text() + "\"/>";
                     newRow += "</td>";
                     //UseType
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
@@ -198,18 +198,12 @@
                             {
                                 <tr>
 
-                                    <td>@row.getCustomProcess() <input type="hidden" id="hdn_C_@row.UseType" name="hdn_C_@row.UseType" value="@row.getCustomProcess()" /></td>
+                                    <td>@row.getCustomProcess() <input type="hidden" id="hdn_C_@row.UseType" name="hdn_C_@row.UseType" value="@row.getCustomProcessFull()" /></td>
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
-                                        var disabled = "";
-                                        if (!substance.Virgin)
-                                        {
-                                            disabled = "disabled";
-                                        }
-                                        else
-                                        {
+                                       
 
                                             if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
                                             {
@@ -218,8 +212,8 @@
                                                     value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
                                                 }
                                             }
-                                        }
-                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        
+                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
                                 </tr>

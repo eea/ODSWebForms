@@ -159,13 +159,7 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
-                                        var disabled = "";
-                                        if (!substance.Virgin)
-                                        {
-                                            disabled = "disabled";
-                                        }
-                                        else
-                                        {
+                                       
 
                                             if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
                                             {
@@ -174,8 +168,8 @@
                                                     value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
                                                 }
                                             }
-                                        }
-                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        
+                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
                                 </tr>

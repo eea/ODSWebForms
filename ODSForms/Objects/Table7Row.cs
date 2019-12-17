@@ -71,11 +71,15 @@ namespace ODSForms.Objects
 
 
 
-
         public string getCustomProcess()
         {
 
             return _customProcess + ";" + _cpCountry;
+        }
+        public string getCustomProcessFull()
+        {
+
+            return _customProcess + ";" + _cpCountryId + ";" + _cpCountry;
         }
     }
 }

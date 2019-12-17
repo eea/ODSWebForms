@@ -42,7 +42,7 @@ namespace ODSForms.Controllers
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
                 //If doesn't exist in the relation of usetypes add row
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
+                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == 2)){
                     myModel.SelectedUseTypes.Add(row);
                 }
                 //Value
