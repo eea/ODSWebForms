@@ -38,7 +38,7 @@
                     }
                 }
             }
-            //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
+            $("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
 
         });
     });
@@ -59,14 +59,14 @@
             $("#validateCompany").val("Company validated");
             companyValidated = true;
 
-            //if ($(".chk_action:checked").length > 0) {
-            //    $("#btnNext").css("visibility","visible")
-            //}
+            if ($(".chk_action:checked").length > 0) {
+                $("#btnNext").css("visibility","visible")
+            }
 
         }
         else {
             companyValidated = false;
-            //$("#btnNext").css("visibility", "hidden");
+            $("#btnNext").css("visibility", "hidden");
             alert("Eori or VAT code are required.");
         }
     }
