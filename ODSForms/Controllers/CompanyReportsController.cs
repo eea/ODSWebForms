@@ -66,9 +66,8 @@ namespace ODSForms.Controllers
         }
 
 
-        public ActionResult Delete (long id)
+        public PartialViewResult Delete (long id)
         {
-
             if (db.ODSReporting.Any( a=> a.idODSReporting== id ))
             {
                 var rep = db.ODSReporting.FirstOrDefault(a => a.idODSReporting == id);
@@ -76,7 +75,14 @@ namespace ODSForms.Controllers
                 storeInDB();
             }
 
-            return RedirectToAction("Index");
+            //return RedirectToAction("Index");
+
+            Models.CompanyReports myModel = new Models.CompanyReports();
+            myModel.Company = db.Companies.First();
+            myModel.Reports = db.ODSReporting.Where(r => r.company == myModel.Company.id).ToList();
+
+
+            return PartialView("PartialAjaxReportsView",myModel);
         }
 
 
