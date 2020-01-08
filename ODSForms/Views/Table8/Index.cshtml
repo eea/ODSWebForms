@@ -136,19 +136,9 @@
                     <table id="dataTable" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                @*<th style="width:20%;">Total stocks at the beginning/end of reporting year</th><!--Create the header-->
-                                    <br>
-                                    <th style="width:20%;">At 01 January free release</th><!--Create the header-->
-                                    <th style="width:20%;"> Comments</th><!--Create the header-->
-                                    <th style="width:20%;">At 01 January customs bondage</th><!--Create the header-->
-                                    <th style="width:20%;"> Comments</th><!--Create the header-->
-
-                                    <th style="width:20%;">Total on 01 January </th><!--Create the header-->
-                                    <th style="width:20%;">Total stocks at the beginning/end of reporting year</th><!--Create the header-->*@
-                                <th style="width:20%;">USE</th><!--Create the header-->
+                                <th style="width:20%;">Total stocks at the beginning/end of reporting year</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-
                                     <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
@@ -181,7 +171,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>Total</b></td>
+                                <td><b>Stocks consumed</b></td>
                                 @if (@Model.TotalRow != null)
                                 {
                                     
