@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using ODSEntities;
+using System.Configuration;
 
 namespace ODSForms.Controllers
 {
@@ -21,8 +22,8 @@ namespace ODSForms.Controllers
               // myModel.Company = createCompany([THECOMPANYCODE],[THECOMPANYNAME],[THECOMPANYCOUNTRY]);
             }
             //TODO remove this
-            myModel.Company = db.Companies.First();
-
+            //myModel.Company = db.Companies.First();
+            myModel.Company = db.Companies.Find(Int32.Parse(ConfigurationManager.AppSettings["COMPANY"]));
             myModel.Reports = db.ODSReporting.Where(r=> r.company == myModel.Company.id).ToList();
 
             //Get company from the session
