@@ -48,7 +48,8 @@ namespace ODSForms.Models
             get
             {
                 List<System.Web.Mvc.SelectListItem> list = new List<System.Web.Mvc.SelectListItem>();
-                foreach (Int32 year in (Enumerable.Range(2007, (DateTime.Today.Year + 1) - 2007).ToList()))
+                //foreach (Int32 year in (Enumerable.Range(2007, (DateTime.Today.Year + 1) - 2007).ToList()))
+                foreach (Int32 year in (Enumerable.Range(2007, (DateTime.Today.Year) - 2007).ToList()))
                 {
                     list.Add(new System.Web.Mvc.SelectListItem { Text = year.ToString(), Value = year.ToString() });
                 }
