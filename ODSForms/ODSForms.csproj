@@ -247,7 +247,6 @@
     <Compile Include="Objects\Roles.cs" />
     <Compile Include="Objects\ScreenPerActorType.cs" />
     <Compile Include="Objects\SubstanceLazy.cs" />
-    <Compile Include="Objects\Table11Row.cs" />
     <Compile Include="Objects\Table7Row.cs" />
     <Compile Include="Objects\Table12Row.cs" />
     <Compile Include="Objects\TableRow.cs" />

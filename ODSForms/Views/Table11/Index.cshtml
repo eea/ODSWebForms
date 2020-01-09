@@ -82,7 +82,6 @@
                         newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
                     }
                     newRow += "</td>";
-                    newRow += "<td>" + $("#CompanyCountry option:selected").text().trim() + "<input type=\"hidden\" name=\"hdnCountry_" + $("#selUseTypes option:selected").val() + "\"  id=\"hdnCountry_" + $("#selUseTypes option:selected").val() + "\" value=\"" + $("#CompanyCountry option:selected").val().trim() + "\"/></td>";
                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                         <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"0.001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" " +  ("@substance.Virgin" == "False"?"disabled":"")  + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
                      }
@@ -90,7 +89,6 @@
 
                     $("#dataTable tbody").append(newRow);
                     $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-                    $("#CompanyCountry").val(1);
                     $("#selUseTypes").val(1);
                     $("#otherType").val("");
 
@@ -154,35 +152,32 @@
                         </thead>
                         <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                         <tbody>
-                            @foreach (ODSForms.Objects.Table11Row row in Model.SelectedUseTypes)
+                            @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
                             {
-                            <tr>
-                                <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
-                                <td>@row.CountryDesc <input type="hidden" id="hdnCountry_@row.UseType" name="hdnCountry_@row.UseType" value="@row.Country" /></td>
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    double value = 0;
-                                    var disable = "";
-
-
-                                    if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()) && substance.Virgin)
+                                <tr>
+                                    <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        value = Double.Parse((Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()].ToString()));
-                                    }
-                                    else {
-                                        disable = " disabled readonly ";
-                                    }
+                                        var value = "";
+                                       
 
-                                    <td><input type="number" lang="en-EN" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disable name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
-                                }
-                                <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
-                            </tr>
+                                            if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                            {
+                                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                                {
+                                                    value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
+                                                }
+                                            }
+                                        
+                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                    }
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                                </tr>
                             }
                         </tbody>
                         <tfoot>
                             <tr>
                                 <td><b>Total</b></td>
-                                <td>&nbsp;</td>
                                 @if (@Model.TotalRow != null)
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)

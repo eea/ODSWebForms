@@ -16,7 +16,7 @@ namespace ODSForms.Models
         private List<ODSEntities.Countries> _countries = new List<ODSEntities.Countries>();
         //data table
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
-        List<Objects.Table11Row> _selectedUseTypes = new List<Objects.Table11Row>();
+        List<Objects.UsesLazy> _selectedUseTypes = new List<Objects.UsesLazy>();
         Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
         
 
@@ -87,7 +87,7 @@ namespace ODSForms.Models
             }
         }
 
-        public List<Table11Row> SelectedUseTypes
+        public List<UsesLazy> SelectedUseTypes
         {
             get
             {
