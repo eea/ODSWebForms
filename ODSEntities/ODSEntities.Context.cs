@@ -47,6 +47,7 @@ namespace ODSEntities
         public DbSet<Process> Process { get; set; }
         public DbSet<ReportSubstancesProcess> ReportSubstancesProcess { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public DbSet<License> License { get; set; }
     
         public virtual int a_Validation(Nullable<long> idODSReporting)
         {

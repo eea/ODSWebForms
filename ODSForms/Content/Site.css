@@ -67,3 +67,42 @@ textarea {
 .BLOCKER {
     background-color: #FF0000;
 }
+.blockerCount {
+    background-color: red;
+    font-size: 0.8em;
+    color: white;
+    padding-left: 9px;
+    padding-right: 9px;
+    text-align: center
+}
+
+.warningCount {
+    background-color: orange;
+    font-size: 0.8em;
+    color: white;
+    padding-left: 9px;
+    padding-right: 9px;
+    text-align: center
+}
+
+.okCount {
+    background-color: green;
+    font-size: 0.8em;
+    color: white;
+    padding-left: 9px;
+    padding-right: 9px;
+    text-align: center
+}
+
+.red {
+    color: red;
+}
+
+.red-bold {
+    color: red;
+    font-weight: bold;
+}
+
+.block {
+    display: block;
+}

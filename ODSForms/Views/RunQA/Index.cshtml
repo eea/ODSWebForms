@@ -21,81 +21,282 @@
     <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Run QA", FormMethod.Post))
     {
-    <fieldset>
-        <legend>QA result</legend>
-        <div class="row">
-            <div class="col-lg-12">
-                Results from the QA/QC validations
+        <fieldset>
+            <legend>QA result</legend>
+            <div class="row">
+                <div class="col-lg-12">
+                    Results from the QA/QC validations
+                </div>
             </div>
-        </div>
-        <hr style="border-color:transparent;">
+            <hr style="border-color:transparent;">
 
-        <div class="row">
-            <div class="col-lg-2"></div>
-            <div class="col-lg-8"></div>
-            <div class="col-lg-2"></div>
-        </div>
-
-        <div class="row">
-            <div class="col-lg-2"></div>
-            <div class="col-lg-8">
-                @{ if (Model.Validation.Count() != 0)
-                    {
-
-                        foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => g.Key))
+            <div class="row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-8">
+                    @{if (Model.BlockerCount != 0)
                         {
 
-
-
-
-                            <table id="dataTable" border="1" style="width:100%;">
-                                <thead>
-                                    <tr>
-                                        <th style="text-align:center;" colspan="3">@group.Key</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                    {
-                                        foreach (var row2 in row)
-                                        {
-                                            <tr>
-                                                <td>@row2.ErrCode</td>
-                                                <td>@row2.Substance</td>
-                                                <td class="@row2.ErrLevel">@row2.ErrLevel</td>
-                                            </tr>
-                                        }
-                                    }
-                                </tbody>
-                                <!-- <tfoot>
-                        <tr>
-                            <td>&nbsp;</td>
-
-                            <td>&nbsp;</td>
-                        </tr>
-                    </tfoot>-->
-
-                            </table>
-                            <br/>
-
+                            <p>
+                                <span class="red block">Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>
+                                <span class="red-bold block">It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>
+                            </p>
                         }
                     }
-                    else
-                    {
+                    <ul>
+                        <li>
+                            <span>
+                                @{if (Model.BlockerCount == 0)
+                                    {
+                                        <span class="okCount">OK</span><span><b>1. Blocking errors:</b> No potential errors have been found.</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="blockerCount">@Model.BlockerCount  </span><span><b>1. Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>
+                                    }
+                                }
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                @{if (Model.WarningCount == 0)
+                                    {
+                                        <span class="okCount">OK</span><span><b>2. Potential errors</b> No potential errors have been found.</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="warningCount">@Model.WarningCount  </span><span><b>2. Potential errors</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>
+                                    }
+                                }
+                            </span>
+                        </li>
+                    </ul>
+
+                </div>
+                <div class="col-lg-2"></div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-8">
+                    <table id="dataTable" border="1" style="width:100%;">
+                        <thead class="thead-light">
+                            <tr>
+                                <th colspan="2" style="text-align:center;">1. Reporting undertaking</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> ODS Number</td>
+                                <td>@Model.ReportId</td>
+                            </tr>
+                            <tr>
+                                <td>Company Name</td>
+                                <td>@Model.CompanyName</td>
+                            </tr>
+                            <tr>
+                                <td>Company Address</td>
+                                <td></td>
+                            </tr>
+                            @foreach (var row in Model.ContanctInfo)
+                            {
+
+                                <tr>
+                                    <td>Contact Person</td>
+                                    <td>@row.ContactPerson</td>
+                                </tr>
+                                <tr>
+                                    <td>Phone Number</td>
+                                    <td>@row.Telephone</td>
+                                </tr>
+                                <tr>
+                                    <td>Fax Number</td>
+                                    <td>@row.FaxNumber</td>
+                                </tr>
+                                <tr>
+                                    <td>Email Address</td>
+                                    <td>@row.Email</td>
+                                </tr>
+
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-2"></div>
+            </div>
+            <br />
+
+            <div class="row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-8">
+                    <table id="dataTable" border="1" style="width:100%;">
+                        <thead class="thead-light">
+                            <tr>
+                                <th style="text-align:center;">2. Definition of substances</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{foreach (var record in Model.Substances)
+                                {
+                                    <tr>
+                                        <td>@record.Code</td>
+                                    </tr>
+                                }
+
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-2"></div>
+            </div>
+
+            <br />
+
+            <div class="row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-8">
+                    @{ if (Model.Validation.Count() != 0)
+                        {
+
+                            foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => g.Key))
+                            {
+
+
+                                if (group.Key != "Totals")
+                                {
+
+                                    <table id="dataTable" border="1" style="width:100%;">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align:center;" colspan="6">@group.Key</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <tr>
+
+                                                <td><b>Substance</b></td>
+                                                <td><b>Use type</b></td>
+                                                <td><b>Quantity</b></td>
+                                                <td><b>Error code</b></td>
+                                            </tr>
+                                            @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                            {
+                                                foreach (var row2 in row)
+                                                {
+                                                    <tr>
+
+                                                        <td>@row2.Substance</td>
+                                                        <td> @row2.UseType</td>
+                                                        <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
+                                                        <td>@row2.ErrCode</td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                        <!-- <tfoot>
+                                            <tr>
+                                                <td>&nbsp;</td>
+
+                                                <td>&nbsp;</td>
+                                            </tr>
+                                        </tfoot>-->
+
+                                    </table>
+                                    <br />
+                                }
+                                else
+                                {
+                                    <table id="dataTable" border="1" style="width:100%;">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align:center;" colspan="6">@group.Key</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <tr>
+                                                <td></td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        <td>@row2.Substance</td>
+                                                    }
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        <td> @row2.Quantity</td>
+                                                    }
+
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table13 + Table14 + Table8 (at 31 Dec total)</td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        <td> @row2.CorrectQuantity</td>
+                                                    }
+
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td>Check sum (Total Available - Total Sales/Use/Destruction)</td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+
+                                                        decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
+
+                                                        <td class="@row2.ErrLevel">@a</td>
+                                                    }
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><b>Comment</b></td>
+                                            </tr>
+                                            <tr>
+
+                                                <td colspan="2">@Model.Comment</td>
+                                            </tr>
+                                        </tbody>
+                                        <!-- <tfoot>
+                                            <tr>
+                                                <td>&nbsp;</td>
+
+                                                <td>&nbsp;</td>
+                                            </tr>
+                                        </tfoot>-->
+
+                                    </table>
+                                    <br />
+                                }
+                            }
+                        }
+                        else
+                        {
 
                             <p class="h3">Reporting without errors</p>
 
 
-                    }
+                        }
 
-                }
-            </div>
+                    }
+                </div>
                 <div class="col-lg-2"></div>
             </div>
             <hr style="border-color:transparent;">
-</fieldset>
+        </fieldset>
     }
-    <hr style="border-color:transparent;">
-    @Html.Partial("_FooterButtons")
+</div>
+<hr style="border-color:transparent;">
+@Html.Partial("_FooterButtons")
 

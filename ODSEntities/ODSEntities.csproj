@@ -63,6 +63,9 @@
     <Compile Include="DestructionTechs.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
+    <Compile Include="License.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
     <Compile Include="M_Status.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
