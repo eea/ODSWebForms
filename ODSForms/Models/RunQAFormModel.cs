@@ -13,7 +13,12 @@ namespace ODSForms.Models
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         private List<ODSEntities.ValidationMessages> _validationMessages = new List<ValidationMessages>();
 
-        List<Objects.ValidationLazy> validation = new List<Objects.ValidationLazy>();
+        private List<Objects.ValidationLazy> validation = new List<Objects.ValidationLazy>();
+        private List<ContactInfo> contanctInfo = new List<ContactInfo>();
+        private string comment = "";
+        private int blockerCount = 0;
+        private int warningCount = 0;
+        //List<> validation = new List<Objects.ValidationLazy>();
 
 
 
@@ -54,6 +59,27 @@ namespace ODSForms.Models
         public List<ValidationLazy> Validation {
             get { return validation; }
             set { validation = value; }
+        }
+
+        public List<ContactInfo> ContanctInfo
+        {
+            get { return contanctInfo; }
+            set { contanctInfo = value; }
+        }
+        public string Comment
+        {
+            get { return comment; }
+            set { comment = value; }
+        }
+        public int BlockerCount
+        {
+            get { return blockerCount; }
+            set { blockerCount = value; }
+        }
+        public int WarningCount
+        {
+            get { return warningCount; }
+            set { warningCount = value; }
         }
     }
 }

@@ -15,6 +15,10 @@ namespace ODSForms.Objects
         private string errLevel;
         private string message;
         private string errCode;
+        private string useType;
+        private string quantity;
+        private string correctQuantity;
+        private string comment;
 
         public string Message {
             get { return message; }
@@ -40,6 +44,26 @@ namespace ODSForms.Objects
         public string ErrCode {
             get { return errCode; }
             set { errCode = value; }
+        }
+        public string UseType
+        {
+            get { return useType; }
+            set { useType = value; }
+        }
+        public string Quantity
+        {
+            get { return quantity; }
+            set { quantity = value; }
+        }
+        public string CorrectQuantity
+        {
+            get { return correctQuantity; }
+            set { correctQuantity = value; }
+        }
+        public string Comment
+        {
+            get { return comment; }
+            set { comment = value; }
         }
     }
 }
