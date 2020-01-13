@@ -19,6 +19,7 @@ namespace ODSForms.Objects
         private string quantity;
         private string correctQuantity;
         private string comment;
+        private string num;
 
         public string Message
         {
@@ -67,6 +68,11 @@ namespace ODSForms.Objects
         {
             get { return comment; }
             set { comment = value; }
+        }
+        public string Num
+        {
+            get { return num; }
+            set { num = value; }
         }
     }
 }

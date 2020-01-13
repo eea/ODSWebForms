@@ -18,6 +18,9 @@ namespace ODSForms.Models
         private string comment = "";
         private int blockerCount = 0;
         private int warningCount = 0;
+        private string reportActivities = "";
+        private string reportStatus = "";
+        private string trasactionYear = "";
         //List<> validation = new List<Objects.ValidationLazy>();
 
 

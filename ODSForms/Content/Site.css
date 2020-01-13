@@ -61,11 +61,11 @@ textarea {
 }
 
 .WARNING {
-    background-color: #FFA500;
+    color: #FFA500;
 }
 
 .BLOCKER {
-    background-color: #FF0000;
+    color: #FF0000;
 }
 .blockerCount {
     background-color: red;
@@ -105,4 +105,12 @@ textarea {
 
 .block {
     display: block;
+}
+
+.messageQA{
+    width: 50%;
+}
+
+.totalQA{
+    width: 34%;
 }

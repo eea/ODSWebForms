@@ -98,6 +98,10 @@
                                 <td>Company Address</td>
                                 <td></td>
                             </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                            </tr>
                             @foreach (var row in Model.ContanctInfo)
                             {
 
@@ -158,11 +162,11 @@
                     @{ if (Model.Validation.Count() != 0)
                         {
 
-                            foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => g.Key))
+                            foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
                             {
+                                //Int32.Parse(g.Key.TakeWhile(char.IsNumber).ToString()
 
-
-                                if (group.Key != "Totals")
+                                if (group.Key != "15. Accounting Framework")
                                 {
 
                                     <table id="dataTable" border="1" style="width:100%;">
@@ -179,6 +183,7 @@
                                                 <td><b>Use type</b></td>
                                                 <td><b>Quantity</b></td>
                                                 <td><b>Error code</b></td>
+                                                <td class="messageQA"><b>Error message</b></td>
                                             </tr>
                                             @foreach (var row in group.GroupBy(g => g.ErrCode))
                                             {
@@ -190,6 +195,7 @@
                                                         <td> @row2.UseType</td>
                                                         <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
                                                         <td>@row2.ErrCode</td>
+                                                        <td>@row2.Message</td>
                                                     </tr>
                                                 }
                                             }
@@ -216,7 +222,7 @@
 
                                         <tbody>
                                             <tr>
-                                                <td></td>
+                                                <td class="totalQA"></td>
                                                 @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                 {
                                                     foreach (var row2 in row)
@@ -260,12 +266,13 @@
                                                     }
                                                 }
                                             </tr>
+
                                             <tr>
-                                                <td colspan="2"><b>Comment</b></td>
+                                                <td colspan="100"><b>Comment</b></td>
                                             </tr>
                                             <tr>
 
-                                                <td colspan="2">@Model.Comment</td>
+                                                <td colspan="100">@Model.Comment</td>
                                             </tr>
                                         </tbody>
                                         <!-- <tfoot>

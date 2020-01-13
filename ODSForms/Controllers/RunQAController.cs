@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Text.RegularExpressions;
 
 namespace ODSForms.Controllers
 {
@@ -88,17 +89,9 @@ namespace ODSForms.Controllers
                         }
                         else
                         {
-                            sectionTitle = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
+                            useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
                         }
-                        if (record.idUsetype == null)
-                        {
-                            useType = "No use type";
-                        }
-                        else
-                        {
-                            sectionTitle = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
-                        }
-
+                      
 
                         Objects.ValidationLazy row = new Objects.ValidationLazy
                         {
@@ -110,7 +103,8 @@ namespace ODSForms.Controllers
                             Quantity = record.value.Equals(null) ? "0" : record.value.ToString(),
                             CorrectQuantity = record.correctValue.Equals(null) ? "0" : record.correctValue.ToString(),
                             UseType = useType,
-                            Comment = comment
+                            Comment = comment,
+                            Num = record.idSection.ToString()
 
 
                         };
