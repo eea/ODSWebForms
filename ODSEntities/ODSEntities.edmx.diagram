@@ -16,7 +16,7 @@
         <EntityTypeShape EntityType="ODSModel.ReportSections" Width="1.5" PointX="8.25" PointY="11.375" IsExpanded="true" />
         <EntityTypeShape EntityType="ODSModel.ReportSubstances" Width="1.5" PointX="10.75" PointY="3.875" IsExpanded="true" />
         <EntityTypeShape EntityType="ODSModel.sessions" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="ODSModel.Substances" Width="1.5" PointX="8.25" PointY="13.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ODSModel.Substances" Width="1.5" PointX="7.625" PointY="13.875" IsExpanded="true" />
         <EntityTypeShape EntityType="ODSModel.SystemLog" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="ODSModel.UseTypes" Width="1.5" PointX="8.25" PointY="16.75" IsExpanded="true" />
         <EntityTypeShape EntityType="ODSModel.Validation" Width="1.5" PointX="10.5" PointY="12.125" IsExpanded="true" />
@@ -40,6 +40,7 @@
         <AssociationConnector Association="ODSModel.FK_ReportSubstances_CompaniesLazy" />
         <EntityTypeShape EntityType="ODSModel.Process" Width="1.5" PointX="5.375" PointY="9.75" />
         <EntityTypeShape EntityType="ODSModel.sysdiagrams1" Width="1.5" PointX="10.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ODSModel.License" Width="1.5" PointX="0.75" PointY="10.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Text.RegularExpressions;
 
 namespace ODSForms.Controllers
 {
@@ -41,6 +42,19 @@ namespace ODSForms.Controllers
                 //List<ValidationMessages> records = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).First().ValidationMessages.ToList();
                 List<ValidationMessages> records = db.ValidationMessages.Where(vm => vm.idValidation == validation.id).ToList();
                 //Get all the records for this table (idSection)
+                var comment = db.ODSReporting.Where(or => or.idODSReporting == myModel.ReportId).FirstOrDefault().comments;
+                var blockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
+                var warningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
+
+
+                if (comment == null)
+                {
+                    comment = "no comment";
+                };
+
+                myModel.BlockerCount = blockerCount;
+                myModel.WarningCount = warningCount;
+                myModel.Comment = comment;
 
 
                 if (records.Count > 0)
@@ -49,11 +63,15 @@ namespace ODSForms.Controllers
 
                         var substance = "";
                         var sectionTitle = "";
+                        var useType = "";
+
+
                         if (record.idSubstance == null)
                         {
                             substance = "No substance";
                         }
-                        else {
+                        else
+                        {
                             substance = string.Format("{0} ({1})", db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().code, db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().virgin ? "Virgin" : "no-virgin");
                         };
 
@@ -65,8 +83,15 @@ namespace ODSForms.Controllers
                         {
                             sectionTitle = db.ReportSections.Where(rs => rs.num == record.idSection).FirstOrDefault().title;
                         }
-
-
+                        if (record.idUsetype == null)
+                        {
+                            useType = "No use type";
+                        }
+                        else
+                        {
+                            useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
+                        }
+                      
 
                         Objects.ValidationLazy row = new Objects.ValidationLazy
                         {
@@ -74,16 +99,34 @@ namespace ODSForms.Controllers
                             ErrCode = record.errCode,
                             Substance = substance,
                             SectionTitle = sectionTitle,
-                            Message = record.message
+                            Message = record.message,
+                            Quantity = record.value.Equals(null) ? "0" : record.value.ToString(),
+                            CorrectQuantity = record.correctValue.Equals(null) ? "0" : record.correctValue.ToString(),
+                            UseType = useType,
+                            Comment = comment,
+                            Num = record.idSection.ToString()
+
+
                         };
 
                         myModel.Validation.Add(row);
                     }
 
+                List<ContactInfo> contactRecords = db.ContactInfo.Where(ci => ci.idCompany == myModel.CompanyId && ci.idODSReporting == myModel.ReportId).ToList();
+                foreach (ContactInfo record in contactRecords)
+                {
+                    ContactInfo contactRow = new ContactInfo
+                    {
+                        ContactPerson = record.ContactPerson,
+                        Telephone = record.Telephone,
+                        FaxNumber = record.FaxNumber,
+                        Email = record.Email
+                    };
+                    myModel.ContanctInfo.Add(contactRow);
+                }
 
                 return View(myModel);
             }
         }
-
     }
- }
+}

@@ -15,8 +15,14 @@ namespace ODSForms.Objects
         private string errLevel;
         private string message;
         private string errCode;
+        private string useType;
+        private string quantity;
+        private string correctQuantity;
+        private string comment;
+        private string num;
 
-        public string Message {
+        public string Message
+        {
             get { return message; }
             set { message = value; }
         }
@@ -27,7 +33,8 @@ namespace ODSForms.Objects
             set { sectionTitle = value; }
         }
 
-        public string ErrLevel {
+        public string ErrLevel
+        {
             get { return errLevel; }
             set { errLevel = value; }
         }
@@ -37,9 +44,35 @@ namespace ODSForms.Objects
             get { return substance; }
             set { substance = value; }
         }
-        public string ErrCode {
+        public string ErrCode
+        {
             get { return errCode; }
             set { errCode = value; }
+        }
+        public string UseType
+        {
+            get { return useType; }
+            set { useType = value; }
+        }
+        public string Quantity
+        {
+            get { return quantity; }
+            set { quantity = value; }
+        }
+        public string CorrectQuantity
+        {
+            get { return correctQuantity; }
+            set { correctQuantity = value; }
+        }
+        public string Comment
+        {
+            get { return comment; }
+            set { comment = value; }
+        }
+        public string Num
+        {
+            get { return num; }
+            set { num = value; }
         }
     }
 }

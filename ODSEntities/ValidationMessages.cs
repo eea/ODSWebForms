@@ -21,6 +21,9 @@ namespace ODSEntities
         public string errCode { get; set; }
         public Nullable<long> idSubstance { get; set; }
         public Nullable<int> idSection { get; set; }
+        public Nullable<int> idUsetype { get; set; }
+        public Nullable<decimal> value { get; set; }
+        public Nullable<decimal> correctValue { get; set; }
     
         public virtual Validation Validation { get; set; }
     }

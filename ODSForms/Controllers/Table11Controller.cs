@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity;
 using System.Linq;
-using System.Net;
-using System.Web;
 using System.Web.Mvc;
 using ODSEntities;
 using ODSForms.Objects;
@@ -48,13 +44,16 @@ namespace ODSForms.Controllers
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
-                Objects.UsesLazy row = new Objects.UsesLazy();
+                Objects.Table11Row row = new Objects.Table11Row();
                 row.Id = record.idQty;
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
+                row.Country = (int)record.country;
+                row.CountryDesc = record.Countries.name;
+
                 //If doesn't exist in the relation of usetypes
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
+                if (!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
                     myModel.SelectedUseTypes.Add(row);
                 }
                 
@@ -97,6 +96,7 @@ namespace ODSForms.Controllers
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
+                mySubstance.country = int.Parse(pForm["hdnCountry_" + useType]);
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
