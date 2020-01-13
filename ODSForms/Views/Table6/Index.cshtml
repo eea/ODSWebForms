@@ -2,7 +2,7 @@
 @{
     //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
-    ViewBag.CurentPage = 6;
+    ViewBag.CurrentPage = 6;
 }
 
 <script>
@@ -52,8 +52,46 @@
             $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
             $(this).closest('tr').remove();
     }
-</script>
 
+    function formIsValid() {
+        anyRowEmpty = false;
+        submitted = document.activeElement.value;
+        var rows = $("#dataTable tbody tr");
+        //check if there are use-type rows without quantities
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var rowEmpty = true;
+            for (j = 0; j < inputs.length; j++) {
+                if (!inputs[j].disabled && inputs[j].value !== "") {
+                    rowEmpty = false;
+                    break;
+                }
+            }
+            if (rowEmpty) {
+                anyRowEmpty = true;
+                $(rows[rowIndex]).css("border", "4px solid red");
+            }
+            else {
+                $(rows[rowIndex]).css("border", "");
+            }
+        }
+        if (anyRowEmpty) {
+            window.setTimeout(function () {
+                var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+                $(".qtyError").css("display", "block");
+                if (!btnRes) {
+                    return false;
+                }
+                else {
+                    return true;
+                }
+            }, 10);
+        }
+        else
+            return true;
+    }
+</script>
+@Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>
 <hr style="border-color:transparent;">
 <div class="container-fluid">
@@ -66,7 +104,7 @@
     </div>
     @Html.Partial("_TablesNav")
     <hr style="border-color:transparent;">
-    @using (Html.BeginForm("navigate", "Table6"))
+    @using (Html.BeginForm("navigate", "Table6", FormMethod.Post, new { id = "reportForm" }))
     {
         <fieldset>
             <legend>6. Quantities received from undertakings in the EU (e.g. purchases)</legend>
@@ -90,7 +128,7 @@
                                 <th style="width:20%;">USE</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>

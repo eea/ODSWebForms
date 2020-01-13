@@ -76,78 +76,102 @@ namespace ODSForms.Controllers
             return View(myModel);
         }
 
-        public ActionResult navigate(FormCollection pForm)
+        public void StoreForm(FormCollection pForm)
         {
-            PageId = Constants.cteScreen12;
-            //Get the previous usetype for this secction
-            long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
-            foreach (ReportSubstances substance in records) {
-                //Why?
-                //Maybe the useType has been delete or maybe the quantity changed. In order to no search firts the deleted, then the changes
-                //we propose to delete all of then and create them from the new list
-                db.ReportSubstances.Remove(substance);
-            }
-
-            //Get the usetypes selected
-            foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_"))) {
-                int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
-                ODSEntities.ReportSubstances mySubstance =  new ODSEntities.ReportSubstances();
-                mySubstance.idODSReporting = reportId;
-                mySubstance.idSection = PageId; //To know in which section we should store
-                mySubstance.idSubstance = substance;
-                mySubstance.useType = useType;
-                mySubstance.subject = ((useType==Constants.cteUseTypeOther)? pForm["hdn_"+ useType].ToString():"");
-                if (string.IsNullOrEmpty(pForm[key].ToString()))
-                {
-                    ViewBag.EmptyQty = true;
-                    mySubstance.quantity = null;
-                }
-                else
-                {
-                    mySubstance.quantity = decimal.Parse(pForm[key].ToString());
-                }
-                db.ReportSubstances.Add(mySubstance);
-            }
-            storeInDB();
-
-
-            //Goto...
             try
             {
+                PageId = Constants.cteScreen12;
+                //Get the previous usetype for this secction
+                long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+
+                foreach (ReportSubstances substance in records)
+                {
+                    //Why?
+                    //Maybe the useType has been delete or maybe the quantity changed. In order to no search firts the deleted, then the changes
+                    //we propose to delete all of then and create them from the new list
+                    db.ReportSubstances.Remove(substance);
+                }
+
+                //Get the usetypes selected
+                foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
+                {
+                    //Changed the next line because it was not taking the correct string to parse - TODO: Review if correct
+                    int useType = int.Parse(new string(key.Replace("val_", "").Split('.')[0].Reverse().TakeWhile(Char.IsDigit).Reverse().ToArray()));
+                    int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
+                    mySubstance.idODSReporting = reportId;
+                    mySubstance.idSection = PageId; //To know in which section we should store
+                    mySubstance.idSubstance = substance;
+                    mySubstance.useType = useType;
+                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
+                    if (string.IsNullOrEmpty(pForm[key].ToString()))
+                    {
+                        ViewBag.EmptyQty = true;
+                        mySubstance.quantity = null;
+                    }
+                    else
+                    {
+                        mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                    }
+                    db.ReportSubstances.Add(mySubstance);
+                }
+                storeInDB();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        [HttpPost]
+        public ActionResult Save(FormCollection pForm)
+        {
+            try
+            {
+                this.StoreForm(pForm);
+
+                return new HttpStatusCodeResult((int)HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult navigate(FormCollection pForm)
+        {
+            try
+            {
+                this.StoreForm(pForm);
+
                 if (pForm["submit"].Contains("Next"))
                 {
                     var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
                     var numTable = tables.IndexOf(12);
-                    return RedirectToAction("Index", "Table" + tables[numTable + 1]);
+                    return Content(Url.Action("Index", "Table" + tables[numTable + 1]));
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {
                     var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
                     var numTable = tables.IndexOf(12);
                     if (numTable > 0)
-                        return RedirectToAction("Index", "Table" + tables[numTable - 1]);
+                        return Content(Url.Action("Index", "Table" + tables[numTable - 1]));
                     else
-                        return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
+                        return Content(Url.Action("Index", "SubstanceList")); //Just in case that previos page is the substances page
                 }
                 else if (pForm["submit"].Contains("Run QA"))
                 {
-                    return RedirectToAction("Index", "RunQA");
+                    return Content(Url.Action("Index", "RunQA"));
                 }
                 else
-                    return RedirectToAction("Index");
+                    return Content(Url.Action("Index"));
             }
-
-            catch 
+            catch (Exception ex)
             {
-                return RedirectToAction("Index");
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
             }
-
-
         }
-
-
     }
 }

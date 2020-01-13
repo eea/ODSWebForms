@@ -2,7 +2,7 @@
 @{
     //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
-    ViewBag.CurentPage = 8;
+    ViewBag.CurrentPage = 8;
 }
 
 <script>
@@ -29,35 +29,7 @@
 
 
             $(document).on('submit', 'form', function (e) {
-                var rows = $("#dataTable tbody tr");
-                //check if there are use-type rows without quantities
-                for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-                    var inputs = $(rows[rowIndex]).find("input[type='number']");
-                    var allEmpty = true;
-
-                    for (j = 0; j < inputs.length; j++) {
-                        if (!inputs[j].disabled && inputs[j].value !== "") {
-                            allEmpty = false;
-                            break;
-                        }
-                    }
-                    if (allEmpty) {
-                        $(rows[rowIndex]).css("border", "4px solid red");
-                    }
-                    else {
-                        $(rows[rowIndex]).css("border", "");
-                    }
-                }
-
-                if (allEmpty) {
-                    var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                    $(".qtyError").css("display", "block");
-                    if (!btnRes) {
-                        e.preventDefault();
-                        return false;
-                    }
-                }
-                return true;
+                
             });
 
 
@@ -104,9 +76,43 @@
         }
     );
 
+    function formIsValid() {
+        $(".qtyError").css("display", "hidden");
+        var rows = $("#dataTable tbody tr");
+        //check if there are use-type rows without quantities
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var allEmpty = true;
+
+            for (j = 0; j < inputs.length; j++) {
+                if (!inputs[j].disabled && inputs[j].value !== "") {
+                    allEmpty = false;
+                    break;
+                }
+            }
+            if (allEmpty) {
+                $(rows[rowIndex]).css("border", "4px solid red");
+            }
+            else {
+                $(rows[rowIndex]).css("border", "");
+            }
+        }
+
+        if (allEmpty) {
+            $(".qtyError").css("display", "block");
+            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            if (!btnRes) {
+                return false;
+            }
+            else
+                return true
+        }
+        else
+            return true;
+    }
 
 </script>
-
+@Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>
 <hr style="border-color:transparent;">
 <div class="container-fluid">
@@ -119,7 +125,7 @@
     </div>
     @Html.Partial("_TablesNav")
     <hr style="border-color:transparent;">
-    @using (Html.BeginForm("navigate", "Table8", FormMethod.Post))
+    @using (Html.BeginForm("navigate", "Table8", FormMethod.Post, new { id = "reportForm" }))
     {
         <fieldset>
             <legend>8. Total stocks.</legend>
@@ -153,17 +159,17 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
-                                       
 
+
+                                        if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                        {
                                             if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
                                             {
-                                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
-                                                {
-                                                    value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
-                                                }
+                                                value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
                                             }
-                                        
-                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        }
+
+                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
                                 </tr>
@@ -174,7 +180,7 @@
                                 <td><b>Stocks consumed</b></td>
                                 @if (@Model.TotalRow != null)
                                 {
-                                    
+
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <th>
@@ -189,7 +195,7 @@
                     </table>
                 </div>
                 <div class="col-lg-2">
-                    
+
                 </div>
             </div>
 

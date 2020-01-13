@@ -63,7 +63,7 @@ namespace ODSForms.Controllers
                         }
                         else
                         {
-                            sectionTitle = db.ReportSections.Where(rs => rs.id == record.idSection).FirstOrDefault().title;
+                            sectionTitle = db.ReportSections.Where(rs => rs.num == record.idSection).FirstOrDefault().title;
                         }
 
 

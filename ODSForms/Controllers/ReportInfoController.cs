@@ -16,16 +16,15 @@ namespace ODSForms.Controllers
 
         public ActionResult Index()
         {
-
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
             PageId = Constants.cteReportInfo;
-            
 
             var myModel = new Models.ReportInfo();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
-            myModel.Year = DateTime.Today.Year.ToString();
+            myModel.Year = (DateTime.Today.Year - 1).ToString();
+
 
             //If report exits, load the data
             if (((Objects.Traveler)Session["TRAVELER"]).ReportId != -1)
@@ -35,13 +34,23 @@ namespace ODSForms.Controllers
                 myModel.Year = report.transactionYear.ToString();
                 myModel.Roles = getRoles(report, false);
 
+                //Load the tabs for the given report
+                this.ResetActorScreens(report);
             }
 
             return View(myModel);
         }
 
-        [HttpPost]
-        public ActionResult nextStep(FormCollection pForm)
+        void ResetActorScreens(ODSReporting report)
+        {
+            var lstScreens = ScreenPerActorType.GetActiveScreens(report.actor_Producer, report.actor_Importer, report.actor_Exporter, report.actor_Destruction, report.actor_ProcessAgent, report.actorFeedstock);
+            for (var i = 3; i < 15; i++)
+            {
+                ((Objects.Traveler)Session["TRAVELER"]).Screens[i] = (lstScreens.Contains(i) ? 1 : 0);
+            }
+        }
+
+        void StoreForm(FormCollection pForm)
         {
             //At this point wew are gonna leave this page to wach the Report page
             //Ensure that all the info is stored porperly before leave it!!
@@ -81,16 +90,11 @@ namespace ODSForms.Controllers
                     newRoles = getRoles(report, true);
                     //which previous roles have been deleted
                     List<int> notInTheNew = previousRoles.Where(p => !newRoles.Any(p2 => p2 == p)).ToList();
-                    foreach (int rolId in notInTheNew) {
+                    foreach (int rolId in notInTheNew)
+                    {
                         //Remove all records of this rol for the tables (sections)
                         List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
                         if (records != null) db.ReportSubstances.RemoveRange(records);
-                    }
-
-                    var lstScreens= ScreenPerActorType.GetActiveScreens(report.actor_Producer, report.actor_Importer, report.actor_Exporter, report.actor_Destruction, report.actor_ProcessAgent, report.actorFeedstock);
-                    for (var i = 3; i < 15; i++)
-                    {
-                        ((Objects.Traveler)Session["TRAVELER"]).Screens[i] = (lstScreens.Contains(i) ? 1 : 0);
                     }
                 }
                 else
@@ -105,18 +109,46 @@ namespace ODSForms.Controllers
                     //Prepare to delete all records in the Reportsbstances and block/hidde all screens in the workflow. Set the all the screen hits  to zero
                     //List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
                     //if (records != null) db.ReportSubstances.RemoveRange(records);
-                    
                 }
 
-                return RedirectToAction("Index", "SubstanceList");
-                
+                this.ResetActorScreens(report);
             }
             catch (Exception ex)
             {
-                return RedirectToAction("Index");
+                throw ex;
             }
-            
+        }
 
+        [HttpPost]
+        public ActionResult Save(FormCollection pForm)
+        {
+            try
+            {
+                this.StoreForm(pForm);
+
+                return new HttpStatusCodeResult((int)HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult nextStep(FormCollection pForm)
+        {
+            //At this point wew are gonna leave this page to wach the Report page
+            //Ensure that all the info is stored porperly before leave it!!
+            try
+            {
+                this.StoreForm(pForm);
+
+                return Content(Url.Action("Index", "SubstanceList"));
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
         }
 
         private ODSReporting createReport(ODSReporting pReport, FormCollection pForm)

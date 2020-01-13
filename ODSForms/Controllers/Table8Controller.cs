@@ -65,7 +65,7 @@ namespace ODSForms.Controllers
             return View(myModel);
         }
 
-        public ActionResult navigate(FormCollection pForm)
+        public void StoreForm(FormCollection pForm)
         {
             PageId = Constants.cteScreen8;
             //Get the previous usetype for this secction
@@ -91,45 +91,68 @@ namespace ODSForms.Controllers
                 mySubstance.idSubstance = substance;
                 mySubstance.useType = useType;
                 mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
-                if (string.IsNullOrEmpty(pForm[key].ToString())) {
+                if (string.IsNullOrEmpty(pForm[key].ToString()))
+                {
                     ViewBag.EmptyQty = true;
                     mySubstance.quantity = null;
                 }
-                else { 
+                else
+                {
                     mySubstance.quantity = decimal.Parse(pForm[key].ToString());
                 }
                 db.ReportSubstances.Add(mySubstance);
             }
             storeInDB();
-
-
-            //Goto...
-            if (pForm["submit"].Contains("Next"))
-            {
-                var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
-                var numTable = tables.IndexOf(8);
-                return RedirectToAction("Index", "Table" + tables[numTable + 1]);
-            }
-            else if (pForm["submit"].Contains("Previous"))
-            {
-                var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
-                var numTable = tables.IndexOf(8);
-                if (numTable > 0)
-                    return RedirectToAction("Index", "Table" + tables[numTable - 1]);
-                else
-                    return RedirectToAction("Index", "SubstanceList"); //Just in case that previos page is the substances page
-            }
-            else if (pForm["submit"].Contains("Run QA"))
-            {
-                return RedirectToAction("Index", "RunQA");
-            }
-            else
-                return RedirectToAction("Index");
-
-
-
         }
 
+        [HttpPost]
+        public ActionResult Save(FormCollection pForm)
+        {
+            try
+            {
+                this.StoreForm(pForm);
 
+                return new HttpStatusCodeResult((int)HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult navigate(FormCollection pForm)
+        {
+            try
+            {
+                this.StoreForm(pForm);
+
+                if (pForm["submit"].Contains("Next"))
+                {
+                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                    var numTable = tables.IndexOf(8);
+                    return Content(Url.Action("Index", "Table" + tables[numTable + 1]));
+                }
+                else if (pForm["submit"].Contains("Previous"))
+                {
+                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                    var numTable = tables.IndexOf(8);
+                    if (numTable > 0)
+                        return Content(Url.Action("Index", "Table" + tables[numTable - 1]));
+                    else
+                        return Content(Url.Action("Index", "SubstanceList")); //Just in case that previos page is the substances page
+                }
+                else if (pForm["submit"].Contains("Run QA"))
+                {
+                    return Content(Url.Action("Index", "RunQA"));
+                }
+                else
+                    return Content(Url.Action("Index"));
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
     }
 }

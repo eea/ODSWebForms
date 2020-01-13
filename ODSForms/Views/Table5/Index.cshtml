@@ -2,7 +2,7 @@
 @{
     //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
-    ViewBag.CurentPage = 5;
+    ViewBag.CurrentPage = 5;
 }
 
 <script>
@@ -57,50 +57,50 @@
         function () {
             var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
             $(document).on('submit', 'form', function (e) {
-                anyRowEmpty = false;
-                submitted = document.activeElement.value;
-                var rows = $("#dataTable tbody tr");
-                //check if there are use-type rows without quantities
-                for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-                    var inputs = $(rows[rowIndex]).find("input[type='number']");
-                    var rowEmpty = true;
-                    for (j = 0; j < inputs.length; j++) {
-                        if (!inputs[j].disabled && inputs[j].value !== "") {
-                            rowEmpty = false;
-                            break;
-                        }
-                    }
-                    if (rowEmpty) {
-                        anyRowEmpty = true;
-                        $(rows[rowIndex]).css("border", "4px solid red");
-                    }
-                    else {
-                        $(rows[rowIndex]).css("border", "");
-                    }
-                }
-                if (anyRowEmpty) {
-                    window.setTimeout(function () {
-                        var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                        $(".qtyError").css("display", "block");
-                        if (!btnRes) {
-                            e.preventDefault();
-                            return false;
-                        }
-                        else {
-                            $(document).unbind('submit').submit();
-                            window.setTimeout(function () {
-                                //$("form").submit();
-                                $($("input[value='" + submitted + "']")).click();
-                            }, 20);
-                        }
-                    }, 10);
-                    e.preventDefault();
-                }
+                
             });
         });
 
-</script>
+    function formIsValid() {
+        anyRowEmpty = false;
+        submitted = document.activeElement.value;
+        var rows = $("#dataTable tbody tr");
+        //check if there are use-type rows without quantities
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var rowEmpty = true;
+            for (j = 0; j < inputs.length; j++) {
+                if (!inputs[j].disabled && inputs[j].value !== "") {
+                    rowEmpty = false;
+                    break;
+                }
+            }
+            if (rowEmpty) {
+                anyRowEmpty = true;
+                $(rows[rowIndex]).css("border", "4px solid red");
+            }
+            else {
+                $(rows[rowIndex]).css("border", "");
+            }
+        }
+        if (anyRowEmpty) {
+            window.setTimeout(function () {
+                var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+                $(".qtyError").css("display", "block");
+                if (!btnRes) {
+                    return false;
+                }
+                else {
+                    return true;
+                }
+            }, 10);
+        }
+        else
+            return true;
+    }
 
+</script>
+@Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>
 <hr style="border-color:transparent;">
 <div class="container-fluid">
@@ -113,7 +113,7 @@
     </div>
     @Html.Partial("_TablesNav")
     <hr style="border-color:transparent;">
-    @using (Html.BeginForm("navigate", "Table5"))
+    @using (Html.BeginForm("navigate", "Table5", FormMethod.Post, new { id = "reportForm" }))
     {
         <fieldset>
             <legend>5. Recycling and reclamation by producers</legend>
@@ -132,13 +132,13 @@
                                 <th style="width:20%;">Recycling and reclamation (for any uses inside or outside EU)</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
                             </tr>
                         </thead>
                         @if ((bool)ViewBag.EmptyQty)
                         {
-                            <p><label for="error">Quantities cannot be empty</label></p>  
+                            <p><label for="error">Quantities cannot be empty</label></p>
                         }
                         <tbody>
                             @foreach (var row in Model.UseTypes)
@@ -147,7 +147,7 @@
                                     <td>@row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" min="0" step="0.001" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))?Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString():"")" /></td>
+                                        <td><input type="number" min="0" step="0.001" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                 </tr>
                             }

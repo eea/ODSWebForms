@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 using ODSEntities;
 
@@ -41,56 +43,99 @@ namespace ODSForms.Controllers
             return View(myModel);
         }
 
-        public ActionResult navigate(FormCollection pForm)
+        public void StoreForm(FormCollection pForm)
         {
-
-            //Get the previous substances
-            long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-            List<long> previousSubstances = db.ReportSubstances.Where(rs=>rs.idODSReporting == reportId).Select(o=> o.idSubstance).Distinct().ToList();
-            previousSubstances.Sort();
-            //Get the new list of substances
-            List<long> actualSubstances = new List<long>();
-            if (pForm.AllKeys.Where(ak => ak.Contains("hdn_")).Count() > 0)
+            try
             {
-                ((Objects.Traveler)Session["TRAVELER"]).Substances.Clear();
-                foreach (var checkbox in pForm.AllKeys.Where(ak => ak.Contains("hdn_")))
+                //Get the previous substances
+                long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                List<long> previousSubstances = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId).Select(o => o.idSubstance).Distinct().ToList();
+                previousSubstances.Sort();
+                //Get the new list of substances
+                List<long> actualSubstances = new List<long>();
+                if (pForm.AllKeys.Where(ak => ak.Contains("hdn_")).Count() > 0)
                 {
-                    //Store the substances in the Traveler (Sesion)
-                    Substances substance = db.Substances.Find(long.Parse(pForm[checkbox]));
-                    Objects.SubstanceLazy substanceLazy = new Objects.SubstanceLazy();
-                    substanceLazy.Id = substance.id;
-                    substanceLazy.Code = substance.code;
-                    substanceLazy.Virgin = substance.virgin;
-                    ((Objects.Traveler)Session["TRAVELER"]).Substances.Add(substanceLazy);
-                    actualSubstances.Add(substanceLazy.Id);
+                    ((Objects.Traveler)Session["TRAVELER"]).Substances.Clear();
+                    foreach (var checkbox in pForm.AllKeys.Where(ak => ak.Contains("hdn_")))
+                    {
+                        //Store the substances in the Traveler (Sesion)
+                        Substances substance = db.Substances.Find(long.Parse(pForm[checkbox]));
+                        Objects.SubstanceLazy substanceLazy = new Objects.SubstanceLazy();
+                        substanceLazy.Id = substance.id;
+                        substanceLazy.Code = substance.code;
+                        substanceLazy.Virgin = substance.virgin;
+                        ((Objects.Traveler)Session["TRAVELER"]).Substances.Add(substanceLazy);
+                        actualSubstances.Add(substanceLazy.Id);
+                    }
                 }
-            }
-            actualSubstances.Sort();
+                actualSubstances.Sort();
 
-            List<long> notInTheNew = previousSubstances.Where(p => !actualSubstances.Any(p2 => p2 == p)).ToList();
-            foreach (int rolId in notInTheNew)
-            {
-                //Remove all records of this rol for the tables (sections)
-                List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSubstance == rolId).ToList();
-                if (records != null) db.ReportSubstances.RemoveRange(records);
-            }
-            storeInDB();
+                //Remove previous substances that are no longer selected
+                List<ReportSubstances> reportSubstancesToDelete = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && (previousSubstances.Contains(rs.idSubstance) && !actualSubstances.Contains(rs.idSubstance))).ToList();
+                db.ReportSubstances.RemoveRange(reportSubstancesToDelete);
 
-            //Goto...
-            if (pForm["submit"].Contains("Next"))
-            {
-                var numTable = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).FirstOrDefault().Key;
-                return RedirectToAction("Index", "Table" + numTable);
+                //Add new substances to the reportsubstances collection
+                foreach (int substanceId in actualSubstances)
+                {
+                    if (previousSubstances.Any(previousSubstanceId => previousSubstanceId == substanceId))
+                        continue;
+
+                    ReportSubstances reportSubstance = new ReportSubstances();
+                    //reportSubstance.
+                }
+
+
+                List<long> notInTheNew = previousSubstances.Where(p => !actualSubstances.Any(p2 => p2 == p)).ToList();
+                foreach (int rolId in notInTheNew)
+                {
+                    //Remove all records of this rol for the tables (sections)
+                    List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSubstance == rolId).ToList();
+                    if (records != null) db.ReportSubstances.RemoveRange(records);
+                }
+                storeInDB();
             }
-            else if (pForm["submit"].Contains("Previous"))
+            catch (Exception ex)
             {
-                return RedirectToAction("Index", "ReportInfo");
-            }
-            else
-            {
-                return RedirectToAction("Index");
+                throw ex;
             }
         }
 
+        [HttpPost]
+        public ActionResult Save(FormCollection pForm)
+        {
+            try
+            {
+                this.StoreForm(pForm);
+
+                return new HttpStatusCodeResult((int)HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError,ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult navigate(FormCollection pForm)
+        {
+            try
+            {
+                this.StoreForm(pForm);
+
+                if (pForm["submit"].Contains("Next"))
+                {
+                    var numTable = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).FirstOrDefault().Key;
+                    return Content(Url.Action("Index", "Table" + numTable));
+                }
+                else
+                {
+                    return Content(Url.Action("Index", "ReportInfo"));
+                }
+            }
+            catch(Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
      }
 }

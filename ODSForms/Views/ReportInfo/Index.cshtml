@@ -1,7 +1,7 @@
 ﻿@model ODSForms.Models.ReportInfo
 @{
     ViewBag.Title = "First step";
-    ViewBag.CurentPage = 1;
+    ViewBag.CurrentPage = 1;
 }
 
 <script>
@@ -41,6 +41,21 @@
             $("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
 
         });
+
+        @*$('#saveBtn').on('click', function () {
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("Save")',
+                data: $("form").serialize(),
+                cache: false,
+                async: true,
+                success: function (data) { 
+                    alert("Report saved succesfully")
+                }
+
+
+            });
+        });*@
     });
 
 
@@ -70,7 +85,18 @@
             alert("Eori or VAT code are required.");
         }
     }
+
+    function formIsValid() {
+        if ($("input[name^=contact_]:checked").length == 0 || $("input[name^=chk_]:checked").length == 0) {
+            alert("At least one contact and one transaction must be selected.")
+            return false;
+        }
+
+        return true;
+    }
+
 </script>
+@Scripts.Render("~/Scripts/CommonFunctions.js")
 <style>
 
 
@@ -86,7 +112,7 @@
         <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
     </div>
     @Html.Partial("_TablesNav")
-    @using (Html.BeginForm("nextStep", "ReportInfo"))
+    @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
     {
         <fieldset>
             <legend>Company information</legend>
@@ -208,14 +234,14 @@
             <legend>Transactions to be reported</legend>
             <div class="actions_container">
                 <ul>
-                    @foreach (var action in Model.Actions.OrderBy(a => a.Value.Id ))
+                    @foreach (var action in Model.Actions.OrderBy(a => a.Value.Id))
                     {
                         var disabled = "";
-                        if (action.Value.Id== ODSForms.Objects.Constants.cteNILer )
+                        if (action.Value.Id == ODSForms.Objects.Constants.cteNILer)
                         {
                             //if there is at least one NON-NIL activity disable the checkbox
                             if (!Model.Roles.Contains(ODSForms.Objects.Constants.cteNILer) &&
-                                Model.Roles.Count >0 )
+                                Model.Roles.Count > 0)
                             {
                                 disabled = "disabled";
                             }
@@ -229,19 +255,14 @@
                             }
 
                         }
-                        <li><input class="chk_action"  type="checkbox"  name="chk_@action.Value.Id.ToString()"  @disabled  id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "")   /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+                        <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
 
                     }
                 </ul>
             </div>
         </fieldset>
         <hr style="border-color:transparent;">
-        <div class="row">
-            <div class="col-lg-8" style="text-align:left;padding:5px;">
-                <input type="submit" name="submit" value="Save & Close" class="btn btn-default" style="width:131px" />
-                <input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />
-                <input id="btnNext"   type="submit" name="submit" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px;" />
-            </div>
-        </div> 
+        @Html.Partial("_FooterButtons")
+
     }
 </div>

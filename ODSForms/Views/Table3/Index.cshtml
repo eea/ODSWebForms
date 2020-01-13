@@ -2,7 +2,7 @@
 @{
     //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
-    ViewBag.CurentPage = 3;
+    ViewBag.CurrentPage = 3;
 }
 
 <script>
@@ -28,53 +28,11 @@
             var submit_clicked = false;
             var submitted = "";
 
-            $(document).on('submit', 'form', function (e) {
-                anyRowEmpty = false;
-                submitted = document.activeElement.value;
-                var rows = $("#dataTable tbody tr");
-                //check if there are use-type rows without quantities
-                for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-                    var inputs = $(rows[rowIndex]).find("input[type='number']");
-                    var rowEmpty = true;
-                    for (j = 0; j < inputs.length; j++) {
-                        if (!inputs[j].disabled && inputs[j].value !== "") {
-                            rowEmpty = false;
-                            break;
-                        }
-                    }
-                    if (rowEmpty) {
-                        anyRowEmpty = true;
-                        $(rows[rowIndex]).css("border", "4px solid red");
-                    }
-                    else {
-                        $(rows[rowIndex]).css("border", "");
-                    }
-                }
-                if (anyRowEmpty) {
-                    window.setTimeout(function () {
-                        var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                        $(".qtyError").css("display", "block");
-                        if (!btnRes) {
-                            e.preventDefault();
-                            return false;
-                        }
-                        else {
-                            $(document).unbind('submit').submit();
-                            window.setTimeout(function () {
-                                //$("form").submit();
-                                $($("input[value='" + submitted + "']")).click();
-                            }, 20);
-                        }
-                    }, 10);
-                    e.preventDefault();
-                }
-            });
-
 
             $("#addUseType").on("click", function () {
                 //if ($("#selUseTypes option:selected").val() != "")
-                if ($("#selUseTypes option:selected").val() != 1  && $("#selUseTypes option:selected").val() != null) 
-          
+                if ($("#selUseTypes option:selected").val() != 1  && $("#selUseTypes option:selected").val() != null)
+
                  {
                   //   alert($("#selUseTypes").val())
                     var text = $("#selUseTypes option:selected").text();
@@ -102,7 +60,7 @@
                     $("#otherType").val("");
                     updateQuantitiesTable($("dataTable"));
 
-                   
+
                 }
                  else {
                      // alert("Select a use type.  " + $("#selUseTypes").val());
@@ -115,9 +73,46 @@
         }
     );
 
+    function formIsValid() {
+        anyRowEmpty = false;
+        submitted = document.activeElement.value;
+        var rows = $("#dataTable tbody tr");
+        //check if there are use-type rows without quantities
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var rowEmpty = true;
+            for (j = 0; j < inputs.length; j++) {
+                if (!inputs[j].disabled && inputs[j].value !== "") {
+                    rowEmpty = false;
+                    break;
+                }
+            }
+            if (rowEmpty) {
+                anyRowEmpty = true;
+                $(rows[rowIndex]).css("border", "4px solid red");
+            }
+            else {
+                $(rows[rowIndex]).css("border", "");
+            }
+        }
+        if (anyRowEmpty) {
+            window.setTimeout(function () {
+                var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+                $(".qtyError").css("display", "block");
+                if (!btnRes) {
+                    return false;
+                }
+                else {
+                    return true;
+                }
+            }, 10);
+        }
+        else
+            return true;
+    }
 
 </script>
-
+@Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>
 <hr style="border-color:transparent;">
 <div class="container-fluid">
@@ -130,7 +125,7 @@
     </div>
     @Html.Partial("_TablesNav")
     <hr style="border-color:transparent;">
-    @using (Html.BeginForm("navigate", "Table3", FormMethod.Post))
+    @using (Html.BeginForm("navigate", "Table3", FormMethod.Post, new { id = "reportForm" }))
     {
         <fieldset>
             <legend>3. Total production</legend>
@@ -159,7 +154,7 @@
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>
                         </thead>
-                        <p class="qtyError" style="color:red;display:none"  ><label for="error" class="error" >Quantities cannot be empty</label></p>  
+                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                         <tbody>
                             @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
                             {
@@ -173,19 +168,20 @@
                                         {
                                             disabled = "disabled";
                                         }
-                                        else {
+                                        else
+                                        {
 
                                             if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
                                             {
                                                 if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
                                                 {
-                                                    value =  (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
+                                                    value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
                                                 }
                                             }
                                         }
-                                        <td><input type="number" min="0" step="0.001"  id="val_@row.UseType.ToString().@substance.Id.ToString()" @disabled  name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        <td><input type="number" min="0" step="0.001" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()"  /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
                                 </tr>
                             }
                         </tbody>
@@ -218,10 +214,10 @@
                         <div class="row">
                             <div class="col-lg-12">
                                 <select id="selUseTypes" onchange="openOther();">
-                                @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                 {
-                                    <option id="optUT_@usetype.id" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id)) ? " disabled=disabled" : "")>@usetype.usetype</option>
-                                 }
+                                    @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                    {
+                                        <option id="optUT_@usetype.id" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id)) ? " disabled=disabled" : "")>@usetype.usetype</option>
+                                    }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
                                 <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />

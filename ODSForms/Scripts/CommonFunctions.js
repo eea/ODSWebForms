@@ -1,0 +1,60 @@
+﻿function ReportError(error) {
+    alert("An error has occurred while processing the request.");
+    console.log(error.statusText);
+    window.location.href = "/";
+}
+
+function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
+    if (formIsValid()) {
+        $.ajax({
+            type: httpMethod,
+            url: targetUrl,
+            data: serializedForm,
+            cache: false,
+            async: true,
+            success: function (data) {
+                onSuccess(data);
+            },
+            error: function (data) {
+                ReportError(data);
+            }
+        });
+    }
+}
+
+$(document).on("click", "#saveBtn", function (e) {
+    var url = $(this).data("url");
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { alert("Report saved succesfully"); });
+});
+
+$(document).on("click", "#tabSaveBtn", function (e) {
+    var url = $(this).data("url");
+    var returnUrl = $(this).data("returnurl");
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = returnUrl; });
+});
+
+$(document).on("click", "#saveAndCloseBtn", function (e) {
+    var url = $(this).data("url");
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = "/"; });
+});
+
+$(document).on("click", "#nextStepBtn", function (e) {
+    var url = $("#reportForm").attr("action");
+    var form = $("form[id=reportForm]").serialize();
+    form = form + "&submit=Next";
+    SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
+})
+
+$(document).on("click", "#previousStepBtn", function (e) {
+    var url = $("#reportForm").attr("action");
+    var form = $("form[id=reportForm]").serialize();
+    form = form + "&submit=Previous";
+    SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
+})
+
+$(document).on("click", "#runQABtn", function (e) {
+    var url = $("#reportForm").attr("action");
+    var form = $("form[id=reportForm]").serialize();
+    form = form + "&submit=Run QA";
+    SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
+})
