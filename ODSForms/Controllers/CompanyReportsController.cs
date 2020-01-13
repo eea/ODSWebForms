@@ -79,7 +79,7 @@ namespace ODSForms.Controllers
             //return RedirectToAction("Index");
 
             Models.CompanyReports myModel = new Models.CompanyReports();
-            myModel.Company = db.Companies.First();
+            myModel.Company = db.Companies.Find(Int32.Parse(ConfigurationManager.AppSettings["COMPANY"]));
             myModel.Reports = db.ODSReporting.Where(r => r.company == myModel.Company.id).ToList();
 
 
