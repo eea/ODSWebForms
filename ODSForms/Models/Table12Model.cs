@@ -16,8 +16,9 @@ namespace ODSForms.Models
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
+        Dictionary<string, decimal> _dataTableEstimated = new Dictionary<string, decimal>();
         List<Objects.ProcessLazy> _selectedProcess= new List<Objects.ProcessLazy>();
-        Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
+        Dictionary<string, decimal> _totalRow = new Dictionary<string, decimal>();
          
         public List<ReportSubstances> SelectedSubstances
         {
@@ -71,7 +72,21 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<long, decimal> TotalRow
+        public Dictionary<string, decimal> DataTableEstimated
+        {
+            get
+            {
+                return _dataTableEstimated;
+            }
+
+            set
+            {
+                _dataTableEstimated = value;
+            }
+        }
+
+
+        public Dictionary<string, decimal> TotalRow
         {
             get
             {
