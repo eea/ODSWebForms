@@ -6,7 +6,14 @@
     decimal qty = 0;
     ODSEntities.ReportSubstancesProcess subsNode = null;
 }
+<style>
+    input[type=number]{
+        text-align: right;
+        padding-right: 5px;
+    }
 
+
+</style>
 <script>
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
@@ -30,6 +37,8 @@
                 text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
             }
             var newRow = pattern.replace(/\[PROCESSCODE\]/g, $("#selUseTypes option:selected").data("code"));
+            //alert($("#selUseTypes option:selected").id);
+            //newRow = newRow.replace(/\[PROCESSID\]/g, $("#selUseTypes option:selected").id);
             newRow = newRow.replace("[PROCESSDESC]", $("#selUseTypes option:selected").text());
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
                 newRow = newRow.replace("[DESC]", $("#otherType").val());
@@ -51,7 +60,7 @@
             newRow = newRow.replace("[MAKEUPS]", makeup).replace("[MAKEUPSESTIMATED]", makeupE).replace("[EMISSIONS]", emission).replace("[EMISSIONSESTIMATED]", emissionE);
             
             $("#dataTable tbody").append(newRow);
-            $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").prop('disabled', true);
+             $("#selUseTypes option:selected").attr('disabled', 'disabled');
             $("#selUseTypes").val(-1);
             $("#otherType").val("");
             $("#otherType").attr("readonly", "readonly");
@@ -63,10 +72,36 @@
     }
 
     function removeTR(pThis) {
-            var useType_id = $(pThis).closest('tr')[0].id.replace("row_","");
-            $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-            $(this).closest('tr').remove();
+        $("#selUseTypes option[data-code=" + pThis + "]").removeAttr('disabled');
+        //get all the inputs from the row in order to substract the  quantities 
+
+        $("#row1_" + pThis).remove();
+        $("#row2_" + pThis).remove();
+        $("#row3_" + pThis).remove();
+        $("#row4_" + pThis).remove();
     }
+
+    $(document).ready(function () {
+        //Remove the generic handler for the calculation of the table 
+        $(document).off("blur", "#dataTable input[type='number']");
+        //replace with a custom function. Try to use only the those inputs you need.
+        $(document).on("blur", "#dataTable input[type='number'][name ^='val']:not('[readonly]')",function (e) {
+            updateQuantities(this.name);
+            e.preventDefault();
+        });
+    });
+
+    function updateQuantities(pId) {
+        //Get the first part. Seek for the '.' to split the val_XXX.Y.ZZ patter of the input id-s
+        var total = 0.0;
+        var pattern = pId.substring(pId.indexOf(".")+1, pId.length)
+        var inputs = $("#dataTable tbody tr td input[name ^='val_'][name*='" + pattern + "']");
+        for (i = 0; i < inputs.length; i++) {
+            total += parseFloat( $(inputs[i]).val());
+        }
+        //I don't know why but the usual formula $("#tot_" + pattern) doesn't return the element. So...
+        $(document.getElementById("tot_" + pattern)).html(total);
+    };
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
@@ -158,15 +193,15 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTable[row.code + ".4." + substance.Id.ToString()].ToString())" /></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTable[row.code + ".4." + substance.Id.ToString()].ToString())" on/></td>
                                     }
-                                    <td rowspan="4" style="width:2%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this)" /></td>
+                                    <td rowspan="4" style="width:2%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@row.Process.code')" /></td>
                                 </tr>
                                 <tr id="row2_@row.Process.code">
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()].ToString())" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()].ToString())" /></td>
                                     }
                                 </tr>
                                 <tr id="row3_@row.Process.code">
@@ -174,14 +209,14 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTable[row.code + ".5." + substance.Id.ToString()].ToString())" /></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTable[row.code + ".5." + substance.Id.ToString()].ToString())" /></td>
                                     }
                                 </tr>
                                 <tr id="row4_@row.Process.code">
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()].ToString())" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()].ToString())" /></td>
                                     }
                                 </tr>
                             }
@@ -193,10 +228,12 @@
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <th>
+                                        <td id="tot_4.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
                                             @if (Model.TotalRow.ContainsKey("4." + substance.Id.ToString()))
-                                            {@Model.TotalRow["4." + substance.Id.ToString()]}
-                                        </th>
+                                            { 
+                                            @Model.TotalRow["4." + substance.Id.ToString()].ToString().Trim()
+                                            }
+                                        </td>
                                     }
                                 }
                                 <td>&nbsp;</td>
@@ -207,10 +244,12 @@
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <th>
-                                            @if (Model.TotalRow.ContainsKey("5." + substance.Id.ToString()))
-                                            {@Model.TotalRow["5." + substance.Id.ToString()]}
-                                        </th>
+                                <td id="tot_5.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
+                                    @if (Model.TotalRow.ContainsKey("5." + substance.Id.ToString()))
+                                    {
+                                        @Model.TotalRow["5." + substance.Id.ToString()].ToString().Trim()
+                                    }
+                                </td>
                                     }
                                 }
                                 <td>&nbsp;</td>
@@ -230,7 +269,7 @@
                                 <select id="selUseTypes" onchange="openOther();">
                                     @foreach (ODSEntities.Process process in Model.Processes)
                                     {
-                                        <option id="optUT_@process.code" value="@process.shortdesc" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code) ? " disabled=disabled" : "")>@process.description</option>
+                                        <option id="optUT_@process.id"  data-substance="@process.SubstanceCode" data-code="@process.code"  value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code) ? " disabled=disabled" : "")>@process.description</option>
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
