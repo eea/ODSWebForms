@@ -15,10 +15,10 @@ namespace ODSForms.Models
         private List<ODSEntities.ProcessByQyt> _processByQyts = new List<ProcessByQyt>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
-        Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
-        Dictionary<string, decimal> _dataTableEstimated = new Dictionary<string, decimal>();
+        Dictionary<string, int> _dataTable = new Dictionary<string, int>();
+        Dictionary<string, int> _dataTableEstimated = new Dictionary<string, int>();
         List<Objects.ProcessLazy> _selectedProcess= new List<Objects.ProcessLazy>();
-        Dictionary<string, decimal> _totalRow = new Dictionary<string, decimal>();
+        Dictionary<string, int> _totalRow = new Dictionary<string, int>();
          
         public List<ReportSubstances> SelectedSubstances
         {
@@ -59,7 +59,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, decimal> DataTable
+        public Dictionary<string, int> DataTable
         {
             get
             {
@@ -72,7 +72,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, decimal> DataTableEstimated
+        public Dictionary<string, int> DataTableEstimated
         {
             get
             {
@@ -86,7 +86,7 @@ namespace ODSForms.Models
         }
 
 
-        public Dictionary<string, decimal> TotalRow
+        public Dictionary<string, int> TotalRow
         {
             get
             {

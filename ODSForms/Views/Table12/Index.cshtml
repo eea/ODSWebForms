@@ -16,33 +16,40 @@
 </style>
 <script>
     function openOther(pStatus) {
-        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
+        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther") {
+            $("#txtComments").removeAttr("readonly")
         }
         else {
-            $("#otherType").attr("readonly", "readonly");
-            $("#otherType").val("");
+            $("#txtComments").attr("readonly", "readonly");
+            $("#txtComments").val("");
         }
     }
 
     function fncAddNeW() {
-        var pattern = "<tr id=\"row1_[PROCESSCODE]\"><td rowspan=\"4\">[PROCESSDESC]<input type=\"hidden\" id=\"hdn_[PROCESSCODE]\" name=\"hdn_[PROCESSCODE]\" value=\"[DESC]\"</td><td rowspan=\"2\"><b>Make-up</b><br>Estimation next year</td>[MAKEUPS]<td rowspan=\"4\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[PROCESSCODE]')\"></span></td></tr><tr id=\"row2_[PROCESSCODE]\">[MAKEUPSESTIMATED]</tr><tr id=\"row3_[PROCESSCODE]\"><td rowspan=\"2\"><b>Emissions</b><br>Estimation next year</td>[EMISSIONS]</tr><tr  id=\"row4_[PROCESSCODE]\">[EMISSIONSESTIMATED]</tr>";
+        var pattern = "<tr id=\"row1_[PROCESSCODE]\"><td rowspan=\"4\">[PROCESSDESC]<input type=\"hidden\" id=\"hdn_[PROCESSID]\" name=\"hdn_[PROCESSID]\" value=\"[DESC]\"><input type=\"hidden\" id=\"hdnC_[PROCESSID]\" name=\"hdnC_[PROCESSID]\" value=\"[CONTAINMENT]\"></td><td rowspan=\"2\"><b>Make-up</b><br>Estimation next year</td>[MAKEUPS]<td rowspan=\"4\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[PROCESSCODE]')\"></span></td></tr><tr id=\"row2_[PROCESSCODE]\">[MAKEUPSESTIMATED]</tr><tr id=\"row3_[PROCESSCODE]\"><td rowspan=\"2\"><b>Emissions</b><br>Estimation next year</td>[EMISSIONS]</tr><tr  id=\"row4_[PROCESSCODE]\">[EMISSIONSESTIMATED]</tr>";
         if ($("#selUseTypes option:selected").val() != "") {
             var text = $("#selUseTypes option:selected").text();
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" && $("#txtComments").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
                 alert("The type other requires a description");
                 return false;
             }
-            else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
+            else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" && $("#txtComments").val() != "") {
+                text = $("#selUseTypes option:selected").text() + ": " + $("#txtComments").val();
             }
             var newRow = pattern.replace(/\[PROCESSCODE\]/g, $("#selUseTypes option:selected").data("code"));
-            //alert($("#selUseTypes option:selected").id);
-            //newRow = newRow.replace(/\[PROCESSID\]/g, $("#selUseTypes option:selected").id);
-            newRow = newRow.replace("[PROCESSDESC]", $("#selUseTypes option:selected").text());
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                newRow = newRow.replace("[DESC]", $("#otherType").val());
+            newRow = newRow.replace(/\[PROCESSID\]/g, $("#selUseTypes option:selected").val());
+            newRow = newRow.replace("[PROCESSDESC]", $("#selUseTypes option:selected").text() + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
+
+            var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther");
+            
+
+            if (isOther) {
+                newRow = newRow.replace("[DESC]", $("#txtComments").val());
             }
+            else {
+                newRow = newRow.replace("[DESC]", "");
+            }
+            newRow = newRow.replace("[CONTAINMENT]", $("#txtContainment").val());
             var makeup = "";
             var makeupE = "";
             var emission = "";
@@ -50,10 +57,11 @@
 
              @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>
-            makeup += "<td><input type=\"number\" name=\"val_" + $("#selUseTypes option:selected").val() + ".4.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"0.001\" value=\"\" " + ((("@substance.Code" != $("#selUseTypes option:selected").data("substance"))) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
-            makeupE += "<td><input type=\"number\" name=\"valE_" + $("#selUseTypes option:selected").val() + ".4.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"0.001\" value=\"\" " + ((("@substance.Code" != $("#selUseTypes option:selected").data("substance"))) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
-            emission += "<td><input type=\"number\" name=\"val_" + $("#selUseTypes option:selected").val() + ".5.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"0.001\" value=\"\" " + ((("@substance.Code" != $("#selUseTypes option:selected").data("substance"))) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
-            emissionE += "<td><input type=\"number\" name=\"valE_" + $("#selUseTypes option:selected").val() + ".5.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"0.001\" value=\"\" " + ((("@substance.Code" != $("#selUseTypes option:selected").data("substance"))) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
+            var isTheProper = ("@substance.Code" != $("#selUseTypes option:selected").data("substance"));
+            makeup += "<td><input type=\"number\" name=\"val_" + $("#selUseTypes option:selected").val() + ".4.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
+            makeupE += "<td><input type=\"number\" name=\"valE_" + $("#selUseTypes option:selected").val() + ".4.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
+                 emission += "<td><input type=\"number\" name=\"val_" + $("#selUseTypes option:selected").val() + ".5.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
+            emissionE += "<td><input type=\"number\" name=\"valE_" + $("#selUseTypes option:selected").val() + ".5.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
                 </text>
              }
 
@@ -62,8 +70,10 @@
             $("#dataTable tbody").append(newRow);
              $("#selUseTypes option:selected").attr('disabled', 'disabled');
             $("#selUseTypes").val(-1);
-            $("#otherType").val("");
-            $("#otherType").attr("readonly", "readonly");
+            $("#txtComments").val("");
+            $("#txtComments").attr("readonly", "readonly");
+            $("#txtContainment ").val("");
+           
         }
         else {
             alert("Select a use type.");
@@ -89,6 +99,7 @@
             updateQuantities(this.name);
             e.preventDefault();
         });
+        $("#selUseTypes").val(-1);
     });
 
     function updateQuantities(pId) {
@@ -104,6 +115,7 @@
     };
 
     function formIsValid() {
+        return true;
         $(".qtyError").css("display", "hidden");
         var rows = $("#dataTable tbody tr");
         //check if there are use-type rows without quantities
@@ -112,7 +124,7 @@
             var allEmpty = true;
 
             for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
+                if ((!inputs[j].disabled )&& inputs[j].value !== "") {
                     allEmpty = false;
                     break;
                 }
@@ -157,7 +169,7 @@
             <legend>Total production</legend>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces)
+                    (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
                 </div>
             </div>
             <div class="row">
@@ -184,16 +196,17 @@
                         <tbody>
                             @foreach (var row in Model.ProcessByQyts)
                             {
-                                <tr id="row1_@row.Process.code">
+                                <tr id="row1_@row.Process.code.Trim()">
                                     <td rowspan="4">
-                                        @row.Process.description @row.comment
-                                        <input type="hidden" name="hnd_@row.Process.code" id="hnd_@row.Process.code" value="" />
+                                        @row.Process.description.Trim() <br /> @((row.comment == null)?"": row.comment.Trim())<br /> @row.containment
+                                        <input type="hidden" name="hdn_@row.idProcessCode" id="hdn_@row.idProcessCode" value="@row.comment" />
+                                        <input type="hidden" name="hdnC_@row.idProcessCode" id="hdnC_@row.idProcessCode" value="@row.containment" />
                                     </td>
                                     <td rowspan="2"><b>Make-up</b><br />Estimation next year</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTable[row.code + ".4." + substance.Id.ToString()].ToString())" on/></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]" on/></td>
                                     }
                                     <td rowspan="4" style="width:2%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@row.Process.code')" /></td>
                                 </tr>
@@ -201,7 +214,7 @@
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()].ToString())" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()]" /></td>
                                     }
                                 </tr>
                                 <tr id="row3_@row.Process.code">
@@ -209,14 +222,14 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" id="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTable[row.code + ".5." + substance.Id.ToString()].ToString())" /></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".5." + substance.Id.ToString()]" /></td>
                                     }
                                 </tr>
                                 <tr id="row4_@row.Process.code">
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Double.Parse(Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()].ToString())" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()]" /></td>
                                     }
                                 </tr>
                             }
@@ -269,11 +282,20 @@
                                 <select id="selUseTypes" onchange="openOther();">
                                     @foreach (ODSEntities.Process process in Model.Processes)
                                     {
-                                        <option id="optUT_@process.id"  data-substance="@process.SubstanceCode" data-code="@process.code"  value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code) ? " disabled=disabled" : "")>@process.description</option>
+                                        <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code) ? " disabled=disabled" : "")>@process.description</option>
                                     }
                                 </select>
-                                @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();" />
+                                @Html.TextBox("txtComments", "", new { @readonly = "readonly" })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                @Html.TextArea("txtContainment", "")
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <input type="button" id="addUseType" value="Add Process" class="btn btn-default" onclick="fncAddNeW();" />
                             </div>
                         </div>
                     </fieldset>

@@ -57,13 +57,13 @@ namespace ODSForms.Controllers
                 {
                     //idSecition (two possibles, Makeup and Emission)
                     //Store the values quantity and estimated
-                    myModel.DataTable.Add(row.ProcessCode + "." + record.idSection.ToString() + "." + record.idSubstance, record.quantity.GetValueOrDefault());
-                    myModel.DataTableEstimated.Add(row.ProcessCode + "." + record.idSection.ToString() + "." + record.idSubstance, record.estimatedQuantity.GetValueOrDefault());
+                    myModel.DataTable.Add(row.ProcessCode + "." + record.idSection.ToString() + "." + record.idSubstance, ((int)record.quantity.GetValueOrDefault()));
+                    myModel.DataTableEstimated.Add(row.ProcessCode + "." + record.idSection.ToString() + "." + record.idSubstance, ((int)record.estimatedQuantity.GetValueOrDefault()));
                     if (!myModel.TotalRow.ContainsKey(record.idSection.ToString() + "." + record.idSubstance))
                     {
                         myModel.TotalRow.Add(record.idSection.ToString() + "." + record.idSubstance, 0);
                     }
-                    myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] += record.quantity.GetValueOrDefault();
+                    myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
                 }
             }
 
@@ -104,8 +104,8 @@ namespace ODSForms.Controllers
                         newProcess.idODSReporting = reportId;
                         newProcess.idProcessCode = idProcess;
                         newProcess.code = db.Process.Find(idProcess).code;
-                        newProcess.comment = "";
-                        newProcess.containment = "";
+                        newProcess.comment = pForm["hdn_"+ idProcess.ToString()];
+                        newProcess.containment = pForm["hdnC_" + idProcess.ToString()];
                         db.ProcessByQyt.Add(newProcess);
                         storeInDB();
                     }
