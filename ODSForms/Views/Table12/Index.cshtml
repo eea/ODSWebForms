@@ -57,7 +57,7 @@
 
              @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>
-            var isTheProper = ("@substance.Code" != $("#selUseTypes option:selected").data("substance"));
+            var isTheProper = ("@substance.Code" == $("#selUseTypes option:selected").data("substance"));
             makeup += "<td><input type=\"number\" name=\"val_" + $("#selUseTypes option:selected").val() + ".4.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
             makeupE += "<td><input type=\"number\" name=\"valE_" + $("#selUseTypes option:selected").val() + ".4.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
                  emission += "<td><input type=\"number\" name=\"val_" + $("#selUseTypes option:selected").val() + ".5.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
