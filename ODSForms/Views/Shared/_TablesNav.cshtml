@@ -18,7 +18,7 @@
                                 if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
                                 {
                                     <li class="@(ViewBag.CurrentPage == i ? "active" : "")" style="cursor:pointer">
-                                        <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@("Table " + (i == 14 ? "13" : i.ToString()))</a>
+                                        <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@("Table " + i.ToString())</a>
                                     </li>
                                 }
                             }

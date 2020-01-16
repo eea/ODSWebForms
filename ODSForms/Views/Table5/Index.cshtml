@@ -37,7 +37,7 @@
             }
             newRow += "</td>";
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"0.001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
              }
             newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR(this)\"></span></td>";
 
@@ -147,7 +147,7 @@
                                     <td>@row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" min="0" step="0.001" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                 </tr>
                             }

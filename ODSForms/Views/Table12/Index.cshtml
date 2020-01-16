@@ -34,7 +34,7 @@
             }
             newRow += "</td>";
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"0.001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+                <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
              }
             newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR(this)\"></span></td>";
 
@@ -198,7 +198,7 @@
                                                     }
                                                     break;
                                             }
-                                            <td><input type="number" min="0" step="0.001" value="@qty" /></td>
+                                            <td><input type="number" min="0" step="1" value="@qty" /></td>
 
                                         }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this)"></span></td>

@@ -38,7 +38,7 @@ namespace ODSForms.Controllers
                 name = "",
                 ReportSubstances = null
             });
-            myModel.Countries.AddRange(db.Countries.ToList());
+            myModel.Countries.AddRange(db.Countries.Where(c => !c.isEUCountry).ToList());
 
             myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
 

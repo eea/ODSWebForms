@@ -22,6 +22,12 @@ function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
     }
 }
 
+//Validate that every input has its value greter or equal to their minimum value
+$(document).on("keyup", "input[id^=val_]", function () {
+    if ($(this).val() != "" && $(this).val() < $(this).attr("min"))
+        $(this).val($(this).attr("min"));
+});
+
 $(document).on("click", "#saveBtn", function (e) {
     var url = $(this).data("url");
     SaveAjaxForm(url, 'POST', $("form").serialize(), data => { alert("Report saved succesfully"); });
