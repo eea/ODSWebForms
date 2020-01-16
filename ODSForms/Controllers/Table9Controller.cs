@@ -30,7 +30,7 @@ namespace ODSForms.Controllers
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
 
 
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.reclaim == true).ToList();
+            myModel.UseTypes = db.UseTypes.Where(ut => ut.usetype == "feedstock in EU" || ut.usetype == "feedstock outside EU" || ut.usetype == "destruction").ToList();
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
@@ -41,17 +41,18 @@ namespace ODSForms.Controllers
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
+
                 //If doesn't exist in the relation of usetypes add row
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == 2)){
+                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
                     myModel.SelectedUseTypes.Add(row);
                 }
                 //Value
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),((int)record.quantity.GetValueOrDefault()));
                 //Total
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
             }
             if (myModel.SelectedUseTypes.Count == 0) {
                 foreach (UseTypes record in myModel.UseTypes)
@@ -87,12 +88,14 @@ namespace ODSForms.Controllers
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                    int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    int substance = int.Parse(key.Replace("val_", "").Split('.')[2]);
+                    string stocksDate = key.Replace("val_", "").Split('.')[1];
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
+                    mySubstance.stocksDate = stocksDate;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {

@@ -71,6 +71,28 @@
         }
     );
 
+    (function ($) {
+        $.fn.inputFilter = function (inputFilter) {
+            return this.on("input keydown keyup mousedown mouseup select contextmenu drop", function () {
+                if (inputFilter(this.value)) {
+                    this.oldValue = this.value;
+                    this.oldSelectionStart = this.selectionStart;
+                    this.oldSelectionEnd = this.selectionEnd;
+                } else if (this.hasOwnProperty("oldValue")) {
+                    this.value = this.oldValue;
+                    this.setSelectionRange(this.oldSelectionStart, this.oldSelectionEnd);
+                } else {
+                    this.value = "";
+                }
+            });
+        };
+    }(jQuery));
+    $("#dataTable tbody tr input[type = 'number']").inputFilter(function (value) {
+        return /^-?\d*$/.test(value);
+    });
+
+
+
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
         var rows = $("#dataTable tbody tr");
@@ -142,7 +164,7 @@
 
                                     <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
                                 }
-                                <th style="width:2%;">&nbsp;</th>
+                                
                             </tr>
                         </thead>
                         <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
@@ -150,7 +172,23 @@
                             @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
                             {
                                 <tr>
-                                    <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
+                                    <td>
+                                        @{ var descriptionDec = "";
+                                            if (row.getUseType() == "destruction")
+                                            {
+                                                descriptionDec = "At 31 December destruction";
+                                            }
+                                            else if (row.getUseType() == "feedstock in EU")
+                                            {
+                                                descriptionDec = "At 31 December for feedstock use in EU";
+                                            }
+                                            else
+                                            {
+                                                descriptionDec = "At 31 December feedstock use outside EU";
+                                            }
+
+                                        }@descriptionDec <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
+                                    </td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
@@ -164,9 +202,9 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().12-31.@substance.Id.ToString()" name="val_@row.UseType.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                                    
                                 </tr>
                             }
                         </tbody>
@@ -183,7 +221,7 @@
                                         </th>
                                     }
                                 }
-                                <td>&nbsp;</td>
+                              
                             </tr>
                         </tfoot>
                     </table>
