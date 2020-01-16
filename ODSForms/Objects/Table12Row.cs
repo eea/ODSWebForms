@@ -74,4 +74,73 @@ namespace ODSForms.Objects
            
         }
       }
+
+    public class Table12RowBis
+    {
+
+        private string processCode = "";
+        private string processComment = "";
+        private string processContaiment = "";
+
+        private int _usetype = 0;
+        private string _usetypeName = "";
+
+        private long _substanceId = 0;
+        private string _substanceCode = "";
+
+        public string ProcessCode
+        {
+            get
+            {
+                return processCode;
+            }
+
+            set
+            {
+                processCode = value;
+            }
+        }
+        public string ProcessComment
+        {
+            get { return processComment; }
+
+            set
+            { processComment = value; }
+        }
+        public string ProcessContaiment
+        {
+            get { return processContaiment; }
+            set { processContaiment = value; }
+        }
+        public int UseType
+        {
+            get { return _usetype; }
+
+            set
+            { _usetype = value; }
+        }
+        public string UseTypeName
+        {
+            get { return _usetypeName; }
+
+            set
+            { _usetypeName = value; }
+        }
+        public long SubstanceId
+        {
+            get { return _substanceId; }
+
+            set
+            { _substanceId = value; }
+        }
+        public string SubstanceCode
+        {
+            get { return _substanceCode; }
+
+            set
+            { _substanceCode = value; }
+        }
+    }
+
+
 }

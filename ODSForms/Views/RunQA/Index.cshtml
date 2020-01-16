@@ -189,14 +189,27 @@
                                             {
                                                 foreach (var row2 in row)
                                                 {
-                                                    <tr>
+                                            <tr>
 
-                                                        <td>@row2.Substance</td>
-                                                        <td> @row2.UseType</td>
-                                                        <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
-                                                        <td>@row2.ErrCode</td>
-                                                        <td>@row2.Message</td>
-                                                    </tr>
+                                                <td>@row2.Substance</td>
+                                                <td> @row2.UseType</td>
+                                                <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
+                                                @{if (row2.ErrLevel == "BLOCKER")
+                                                    {
+                                                        <td>
+                                                            @row2.ErrCode (Blocker)
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>
+                                                            @row2.ErrCode (Warning)
+                                                        </td>}
+                                                }
+                                                
+
+                                                <td>@row2.Message</td>
+                                            </tr>
                                                 }
                                             }
                                         </tbody>

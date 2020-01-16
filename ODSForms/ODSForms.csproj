@@ -255,6 +255,7 @@
     <Compile Include="Objects\UsesCompanyLazy.cs" />
     <Compile Include="Objects\DestructionLazy.cs" />
     <Compile Include="Objects\UsesLazy.cs" />
+    <Compile Include="Objects\UsesLazyTab8.cs" />
     <Compile Include="Objects\ValidationLazy.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Resources\Resource1.en.Designer.cs" />

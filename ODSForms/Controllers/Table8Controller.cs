@@ -29,33 +29,66 @@ namespace ODSForms.Controllers
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
 
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.reclaim == true).ToList();
+            var myArray = new List<string>{"free release","custom bondage","destruction"};
+
+            myModel.UseTypes = db.UseTypes.Where(ut => ut.usetype == "free release" || ut.usetype == "custom bondage" || ut.usetype == "destruction").ToList();
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> recordsJan = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "01-01").OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> recordsDec = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "12-31").OrderBy(rs => rs.useType).ToList();
+
             //We create a key using the combination for each row (useType) and colunm (substance)
-            foreach (ReportSubstances record in records) {
-                Objects.UsesLazy row = new Objects.UsesLazy();
+            foreach (ReportSubstances record in recordsJan) {
+                Objects.UsesLazyTab8 row = new Objects.UsesLazyTab8();
                 row.Id = record.idQty;
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
+                row.Comment = record.comment;
+                
                 //If doesn't exist in the relation of usetypes add row
                 if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
                     myModel.SelectedUseTypes.Add(row);
                 }
                 //Value
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
-                //Total
-                if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
-                    myModel.TotalRow.Add(record.idSubstance, 0);
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + record.stocksDate.ToString(),record.quantity.GetValueOrDefault());
+                //TotalJanuary
+                if (!myModel.TotalJanuaryRow.ContainsKey(record.idSubstance)) {
+                    myModel.TotalJanuaryRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                
+                myModel.TotalJanuaryRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+
+            }
+            foreach (ReportSubstances record in recordsDec)
+            {
+                Objects.UsesLazyTab8 row = new Objects.UsesLazyTab8();
+                row.Id = record.idQty;
+                row.UseType = record.useType;
+                row.Name = record.UseTypes.usetype;
+                row.OtherDescription = record.subject;
+                row.Comment = record.comment;
+
+                //If doesn't exist in the relation of usetypes add row
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
+                {
+                    myModel.SelectedUseTypes.Add(row);
+                }
+                //Value
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + record.stocksDate.ToString(), record.quantity.GetValueOrDefault());
+               
+                //TotalDecember
+                if (!myModel.TotalDecemberRow.ContainsKey(record.idSubstance))
+                {
+                    myModel.TotalDecemberRow.Add(record.idSubstance, 0);
+                }
+                myModel.TotalDecemberRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+
             }
             if (myModel.SelectedUseTypes.Count == 0) {
                 foreach (UseTypes record in myModel.UseTypes)
                 {
-                    Objects.UsesLazy row = new Objects.UsesLazy();
+                    Objects.UsesLazyTab8 row = new Objects.UsesLazyTab8();
                     row.UseType = record.id;
                     row.Name = record.usetype;
                     myModel.SelectedUseTypes.Add(row);
@@ -84,13 +117,26 @@ namespace ODSForms.Controllers
             foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
             {
                 int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                int substance = int.Parse(key.Replace("val_", "").Split('.')[2]);
+                string stocksDate = key.Replace("val_", "").Split('.')[1];
+                string comment = "";
+                if (stocksDate == "12-31")
+                {
+                    
+                    comment = null;
+                }
+                else
+                {
+                    comment = pForm[key.Replace("val_", "valC_")].ToString();
+                }
+                
                 ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                 mySubstance.idODSReporting = reportId;
                 mySubstance.idSection = PageId; //To know in which section we should store
                 mySubstance.idSubstance = substance;
                 mySubstance.useType = useType;
                 mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
+               // mySubstance.comment = comment;
                 if (string.IsNullOrEmpty(pForm[key].ToString()))
                 {
                     ViewBag.EmptyQty = true;
@@ -100,6 +146,8 @@ namespace ODSForms.Controllers
                 {
                     mySubstance.quantity = decimal.Parse(pForm[key].ToString());
                 }
+                mySubstance.stocksDate = stocksDate;
+                mySubstance.comment = comment;
                 db.ReportSubstances.Add(mySubstance);
             }
             storeInDB();
