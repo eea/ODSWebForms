@@ -61,12 +61,13 @@
                     //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
                     var text = $("#selUseTypes option:selected").text();
 
-                    var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
+                    var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\">";
                     //CustomProcedure
-                    newRow += $("#CustomProcedure").val() + ";" + $("#CompanyCountry option:selected").text();
-                    newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" value=\"" + $("#CustomProcedure").val() + ";"+ $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").text() + "\"/>";
-                    newRow += "</td>";
+                    var customProcedure = "<td>" + $("#CustomProcedure").val() + ";" + $("#CompanyCountry option:selected").text();
+                    customProcedure += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" value=\"" + $("#CustomProcedure").val() + ";"+ $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").text() + "\"/>";
+                    customProcedure += "</td>";
                     //UseType
+                    var useType;
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
                         alert("The type other requires a description");
                         return false;
@@ -74,11 +75,13 @@
                     else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
                         text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
                     }
-                    newRow += "<td>" + text;
+                    useType += "<td>" + text;
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                        newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
+                        useType += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
                     }
-                    newRow += "</td>";
+                    useType += "</td>";
+                    newRow += useType;
+                    newRow += customProcedure;
                     //Each substance
                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                         <text>newRow += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
@@ -105,19 +108,26 @@
     );
 
     function formIsValid() {
-        $(".qtyError").css("display", "hidden");
+        $(".qtyError").css("display", "none");
+        $(".integerError").css("display", "none");
         var rows = $("#dataTable tbody tr");
+
+        var validator = new RegExp(/^[0-9]\d*$/g);
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input[type='number']");
             var allEmpty = true;
+            allValidated = true;
             for (j = 0; j < inputs.length; j++) {
                 if (!inputs[j].disabled && inputs[j].value !== "") {
                     allEmpty = false;
-                    break;
+                }
+                if (!inputs[j].disabled && !validator.test(inputs[j].value))
+                {
+                    allValidated = false;
                 }
             }
-            if (allEmpty) {
+            if (allEmpty || !allValidated) {
                 $(rows[rowIndex]).css("border", "4px solid red");
             }
             else {
@@ -133,6 +143,10 @@
             }
             else
                 return true
+        }
+        else if (!allValidated) {
+            $(".integerError").css("display", "block");
+            alert("Please do enter integer values. Do not use any commas, points or spaces.");
         }
         else
             return true;
@@ -158,7 +172,7 @@
             <legend>7. Total imports from countries or territories outside EU.</legend>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces)
+                    (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
                 </div>
             </div>
             <div class="row">
@@ -174,9 +188,9 @@
                         <thead>
                             <tr>
                                 <!--// CAUTION locate company name
-                                // Here there is a column additional (Companies' names) (before USE column)-->
-                                <th style="width:20%;">Transferring<br />Undertaking</th><!--Company name-->
-                                <th style="width:20%;">USE</th>   <!--Substance-->
+            // Here there is a column additional (Companies' names) (before USE column)-->
+                                <th style="width:20%;">USE</th><!--Company name-->
+                                <th style="width:20%;">Customs<br />Procedure</th>   <!--Substance-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
 
@@ -186,6 +200,7 @@
                             </tr>
                         </thead>
                         <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                        <p class="integerError" style="color:red;display:none"><label for="error" class="error">Values must be integer</label></p>
                         <tbody>
 
                             <!--  CAUTION locate company name -->
@@ -193,8 +208,8 @@
                             {
                                 <tr>
 
-                                    <td>@row.getCustomProcess() <input type="hidden" id="hdn_C_@row.UseType" name="hdn_C_@row.UseType" value="@row.getCustomProcessFull()" /></td>
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
+                                    <td>@row.getCustomProcess() <input type="hidden" id="hdn_C_@row.UseType" name="hdn_C_@row.UseType" value="@row.getCustomProcessFull()" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
@@ -208,7 +223,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@Decimal.ToInt32(Decimal.Parse(value))" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
                                 </tr>
@@ -225,7 +240,7 @@
                                     {
                                         <th>
                                             @if (Model.TotalRow.ContainsKey(substance.Id))
-                                            {@Model.TotalRow[substance.Id]}
+                                            {@Decimal.ToInt32(Model.TotalRow[substance.Id])}
                                         </th>
                                     }
                                 }
@@ -261,7 +276,7 @@
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()" />
+                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />
                             </div>
                         </div>
                     </fieldset>
