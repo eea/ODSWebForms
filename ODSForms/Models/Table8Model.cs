@@ -14,11 +14,12 @@ namespace ODSForms.Models
         private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
-        Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
+        Dictionary<string, int> _dataTable = new Dictionary<string, int>();
+        Dictionary<string, string> _dataTableComment = new Dictionary<string, string>();
         List<Objects.UsesLazy> _selectedUseTypes = new List<Objects.UsesLazy>();
-        Dictionary<long, decimal> _totalJanuaryRow = new Dictionary<long, decimal>();
-        Dictionary<long, decimal> _totalDecemberRow = new Dictionary<long, decimal>();
-        Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
+        Dictionary<long, int> _totalJanuaryRow = new Dictionary<long, int>();
+        Dictionary<long, int> _totalDecemberRow = new Dictionary<long, int>();
+        Dictionary<long, int> _totalRow = new Dictionary<long, int>();
         
 
 
@@ -62,7 +63,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, decimal> DataTable
+        public Dictionary<string, int> DataTable
         {
             get
             {
@@ -74,8 +75,20 @@ namespace ODSForms.Models
                 _dataTable = value;
             }
         }
+        public Dictionary<string, string> DataTableCommnet
+        {
+            get
+            {
+                return _dataTableComment;
+            }
 
-        public Dictionary<long, decimal> TotalRow
+            set
+            {
+                _dataTableComment = value;
+            }
+        }
+
+        public Dictionary<long, int> TotalRow
         {
             get
             {
@@ -87,7 +100,7 @@ namespace ODSForms.Models
                 _totalRow = value;
             }
         }
-        public Dictionary<long, decimal> TotalJanuaryRow
+        public Dictionary<long, int> TotalJanuaryRow
         {
             get
             {
@@ -99,7 +112,7 @@ namespace ODSForms.Models
                 _totalJanuaryRow = value;
             }
         }
-        public Dictionary<long, decimal> TotalDecemberRow
+        public Dictionary<long, int> TotalDecemberRow
         {
             get
             {

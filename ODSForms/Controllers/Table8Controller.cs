@@ -44,20 +44,21 @@ namespace ODSForms.Controllers
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
-                row.Comment = record.comment;
                 
                 //If doesn't exist in the relation of usetypes add row
                 if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
                     myModel.SelectedUseTypes.Add(row);
                 }
                 //Value
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + record.stocksDate.ToString(),record.quantity.GetValueOrDefault());
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.stocksDate.ToString() + "." + record.idSubstance.ToString() ,((int)record.quantity.GetValueOrDefault()));
+                myModel.DataTableCommnet.Add(record.useType.ToString() + "." + record.stocksDate.ToString() + "." + record.idSubstance.ToString(), record.comment.ToString());
                 //TotalJanuary
                 if (!myModel.TotalJanuaryRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalJanuaryRow.Add(record.idSubstance, 0);
                 }
                 
-                myModel.TotalJanuaryRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                myModel.TotalJanuaryRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+
 
             }
             foreach (ReportSubstances record in recordsDec)
@@ -68,6 +69,7 @@ namespace ODSForms.Controllers
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
                 row.Comment = record.comment;
+                
 
                 //If doesn't exist in the relation of usetypes add row
                 if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
@@ -75,14 +77,21 @@ namespace ODSForms.Controllers
                     myModel.SelectedUseTypes.Add(row);
                 }
                 //Value
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + record.stocksDate.ToString(), record.quantity.GetValueOrDefault());
-               
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.stocksDate.ToString()+ "." + record.idSubstance.ToString() , (int)(record.quantity.GetValueOrDefault()));
+                
                 //TotalDecember
                 if (!myModel.TotalDecemberRow.ContainsKey(record.idSubstance))
                 {
                     myModel.TotalDecemberRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalDecemberRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                myModel.TotalDecemberRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+               
+            }
+
+            foreach(long key in myModel.TotalJanuaryRow.Keys)
+            {
+
+                myModel.TotalRow[key] = myModel.TotalJanuaryRow[key] - myModel.TotalDecemberRow[key];
 
             }
             if (myModel.SelectedUseTypes.Count == 0) {
