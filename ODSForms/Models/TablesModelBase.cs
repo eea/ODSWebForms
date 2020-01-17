@@ -12,6 +12,23 @@ namespace ODSForms.Models
         private String _companyCode = "";
         private long _reportId = -1;
         private String _year = "";
+        private string _hash = "";
+
+        public string getHash(bool pCreate)
+        {
+            if (pCreate) {
+                Random random = new Random(DateTime.Now.Millisecond);
+                
+                string newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
+                while (_hash == newHash) {
+                    random = new Random(DateTime.Now.Millisecond);
+                    newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
+                }
+                _hash = newHash;
+            }
+            return _hash;
+        }
+
 
         public int CompanyId
         {

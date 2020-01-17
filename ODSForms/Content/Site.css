@@ -23,6 +23,12 @@ textarea {
     max-width: 280px;
 }
 
+    input[type=number] {
+        text-align: right;
+        padding-right: 5px;
+    }
+
+
 
 .nav ul {
     list-style-type: none;
