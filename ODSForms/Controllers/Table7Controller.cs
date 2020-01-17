@@ -42,35 +42,51 @@ namespace ODSForms.Controllers
             });
             myModel.Countries.AddRange(db.Countries.Where(c => !c.isEUCountry).ToList());
 
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
+            myModel.UseTypes = db.UseTypes.Where(ut => ut.import==true).ToList();
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            List<string> combinations = new List<string>();
+            Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
+            //In this case, the screen allows to select the same usetype. It dependes on the country and custom procedure
             foreach (ReportSubstances record in records) {
                 Objects.Table7Row row = new Objects.Table7Row();
                 row.Id = record.idQty;
-                row.UseType = record.useType;
+                row.UseType = record.useType; //the common identify
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
-
-                //specific info
+                //Generate a new row code for each line in order to identify the each line
+                //Notice thata in each iteration a new code will generate. It doesn't be real, beacuse this code identificates the row. See some lines bellow
+                row.RowCode = myModel.getHash(true); 
+                //specific info of this table
                 row.CustomProcess = record.customProcedure;
+                row.CustomProcessCode = (Constants.cteCustomProcedures.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;
                 row.CPCountryId = (int)record.country;
                 row.CPCountryCode = record.Countries.code;
                 row.CPCountry = record.Countries.name;
 
-                //If doesn't exist in the relation of usetypes
-                if (!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
+                //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Country and Process exists in the SelectedUseTypes. 
+                //The goal is add it, no doesn't matter if the use type is repeated
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.CPCountryId == row.CPCountryId && sut.CustomProcess == row.CustomProcess))
+                {
                     myModel.SelectedUseTypes.Add(row);
+                    //In order to select the same row for the same  UseType, Country and Process combination, store in the dictonary
+                    rowsByUseType.Add(row.UseType.ToString()+ row.CPCountryId.ToString() + row.CustomProcess, row.RowCode);
                 }
-                
-                //TODO erase
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
+                else {
+                    //If the combination exists, the recover the rowcode
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.CPCountryId.ToString() + row.CustomProcess];
+
+                }
+
+                //Store the value under the proper combination (line, UseType, Country and Process )
+                myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(),((int)record.quantity.GetValueOrDefault()));
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                //Add to the total of the susbtance
+                myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
             }
 
             return View(myModel);
@@ -96,14 +112,17 @@ namespace ODSForms.Controllers
                 //Get the usetypes selected
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
-                    int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                    int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    string sKey = key.Substring(key.IndexOf(".") + 1);
+                    string code = key.Replace("val_", "").Replace("."+sKey, "");
+                    int useType = int.Parse(sKey.Split('.')[0]);
+                    int substance = int.Parse(sKey.Split('.')[1]);
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
-                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
+                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." + useType].ToString() : "");
+
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
@@ -114,8 +133,10 @@ namespace ODSForms.Controllers
                         mySubstance.quantity = decimal.Parse(pForm[key].ToString());
                     }
                     //mySubstance.country = Countries;
-                    mySubstance.customProcedure = pForm["hdn_C_" + useType].ToString().Split(';')[0];
-                    mySubstance.country = int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[1]);
+                    mySubstance.customProcedure = pForm["hdnCP_" + code + "." + useType].ToString();
+                    string cCode = pForm["hdnC_" + code + "." + useType];
+                    List<Countries> mycountry = db.Countries.Where(c => c.code == cCode).ToList();
+                    mySubstance.country = int.Parse(pForm["hdnC_" + code + "." + useType]);
                     db.ReportSubstances.Add(mySubstance);
                 }
                 storeInDB();

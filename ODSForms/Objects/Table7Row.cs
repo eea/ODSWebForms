@@ -10,11 +10,25 @@ namespace ODSForms.Objects
     public class Table7Row:UsesLazy
     {
         private string _customProcess = "";
+        private int _customProcessCod = -1;
         private int _cpCountryId = -1;
         private string _cpCountryCode = "";
         private string _cpCountry = "";
-       
-        
+        private string _rowCode = "";
+
+        public string RowCode
+        {
+            get
+            {
+                return _rowCode;
+            }
+
+            set
+            {
+                _rowCode = value;
+            }
+        }
+
 
         public string CustomProcess
         {
@@ -29,6 +43,18 @@ namespace ODSForms.Objects
             }
         }
 
+        public int CustomProcessCode
+        {
+            get
+            {
+                return _customProcessCod;
+            }
+
+            set
+            {
+                _customProcessCod = value;
+            }
+        }
 
         public string CPCountryCode
         {
