@@ -75,11 +75,6 @@
                return false;
             }
 
-        });
-
-    }
-
-
     function fncAddNeW(){
         if (checkCompleteness() && integrity()) {
             var text = $("#selUseTypes option:selected").text();
@@ -121,20 +116,31 @@
    
 
     function formIsValid() {
+
         return true;
         $(".qtyError").css("display", "hidden");
+
+        $(".qtyError").css("display", "none");
+        $(".integerError").css("display", "none");
+
         var rows = $("#dataTable tbody tr");
+
+        var validator = new RegExp(/^[0-9]\d*$/g);
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input[type='number']");
             var allEmpty = true;
+            allValidated = true;
             for (j = 0; j < inputs.length; j++) {
                 if (!inputs[j].disabled && inputs[j].value !== "") {
                     allEmpty = false;
-                    break;
+                }
+                if (!inputs[j].disabled && !validator.test(inputs[j].value))
+                {
+                    allValidated = false;
                 }
             }
-            if (allEmpty) {
+            if (allEmpty || !allValidated) {
                 $(rows[rowIndex]).css("border", "4px solid red");
             }
             else {
@@ -150,6 +156,10 @@
             }
             else
                 return true
+        }
+        else if (!allValidated) {
+            $(".integerError").css("display", "block");
+            alert("Please do enter integer values. Do not use any commas, points or spaces.");
         }
         else
             return true;
@@ -212,6 +222,7 @@
                             </tr>
                         </thead>
                         <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                        <p class="integerError" style="color:red;display:none"><label for="error" class="error">Values must be integer</label></p>
                         <tbody>
 
                             <!--  CAUTION locate company name -->
@@ -220,8 +231,6 @@
                                
                             <tr id="row_@row.RowCode">
                                 
-
-
                                 <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
                                 <td>@row.CustomProcess <input type="hidden" id="hdnCP_@row.RowCode.@row.CustomProcessCode.ToString()" name="hdnCP_@row.RowCode.@row.CustomProcessCode.ToString()" value="@row.CustomProcess" /></td>
                                 <td>@row.CPCountry <input type="hidden" id="hdnC_@row.RowCode.@row.CPCountryId" name="hdnC_@row.RowCode.@row.CPCountryId" value="@row.CPCountryId" /></td>
@@ -229,13 +238,13 @@
                                 {
                                     var value = "";
 
-
                                     if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                     {
                                         if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                         {
                                             value = (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
                                         }
+                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@Decimal.ToInt32(Decimal.Parse(value))" /></td>
                                     }
                                     <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                 }
@@ -255,7 +264,7 @@
                                     {
                                         <th id="tot_@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
                                             @if (Model.TotalRow.ContainsKey(substance.Id))
-                                            {@Model.TotalRow[substance.Id]}
+                                            {@Decimal.ToInt32(Model.TotalRow[substance.Id])}
                                         </th>
                                     }
                                 }
@@ -291,7 +300,7 @@
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()" />
+                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />
                             </div>
                         </div>
                     </fieldset>
