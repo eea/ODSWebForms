@@ -87,6 +87,10 @@ namespace ODSForms.Controllers
                         {
                             useType = "No use type";
                         }
+                        else if (record.idSection == 121)
+                        {
+                            useType = db.Process.Where(p => p.id == record.idUsetype).FirstOrDefault().description;
+                        }
                         else
                         {
                             useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;

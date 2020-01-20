@@ -42,7 +42,7 @@ namespace ODSForms.Controllers
             });
             myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).ToList());
 
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
+            myModel.UseTypes = db.UseTypes.Where(ut => ut.saleEU == true).ToList();
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();

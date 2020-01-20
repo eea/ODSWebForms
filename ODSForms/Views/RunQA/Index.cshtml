@@ -168,61 +168,123 @@
 
                                 if (group.Key != "15. Accounting Framework")
                                 {
+                                    if (group.Key != "12. PauFdst_Emissions")
+                                    {
+                                        <table id="dataTable" border="1" style="width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                </tr>
+                                            </thead>
 
-                                    <table id="dataTable" border="1" style="width:100%;">
-                                        <thead>
-                                            <tr>
-                                                <th style="text-align:center;" colspan="6">@group.Key</th>
-                                            </tr>
-                                        </thead>
+                                            <tbody>
+                                                <tr>
 
-                                        <tbody>
-                                            <tr>
-
-                                                <td><b>Substance</b></td>
-                                                <td><b>Use type</b></td>
-                                                <td><b>Quantity</b></td>
-                                                <td><b>Error code</b></td>
-                                                <td class="messageQA"><b>Error message</b></td>
-                                            </tr>
-                                            @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                            {
-                                                foreach (var row2 in row)
+                                                    <td><b>Substance</b></td>
+                                                    <td><b>Use type</b></td>
+                                                    <td><b>Quantity</b></td>
+                                                    <td><b>Error code</b></td>
+                                                    <td class="messageQA"><b>Error message</b></td>
+                                                </tr>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                 {
-                                            <tr>
-
-                                                <td>@row2.Substance</td>
-                                                <td> @row2.UseType</td>
-                                                <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
-                                                @{if (row2.ErrLevel == "BLOCKER")
+                                                    foreach (var row2 in row)
                                                     {
-                                                        <td>
-                                                            @row2.ErrCode (Blocker)
-                                                        </td>
+                                                        <tr>
+
+                                                            <td>@row2.Substance</td>
+                                                            <td> @row2.UseType</td>
+                                                            <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
+                                                            @{if (row2.ErrLevel == "BLOCKER")
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Blocker)
+                                                                    </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Warning)
+                                                                    </td>}
+                                                            }
+
+
+                                                            <td>@row2.Message</td>
+                                                        </tr>
                                                     }
-                                                    else
+                                                }
+                                            </tbody>
+                                            <!-- <tfoot>
+                                <tr>
+                                    <td>&nbsp;</td>
+
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tfoot>-->
+
+                                        </table>
+                                        <br />
+                                    }
+                                    else
+                                    {
+                                        <table id="dataTable" border="1" style="width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align:center;" colspan="6">
+                                                        12. Feedstock and process agent use within the reporting undertaking
+                                                    </th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <tr>
+
+                                                    <td><b>Substance</b></td>
+                                                    <td><b>Process</b></td>
+                                                    <td><b>Quantity</b></td>
+                                                    <td><b>Error code</b></td>
+                                                    <td class="messageQA"><b>Error message</b></td>
+                                                </tr>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
                                                     {
-                                                        <td>
-                                                            @row2.ErrCode (Warning)
-                                                        </td>}
+                                                        <tr>
+
+                                                            <td>@row2.Substance</td>
+                                                            <td> @row2.UseType</td>
+                                                            <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
+                                                            @{if (row2.ErrLevel == "BLOCKER")
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Blocker)
+                                                                    </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Warning)
+                                                                    </td>}
+                                                            }
+
+
+                                                            <td>@row2.Message</td>
+                                                        </tr>
+                                                    }
                                                 }
-                                                
+                                            </tbody>
+                                            <!-- <tfoot>
+                                <tr>
+                                    <td>&nbsp;</td>
 
-                                                <td>@row2.Message</td>
-                                            </tr>
-                                                }
-                                            }
-                                        </tbody>
-                                        <!-- <tfoot>
-                                            <tr>
-                                                <td>&nbsp;</td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tfoot>-->
 
-                                                <td>&nbsp;</td>
-                                            </tr>
-                                        </tfoot>-->
+                                        </table>
+                                        <br />
 
-                                    </table>
-                                    <br />
+                                    }
                                 }
                                 else
                                 {
@@ -289,12 +351,12 @@
                                             </tr>
                                         </tbody>
                                         <!-- <tfoot>
-                                            <tr>
-                                                <td>&nbsp;</td>
+                            <tr>
+                                <td>&nbsp;</td>
 
-                                                <td>&nbsp;</td>
-                                            </tr>
-                                        </tfoot>-->
+                                <td>&nbsp;</td>
+                            </tr>
+                        </tfoot>-->
 
                                     </table>
                                     <br />
