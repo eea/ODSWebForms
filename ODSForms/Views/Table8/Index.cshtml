@@ -256,21 +256,21 @@
                                 }@description <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
                             </td>
 
-                            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                            {
-                                var value = "";
-
-
-                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                    if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
-                                    {
-                                        value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
-                                    }
-                                }
+                                    var value = "";
 
-                                <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
-                            }
+
+                                    if (Model.DataTable.ContainsKey(row.UseType.ToString() + "."+ "01-01" + "." + substance.Id.ToString()))
+                                    {
+                                        if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
+                                        {
+                                            value = (Model.DataTable[row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()]).ToString();
+                                        }
+                                    }
+
+                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
+                                 }
 
                             <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
                             </tr>
@@ -280,18 +280,18 @@
                                     <td>Comment<input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        var value = "";
+                                        var comment = "";
 
 
-                                        if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                        if (Model.DataTableCommnet.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                         {
-                                            if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                            if (Model.DataTableCommnet.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                             {
-                                                value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
+                                                comment = (Model.DataTableCommnet[row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()]).ToString();
                                             }
                                         }
 
-                                        <td><input type="text" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@row.Comment" /></td>
+                                        <td><input type="text" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment" /></td>
                                     }
 
                                     <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
@@ -340,11 +340,11 @@
                                             var value = "";
 
 
-                                            if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                            if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
                                             {
-                                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
                                                 {
-                                                    value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
+                                                    value = (Model.DataTable[row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString();
                                                 }
                                             }
 
