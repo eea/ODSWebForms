@@ -206,7 +206,6 @@ namespace ODSForms.Controllers
         {
             //Remove previous list
             List<ContactInfo> records = db.ContactInfo.Where(ci => ci.idODSReporting == pReportID).ToList();
-
             foreach (ContactInfo contact in records)
             {
                 //Why?
@@ -216,12 +215,14 @@ namespace ODSForms.Controllers
             }
             if (pForm.AllKeys.Where(ak => ak.Contains("contact_")).Count() > 0)
             {
+                
                 //Add the contacts to this reporting
                 foreach (var contact in pForm.AllKeys.Where(ak => ak.Contains("contact_")))
                 {
                     ContactInfo myContact = new ContactInfo();
                     var contactData = pForm[contact].Split('|');
                     myContact.idODSReporting = pReportID;
+                    myContact.idCompany = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
                     myContact.idContactInfo = long.Parse(contactData[0].ToString());
                     myContact.ContactPerson = contactData[1].ToString();
                     myContact.Telephone = contactData[2].ToString();
@@ -229,14 +230,17 @@ namespace ODSForms.Controllers
                     myContact.Email = contactData[4].ToString();
 
                     this.db.ContactInfo.Add(myContact);
+                    Console.WriteLine("Contact added: " + pReportID.ToString() + "" + contactData[1].ToString());
                 }
                 //Just save it if there is at least one
-            
+                
                 storeInDB();
+                Log.info("Contacts stored.");
             }
             else
             {
                 //Error
+                Log.error("Storing the Contacts: No contacts");
             }
         }
 
