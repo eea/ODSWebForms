@@ -206,7 +206,7 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]" on/></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]"/></td>
                                     }
                                     <td rowspan="4" style="width:2%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@row.Process.code')" /></td>
                                 </tr>
