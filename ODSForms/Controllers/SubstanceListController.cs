@@ -28,6 +28,12 @@ namespace ODSForms.Controllers
             if (((Objects.Traveler)Session["TRAVELER"]).Substances.Count() <1) {
                 //If not in the session we should load on it
                 List<long> selectedSubstances= db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId).Select(rs=> rs.idSubstance).Distinct().ToList<long>();
+
+                if (selectedSubstances.Count == 0) {
+                    List<int> process = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == myModel.ReportId).Select(pbq => pbq.id).ToList();
+                    selectedSubstances = db.ReportSubstancesProcess.Where(rs => process.Contains((int)rs.idProcessByQty)).Select(rs => rs.idSubstance).Distinct().ToList<long>();
+                }
+                
                 foreach (long substance in selectedSubstances)
                 {
                     Objects.SubstanceLazy mySubstance = new Objects.SubstanceLazy();
