@@ -5,7 +5,6 @@
 }
 
 <script>
-    var companyValidated = false;
     $(document).ready(function () {
         $(".chk_action").on("click", function (e) {
             //if the nil is clicked
@@ -38,25 +37,32 @@
                     }
                 }
             }
-            $("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
+            //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
 
         });
-
-        @*$('#saveBtn').on('click', function () {
-            $.ajax({
-                type: 'POST',
-                url: '@Url.Action("Save")',
-                data: $("form").serialize(),
-                cache: false,
-                async: true,
-                success: function (data) { 
-                    alert("Report saved succesfully")
-                }
-
-
-            });
-        });*@
+        //disable buttons in order to ensure that the user validates the data
+        activateTY(false);
+        activateButtons(false);
     });
+
+
+    function activateTY(pActive) {
+        
+        $('#Year option:not(:selected)').attr('disabled', !pActive);
+        if (pActive) {
+            $('.chk_action').unbind('click');
+        } else {
+            $('.chk_action').click(function () { return false; });
+        }
+    }
+
+
+    function activateButtons(pActive) {
+        $("#nextStepBtn").prop('disabled', !pActive);
+        $("#saveAndCloseBtn").prop('disabled', !pActive);
+        $("#saveBtn").prop('disabled', !pActive);
+
+    }
 
 
     function showMoreInfo(pID){
@@ -66,24 +72,58 @@
             $("#info_"+pID).hide();
     }
 
-    function validateCompanyData() {
-        if ($("#Company_EoriCode").val() != "" && $("#Company_VatCode").val() != "") {
-            $("#Company_company_status").val("confirmed");
-            $("#nextStep").enabled=true;
-            $("#validateCompany").enabled = false;
-            $("#validateCompany").val("Company validated");
-            companyValidated = true;
-
-            if ($(".chk_action:checked").length > 0) {
-                $("#btnNext").css("visibility","visible")
-            }
-
+    function enableActionButtons() {
+        if ($("#Company_status").val() == "@ODSForms.Objects.Constants.cteConfirmed.ToString()" && $("#hdnYearTransactions").val() == "@ODSForms.Objects.Constants.cteConfirmed.ToString()") {
+            activateButtons(true);
         }
         else {
-            companyValidated = false;
-            $("#btnNext").css("visibility", "hidden");
+            activateButtons(false);
+        }
+    }
+
+
+    function validateCompanyData() {
+        
+        if ($("#Company_EoriCode").val() != "" && $("#Company_VatCode").val() != "") {
+            $("#Company_status").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
+            $("#Company_EoriCode").attr("readonly", "readonly");
+            $("#Company_VatCode").attr("readonly", "readonly");
+            activateTY(true);
+            $("#validateCompany").val("Company validated");
+        }
+        else {
+            $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+            $("#Company_EoriCode").removeAttr("readonly");
+            $("#Company_VatCode").removeAttr("readonly");
+            $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+            $("#btnYearTransactions").val("Validate Year and transactions");
+            activateTY(true);
+            $("#validateCompany").val("Validate company data");
             alert("Eori or VAT code are required.");
         }
+        enableActionButtons();
+    }
+
+    function validateYearTransactions() {
+        if ($("#btnYearTransactions").val() != "Edit company information") {
+            if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
+                $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
+                $("#btnYearTransactions").val("Edit company information");
+                activateTY(false);
+            }
+            else {
+                $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+                $("#btnYearTransactions").val("Validate Year and transactions");
+                activateTY(true);
+                alert("At least a transaction action and year are required.");
+            }
+        }
+        else{
+            $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+            $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
+            activateTY(true);
+        }
+        enableActionButtons();
     }
 
     function formIsValid() {
@@ -94,6 +134,8 @@
 
         return true;
     }
+
+
 
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
@@ -169,7 +211,7 @@
                     </div>
                     <div class="row">
                         <div class="col-lg-12" style="text-align:right;padding:10px;">
-                            @Html.HiddenFor(o => o.Company.status)
+                            @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
                             <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" class="btn btn-default" />
                         </div>
                     </div>
@@ -259,6 +301,20 @@
 
                     }
                 </ul>
+                <div class="row">
+                    <div class="col-lg-1"></div>
+                    <div class="col-lg-11">
+                        *No activity this year or only activities related to imports and/or exports of products and equipment containing or relying on ODS." Please see the attachment from the old webform (NIL report explanation).
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1"></div>
+                    <div class="col-lg-5">
+                        <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
+                        <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Confirm the information on transactions (Year, Activities)" class="btn btn-default" />
+                    </div>
+                    <div class="col-lg-6"></div>
+                </div>
             </div>
         </fieldset>
         <hr style="border-color:transparent;">

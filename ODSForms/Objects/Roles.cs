@@ -39,7 +39,7 @@ namespace ODSForms.Objects
         public static Rol getProducerRol() {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteProducer;
-            myRol.Name = "Producer";
+            myRol.Name = "Production";
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 3, 4, 5, 6, 8, 9, 10 };
             return myRol;
@@ -66,7 +66,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteDestroyer;
-            myRol.Name = "Destroy";
+            myRol.Name = "Destruction";
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 8, 10, 14 };
             return myRol;
@@ -75,7 +75,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteProcessUserAgent;
-            myRol.Name = "Process user agent";
+            myRol.Name = "Process agent user";
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 8, 10, 12 };
             return myRol;

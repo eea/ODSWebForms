@@ -7,17 +7,17 @@
                 <input type="button" name="previousStepBtn" value="&lt;&lt; Previous step" class="btn btn-default" style="width:131px" id="previousStepBtn" />
             }
             <!--<input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />-->
-            <input type="button" name="nextStepBtn" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px" id="nextStepBtn" />
+            <input type="button" id="nextStepBtn" name="nextStepBtn" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px" id="nextStepBtn" />
 
             if (ViewBag.CurrentPage != 2)
             {
-                <input type="button" name="saveAndCloseBtn" data-url="@Url.Action("Save")" value="Save & Close" class="btn btn-default" style="width:131px" id="saveAndCloseBtn" />
-                <input type="button" name="save" value="Save" data-url="@Url.Action("Save")" class="btn btn-default" style="width:131px" id="saveBtn" />
+                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" value="Save & Close" class="btn btn-default" style="width:131px" id="saveAndCloseBtn" />
+                <input type="button" id="saveBtn" name="save" value="Save" data-url="@Url.Action("Save")" class="btn btn-default" style="width:131px" id="saveBtn" />
             }
         }
         @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20)
         {
-            <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="Run QA" class="btn btn-default" style="width:131px" id="runQABtn" />
+            <input type="button" id="RunQABtn" name="Run QA" data-url="@Url.Action("Save")" value="Run QA" class="btn btn-default" style="width:131px" id="runQABtn" />
         }
         @if (ViewBag.CurrentPage == 20)
         {

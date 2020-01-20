@@ -7,6 +7,11 @@ namespace ODSForms.Objects
 {
     public static class Constants
     {
+        //Company
+        public const int cteConfirmed = 2;
+        public const int cteIncomplete = 3;
+        public const int cteSubmitted = 4;
+
         //Roles
         public const int cteProducer = 1;
         public const int cteImporter = 2;
