@@ -60,22 +60,24 @@
     }
 
     function integrity() {
-    
+
         $("#dataTable > tbody > tr").each(function (index, tr) {
-           /* alert(("#hdnCP_" + tr.id.replace("row_", "") + "." + $("#customsProcedure option:selected").val()));
-            alert(("#hdnC_" + tr.id.replace("row_", "") + "." + $("#CompanyCountry option:selected").val()));
-            alert(("#hdn_" + tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val()));
-           */
-           if (
+            /* alert(("#hdnCP_" + tr.id.replace("row_", "") + "." + $("#customsProcedure option:selected").val()));
+             alert(("#hdnC_" + tr.id.replace("row_", "") + "." + $("#CompanyCountry option:selected").val()));
+             alert(("#hdn_" + tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val()));
+            */
+            if (
                 ("#hdnCP_" + tr.id.replace("row_", "") + "." + $("#customsProcedure option:selected").val()).length > 0
                 && ("#hdnC_" + tr.id.replace("row_", "") + "." + $("#CompanyCountry option:selected").val()).length > 0
                 && ("#hdn_" + tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val()).length > 0
             ) {
-               alert("The combination of the selected values already exits in the data table");
-               return false;
+                alert("The combination of the selected values already exits in the data table");
+                return false;
             }
+        })
+        }
 
-    function fncAddNeW(){
+    function fncAddNeW() {
         if (checkCompleteness() && integrity()) {
             var text = $("#selUseTypes option:selected").text();
 
