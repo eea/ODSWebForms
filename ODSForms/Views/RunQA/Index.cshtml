@@ -29,13 +29,11 @@
                 </div>
             </div>
             <hr style="border-color:transparent;">
-
             <div class="row">
                 <div class="col-lg-2"></div>
                 <div class="col-lg-8">
                     @{if (Model.BlockerCount != 0)
                         {
-
                             <p>
                                 <span class="red block">Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>
                                 <span class="red-bold block">It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>
@@ -70,12 +68,9 @@
                             </span>
                         </li>
                     </ul>
-
                 </div>
                 <div class="col-lg-2"></div>
             </div>
-
-
             <div class="row">
                 <div class="col-lg-2"></div>
                 <div class="col-lg-8">
@@ -104,7 +99,6 @@
                             </tr>
                             @foreach (var row in Model.ContanctInfo)
                             {
-
                                 <tr>
                                     <td>Contact Person</td>
                                     <td>@row.ContactPerson</td>
@@ -121,7 +115,6 @@
                                     <td>Email Address</td>
                                     <td>@row.Email</td>
                                 </tr>
-
                             }
                         </tbody>
                     </table>
@@ -129,7 +122,6 @@
                 <div class="col-lg-2"></div>
             </div>
             <br />
-
             <div class="row">
                 <div class="col-lg-2"></div>
                 <div class="col-lg-8">
@@ -143,29 +135,30 @@
                             @{foreach (var record in Model.Substances)
                                 {
                                     <tr>
-                                        <td>@record.Code</td>
+                                         @if (record.Virgin)
+                                         {
+                                        <td>@record.Code (virgin) </td>
+                                         }
+                                         else
+                                         {
+                                             <td>@record.Code (non-virgin) </td>
+                                         }
                                     </tr>
                                 }
-
                             }
                         </tbody>
                     </table>
                 </div>
                 <div class="col-lg-2"></div>
             </div>
-
             <br />
-
             <div class="row">
                 <div class="col-lg-2"></div>
                 <div class="col-lg-8">
                     @{ if (Model.Validation.Count() != 0)
                         {
-
                             foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
                             {
-                                //Int32.Parse(g.Key.TakeWhile(char.IsNumber).ToString()
-
                                 if (group.Key != "15. Accounting Framework")
                                 {
                                     if (group.Key != "12. PauFdst_Emissions")
@@ -179,7 +172,6 @@
 
                                             <tbody>
                                                 <tr>
-
                                                     <td><b>Substance</b></td>
                                                     <td><b>Use type</b></td>
                                                     <td><b>Quantity</b></td>
@@ -191,7 +183,6 @@
                                                     foreach (var row2 in row)
                                                     {
                                                         <tr>
-
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
                                                             <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
@@ -207,21 +198,11 @@
                                                                         @row2.ErrCode (Warning)
                                                                     </td>}
                                                             }
-
-
                                                             <td>@row2.Message</td>
                                                         </tr>
                                                     }
                                                 }
                                             </tbody>
-                                            <!-- <tfoot>
-                                <tr>
-                                    <td>&nbsp;</td>
-
-                                    <td>&nbsp;</td>
-                                </tr>
-                            </tfoot>-->
-
                                         </table>
                                         <br />
                                     }
@@ -235,7 +216,6 @@
                                                     </th>
                                                 </tr>
                                             </thead>
-
                                             <tbody>
                                                 <tr>
 
@@ -250,7 +230,6 @@
                                                     foreach (var row2 in row)
                                                     {
                                                         <tr>
-
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
                                                             <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
@@ -266,24 +245,13 @@
                                                                         @row2.ErrCode (Warning)
                                                                     </td>}
                                                             }
-
-
                                                             <td>@row2.Message</td>
                                                         </tr>
                                                     }
                                                 }
                                             </tbody>
-                                            <!-- <tfoot>
-                                <tr>
-                                    <td>&nbsp;</td>
-
-                                    <td>&nbsp;</td>
-                                </tr>
-                            </tfoot>-->
-
                                         </table>
                                         <br />
-
                                     }
                                 }
                                 else
@@ -294,7 +262,6 @@
                                                 <th style="text-align:center;" colspan="6">@group.Key</th>
                                             </tr>
                                         </thead>
-
                                         <tbody>
                                             <tr>
                                                 <td class="totalQA"></td>
@@ -325,7 +292,6 @@
                                                     {
                                                         <td> @row2.CorrectQuantity</td>
                                                     }
-
                                                 }
                                             </tr>
                                             <tr>
@@ -334,30 +300,18 @@
                                                 {
                                                     foreach (var row2 in row)
                                                     {
-
                                                         decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-
                                                         <td class="@row2.ErrLevel">@a</td>
                                                     }
                                                 }
                                             </tr>
-
                                             <tr>
                                                 <td colspan="100"><b>Comment</b></td>
                                             </tr>
                                             <tr>
-
                                                 <td colspan="100">@Model.Comment</td>
                                             </tr>
                                         </tbody>
-                                        <!-- <tfoot>
-                            <tr>
-                                <td>&nbsp;</td>
-
-                                <td>&nbsp;</td>
-                            </tr>
-                        </tfoot>-->
-
                                     </table>
                                     <br />
                                 }
@@ -365,12 +319,8 @@
                         }
                         else
                         {
-
                             <p class="h3">Reporting without errors</p>
-
-
                         }
-
                     }
                 </div>
                 <div class="col-lg-2"></div>
