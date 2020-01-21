@@ -23,12 +23,19 @@
 
     function formIsValid() {
         //Function to validate the form prior to sending to the backend
-        if ($('#selectedSubstances li').length == 0) {
+        if ($('#selectedSubstances li').length == 0 && !abortValidation) {
             alert("At least select one substance to proceed to next table");
             return false;
         }
         return true;
     }
+
+    var abortValidation = false;
+
+    $(document).on("click", "#previousStepBtn", function (e) {
+        abortValidation = true;
+    })
+
 
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
