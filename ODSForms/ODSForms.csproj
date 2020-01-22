@@ -201,6 +201,8 @@
     <Compile Include="Controllers\CompanyReportsController.cs" />
     <Compile Include="Controllers\ControllerBase.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\CertifyCorrectnessController.cs" />
+    <Compile Include="Controllers\LockedScreenController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Controllers\ReportInfoController.cs" />
     <Compile Include="Controllers\RunQAController.cs" />
@@ -220,8 +222,10 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\LockedScreenModel.cs" />
     <Compile Include="Models\CompanyReports.cs" />
     <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\CerifyCorrectnessModel.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
     <Compile Include="Models\ModelBase.cs" />
     <Compile Include="Models\ReportInfo.cs" />
@@ -360,6 +364,8 @@
     <Content Include="Views\Shared\_FooterButtons.cshtml" />
     <Content Include="Views\RunQA\Index.cshtml" />
     <Content Include="Views\CompanyReports\PartialAjaxReportsView.cshtml" />
+    <Content Include="Views\CertifyCorrectness\Index.cshtml" />
+    <Content Include="Views\LockedScreen\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -25,6 +25,10 @@
                         }
                         if (ViewBag.CurrentPage > 2 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
                         {
+                                    <li class="@(ViewBag.CurrentPage == 20 ? "active" : "")">@Html.ActionLink("Finish", "Index", "CertifyCorrectness")</li>
+                        }
+                        if (ViewBag.CurrentPage > 2 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
+                        {
                             <li class="@(ViewBag.CurrentPage == 20 ? "active" : "")">@Html.ActionLink("RunQA", "Index", "RunQA")</li>
                         }
                     }
