@@ -60,21 +60,22 @@
     }
 
     function integrity() {
-
+        var toReturn = true;
         $("#dataTable > tbody > tr").each(function (index, tr) {
-            /* alert(("#hdnCP_" + tr.id.replace("row_", "") + "." + $("#customsProcedure option:selected").val()));
-             alert(("#hdnC_" + tr.id.replace("row_", "") + "." + $("#CompanyCountry option:selected").val()));
-             alert(("#hdn_" + tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val()));
-            */
+            var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
             if (
-                ("#hdnCP_" + tr.id.replace("row_", "") + "." + $("#customsProcedure option:selected").val()).length > 0
-                && ("#hdnC_" + tr.id.replace("row_", "") + "." + $("#CompanyCountry option:selected").val()).length > 0
-                && ("#hdn_" + tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val()).length > 0
+                $(document.getElementById("hdn_" + code)).length > 0
+                && $(document.getElementById("hdn_" + code)).val() == $("#selUseTypes option:selected").val()
+                && $(document.getElementById("hdnCP_" + code)).val() == $("#customsProcedure option:selected").text()
+                && $(document.getElementById("hdnC_" + code)).val() ==  $("#CompanyCountry option:selected").val()
+                
             ) {
                 alert("The combination of the selected values already exits in the data table");
+                toReturn = false;
                 return false;
             }
         })
+        return toReturn;
         }
 
     function fncAddNeW() {
@@ -108,11 +109,6 @@
             $("#CompanyCountry").val(-1);
 
 
-        }
-        else
-        {
-            
-            return false;
         }
     }
    
@@ -234,8 +230,8 @@
                             <tr id="row_@row.RowCode">
                                 
                                 <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
-                                <td>@row.CustomProcess <input type="hidden" id="hdnCP_@row.RowCode.@row.CustomProcessCode.ToString()" name="hdnCP_@row.RowCode.@row.CustomProcessCode.ToString()" value="@row.CustomProcess" /></td>
-                                <td>@row.CPCountry <input type="hidden" id="hdnC_@row.RowCode.@row.CPCountryId" name="hdnC_@row.RowCode.@row.CPCountryId" value="@row.CPCountryId" /></td>
+                                <td>@row.CustomProcess <input type="hidden" id="hdnCP_@row.RowCode.@row.UseType" name="hdnCP_@row.RowCode.@row.UseType" value="@row.CustomProcess" /></td>
+                                <td>@row.CPCountry <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.CPCountryId" /></td>
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
                                     var value = "";
@@ -301,7 +297,7 @@
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />
+                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();"/>
                             </div>
                         </div>
                     </fieldset>

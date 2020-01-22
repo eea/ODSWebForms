@@ -96,6 +96,11 @@ namespace ODSForms.Objects
 
             return _companyName + ";" + _companyAddress + ";" + _companyCountry;
         }
+        public string getMediumCompany()
+        {
+
+            return _companyId.ToString() + ";" + _companyName + ";" + _companyAddress + ";" + _companyCountryId + ";;" + _companyCountry;
+        }
 
         public string getFullCompany()
         {

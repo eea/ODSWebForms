@@ -45,15 +45,23 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+
+            Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
+
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records)
             {
-                Objects.UsesCompanyLazy row = new Objects.UsesCompanyLazy();
+                Objects.Table6Row row = new Objects.Table6Row();
                 row.Id = record.idQty;
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
                 //Specific info in this screen
+                
+                //Generate a new row code for each line in order to identify the each line
+                //Notice thata in each iteration a new code will generate. It doesn't be real, beacuse this code identificates the row. See some lines bellow
+                row.RowCode = myModel.getHash(true);
+
                 row.CompanyId = (int)record.company;
                 row.CompanyName = record.CompaniesLazy1.name;
                 row.CompanyAddress = record.CompaniesLazy1.address;
@@ -62,13 +70,20 @@ namespace ODSForms.Controllers
                 row.CompanyCountry = record.CompaniesLazy1.Countries.name;
 
                 //If doesn't exist in the relation of usetypes
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.CompanyId == row.CompanyId && sut.CompanyCountryCode == row.CompanyCountryCode))
                 {
                     myModel.SelectedUseTypes.Add(row);
+                    rowsByUseType.Add(row.UseType.ToString() + row.CompanyId.ToString() + row.CompanyCountryCode, row.RowCode);
+                }
+                else
+                {
+                    //If the combination exists, the recover the rowcode
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.CompanyId.ToString() + row.CompanyCountryCode];
+
                 }
 
                 //TODO erase
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(), ((int)record.quantity.GetValueOrDefault()));
+                myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(), ((int)record.quantity.GetValueOrDefault()));
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance))
                 {
                     myModel.TotalRow.Add(record.idSubstance, 0);
@@ -101,14 +116,16 @@ namespace ODSForms.Controllers
                 ViewBag.EmptyQty = false;
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
-                    int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                    int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    string sKey = key.Substring(key.IndexOf(".") + 1);
+                    string code = key.Replace("val_", "").Replace("." + sKey, "");
+                    int useType = int.Parse(sKey.Split('.')[0]);
+                    int substance = int.Parse(sKey.Split('.')[1]);
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
-                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
+                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." +  useType].ToString() : "");
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
@@ -121,14 +138,14 @@ namespace ODSForms.Controllers
 
                     //Store the company if doesn't exist
                     int companyId = -1;
-                    string companyName = pForm["hdn_C_" + useType].ToString().Split(';')[1];
-                    string companyAddress = pForm["hdn_C_" + useType].ToString().Split(';')[2];
-                    int companyCountry = int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[3]);
+                    string companyName = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
+                    string companyAddress = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
+                    int companyCountry = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
                     //First check if it has an id
                     ODSEntities.CompaniesLazy myCompany = null;
-                    if (pForm["hdn_C_" + useType].ToString().Split(';')[0] != "")
+                    if (pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0] != "")
                     {
-                        companyId = int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[0]);
+                        companyId = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0]);
                         myCompany = db.CompaniesLazy.Find(companyId);
                     }
                     else if (db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).Count() > 0)
@@ -141,9 +158,9 @@ namespace ODSForms.Controllers
                         //If not create it
                         myCompany = new ODSEntities.CompaniesLazy();
                         //[0] is the id
-                        myCompany.name = pForm["hdn_C_" + useType].ToString().Split(';')[1];
-                        myCompany.address = pForm["hdn_C_" + useType].ToString().Split(';')[2];
-                        myCompany.country = int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[3]);
+                        myCompany.name = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
+                        myCompany.address = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
+                        myCompany.country = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
                         db.CompaniesLazy.Add(myCompany);
                         storeInDB(); //The company must exist
                     }
