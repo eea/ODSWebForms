@@ -26,6 +26,26 @@ namespace ODSForms.Objects
 
     }
 
+    public class Table10Row : UsesCompanyLazy
+    {
+        private string _rowCode = "";
+
+        public string RowCode
+        {
+            get
+            {
+                return _rowCode;
+            }
+
+            set
+            {
+                _rowCode = value;
+            }
+        }
+
+    }
+
+
     public class Table7Row:UsesLazy
     {
         private string _customProcess = "";
