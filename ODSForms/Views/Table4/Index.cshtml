@@ -60,7 +60,7 @@
         if (allFilled) {
             // if ($("#selUseTypes option:selected").val() != "" && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
             //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
-            var text = $("#selUseTypes option:selected").text();
+            var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
 
             var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
             //Company
@@ -73,7 +73,7 @@
                 return false;
             }
             else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
+                text = text + ": " + $("#otherType").val();
             }
             newRow += "<td>" + text;
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
@@ -160,7 +160,7 @@
             <legend>4. Production under industrial rationalisation</legend>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
+                    (all quantities in kilograms, do not use any commas, points or spaces.)
                 </div>
             </div>
             <div class="row">

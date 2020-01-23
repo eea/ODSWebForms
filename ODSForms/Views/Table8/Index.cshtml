@@ -6,6 +6,16 @@
 }
 
 <script>
+
+    
+        function openForm() {
+            document.getElementById("myForm").style.display = "block";
+        }
+
+        function closeForm() {
+                    document.getElementById("myForm").style.display = "none";
+                }
+
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("readonly")
@@ -209,34 +219,34 @@
     <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Table8", FormMethod.Post, new { id = "reportForm" }))
     {
-        <fieldset>
-            <legend>8. Total stocks.</legend>
-            <div class="row">
-                <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
-                </div>
+    <fieldset>
+        <legend>8. Total stocks.</legend>
+        <div class="row">
+            <div class="col-lg-12">
+                (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
             </div>
+        </div>
 
-            <hr style="border-color:transparent;">
-            <div class="row">
-                <div class="col-lg-2"></div>
-                <div class="col-lg-8">
-                    <table id="dataTable" border="1" style="width:100%;">
-                        <thead>
-                            <tr>
-                                <th style="width:20%;">Total stocks at the beginning/end of reporting year</th><!--Create the header-->
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
-                                }
-                                <!--<th style="width:2%;">&nbsp;</th>-->
-                            </tr>
-                        </thead>
-                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
-                        <tbody>
-                            <!-- Stocks at 01-01 -->
-                            @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes)
+        <hr style="border-color:transparent;">
+        <div class="row">
+            <div class="col-lg-2"></div>
+            <div class="col-lg-8">
+                <table id="dataTable" border="1" style="width:100%;">
+                    <thead>
+                        <tr>
+                            <th style="width:20%;">Total stocks at the beginning/end of reporting year</th><!--Create the header-->
+                            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                             {
+                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")</th>
+                            }
+                            <!--<th style="width:2%;">&nbsp;</th>-->
+                        </tr>
+                    </thead>
+                    <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                    <tbody>
+                        <!-- Stocks at 01-01 -->
+                        @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes)
+                        {
                             <tr>
                                 <td>
                                     @{ var description = "";
@@ -253,15 +263,15 @@
                                             description = "At 01 January customs bondage";
                                         }
 
-                                }@description <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
-                            </td>
+                                    }@description <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
+                                </td>
 
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
                                     var value = "";
 
 
-                                    if (Model.DataTable.ContainsKey(row.UseType.ToString() + "."+ "01-01" + "." + substance.Id.ToString()))
+                                    if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                     {
                                         if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                         {
@@ -270,132 +280,153 @@
                                     }
 
                                     <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
-                                 }
+                                }
 
-                            <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
+                                <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
                             </tr>
 
-                                <tr>
+                            <tr>
 
-                                    <td>Comment<input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="" /></td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                <td>Comment<input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="" /></td>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var comment = "";
+
+
+                                    if (Model.DataTableCommnet.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                     {
-                                        var comment = "";
-
-
                                         if (Model.DataTableCommnet.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                         {
-                                            if (Model.DataTableCommnet.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
-                                            {
-                                                comment = (Model.DataTableCommnet[row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()]).ToString();
-                                            }
+                                            comment = (Model.DataTableCommnet[row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()]).ToString();
                                         }
-
-                                        <td><input type="text" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment" /></td>
                                     }
 
-                                    <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
-                                    </tr>
-
+                                    <td><input type="text" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment" onclick="openForm()"/></td>
                                 }
-                                <tr>
-                                    <td><b>Total on 1 January</b></td>
-                                    @if (@Model.TotalJanuaryRow != null)
-                                    {
 
-                                        foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                        {
-                                            <th id="tot_01-01.@substance.Id.ToString()">
-                                                @if (Model.TotalJanuaryRow.ContainsKey(substance.Id))
-                                                {@Model.TotalJanuaryRow[substance.Id]}
-                                            </th>
-                                        }
-                                    }
-                                    <!--<td>&nbsp;</td>-->
-                                </tr>
-
-                                <!-- Stocks at 12-31 -->
-                                    @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes)
-                                    {
-                                    <tr>
-                                        <td>
-                                            @{ var descriptionDec = "";
-                                                if (row.getUseType() == "destruction")
-                                                {
-                                                    descriptionDec = "At 31 December destruction";
-                                                }
-                                                else if (row.getUseType() == "free release")
-                                                {
-                                                    descriptionDec = "At 31 December free release";
-                                                }
-                                                else
-                                                {
-                                                    descriptionDec = "At 31 December customs bondage";
-                                                }
-
-                                            }@descriptionDec <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
-                                        </td>
-                                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                        {
-                                            var value = "";
+                                <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
+                            </tr>
 
 
-                                            if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
-                                            {
-                                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
-                                                {
-                                                    value = (Model.DataTable[row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString();
-                                                }
-                                            }
+                        }
+                        <tr>
+                            <td><b>Total on 1 January</b></td>
+                            @if (@Model.TotalJanuaryRow != null)
+                            {
 
-                                            <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().12-31.@substance.Id.ToString()" name="val_@row.UseType.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
-                                        }
-                                        <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
-                                                                    </tr>
+                                foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    <th id="tot_01-01.@substance.Id.ToString()">
+                                        @if (Model.TotalJanuaryRow.ContainsKey(substance.Id))
+                                        {@Model.TotalJanuaryRow[substance.Id]}
+                                    </th>
                                 }
-                                <tr>
-                                    <td><b>Total on 31 December</b></td>
-                                    @if (@Model.TotalDecemberRow != null)
-                                    {
+                            }
+                            <!--<td>&nbsp;</td>-->
+                        </tr>
 
-                                        foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                        <!-- Stocks at 12-31 -->
+                        @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes)
+                        {
+                            <tr>
+                                <td>
+                                    @{ var descriptionDec = "";
+                                        if (row.getUseType() == "destruction")
                                         {
-                                            <th id="tot_12-31.@substance.Id.ToString()">
-                                                @if (Model.TotalDecemberRow.ContainsKey(substance.Id))
-                                                {@Model.TotalDecemberRow[substance.Id]}
-                                            </th>
+                                            descriptionDec = "At 31 December destruction";
+                                        }
+                                        else if (row.getUseType() == "free release")
+                                        {
+                                            descriptionDec = "At 31 December free release";
+                                        }
+                                        else
+                                        {
+                                            descriptionDec = "At 31 December customs bondage";
+                                        }
+
+                                    }@descriptionDec <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
+                                </td>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var value = "";
+
+
+                                    if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
+                                    {
+                                        if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
+                                        {
+                                            value = (Model.DataTable[row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString();
                                         }
                                     }
-                                    <!--<td>&nbsp;</td>-->
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td><b>Stocks consumed</b></td>
-                                    @if (@Model.TotalRow != null)
-                                    {
 
-                                        foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                        {
-                                            <th id="SupTot_@substance.Id">
-                                                @if (Model.TotalRow.ContainsKey(substance.Id))
-                                                {@Model.TotalRow[substance.Id]}
-                                            </th>
-                                        }
-                                    }
-                                    <!--<td>&nbsp;</td>-->
-                                </tr>
-                            </tfoot>
+                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().12-31.@substance.Id.ToString()" name="val_@row.UseType.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
+                                }
+                                <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
+                            </tr>
+                        }
+                        <tr>
+                            <td><b>Total on 31 December</b></td>
+                            @if (@Model.TotalDecemberRow != null)
+                            {
 
-                        </table>
+                                foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    <th id="tot_12-31.@substance.Id.ToString()">
+                                        @if (Model.TotalDecemberRow.ContainsKey(substance.Id))
+                                        {@Model.TotalDecemberRow[substance.Id]}
+                                    </th>
+                                }
+                            }
+                            <!--<td>&nbsp;</td>-->
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td><b>Stocks consumed</b></td>
+                            @if (@Model.TotalRow != null)
+                            {
 
+                                foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    <th id="SupTot_@substance.Id">
+                                        @if (Model.TotalRow.ContainsKey(substance.Id))
+                                        {@Model.TotalRow[substance.Id]}
+                                    </th>
+                                }
+                            }
+                            <!--<td>&nbsp;</td>-->
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+            </div>
+            <div class="col-lg-2">
+
+            </div>
+        </div>
+        <!-- Modal -->
+        <div id="myModal" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Modal Header</h4>
                     </div>
-                    <div class="col-lg-2">
-
+                    <div class="modal-body">
+                        <p>Some text in the modal.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                     </div>
                 </div>
 
-            </fieldset>
+            </div>
+        </div>
+
+    </fieldset>
             <hr style="border-color:transparent;">
             @Html.Partial("_FooterButtons")
         }

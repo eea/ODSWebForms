@@ -72,7 +72,7 @@
             newRow = newRow.replace(/\[COMPANYDESC\]/g, $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").text());
             newRow = newRow.replace(/\[COMPANYINFO\]/g, ";" + $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text());
 
-            newRow = newRow.replace(/\[USETYPEDESC\]/g, $("#selUseTypes option:selected").text() + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? ":" + $("#otherType").val():"" ));
+            newRow = newRow.replace(/\[USETYPEDESC\]/g, $("#selUseTypes option:selected").text().replace('(specify)', '') + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? ":" + $("#otherType").val():"" ));
             newRow = newRow.replace("\[OTHERDESC\]", $("#otherType").val() );
             var rows = "";
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){

@@ -23,10 +23,14 @@ textarea {
     max-width: 280px;
 }
 
-    input[type=number] {
-        text-align: right;
-        padding-right: 5px;
-    }
+#btnYearTransactions {
+    max-width: 100% !important;
+}
+
+input[type=number] {
+    text-align: right;
+    padding-right: 5px;
+}
 
 
 

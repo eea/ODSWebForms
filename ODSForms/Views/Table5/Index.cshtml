@@ -23,13 +23,13 @@
         //   if ($("#selUseTypes option:selected").val() != "") {
         if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null)
         {
-            var text = $("#selUseTypes option:selected").text();
+            var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
                 alert("The type other requires a description");
                 return false;
             }
             else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
+                text = text + ": " + $("#otherType").val();
             }
             var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
@@ -142,7 +142,7 @@
                             <p><label for="error">Quantities cannot be empty</label></p>
                         }
                         <tbody>
-                            @foreach (var row in Model.UseTypes)
+                            @foreach (var row in Model.UseTypes.OrderByDescending(u => u.usetype))
                             {
                                 <tr>
                                     <td>@row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>

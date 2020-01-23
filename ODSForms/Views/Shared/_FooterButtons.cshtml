@@ -8,12 +8,9 @@
             }
             <!--<input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />-->
             <input type="button" id="nextStepBtn" name="nextStepBtn" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px" id="nextStepBtn" />
-
-            if (ViewBag.CurrentPage != 2)
-            {
-                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" value="Save & Close" class="btn btn-default" style="width:131px" id="saveAndCloseBtn" />
-                <input type="button" id="saveBtn" name="save" value="Save" data-url="@Url.Action("Save")" class="btn btn-default" style="width:131px" id="saveBtn" />
-            }
+            <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" value="Save & Close" class="btn btn-default" style="width:131px" id="saveAndCloseBtn" />
+            <input type="button" id="saveBtn" name="save" value="Save" data-url="@Url.Action("Save")" class="btn btn-default" style="width:131px" id="saveBtn" />
+            
         }
         @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20)
         {

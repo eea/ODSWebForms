@@ -75,7 +75,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteProcessUserAgent;
-            myRol.Name = "Process agent user";
+            myRol.Name = "Process agent use";
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 8, 10, 12 };
             return myRol;

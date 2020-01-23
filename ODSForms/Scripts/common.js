@@ -28,6 +28,7 @@ $(document).ready(function () {
         e.preventDefault();
     });
 
+    $("#optUT_15").text("other(specify)");
 
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {

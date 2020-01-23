@@ -35,13 +35,13 @@
 
                  {
                   //   alert($("#selUseTypes").val())
-                    var text = $("#selUseTypes option:selected").text();
+                    var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
                         alert("The type other requires a description");
                         return false;
                     }
                     else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                        text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
+                        text = text + ": "+ $("#otherType").val();
                     }
                        var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
                    //    $("#addUseType").attr("disabled", "disabled");
