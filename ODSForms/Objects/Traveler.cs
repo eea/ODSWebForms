@@ -14,6 +14,11 @@ namespace ODSForms.Objects
         private int _companyId = -1;
         private string _companyCode = "";
         private string _companyName = "";
+        //Data for BDR connection
+        private string _envelope = "";
+        private string _obligationUrl = "";
+        private string _schemaUrl = "";
+
 
         //Data for the report
         private long _reportId = -1;
@@ -61,6 +66,45 @@ namespace ODSForms.Objects
             set
             {
                 _companyName = value;
+            }
+        }
+
+        public string Envelope
+        {
+            get
+            {
+                return _envelope;
+            }
+
+            set
+            {
+                _envelope = value;
+            }
+        }
+
+        public string ObligationUrl
+        {
+            get
+            {
+                return _obligationUrl;
+            }
+
+            set
+            {
+                _obligationUrl = value;
+            }
+        }
+
+        public string SchemaUrl
+        {
+            get
+            {
+                return _schemaUrl;
+            }
+
+            set
+            {
+                _schemaUrl = value;
             }
         }
 

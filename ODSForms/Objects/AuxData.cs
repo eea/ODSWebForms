@@ -81,5 +81,65 @@ namespace ODSForms.Objects
             return contactList;
         }
 
+
+
+        public void MOC_setContactsToCompany(String pCompanyCode) {
+            List<ODSEntities.ContactInfo> contactList = null;
+            ODSEntities.ContactInfo contact = null;
+            SqlConnection conn = null;
+            SqlCommand comm = null;
+            SqlDataReader reader = null;
+            try
+            {
+                //Create database connection
+                conn = new SqlConnection(WebConfigurationManager.ConnectionStrings["AUXData"].ConnectionString);
+                conn.Open();
+
+                comm = new SqlCommand();
+                comm.CommandType = System.Data.CommandType.Text;
+                comm.CommandText = "SELECT distinct ContactPerson,Email,Telephone,FaxNumber FROM ContactinfoAUX ORDER BY CONTACTPERSON";
+                comm.Connection = conn;
+                //Retrive the contacts for the selected company
+                reader = comm.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        comm = new SqlCommand();
+                        comm.CommandType = System.Data.CommandType.Text;
+                        comm.CommandText = "INSERT INTO ContactinfoAUX VALUES ((SELECT MAX(idContactInfo) + 1 FROM  ContactinfoAUX),'"+ reader.GetString(0) +"','" + reader.GetString(2) + "','" + reader.GetString(3) + "','" + reader.GetString(1) +"','" + pCompanyCode  + "')";
+                        comm.Connection = conn;
+                        comm.ExecuteNonQuery();
+
+                    }
+                }
+                
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                if (reader != null)
+                {
+                    if (!reader.IsClosed) reader.Close();
+                    reader = null;
+                }
+                if (comm != null)
+                {
+                    comm.Dispose();
+                    comm = null;
+                }
+                if (conn != null)
+                {
+                    if (conn.State != System.Data.ConnectionState.Closed) conn.Close();
+                    conn.Dispose();
+                    conn = null;
+                }
+            }
+        }
+
+
     }
 }
