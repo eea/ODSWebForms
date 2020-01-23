@@ -37,6 +37,11 @@ namespace ODSForms.Objects
         public const int cteScreen12 = 12;
         public const int cteScreen13 = 13;
         public const int cteScreen14 = 14;
+        public const int cteScreenFinish = 15;
+        public const int ctelockedScreen = 16;
+        public const int cteNIL = 17;
+
+
 
         public const int cteCreationMode = 0;
         public const int cteEditionMode = 1;
