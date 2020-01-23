@@ -20,7 +20,7 @@ namespace ODSForms.Objects
         private string _reportYear = "";
         //Data for navigation
         private int previuosScreen = -1;
-        private Dictionary<int, int> _screens = new Dictionary<int, int>() { {Constants.cteScreen3, 0 }, { Constants.cteScreen4, 0 } , { Constants.cteScreen5, 0 } , { Constants.cteScreen6, 0 } , { Constants.cteScreen7, 0 } , { Constants.cteScreen8, 0 } , { Constants.cteScreen9, 0 } , { Constants.cteScreen10, 0 } , { Constants.cteScreen11, 0 } , { Constants.cteScreen12, 0 } , { Constants.cteScreen13, 0 } , { Constants.cteScreen14, 0 }};
+        private Dictionary<int, int> _screens = new Dictionary<int, int>() { {Constants.cteScreen3, 0 }, { Constants.cteScreen4, 0 } , { Constants.cteScreen5, 0 } , { Constants.cteScreen6, 0 } , { Constants.cteScreen7, 0 } , { Constants.cteScreen8, 0 } , { Constants.cteScreen9, 0 } , { Constants.cteScreen10, 0 } , { Constants.cteScreen11, 0 } , { Constants.cteScreen12, 0 } , { Constants.cteScreen13, 0 } , { Constants.cteScreenFinish, 0 }, { Constants.ctelockedScreen, 0 } };
 
         private List<SubstanceLazy> _substances = new List<SubstanceLazy>();
 

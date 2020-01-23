@@ -1,7 +1,7 @@
 ﻿@model ODSForms.Models.ReportInfo
 @{
-    ViewBag.Title = "First step";
-    ViewBag.CurrentPage = 1;
+    ViewBag.Title = "NIL";
+    ViewBag.CurrentPage = 16;
 }
 
 <script>
@@ -276,23 +276,28 @@
                     <label for="chk_@Model.Actions.Where(a => a.Value.Id == 7).FirstOrDefault().Value.Id.ToString()">@Model.Actions.Where(a => a.Value.Id == 7).FirstOrDefault().Value.Name</label></li>
                 </ul>
                 <div class="row">
-                    <div class="col-lg-1"></div>
-                    <div class="col-lg-5">
-                        <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
-                        <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Certify Correctness" class="btn btn-default" />
-                        <input type="button" id="btnCancel" onclick="validateYearTransactions();" value="Cancel" class="btn btn-default" />
+                    <div class="col-lg-7">
+                        <p>Explanation:</p>
+                        <textarea style="min-width: 60%" rows="4" cols="1000">
+                </textarea>
+                       
+                        </div>
+                        <div class="col-lg-7">
+                            <br/>
+                            <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
+                            <input type="button" id="btnYearTransactions" onclick="data-url='@Url.Action("Save")'" ;" value="Certify Correctness" class="btn btn-default" />
+                            <input type="button" id="btnCancel" onclick="validateYearTransactions();" value="Cancel" class="btn btn-default" />
 
+                        </div>
                     </div>
-                    <div class="col-lg-6"></div>
+                    <br>
+                    <div>
+                        <em>
+                            To 'Certify Correctness' you need to confirm your company information first.
+                            After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.
+                        </em>
+                    </div>
                 </div>
-                <br>
-                <div>
-                    <em>
-                        To 'Certify Correctness' you need to confirm your company information first.
-                        After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.
-                    </em>
-                </div>
-            </div>
         </fieldset>
         <hr style="border-color:transparent;">
 
