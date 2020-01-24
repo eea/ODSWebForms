@@ -124,3 +124,19 @@ input[type=number] {
 .totalQA{
     width: 34%;
 }
+.commentpopUp{
+    right: auto !important;
+    left: auto !important;
+}
+
+.modal-footer{
+    text-align: left !important;
+
+}
+.modal-footer textarea{
+    width:100%;
+}
+
+.tab8comment {
+    background-color:lightblue;
+}

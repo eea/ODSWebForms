@@ -86,7 +86,7 @@
             var rowId = Date.now();
             var newRow = pattern.replace(/\[COD\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
-            newRow = newRow.replace(/\[FULLUSETYPE\]/g, $("#selUseTypes option:selected").text().replace('(specify)', '') + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? ":" + $("#otherType").val():"" ));
+            newRow = newRow.replace(/\[FULLUSETYPE\]/g, $("#selUseTypes option:selected").text().replace('(specify)', '') + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? " : " + $("#otherType").val():"" ));
             newRow = newRow.replace("[ODESC]", $("#otherType").val());
             newRow = newRow.replace("[CPROCCDESC]", $("#customsProcedure option:selected").text());
             newRow = newRow.replace("[CUSTOMPROCEDURE]", $("#customsProcedure option:selected").text());
@@ -214,7 +214,7 @@
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
 
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(Virgin)" : "(No virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>

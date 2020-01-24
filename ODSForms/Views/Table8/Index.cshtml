@@ -28,9 +28,24 @@
         }
     }
 
-    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
+    var substances = JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
+    var useTu = JSON.parse('@Html.Raw(Json.Encode(Model.SelectedUseTypes))');
+    
 
-
+    function search(nameKey, myArray) {
+        for (var i = 0; i < myArray.length; i++) {
+            if (myArray[i].Id == nameKey) {
+                return myArray[i];
+            }
+        }
+    }
+    function searchuseType(nameKey, myArray) {
+        for (var i = 0; i < myArray.length; i++) {
+            if (myArray[i].UseType == nameKey) {
+                return myArray[i];
+            }
+        }
+    }
 
     $(document).ready(
         function () {
@@ -42,6 +57,32 @@
                 
             });
 
+            
+            $("input[id*='valC_']").on("click", function (event) {
+                var subsAndUsety = this.name.split('_')[1];
+                var subst = search(subsAndUsety.split('.')[2], substances);
+                var usety = searchuseType(subsAndUsety.split('.')[0], useTu);
+                var test = "";
+                if (subst.Virgin == 1) {
+                    test = '<b>'+subst.Code + '(Virgin)</b> (' + usety.Name + ')';
+                } else {
+                    test = '<b>' +subst.Code + '(Non-virgin)</b> (' + usety.Name + ')';
+                }
+
+                $("#comments").val(event.target.value);
+                $("#modelTitle").html(test);
+                $("#myModal").modal();
+                $("#okBtn").off("click");
+                $("#okBtn").on("click", function (e) {
+
+                    var conmment = $("#comments").val();
+
+                    $("input[id='" + event.target.name + "']").val(conmment);
+                    e.preventDefault();
+                });
+                
+               
+            });
 
 
             $("#addUseType").on("click", function () {
@@ -245,7 +286,7 @@
                     <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                     <tbody>
                         <!-- Stocks at 01-01 -->
-                        @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes)
+                        @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes.OrderBy(i => i.Name))
                         {
                             <tr>
                                 <td>
@@ -301,7 +342,7 @@
                                         }
                                     }
 
-                                    <td><input type="text" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment" onclick="openForm()"/></td>
+                                    <td><input type="text" readonly="readonly" class ="tab8comment" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment"/></td>
                                 }
 
                                 <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
@@ -407,19 +448,27 @@
         </div>
         <!-- Modal -->
         <div id="myModal" class="modal fade" role="dialog">
-            <div class="modal-dialog">
+            <div class="modal-dialog commentpopUp">
 
                 <!-- Modal content-->
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4 class="modal-title">Modal Header</h4>
+                        <h4 class="modal-title" id="modelTitle"></h4>
                     </div>
                     <div class="modal-body">
-                        <p>Some text in the modal.</p>
+                        
+                        <br />
+                        <span><b>"1 January stocks"</b> should be equal to <b>"31 December stocks"</b> from previous year. If they are not equal, then revise 1 January stock data or provide an explanation here.</span>
+                        <br />
+                        <br />
+                        <span><b>"1 January stocks" value (reported) = "31 December stocks" value (previous year) = no stocks</b></span>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <span>Please provide an explanation here in case of error</span>
+                        <br />
+                        <textarea id="comments"></textarea>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" id="okBtn">OK</button>
                     </div>
                 </div>
 
