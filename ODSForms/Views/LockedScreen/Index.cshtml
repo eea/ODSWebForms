@@ -1,4 +1,4 @@
-﻿@model ODSForms.Models.CerifyCorrectnessModel
+﻿@model ODSForms.Models.LockedScreenModel
 @{
     //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
@@ -6,6 +6,9 @@
 }
 
 <script>
+    $(document).ready(function () {
+        
+    });
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("readonly")
@@ -55,7 +58,7 @@
         <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
         <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
     </div>
-    @Html.Partial("_TablesNav")
+    @Html.Partial("_TablesNavLocked")
     <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Table11", FormMethod.Post, new { id = "reportForm" }))
     {
@@ -75,7 +78,7 @@
         </div>
     </fieldset>
         <hr style="border-color:transparent;">
-        @Html.Partial("_FooterButtons")
+        @Html.Partial("_FooterButtonsLocked")
     }
 </div>
 

@@ -21,7 +21,7 @@ namespace ODSForms.Controllers
             PageId = Constants.cteScreenFinish;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
-            var myModel = new Models.CerifyCorrectnessModel();
+            var myModel = new Models.LockedScreenModel();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             myModel.CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
             myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;

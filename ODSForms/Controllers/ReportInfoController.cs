@@ -24,12 +24,14 @@ namespace ODSForms.Controllers
             var myModel = new Models.ReportInfo();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
             myModel.Year = (DateTime.Today.Year - 1).ToString();
+            
 
 
             //If report exits, load the data
             if (((Objects.Traveler)Session["TRAVELER"]).ReportId != -1)
             {
                 ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
+                myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == report.idODSReporting)).id;
                 myModel.Contacts = db.ContactInfo.Where(ci => ci.idODSReporting== report.idODSReporting).ToList<ContactInfo>();
                 myModel.Year = report.transactionYear.ToString();
                 myModel.Roles = getRoles(report, false);

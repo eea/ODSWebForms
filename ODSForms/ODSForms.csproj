@@ -369,6 +369,8 @@
     <Content Include="Views\CertifyCorrectness\Index.cshtml" />
     <Content Include="Views\LockedScreen\Index.cshtml" />
     <Content Include="Views\NIL\Index.cshtml" />
+    <Content Include="Views\LockedScreen\_FooterButtonsLocked.cshtml" />
+    <Content Include="Views\LockedScreen\_TablesNavLocked.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
