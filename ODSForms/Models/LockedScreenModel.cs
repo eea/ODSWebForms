@@ -12,6 +12,7 @@ namespace ODSForms.Models
 
         private List<ODSEntities.ReportSubstances> _selectedSubstances = new List<ODSEntities.ReportSubstances>();
         private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
+        private long _status = new long();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         private List<ODSEntities.Countries> _countries = new List<ODSEntities.Countries>();
         //data table
@@ -47,6 +48,20 @@ namespace ODSForms.Models
                 _useTypes = value;
             }
         }
+
+        public long Status
+        {
+            get
+            {
+                return _status;
+            }
+
+            set
+            {
+                _status = value;
+            }
+        }
+
 
         public List<Objects.SubstanceLazy> Substances
         {
