@@ -5,10 +5,7 @@
 }
 
 <script>
-    $(document).ready(function () {
-        if (@Model.Status == 4) {
-            location.href = '@Url.Action("Index","LockedScreen")';
-        }
+   
         $(".chk_action").on("click", function (e) {
             //if the nil is clicked
             if (this.value == @ODSForms.Objects.Constants.cteNILer) {

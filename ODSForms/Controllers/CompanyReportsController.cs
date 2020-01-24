@@ -110,7 +110,13 @@ namespace ODSForms.Controllers
             ((Objects.Traveler)Session["TRAVELER"]).ReportId = (long)id;
             ((Objects.Traveler)Session["TRAVELER"]).PreviuosScreen = PageId;
            // ((Objects.Traveler)Session["TRAVELER"]).Screens.Add(3,2);
+           if(db.ODSReporting.FirstOrDefault(x=> x.idODSReporting == id).status == 4)
+            {
+                return RedirectToAction("Index", "LockedScreen");
+            }
+            else { 
             return RedirectToAction("Index", "ReportInfo");
+            }
         }
 
 
