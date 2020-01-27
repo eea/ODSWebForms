@@ -35,7 +35,7 @@ namespace ODSForms.Controllers
                 myModel.Contacts = db.ContactInfo.Where(ci => ci.idODSReporting== report.idODSReporting).ToList<ContactInfo>();
                 myModel.Year = report.transactionYear.ToString();
                 if(db.ODSReporting.First(x => x.idODSReporting == report.idODSReporting).comments != null) { 
-                db.ODSReporting.First(x => x.idODSReporting == report.idODSReporting).comments.ToString();
+                myModel.Comment = db.ODSReporting.First(x => x.idODSReporting == report.idODSReporting).comments.ToString();
                 myModel.Roles = getRoles(report, false);
                 }
                 else
@@ -62,28 +62,32 @@ namespace ODSForms.Controllers
 
         void StoreForm(FormCollection pForm)
         {
+            var id = new long();
             //At this point wew are gonna leave this page to wach the Report page
             //Ensure that all the info is stored porperly before leave it!!
             try
             {
                 List<int> previousRoles = new List<int>();
                 List<int> newRoles = new List<int>();
-
+                ODSReporting report = null;
+                int companyCode = Int32.Parse(pForm["Company.Code"]);
+                int Year = Int32.Parse(pForm["Year"]);
+                string comment= pForm["Comment"].ToString();
                 //Search if exists in order to get the previous roles
-                long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                ODSReporting report = db.ODSReporting.Find(reportId);
-                if (report != null)
+                if (db.ODSReporting.Any(x => x.company == companyCode  && x.transactionYear == Year && x.actor_NoReporting == true))
                 {
-                    //It exist, check the roles (the NIL doesn't matter)
-                    db.ODSReporting.First(x => x.idODSReporting == reportId).comments = pForm["Comment"].ToString();
+                    long reportid = db.ODSReporting.First(x => x.company == companyCode && x.transactionYear == Year && x.actor_NoReporting == true).idODSReporting;
+                    report = db.ODSReporting.First(x=> x.idODSReporting == reportid);
+                    db.ODSReporting.First(x => x.idODSReporting == reportid).comments = comment;
+                    db.ODSReporting.First(x => x.idODSReporting == reportid).status = 4;
                     previousRoles = getRoles(report, true);
+                    storeInDB();
                 }
-                if (report == null)
+                else 
                 {
                     //Now we have the previous situation, lets store the new data
                     report = createReport(report, pForm);
                 }
-                ((Objects.Traveler)Session["TRAVELER"]).ReportId = report.idODSReporting;
                 ((Objects.Traveler)Session["TRAVELER"]).ReportYear = report.transactionYear.ToString();
                 createContacs(pForm, ((Objects.Traveler)Session["TRAVELER"]).ReportId);
 
@@ -107,7 +111,7 @@ namespace ODSForms.Controllers
                     {
                         //Remove all records of this rol for the tables (sections)
                         List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
-                        if (records != null) db.ReportSubstances.RemoveRange(records);
+                        if (records != null) db.ReportSubstances.RemoveRange(records);                     storeInDB();
                     }
                 }
                 else
@@ -117,8 +121,8 @@ namespace ODSForms.Controllers
                     {
                         var tt = uu.Where(a => a.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
                         db.ReportSubstances.RemoveRange(tt);
+                        storeInDB();
                     }
-
                     //Prepare to delete all records in the Reportsbstances and block/hidde all screens in the workflow. Set the all the screen hits  to zero
                     //List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
                     //if (records != null) db.ReportSubstances.RemoveRange(records);
@@ -181,6 +185,7 @@ namespace ODSForms.Controllers
            
             pReport.actor_Destruction = false;
             pReport.actor_Exporter = false;
+            
             pReport.actor_Importer = false;
             pReport.actor_NoReporting = pForm.AllKeys.Contains("chk_" + Constants.cteNILer.ToString());
             pReport.actor_ProcessAgent = false;
@@ -208,13 +213,15 @@ namespace ODSForms.Controllers
             pReport.status = 4; //At this point the report is no complete
 
             if (idNewRecord) { this.db.ODSReporting.Add(pReport); }
-            
+
+            storeInDB();
             if (!storeInDB())
             {
                 throw new Exception("No record added to the Reports");
             }
-
+            ((Objects.Traveler)Session["TRAVELER"]).ReportId = pReport.idODSReporting;
             //In both cases, update or new now we have the ID of the reporting. 
+
             return pReport;
         }
 
