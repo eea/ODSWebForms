@@ -134,12 +134,22 @@ namespace ODSForms.Controllers
 
                 if (pForm["submit"].Contains("Next"))
                 {
-                    int page = PageId + 1;
-                    while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page < 15)
-                    {
-                        page++;
-                    }
-                    return Content(Url.Action("Index", "Table" + page.ToString()));
+                   
+
+
+                  
+                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                    var numTable = tables.IndexOf(14);
+                    if (tables[numTable + 1] == 15) 
+                        return Content(Url.Action("Index", "CertifyCorrectness"));
+                    else {
+                        int page = PageId + 1;
+                        while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page < 15)
+                        {
+                            page++;
+                        }
+                        return Content(Url.Action("Index", "Table" + page.ToString()));
+                    }                    
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {

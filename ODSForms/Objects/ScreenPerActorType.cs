@@ -12,21 +12,21 @@ namespace ODSForms.Objects
         { 
             
             _actor_screens.Add("Producer",
-                new List<int> { Constants.cteScreen3, Constants.cteScreen4, Constants.cteScreen5, Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen9, Constants.cteScreen10
+                new List<int> { Constants.cteScreen3, Constants.cteScreen4, Constants.cteScreen5, Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen9, Constants.cteScreen10, Constants.cteScreenFinish
             });
 
 
             _actor_screens.Add(
-                "Importer", new List<int> { Constants.cteScreen6, Constants.cteScreen7, Constants.cteScreen8, Constants.cteScreen10 });
+                "Importer", new List<int> { Constants.cteScreen6, Constants.cteScreen7, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreenFinish });
             _actor_screens.Add(
-                "Exporter", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen11 });
+                "Exporter", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen11, Constants.cteScreenFinish });
             _actor_screens.Add(
-                "Destroyer", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen14 });
+                "Destroyer", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen14, Constants.cteScreenFinish });
 
             _actor_screens.Add(
-                "PAU", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen12 });
+                "PAU", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen12, Constants.cteScreenFinish });
             _actor_screens.Add(
-                "FDST", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen12 }
+                "FDST", new List<int> { Constants.cteScreen6, Constants.cteScreen8, Constants.cteScreen10, Constants.cteScreen12, Constants.cteScreenFinish }
                 );
         }
      

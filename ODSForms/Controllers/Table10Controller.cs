@@ -193,7 +193,10 @@ namespace ODSForms.Controllers
                 {
                     var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
                     var numTable = tables.IndexOf(10);
-                    return Content(Url.Action("Index", "Table" + tables[numTable + 1]));
+                    if (tables[numTable + 1] == 15)
+                        return Content(Url.Action("Index", "CertifyCorrectness"));
+                    else
+                        return Content(Url.Action("Index", "Table" + tables[numTable + 1]));
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {

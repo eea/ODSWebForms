@@ -41,7 +41,7 @@ namespace ODSForms.Objects
             myRol.Id = Constants.cteProducer;
             myRol.Name = "Production";
             myRol.Selected = false;
-            myRol.Tables = new List<int>() { 3, 4, 5, 6, 8, 9, 10 };
+            myRol.Tables = new List<int>() { 3, 4, 5, 6, 8, 9, 10, 15 };
             return myRol;
         }
         public static Rol getImporterRol()
@@ -50,7 +50,7 @@ namespace ODSForms.Objects
             myRol.Id = Constants.cteImporter;
             myRol.Name = "Import";
             myRol.Selected = false;
-            myRol.Tables = new List<int>() { 6, 7, 8, 10 };
+            myRol.Tables = new List<int>() { 6, 7, 8, 10, 15 };
             return myRol;
         }
         public static Rol getExporterRol()
@@ -59,7 +59,7 @@ namespace ODSForms.Objects
             myRol.Id = Constants.cteExporter;
             myRol.Name = "Export";
             myRol.Selected = false;
-            myRol.Tables = new List<int>() { 6, 8, 10, 11 };
+            myRol.Tables = new List<int>() { 6, 8, 10, 11, 15 };
             return myRol;
         }
         public static Rol getDestroyerRol()
@@ -68,7 +68,7 @@ namespace ODSForms.Objects
             myRol.Id = Constants.cteDestroyer;
             myRol.Name = "Destruction";
             myRol.Selected = false;
-            myRol.Tables = new List<int>() { 6, 8, 10, 14 };
+            myRol.Tables = new List<int>() { 6, 8, 10, 14, 15 };
             return myRol;
         }
         public static Rol getProcessUserAgentRol()
@@ -77,7 +77,7 @@ namespace ODSForms.Objects
             myRol.Id = Constants.cteProcessUserAgent;
             myRol.Name = "Process agent use";
             myRol.Selected = false;
-            myRol.Tables = new List<int>() { 6, 8, 10, 12 };
+            myRol.Tables = new List<int>() { 6, 8, 10, 12, 15 };
             return myRol;
         }
         public static Rol getFeedstockUserRol()
@@ -86,7 +86,7 @@ namespace ODSForms.Objects
             myRol.Id = Constants.cteFeedstocker;
             myRol.Name = "Feedstock use";
             myRol.Selected = false;
-            myRol.Tables = new List<int>() { 6, 8, 10, 12 };
+            myRol.Tables = new List<int>() { 6, 8, 10, 12, 15 };
             return myRol;
         }
         public static Rol getNotASneakRol()

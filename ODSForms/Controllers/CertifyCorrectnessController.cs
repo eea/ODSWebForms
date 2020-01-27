@@ -100,16 +100,15 @@ namespace ODSForms.Controllers
 
                 if (pForm["submit"].Contains("Next"))
                 {
-                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
-                    var numTable = tables.IndexOf(10);
-                    return Content(Url.Action("Index", "Table" + tables[numTable + 1]));
+                   
+                    return Content(Url.Action("Index", "LockedScreen"));
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {
                     var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
-                    var numTable = tables.IndexOf(10);
+                    var numTable = tables.IndexOf(15);
                     if (numTable > 0)
-                        return Content(Url.Action("Index", "Table" + tables[numTable +1]));
+                        return Content(Url.Action("Index", "Table" + tables[numTable -1]));
                     else
                         return Content(Url.Action("Index", "SubstanceList")); //Just in case that previos page is the substances page
                 }

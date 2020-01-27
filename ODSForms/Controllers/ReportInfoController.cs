@@ -46,7 +46,7 @@ namespace ODSForms.Controllers
         void ResetActorScreens(ODSReporting report)
         {
             var lstScreens = ScreenPerActorType.GetActiveScreens(report.actor_Producer, report.actor_Importer, report.actor_Exporter, report.actor_Destruction, report.actor_ProcessAgent, report.actorFeedstock);
-            for (var i = 3; i < 15; i++)
+            for (var i = 3; i < 16; i++)
             {
                 ((Objects.Traveler)Session["TRAVELER"]).Screens[i] = (lstScreens.Contains(i) ? 1 : 0);
             }
