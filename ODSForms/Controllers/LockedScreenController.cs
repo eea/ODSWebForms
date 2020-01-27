@@ -18,7 +18,7 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
-            PageId = Constants.cteScreenFinish;
+            PageId = Constants.ctelockedScreen;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.LockedScreenModel();
@@ -54,7 +54,7 @@ namespace ODSForms.Controllers
         {
             try
             {
-                PageId = Constants.cteScreenFinish;
+                PageId = Constants.ctelockedScreen;
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 db.ODSReporting.First(x => x.idODSReporting == reportId).status = Int32.Parse(pForm["Status"]);

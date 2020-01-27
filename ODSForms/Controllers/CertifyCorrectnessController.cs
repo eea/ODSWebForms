@@ -15,8 +15,9 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
+            if (Session["TRAVELER"] == null) {
                 return RedirectToAction("Index", "CompanyReports");
+            }
 
             PageId = Constants.cteScreenFinish;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
@@ -29,14 +30,14 @@ namespace ODSForms.Controllers
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             long reportID = ((Traveler)Session["TRAVELER"]).ReportId;
 
-            if(db.ODSReporting.First(x => x.idODSReporting == reportID).comments != null) { 
-            myModel.Comment = db.ODSReporting.First(x => x.idODSReporting == reportID).comments.ToString();
-            myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == reportID)).id;
+            if (db.ODSReporting.First(x => x.idODSReporting == reportID).comments != null) {
+                myModel.Comment = db.ODSReporting.First(x => x.idODSReporting == reportID).comments.ToString();
             }
             else
             {
                 myModel.Comment = "";
             }
+            myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == reportID)).id;
 
             // Countries are in the model 
             myModel.Countries = new List<Countries>();

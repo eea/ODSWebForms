@@ -13,6 +13,8 @@ namespace ODSForms.Models
         private List<ODSEntities.ContactInfo> _contacts = new List<ODSEntities.ContactInfo>();
         private List<Int32> _years = new List<Int32>();
         private String _year = "";
+        private string _comment = "";
+        private long _status = new long();
         private Dictionary<int, Rol> _actions = new Dictionary<int, Rol>() { { Constants.cteProducer, Objects.Roles.getProducerRol()}, { Constants.cteImporter, Objects.Roles.getImporterRol() }, { Constants.cteExporter, Objects.Roles.getExporterRol() }, { Constants.cteDestroyer, Objects.Roles.getDestroyerRol() }, { Constants.cteFeedstocker, Objects.Roles.getFeedstockUserRol() }, { Constants.cteNILer, Objects.Roles.getNotASneakRol() }, { Constants.cteProcessUserAgent, Objects.Roles.getProcessUserAgentRol() } };
         private List<int> _roles = new List<int>();
 
@@ -27,6 +29,33 @@ namespace ODSForms.Models
             set
             {
                 _company = value;
+            }
+        }
+
+        public string Comment
+        {
+            get
+            {
+                return _comment;
+            }
+
+            set
+            {
+                _comment = value;
+            }
+        }
+
+
+        public long Status
+        {
+            get
+            {
+                return _status;
+            }
+
+            set
+            {
+                _status = value;
             }
         }
 
