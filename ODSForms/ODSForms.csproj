@@ -204,7 +204,6 @@
     <Compile Include="Controllers\CertifyCorrectnessController.cs" />
     <Compile Include="Controllers\LockedScreenController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
-    <Compile Include="Controllers\NILController.cs" />
     <Compile Include="Controllers\ReportInfoController.cs" />
     <Compile Include="Controllers\RunQAController.cs" />
     <Compile Include="Controllers\SubstanceListController.cs" />
@@ -229,7 +228,6 @@
     <Compile Include="Models\CerifyCorrectnessModel.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
     <Compile Include="Models\ModelBase.cs" />
-    <Compile Include="Models\NILModel.cs" />
     <Compile Include="Models\ReportInfo.cs" />
     <Compile Include="Models\RunQAFormModel.cs" />
     <Compile Include="Models\SubstanceList.cs" />
@@ -369,7 +367,6 @@
     <Content Include="Views\CompanyReports\PartialAjaxReportsView.cshtml" />
     <Content Include="Views\CertifyCorrectness\Index.cshtml" />
     <Content Include="Views\LockedScreen\Index.cshtml" />
-    <Content Include="Views\NIL\Index.cshtml" />
     <Content Include="Views\LockedScreen\_FooterButtonsLocked.cshtml" />
     <Content Include="Views\LockedScreen\_TablesNavLocked.cshtml" />
   </ItemGroup>
