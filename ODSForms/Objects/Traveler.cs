@@ -10,11 +10,22 @@ namespace ODSForms.Objects
         //Flow mode
         private int _flowMode = 0;
 
+        //original querystring
+        private string _originalResquest = "";
+
         //Data for the company
         private int _companyId = -1;
         private string _companyCode = "";
         private string _companyName = "";
+        private string _companyCountryCode = "";
+
+
+        //Data for the user
+        private string _user = "";
+        private string _pass = "";
+
         //Data for BDR connection
+        private string _language = "";
         private string _envelope = "";
         private string _obligationUrl = "";
         private string _schemaUrl = "";
@@ -28,6 +39,21 @@ namespace ODSForms.Objects
         private Dictionary<int, int> _screens = new Dictionary<int, int>() { {Constants.cteScreen3, 0 }, { Constants.cteScreen4, 0 } , { Constants.cteScreen5, 0 } , { Constants.cteScreen6, 0 } , { Constants.cteScreen7, 0 } , { Constants.cteScreen8, 0 } , { Constants.cteScreen9, 0 } , { Constants.cteScreen10, 0 } , { Constants.cteScreen11, 0 } , { Constants.cteScreen12, 0 } , { Constants.cteScreen13, 0 } , { Constants.cteScreenFinish, 0 }, { Constants.ctelockedScreen, 0 } };
 
         private List<SubstanceLazy> _substances = new List<SubstanceLazy>();
+
+
+        public string OriginalRequest
+        {
+            get
+            {
+                return _originalResquest;
+            }
+
+            set
+            {
+                _originalResquest = value;
+            }
+        }
+
 
         #region "properties"
         public int CompanyId
@@ -69,6 +95,32 @@ namespace ODSForms.Objects
             }
         }
 
+        public string CompanyCountryCode
+        {
+            get
+            {
+                return _companyCountryCode;
+            }
+
+            set
+            {
+                _companyCountryCode = value;
+            }
+        }
+
+        public string Language
+        {
+            get
+            {
+                return _language;
+            }
+
+            set
+            {
+                _language = value;
+            }
+        }
+
         public string Envelope
         {
             get
@@ -105,6 +157,32 @@ namespace ODSForms.Objects
             set
             {
                 _schemaUrl = value;
+            }
+        }
+
+        public string User
+        {
+            get
+            {
+                return _user;
+            }
+
+            set
+            {
+                _user = value;
+            }
+        }
+
+        public string Pass
+        {
+            get
+            {
+                return _pass;
+            }
+
+            set
+            {
+                _pass = value;
             }
         }
 

@@ -11,10 +11,12 @@ namespace ODSForms.Models
     {
         private ODSEntities.Companies _company;
         private List<ODSEntities.ContactInfo> _contacts = new List<ODSEntities.ContactInfo>();
+        private List<ODSEntities.ContactInfo> _allContacts = new List<ODSEntities.ContactInfo>();
         private List<Int32> _years = new List<Int32>();
         private String _year = "";
         private Dictionary<int, Rol> _actions = new Dictionary<int, Rol>() { { Constants.cteProducer, Objects.Roles.getProducerRol()}, { Constants.cteImporter, Objects.Roles.getImporterRol() }, { Constants.cteExporter, Objects.Roles.getExporterRol() }, { Constants.cteDestroyer, Objects.Roles.getDestroyerRol() }, { Constants.cteFeedstocker, Objects.Roles.getFeedstockUserRol() }, { Constants.cteNILer, Objects.Roles.getNotASneakRol() }, { Constants.cteProcessUserAgent, Objects.Roles.getProcessUserAgentRol() } };
         private List<int> _roles = new List<int>();
+
 
 
         public Companies Company
@@ -42,7 +44,18 @@ namespace ODSForms.Models
                 _contacts = value;
             }
         }
-        
+        public List<ContactInfo> allContacts
+        {
+            get
+            {
+                return _allContacts;
+            }
+
+            set
+            {
+                _allContacts = value;
+            }
+        }
         public List<System.Web.Mvc.SelectListItem> Years
         {
             get
@@ -70,10 +83,6 @@ namespace ODSForms.Models
             {
                 _year = value;
             }
-        }
-
-        public List<ContactInfo> getFullContactList(String pCode) {
-            return new Objects.AuxData().getFullContactList(pCode);
         }
 
         public Dictionary<int, Rol> Actions {

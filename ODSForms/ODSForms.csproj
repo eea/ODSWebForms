@@ -247,6 +247,7 @@
     <Compile Include="Models\TablesModelBase.cs" />
     <Compile Include="Objects\AuxData.cs" />
     <Compile Include="Objects\Constants.cs" />
+    <Compile Include="Objects\HTTPCaller.cs" />
     <Compile Include="Objects\Log.cs" />
     <Compile Include="Objects\ProcessLazy.cs" />
     <Compile Include="Objects\Rol.cs" />

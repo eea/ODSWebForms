@@ -25,6 +25,7 @@ namespace ODSForms.Controllers
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
             myModel.Year = (DateTime.Today.Year - 1).ToString();
 
+            myModel.allContacts = getFullContactList();
 
             //If report exits, load the data
             if (((Objects.Traveler)Session["TRAVELER"]).ReportId != -1)
@@ -40,6 +41,58 @@ namespace ODSForms.Controllers
 
             return View(myModel);
         }
+
+        private List<ContactInfo> getFullContactList()
+        {
+
+            Newtonsoft.Json.Linq.JObject jObject = null;
+            string url =  ((Objects.Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
+            string user = ((Objects.Traveler)Session["TRAVELER"]).User;
+            string pass = ((Objects.Traveler)Session["TRAVELER"]).Pass;
+            
+            //TODO REMOVE MOC
+            url = "https://bdr-test.eionet.europa.eu/ods/it/ods1/company_details_short";
+            user = System.Configuration.ConfigurationManager.AppSettings["DESA_USER"];
+            pass = System.Configuration.ConfigurationManager.AppSettings["DESA_PASS"];
+
+            jObject = Objects.HTTPCaller.callTo(url, user, pass);
+            List<ODSEntities.ContactInfo> contactList = new List<ODSEntities.ContactInfo>();
+            ODSEntities.ContactInfo contact = null;
+            string name = "";
+            int id = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+            int i = 0;
+            foreach (var contac in jObject["contact_persons"])
+            {
+                contact = new ODSEntities.ContactInfo();
+                name = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
+
+                List<ODSEntities.ContactInfo> blas = db.ContactInfo.Where(ci => ci.ContactPerson == name && ci.idCompany == id).ToList();
+
+                if (blas.Count() > 0)
+                {
+                    //Exists in the Contact
+                    contact.idContactInfo = blas.First().idContactInfo;
+                    contact.ContactPerson = blas.First().ContactPerson;
+                    contact.Email = ((contac["email"] != null && ((string)contac["email"]) != "") ? (string)contac["email"] : blas.First().Email);
+                    contact.Telephone = ((contac["telephone"] != null && ((string)contac["telephone"]) != "") ? (string)contac["telephone"] : blas.First().Telephone);
+                    contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : blas.First().FaxNumber);
+
+                }
+                else {
+                    contact.idContactInfo = (long)new Random(i).Next();
+                    contact.ContactPerson = ((string)contac["first_name"]) + " " + ((string)contac["first_name"]);
+                    contact.Email = ((string)contac["email"]);
+                    contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
+                    contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] :"");
+                }
+                contactList.Add(contact);
+                i++;
+            }
+
+            return contactList;
+        }
+
+
 
         void ResetActorScreens(ODSReporting report)
         {
@@ -223,7 +276,7 @@ namespace ODSForms.Controllers
                     var contactData = pForm[contact].Split('|');
                     myContact.idODSReporting = pReportID;
                     myContact.idCompany = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
-                    myContact.idContactInfo = long.Parse(contactData[0].ToString());
+                    //myContact.idContactInfo = long.Parse(contactData[0].ToString());
                     myContact.ContactPerson = contactData[1].ToString();
                     myContact.Telephone = contactData[2].ToString();
                     myContact.FaxNumber = contactData[3].ToString();
