@@ -43,6 +43,10 @@
         //disable buttons in order to ensure that the user validates the data
         activateTY(false);
         activateButtons(false);
+        if (@Model.Roles.Count() != 0) {
+            validateCompanyData();
+            validateYearTransactions()
+        }
     });
 
 
