@@ -4,10 +4,10 @@
     ViewBag.CurrentPage = 1;
 }
 
-<script>
-    $(document).ready(function () {
-        $(".chk_action").on("click", function (e) {
-            //if the nil is clicked
+        <script>
+            $(document).ready(function () {
+                $(".chk_action").change( function (e) {
+            //if the nil is clicked 
             if (this.value == @ODSForms.Objects.Constants.cteNILer) {
                 if (this.checked) {
                     //disable all but the NIL
@@ -37,21 +37,23 @@
                     }
                 }
             }
+       if (@Model.Roles.Count() != 0) {
+        validateCompanyData();
+        validateYearTransactions()
+        }
             //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
 
         });
         //disable buttons in order to ensure that the user validates the data
         activateTY(false);
         activateButtons(false);
-        if (@Model.Roles.Count() != 0) {
-            validateCompanyData();
-            validateYearTransactions()
-        }
     });
 
 
+
+
     function activateTY(pActive) {
-        
+
         $('#Year option:not(:selected)').attr('disabled', !pActive);
         if (pActive) {
             $('.chk_action').unbind('click');
@@ -87,7 +89,7 @@
 
 
     function validateCompanyData() {
-        
+
         if ($("#Company_EoriCode").val() != "" && $("#Company_VatCode").val() != "") {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
             $("#Company_EoriCode").attr("readonly", "readonly");
@@ -109,25 +111,29 @@
     }
 
     function validateYearTransactions() {
-        if ($("#btnYearTransactions").val() != "Edit company information") {
-            if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
-                $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
-                $("#btnYearTransactions").val("Edit company information");
-                activateTY(false);
+        if ($("#validateCompany").val() != "Validate company data") {
+            if ($("#btnYearTransactions").val() != "Edit company information") {
+                if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
+                    $("#hdnYearTransactions").  val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
+                    $("#btnYearTransactions").val("Edit company information");
+                    activateTY(false);
+                }
+                else {
+                    $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+                    $("#btnYearTransactions").val("Validate Year and transactions");
+                    activateTY(true);
+                    alert("At least a transaction action and year are required.");
+                }
             }
             else {
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                $("#btnYearTransactions").val("Validate Year and transactions");
+                $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
                 activateTY(true);
-                alert("At least a transaction action and year are required.");
             }
+            enableActionButtons();
+        } else {
+            alert("Validate the company information");
         }
-        else{
-            $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-            $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
-            activateTY(true);
-        }
-        enableActionButtons();
     }
 
     function formIsValid() {
@@ -141,194 +147,192 @@
 
 
 
-</script>
-@Scripts.Render("~/Scripts/CommonFunctions.js")
-<style>
-
-
-</style>
-<h2>New report: Company, actions and year data</h2>
-<hr style="border-color:transparent;">
-<div class="container-fluid">
-    <!-- Company info -->
-    <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)</div>
-        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
-        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
-    </div>
-    @Html.Partial("_TablesNav")
-    @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
-    {
-        <fieldset>
-            <legend>Company information</legend>
+        </script>
+        @Scripts.Render("~/Scripts/CommonFunctions.js")
+        <style>
+        </style>
+        <h2>New report: Company, actions and year data</h2>
+        <hr style="border-color:transparent;">
+        <div class="container-fluid">
+            <!-- Company info -->
             <div class="row">
-                <div class="col-lg-6">
+                <div class="col-lg-6"></div>
+                <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)</div>
+                <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
+                <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+            </div>
+            @Html.Partial("_TablesNav")
+            @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
+            {
+                <fieldset>
+                    <legend>Company information</legend>
                     <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Company Id</div>
-                        <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.code, new { @readonly = "readonly" })</div>
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Company Name</div>
-                        <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.name, new { @readonly = "readonly" })</div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Company Id</div>
+                                <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.code, new { @readonly = "readonly" })</div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Company Name</div>
+                                <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.name, new { @readonly = "readonly" })</div>
 
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Address</div>
-                        <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.address, new { @readonly = "readonly" })</div>
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Postal code</div>
-                        <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.postalCode, new { @readonly = "readonly" })</div>
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Region</div>
-                        <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.region, new { @readonly = "readonly" })</div>
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Country</div>
-                        <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.country, new { @readonly = "readonly", @style = "width:60px;" }) - @Html.TextBoxFor(o => o.Company.Countries.name, new { @readonly = "readonly" }) </div>
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Eori code</div>
-                        <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.EoriCode)</div>
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">VAT code</div>
-                        <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.VatCode)</div>
-                        <div class="col-lg-1"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-12" style="text-align:right;padding:10px;">
-                            @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
-                            <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" class="btn btn-default" />
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <!--Contacts-->
-                    <fieldset>
-                        <legend>Contact information</legend>
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div style="overflow-x:hidden;height:16em;max-height:initial;">
-                                    @foreach (var contact in Model.allContacts)
-                                    {
-                                        <div class="row">
-                                            <div class="col-lg-12">
-                                                <div class="divcontact" style="border-bottom:1px solid #000000;cursor:pointer;">
-                                                    <div class="row">
-                                                        <div class="col-lg-1"><span class="glyphicon glyphicon-user"></span></div>
-                                                        <div class="col-lg-8" onclick="showMoreInfo(@contact.idContactInfo);">@contact.ContactPerson</div>
-                                                        <div class="col-lg-3"><input type="checkbox" name="contact_@contact.idContactInfo" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) != null) ? " checked=ckecked" : "") /></div>
-                                                    </div>
-                                                    <div id="info_@contact.idContactInfo" style="display:none;">
-                                                        <div class="row">
-                                                            <div class="col-lg-1"></div>
-                                                            <div class="col-lg-10">
-                                                                <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> @contact.Telephone</div>
-                                                                <div style="width:100%;"></div>
-                                                                <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> @contact.FaxNumber</div>
-                                                                <div style="width:100%;"></div>
-                                                                <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> @contact.Email.ToString()</div>
-                                                            </div>
-                                                            <div class="col-lg-1"></div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    }
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Address</div>
+                                <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.address, new { @readonly = "readonly" })</div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Postal code</div>
+                                <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.postalCode, new { @readonly = "readonly" })</div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Region</div>
+                                <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.region, new { @readonly = "readonly" })</div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Country</div>
+                                <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.country, new { @readonly = "readonly", @style = "width:60px;" }) - @Html.TextBoxFor(o => o.Company.Countries.name, new { @readonly = "readonly" }) </div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Eori code</div>
+                                <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.EoriCode)</div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">VAT code</div>
+                                <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.VatCode)</div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12" style="text-align:right;padding:10px;">
+                                    @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
+                                    <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" class="btn btn-default" />
                                 </div>
                             </div>
                         </div>
-                    </fieldset>
-                </div>
-            </div>
-        </fieldset>
-        <hr style="border-color:transparent;">
-        <fieldset>
-            <legend>Year to be reported</legend>
-            <div class="row">
-                <div class="col-lg-1"></div>
-                <div class="col-lg-4">Year to report</div>
-                <div class="col-lg-6">
+                        <div class="col-lg-6">
+                            <!--Contacts-->
+                            <fieldset>
+                                <legend>Contact information</legend>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div style="overflow-x:hidden;height:16em;max-height:initial;">
+                                            @foreach (var contact in Model.allContacts)
+                                            {
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div class="divcontact" style="border-bottom:1px solid #000000;cursor:pointer;">
+                                                            <div class="row">
+                                                                <div class="col-lg-1"><span class="glyphicon glyphicon-user"></span></div>
+                                                                <div class="col-lg-8" onclick="showMoreInfo(@contact.idContactInfo);">@contact.ContactPerson</div>
+                                                                <div class="col-lg-3"><input type="checkbox" name="contact_@contact.idContactInfo" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) != null) ? " checked=ckecked" : "") /></div>
+                                                            </div>
+                                                            <div id="info_@contact.idContactInfo" style="display:none;">
+                                                                <div class="row">
+                                                                    <div class="col-lg-1"></div>
+                                                                    <div class="col-lg-10">
+                                                                        <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> @contact.Telephone</div>
+                                                                        <div style="width:100%;"></div>
+                                                                        <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> @contact.FaxNumber</div>
+                                                                        <div style="width:100%;"></div>
+                                                                        <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> @contact.Email.ToString()</div>
+                                                                    </div>
+                                                                    <div class="col-lg-1"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </fieldset>
+                <hr style="border-color:transparent;">
+                <fieldset>
+                    <legend>Year to be reported</legend>
+                    <div class="row">
+                        <div class="col-lg-1"></div>
+                        <div class="col-lg-4">Year to report</div>
+                        <div class="col-lg-6">
 
-                    @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
+                            @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
 
-                </div>
-                <div class="col-lg-1"></div>
-            </div>
-        </fieldset>
-        <hr style="border-color:transparent;">
-        <fieldset>
-            <legend>Transactions to be reported</legend>
-            <div class="actions_container">
-                <ul>
-                    @foreach (var action in Model.Actions.OrderBy(a => a.Value.Id))
-                    {
-                        var disabled = "";
-                        if (action.Value.Id == ODSForms.Objects.Constants.cteNILer)
-                        {
-                            //if there is at least one NON-NIL activity disable the checkbox
-                            if (!Model.Roles.Contains(ODSForms.Objects.Constants.cteNILer) &&
-                                Model.Roles.Count > 0)
+                        </div>
+                        <div class="col-lg-1"></div>
+                    </div>
+                </fieldset>
+                <hr style="border-color:transparent;">
+                <fieldset>
+                    <legend>Transactions to be reported</legend>
+                    <div class="actions_container">
+                        <ul>
+                            @foreach (var action in Model.Actions.OrderBy(a => a.Value.Id))
                             {
-                                disabled = "disabled";
+                                var disabled = "";
+                                if (action.Value.Id == ODSForms.Objects.Constants.cteNILer)
+                                {
+                                    //if there is at least one NON-NIL activity disable the checkbox
+                                    if (!Model.Roles.Contains(ODSForms.Objects.Constants.cteNILer) &&
+                                        Model.Roles.Count > 0)
+                                    {
+                                        disabled = "disabled";
+                                    }
+                                }
+                                else
+                                {
+                                    //if NIL selected disable the other ones
+                                    if (Model.Roles.Contains(ODSForms.Objects.Constants.cteNILer))
+                                    {
+                                        disabled = "disabled";
+                                    }
+
+                                }
+                                <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+
                             }
-                        }
-                        else
-                        {
-                            //if NIL selected disable the other ones
-                            if (Model.Roles.Contains(ODSForms.Objects.Constants.cteNILer))
-                            {
-                                disabled = "disabled";
-                            }
-
-                        }
-                        <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
-
-                    }
-                </ul>
-                <div class="row">
-                    <div class="col-lg-1"></div>
-                    <div class="col-lg-11">
-                        *No activity this year or only activities related to imports and/or exports of products and equipment containing or relying on ODS."
+                        </ul>
+                        <div class="row">
+                            <div class="col-lg-1"></div>
+                            <div class="col-lg-11">
+                                *No activity this year or only activities related to imports and/or exports of products and equipment containing or relying on ODS."
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-1"></div>
+                            <div class="col-lg-5">
+                                <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
+                                <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Confirm the information on transactions (Year, Activities)" class="btn btn-default" />
+                            </div>
+                            <div class="col-lg-6"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-1"></div>
+                            <div class="col-lg-11">
+                                "To 'Confirm the information on transactions' you need to confirm your company information first."
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-1"></div>
-                    <div class="col-lg-5">
-                        <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
-                        <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Confirm the information on transactions (Year, Activities)" class="btn btn-default" />
-                    </div>
-                    <div class="col-lg-6"></div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-1"></div>
-                    <div class="col-lg-11">
-                        "To 'Confirm the information on transactions' you need to confirm your company information first."
-                    </div>
-                </div>
-            </div>
-        </fieldset>
-        <hr style="border-color:transparent;">
-        @Html.Partial("_FooterButtons")
+                </fieldset>
+                <hr style="border-color:transparent;">
+                @Html.Partial("_FooterButtons")
 
-    }
-</div>
+            }
+        </div>
