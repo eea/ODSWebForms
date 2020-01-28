@@ -6,6 +6,10 @@
 
         <script>
             $(document).ready(function () {
+                if (@Model.Roles.Count() != 0) {
+                    validateCompanyData();
+                    validateYearTransactions()
+                }
                 $(".chk_action").change( function (e) {
             //if the nil is clicked 
             if (this.value == @ODSForms.Objects.Constants.cteNILer) {
@@ -37,10 +41,6 @@
                     }
                 }
             }
-       if (@Model.Roles.Count() != 0) {
-        validateCompanyData();
-        validateYearTransactions()
-        }
             //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
 
         });
@@ -96,6 +96,7 @@
             $("#Company_VatCode").attr("readonly", "readonly");
             activateTY(true);
             $("#validateCompany").val("Company validated");
+            $("#validateCompany").attr("disabled","disabled")
         }
         else {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
@@ -111,7 +112,7 @@
     }
 
     function validateYearTransactions() {
-        if ($("#validateCompany").val() != "Validate company data") {
+        if ($("#validateCompany").val() != "Validate company data" || $("#validateCompany").val() != "Company validated"  ) {
             if ($("#btnYearTransactions").val() != "Edit company information") {
                 if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
                     $("#hdnYearTransactions").  val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
