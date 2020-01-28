@@ -27,9 +27,10 @@ namespace ODSForms.Controllers
             
 
             myModel.allContacts = getFullContactList();
+            long screenID = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
 
             //If report exits, load the data
-            if (((Objects.Traveler)Session["TRAVELER"]).ReportId != -1)
+            if (screenID != -1 && db.ODSReporting.Any(x => x.idODSReporting == screenID))
             {
                 ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
                 myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == report.idODSReporting)).id;
