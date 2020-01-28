@@ -1,18 +1,15 @@
-﻿@model ODSForms.Models.ReportInfo
+﻿@model ODSForms.Models.NILModel
 @{
     ViewBag.Title = "NIL";
-    ViewBag.CurrentPage = 16;
+    ViewBag.CurrentPage = 17;
 }
 
 <script>
     $(document).ready(function () {
-        $(".chk_action").on("click", function (e) {
-            //if the nil is clicked
-            if (this.value == @ODSForms.Objects.Constants.cteNILer) {
+                   if (this.value == @ODSForms.Objects.Constants.cteNILer) {
                 if (this.checked) {
                     //disable all but the NIL
-                    $(".chk_action").removeAttr("checked");
-                    $(".chk_action").prop("disabled", "disabled");
+                    $(".yearInput").prop("disabled", "disabled");
 
                     this.checked = true;
                     $(this).removeAttr("disabled");
@@ -23,26 +20,6 @@
                     $(".chk_action").removeAttr("disabled");
                 }
             }
-            else {
-                if (this.checked) {
-                    //if checked uncheck disable NIL
-                    $("#chk_" + @ODSForms.Objects.Constants.cteNILer).removeAttr("checked");
-                    $("#chk_" + @ODSForms.Objects.Constants.cteNILer).prop("disabled", "disabled");
-                }
-                else {
-                    //if no actor is selected enable NIL option
-                    if ($(".chk_action:checked").length == 0)
-                    {
-                        $(".chk_action").removeAttr("disabled");
-                    }
-                }
-            }
-            //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
-
-        });
-        //disable buttons in order to ensure that the user validates the data
-        activateTY(false);
-        activateButtons(false);
     });
 
 
@@ -60,7 +37,6 @@
     function activateButtons(pActive) {
         $("#nextStepBtn").prop('disabled', !pActive);
         $("#saveAndCloseBtn").prop('disabled', !pActive);
-        $("#saveBtn").prop('disabled', !pActive);
 
     }
 
@@ -145,10 +121,9 @@
         <div class="col-lg-6"></div>
         <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)</div>
         <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
-        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year, new { htmlAttributes = new {id= "yearInput"}})</div>
     </div>
-    @Html.Partial("_TablesNav")
-    @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
+    @using (Html.BeginForm("navigate", "NIL", FormMethod.Post, new { id = "reportForm" }))
     {
         <fieldset>
             <legend>Company information</legend>
@@ -207,6 +182,8 @@
                         <div class="col-lg-12" style="text-align:right;padding:10px;">
                             @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
                             <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" class="btn btn-default" />
+                            <input type="button" id="validateCompany" value="Reload Company info" onclick="validateCompanyData();" class="btn btn-default" />
+
                         </div>
                     </div>
                 </div>
@@ -270,34 +247,36 @@
             <legend>Transactions to be reported</legend>
             <div class="actions_container">
                 <ul>
-                        <li><input class="chk_action" type="checkbox" name="chk_@Model.Actions.Where(a => a.Value.Id == 7).FirstOrDefault()" 
-                                   id="chk_@Model.Actions.Where(a => a.Value.Id == 7).FirstOrDefault().Value.Id.ToString()" 
-                                   value="@Model.Actions.Where(a => a.Value.Id == 7).FirstOrDefault().Key.ToString()"  /> 
-                    <label for="chk_@Model.Actions.Where(a => a.Value.Id == 7).FirstOrDefault().Value.Id.ToString()">@Model.Actions.Where(a => a.Value.Id == 7).FirstOrDefault().Value.Name</label></li>
+                        @foreach (var action in Model.Actions.Where(x => x.Value.Id == 7))
+                        {
+                    <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()"  id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") />
+                    <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+                    }
                 </ul>
                 <div class="row">
                     <div class="col-lg-7">
                         <p>Explanation:</p>
-                        <textarea style="min-width: 60%" rows="4" cols="1000">
-                </textarea>
-                       
-                        </div>
-                        <div class="col-lg-7">
-                            <br/>
-                            <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
-                            <input type="button" id="btnYearTransactions" onclick="data-url='@Url.Action("Save")'" ;" value="Certify Correctness" class="btn btn-default" />
-                            <input type="button" id="btnCancel" onclick="validateYearTransactions();" value="Cancel" class="btn btn-default" />
-
-                        </div>
+                        <form>
+                            <hr style="border-color:transparent;">
+                            @Html.TextAreaFor(x => x.Comment, new { id = "reason" })
+                        </form>
                     </div>
-                    <br>
-                    <div>
-                        <em>
-                            To 'Certify Correctness' you need to confirm your company information first.
-                            After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.
-                        </em>
+                    <div class="col-lg-7">
+                        <br />
+                      <input type="button" id="saveBtn" name="save" value="Certify Correctness" data-url="@Url.Action("Save")" class="btn btn-default">
+                        <input type="button" id="btnCancel" onclick="validateYearTransactions();" value="Cancel" class="btn btn-default" />
+
                     </div>
                 </div>
+                <br>
+                <div>
+                    @Html.HiddenFor(x => x.Status)
+                    <em>
+                        To 'Certify Correctness' you need to confirm your company information first.
+                        After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.
+                    </em>
+                </div>
+            </div>
         </fieldset>
         <hr style="border-color:transparent;">
 

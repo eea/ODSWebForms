@@ -1,0 +1,11 @@
+﻿<div class="row">
+    <div class="col-lg-8" style="text-align:left;padding:5px;">
+
+        @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20)
+        {
+            <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="Run QA" class="btn btn-default" style="width:131px" id="runQABtn" />
+        }
+       
+
+    </div>
+</div>

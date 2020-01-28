@@ -19,19 +19,29 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
-            PageId = Constants.cteReportInfo;
+            PageId = Constants.cteNIL;
 
-            var myModel = new Models.ReportInfo();
+            var myModel = new Models.NILModel();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
             myModel.Year = (DateTime.Today.Year - 1).ToString();
 
 
+
             //If report exits, load the data
-            if (((Objects.Traveler)Session["TRAVELER"]).ReportId != -1)
+            if (db.ODSReporting.Any(x=> x.company == myModel.Company.id && x.transactionYear == DateTime.Today.Year - 1 && x.actor_NoReporting == true))
             {
-                ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
+                long reportid = db.ODSReporting.First(x => x.company == myModel.Company.id && x.transactionYear == DateTime.Today.Year - 1 && x.actor_NoReporting == true).idODSReporting;
+                ODSReporting report = db.ODSReporting.First(x=> x.idODSReporting == reportid);
                 myModel.Contacts = db.ContactInfo.Where(ci => ci.idODSReporting== report.idODSReporting).ToList<ContactInfo>();
                 myModel.Year = report.transactionYear.ToString();
+                if(db.ODSReporting.First(x => x.idODSReporting == report.idODSReporting).comments != null) { 
+                myModel.Comment = db.ODSReporting.First(x => x.idODSReporting == report.idODSReporting).comments.ToString();
+                myModel.Roles = getRoles(report, false);
+                }
+                else
+                {
+                    myModel.Comment = "";
+                }
                 myModel.Roles = getRoles(report, false);
 
                 //Load the tabs for the given report
@@ -52,25 +62,32 @@ namespace ODSForms.Controllers
 
         void StoreForm(FormCollection pForm)
         {
+            var id = new long();
             //At this point wew are gonna leave this page to wach the Report page
             //Ensure that all the info is stored porperly before leave it!!
             try
             {
                 List<int> previousRoles = new List<int>();
                 List<int> newRoles = new List<int>();
-
+                ODSReporting report = null;
+                int companyCode = Int32.Parse(pForm["Company.Code"]);
+                int Year = Int32.Parse(pForm["Year"]);
+                string comment= pForm["Comment"].ToString();
                 //Search if exists in order to get the previous roles
-                long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                ODSReporting report = db.ODSReporting.Find(reportId);
-                if (report != null)
+                if (db.ODSReporting.Any(x => x.company == companyCode  && x.transactionYear == Year && x.actor_NoReporting == true))
                 {
-                    //It exist, check the roles (the NIL doesn't matter)
+                    long reportid = db.ODSReporting.First(x => x.company == companyCode && x.transactionYear == Year && x.actor_NoReporting == true).idODSReporting;
+                    report = db.ODSReporting.First(x=> x.idODSReporting == reportid);
+                    db.ODSReporting.First(x => x.idODSReporting == reportid).comments = comment;
+                    db.ODSReporting.First(x => x.idODSReporting == reportid).status = 4;
                     previousRoles = getRoles(report, true);
+                    storeInDB();
                 }
-
-                //Now we have the previous situation, lets store the new data
-                report = createReport(report, pForm);
-                ((Objects.Traveler)Session["TRAVELER"]).ReportId = report.idODSReporting;
+                else 
+                {
+                    //Now we have the previous situation, lets store the new data
+                    report = createReport(report, pForm);
+                }
                 ((Objects.Traveler)Session["TRAVELER"]).ReportYear = report.transactionYear.ToString();
                 createContacs(pForm, ((Objects.Traveler)Session["TRAVELER"]).ReportId);
 
@@ -94,7 +111,7 @@ namespace ODSForms.Controllers
                     {
                         //Remove all records of this rol for the tables (sections)
                         List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
-                        if (records != null) db.ReportSubstances.RemoveRange(records);
+                        if (records != null) db.ReportSubstances.RemoveRange(records);                     storeInDB();
                     }
                 }
                 else
@@ -104,8 +121,8 @@ namespace ODSForms.Controllers
                     {
                         var tt = uu.Where(a => a.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
                         db.ReportSubstances.RemoveRange(tt);
+                        storeInDB();
                     }
-
                     //Prepare to delete all records in the Reportsbstances and block/hidde all screens in the workflow. Set the all the screen hits  to zero
                     //List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
                     //if (records != null) db.ReportSubstances.RemoveRange(records);
@@ -165,12 +182,14 @@ namespace ODSForms.Controllers
             pReport.transactionYear_valid = true;
 
             pReport.actorFeedstock = pForm.AllKeys.Contains("chk_" + Constants.cteFeedstocker.ToString());
-            pReport.actor_Destruction = pForm.AllKeys.Contains("chk_" + Constants.cteDestroyer.ToString());
-            pReport.actor_Exporter = pForm.AllKeys.Contains("chk_" + Constants.cteExporter.ToString());
-            pReport.actor_Importer = pForm.AllKeys.Contains("chk_" + Constants.cteImporter.ToString());
+           
+            pReport.actor_Destruction = false;
+            pReport.actor_Exporter = false;
+            
+            pReport.actor_Importer = false;
             pReport.actor_NoReporting = pForm.AllKeys.Contains("chk_" + Constants.cteNILer.ToString());
-            pReport.actor_ProcessAgent = pForm.AllKeys.Contains("chk_" + Constants.cteProcessUserAgent.ToString());
-            pReport.actor_Producer = pForm.AllKeys.Contains("chk_" + Constants.cteProducer.ToString());
+            pReport.actor_ProcessAgent = false;
+            pReport.actor_Producer = false;
             //The id (also the code) of the company is in the session
             pReport.company = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
 
@@ -178,9 +197,11 @@ namespace ODSForms.Controllers
             Companies company = db.Companies.Find(pReport.company);
             //ID,CODE and NAME are inmutable
 
-            company.status = int.Parse((pForm["Company.status"] != null) ? pForm["Company.status"] : "3");
+            company.status = int.Parse((pForm["Company.status"] != null) ? pForm["Company.status"] : "4");
             company.address = pForm["Company.address"];
             company.postalCode = pForm["Company.postalCode"];
+            pReport.comments = pForm["Comment"];
+            
             company.region = pForm["Company.region"];
             company.country = int.Parse(pForm["Company.Country"]);
 
@@ -189,16 +210,18 @@ namespace ODSForms.Controllers
 
             pReport.useWithinReporting = "";
             pReport.xml_lang = "EN";
-            pReport.status = 3; //At this point the report is no complete
+            pReport.status = 4; //At this point the report is no complete
 
             if (idNewRecord) { this.db.ODSReporting.Add(pReport); }
-            
+
+            storeInDB();
             if (!storeInDB())
             {
                 throw new Exception("No record added to the Reports");
             }
-
+            ((Objects.Traveler)Session["TRAVELER"]).ReportId = pReport.idODSReporting;
             //In both cases, update or new now we have the ID of the reporting. 
+
             return pReport;
         }
 

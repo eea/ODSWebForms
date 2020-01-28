@@ -24,6 +24,7 @@ namespace ODSForms.Controllers
             var myModel = new Models.ReportInfo();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
             myModel.Year = (DateTime.Today.Year - 1).ToString();
+            
 
             myModel.allContacts = getFullContactList();
 
@@ -31,6 +32,7 @@ namespace ODSForms.Controllers
             if (((Objects.Traveler)Session["TRAVELER"]).ReportId != -1)
             {
                 ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
+                myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == report.idODSReporting)).id;
                 myModel.Contacts = db.ContactInfo.Where(ci => ci.idODSReporting== report.idODSReporting).ToList<ContactInfo>();
                 myModel.Year = report.transactionYear.ToString();
                 myModel.Roles = getRoles(report, false);
@@ -97,7 +99,7 @@ namespace ODSForms.Controllers
         void ResetActorScreens(ODSReporting report)
         {
             var lstScreens = ScreenPerActorType.GetActiveScreens(report.actor_Producer, report.actor_Importer, report.actor_Exporter, report.actor_Destruction, report.actor_ProcessAgent, report.actorFeedstock);
-            for (var i = 3; i < 15; i++)
+            for (var i = 3; i < 16; i++)
             {
                 ((Objects.Traveler)Session["TRAVELER"]).Screens[i] = (lstScreens.Contains(i) ? 1 : 0);
             }

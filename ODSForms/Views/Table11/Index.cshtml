@@ -33,7 +33,7 @@
 
                  {
                   //   alert($("#selUseTypes").val())
-                    var text = $("#selUseTypes option:selected").text();
+                    var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
                         alert("The type other requires a description");
                         return false;
@@ -125,7 +125,7 @@
             <legend>11. Exports to countries and territoties outside EU</legend>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces)
+                    (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)
                 </div>
             </div>
             <div class="row">
@@ -216,8 +216,15 @@
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
                                 <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />
                             </div>
-                        </div>
+                        </div>                
                         <div class="row">
+                            <div class="col-lg-4">
+                                Country
+                            </div>
+                        </div>
+
+                        <div class="row">
+
                             <div class="col-lg-4">
                                 @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
                             </div>

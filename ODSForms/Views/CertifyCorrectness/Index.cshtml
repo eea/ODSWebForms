@@ -21,45 +21,24 @@
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
     function fncGoToFinishAndMakAsSubmitted() {
-        console.log(true);
-
+        document.getElementById('Status').value = 4;
+        
     }
-  
+
 
     function formIsValid() {
-        $(".qtyError").css("display", "hidden");
-        var rows = $("#dataTable tbody tr");
-        //check if there are use-type rows without quantities
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
-            var allEmpty = true;
-
-            for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
-                    allEmpty = false;
-                    break;
-                }
-            }
-            if (allEmpty) {
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
-            }
+        if (!$.trim($("#reason").val())) {
+            alert("The comments or explanation section can't be empty");
+            allEmpty = true;
+            return false
         }
-
-        if (allEmpty) {
-            $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-            if (!btnRes) {
-                return false;
-            }
-            else
-                return true;
-        }
-        else
+        else {
             return true;
-    }
+        }
+            }
+
+
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>
@@ -74,8 +53,9 @@
     </div>
     @Html.Partial("_TablesNav")
     <hr style="border-color:transparent;">
-    @using (Html.BeginForm("navigate", "Table11", FormMethod.Post, new { id = "reportForm" }))
+    @using (Html.BeginForm("navigate", "CertifyCorrectness", FormMethod.Post, new { id = "reportForm" }))
     {
+        
     <fieldset>
         <legend>Certify correctness</legend>
         <div class="row">
@@ -85,7 +65,7 @@
                         var f = new Date();
                         document.write('Date of submission ' + f.getFullYear() + '-' + f.getMonth() + 1 + "-" + f.getDate());
                     </script>
-                    </strong>
+                </strong>
             </div>
         </div>
         <br>
@@ -94,17 +74,19 @@
                 Provide here any further comments or explanations you wish to provide in relation to the reported data.*
             </div>
         </div>
-        <hr style="border-color:transparent;">
+        <form>
+            <hr style="border-color:transparent;">
+            @Html.TextAreaFor(x => x.Comment, new { id = "reason"})
+        </form>
 
-        <textarea style="min-width: 60%" rows="4" cols="1000">
-                </textarea>
         <hr style="border-color:transparent;">
         <div>
             <b>I certify that I am the authorised representative for this company and have personally examined and am familiar with the information submitted in this and all attached documents. To the best of my knowledge, all information submitted is true, accurate, and complete.</b>
         </div>
         <br>
         <div>
-            <input type="button" id="certifyCorrectness" value="Certify Correctness" class="btn btn-default" onclick="fncGoToFinishAndMakAsSubmitted();location.href='@Url.Action("Index","LockedScreen")'">
+            @Html.HiddenFor(x => x.Status)
+            <input type="button" id="saveBtn" name="save" value="Certify Correctness" data-url="@Url.Action("Save")" class="btn btn-default"   onclick="fncGoToFinishAndMakAsSubmitted();location.href='@Url.Action("Index","LockedScreen")'">
         </div>
         <br>
         <div>
