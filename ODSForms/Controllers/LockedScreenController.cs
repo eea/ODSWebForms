@@ -18,6 +18,13 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
+
+            if (db.ODSReporting.Any(x => x.idODSReporting == id) && db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status != 4)
+            {
+                return RedirectToAction("Index", "ReportInfo");
+            }
+
             PageId = Constants.ctelockedScreen;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
@@ -72,8 +79,7 @@ namespace ODSForms.Controllers
             try
             {
                 this.StoreForm(pForm);
-
-                return new HttpStatusCodeResult((int)HttpStatusCode.OK);
+                return RedirectToAction("Index", "ReportInfo");
             }
             catch (Exception ex)
             {

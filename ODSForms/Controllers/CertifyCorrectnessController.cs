@@ -18,6 +18,12 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null) {
                 return RedirectToAction("Index", "CompanyReports");
             }
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
+
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            {
+                return RedirectToAction("Index", "LockedScreen");
+            }
 
             PageId = Constants.cteScreenFinish;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
@@ -68,7 +74,7 @@ namespace ODSForms.Controllers
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 db.ODSReporting.First(x => x.idODSReporting == reportId).comments = pForm["Comment"].ToString();
                 db.ODSReporting.First(x => x.idODSReporting == reportId).status = Int32.Parse(pForm["Status"]);
-
+                db.ODSReporting.First(x => x.idODSReporting == reportId).submissionDate = DateTime.Today;
                 storeInDB();
             }
             catch (Exception ex)

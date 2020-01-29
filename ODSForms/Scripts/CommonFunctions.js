@@ -22,6 +22,24 @@ function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
     }
 }
 
+function SaveAjaxFormAsyncMethods(targetUrl, httpMethod, serializedForm, onSuccess) {
+    if (formIsValid()) {
+        $.ajax({
+            type: httpMethod,
+            url: targetUrl,
+            data: serializedForm,
+            cache: false,
+            async: true,
+            success: function (data) {
+                console.log(onSuccess);
+            },
+            error: function (data) {
+                ReportError(data);
+            }
+        });
+    }
+}
+
 //Validate that every input has its value greter or equal to their minimum value
 $(document).on("keyup", "input[id^=val_]", function () {
     if ($(this).val() != "" && $(this).val() < $(this).attr("min"))

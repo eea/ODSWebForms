@@ -25,14 +25,25 @@
     function formIsValid() {
 
             return true;
-        
+
     }
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
    
-    function fncGoToFinishAndMakAsSubmitted() {
-        document.getElementById('Status').value = 3;
+     function fncGoToFinishAndMakAsSubmitted() {
+         document.getElementById('Status').value = 3;
+
+    }
+
+    async function fncGoToFinishAndMakAsNoSubmited() {
+       
+           document.getElementById('Status').value = 3
+        let myForm = document.getElementById("reportForm");
+          // the following screen needs the state changed when the index of the following screen is loaded
+           await this.SaveAjaxFormAsyncMethods("LockedScreen/Save", "Post", $(myForm).serialize())
+           location.href = '@Url.Action("Index","ReportInfo")';
+       
     }
 
     function getDate() {
@@ -73,7 +84,7 @@
         <div>
             @Html.HiddenFor(x => x.Status)
             <input type="button" id="continueWithBDR" value="Continue with BDR envelope" class="btn btn-default" onclick="location.href='@Url.Action("Index","CompanyReports")'" /> or
-            <input type="button" id="saveBtn" name="save" value="Reopen form" class="btn btn-default" onclick="fncGoToFinishAndMakAsSubmitted();location.href='@Url.Action("Index","ReportInfo")'"  data-url="@Url.Action("Save")">
+            <input type="button" id="saveBtn" name="save" value="Reopen form" data-url="@Url.Action("Save")" class="btn btn-default" onclick="fncGoToFinishAndMakAsNoSubmited()"  >
 
         </div>
     </fieldset>

@@ -15,6 +15,13 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
+
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            {
+                return RedirectToAction("Index", "LockedScreen");
+            }
+
             var myModel = new Models.SubstanceList();
             //Load the basic data
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;

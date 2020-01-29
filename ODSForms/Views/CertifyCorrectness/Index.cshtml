@@ -20,15 +20,23 @@
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
-    function fncGoToFinishAndMakAsSubmitted() {
-        document.getElementById('Status').value = 4;
+   async function fncGoToFinishAndMakAsSubmitted() {
+        
+       if ($.trim($("#reason").val())) {
+           document.getElementById('Status').value = 4
+           let myForm = document.getElementById("reportForm");
+          // the following screen needs the state changed when the index of the following screen is loaded
+           await this.SaveAjaxFormAsyncMethods("CertifyCorrectness/Save", "Post", $(myForm).serialize())
+           location.href = '@Url.Action("Index","LockedScreen")';
+       } else {
+            alert("The comments or explanation section can't be empty");
+        }
         
     }
 
 
     function formIsValid() {
         if (!$.trim($("#reason").val())) {
-            alert("The comments or explanation section can't be empty");
             allEmpty = true;
             return false
         }
@@ -86,7 +94,7 @@
         <br>
         <div>
             @Html.HiddenFor(x => x.Status)
-            <input type="button" id="saveBtn" name="save" value="Certify Correctness" data-url="@Url.Action("Save")" class="btn btn-default"   onclick="fncGoToFinishAndMakAsSubmitted();location.href='@Url.Action("Index","LockedScreen")'">
+            <input type="button" id="saveBtn" name="save" value="Certify Correctness"  class="btn btn-default"   onclick="fncGoToFinishAndMakAsSubmitted()">
         </div>
         <br>
         <div>
