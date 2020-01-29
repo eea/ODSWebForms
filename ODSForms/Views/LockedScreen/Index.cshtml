@@ -31,18 +31,14 @@
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
    
-     function fncGoToFinishAndMakAsSubmitted() {
-         document.getElementById('Status').value = 3;
-
-    }
 
     async function fncGoToFinishAndMakAsNoSubmited() {
        
            document.getElementById('Status').value = 3
         let myForm = document.getElementById("reportForm");
           // the following screen needs the state changed when the index of the following screen is loaded
-           await this.SaveAjaxFormAsyncMethods("LockedScreen/Save", "Post", $(myForm).serialize())
-           location.href = '@Url.Action("Index","ReportInfo")';
+         this.SaveAjaxFormAsyncMethods("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
+
        
     }
 

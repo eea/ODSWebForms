@@ -31,7 +31,7 @@ function SaveAjaxFormAsyncMethods(targetUrl, httpMethod, serializedForm, onSucce
             cache: false,
             async: true,
             success: function (data) {
-                console.log(onSuccess);
+                location.href= ("Index","ReportInfo")
             },
             error: function (data) {
                 ReportError(data);
