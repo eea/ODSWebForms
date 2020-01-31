@@ -22,7 +22,7 @@ function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
     }
 }
 
-function SaveAjaxFormAsyncMethods(targetUrl, httpMethod, serializedForm, onSuccess) {
+function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuccess) {
     if (formIsValid()) {
         $.ajax({
             type: httpMethod,

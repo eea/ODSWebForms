@@ -37,7 +37,7 @@
            document.getElementById('Status').value = 3
         let myForm = document.getElementById("reportForm");
           // the following screen needs the state changed when the index of the following screen is loaded
-         this.SaveAjaxFormAsyncMethods("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
+        this.SaveAjaxFormAndRedirection("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
 
        
     }
