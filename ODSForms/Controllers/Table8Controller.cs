@@ -18,6 +18,9 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
+
+        
+
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
             if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
@@ -65,6 +68,10 @@ namespace ODSForms.Controllers
                 }
                 
                 myModel.TotalJanuaryRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                if(myModel.TotalJanuaryRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalJanuaryRow[record.idSubstance] = 0;
+                }
 
 
             }
@@ -92,7 +99,11 @@ namespace ODSForms.Controllers
                     myModel.TotalDecemberRow.Add(record.idSubstance, 0);
                 }
                 myModel.TotalDecemberRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
-               
+                if (myModel.TotalDecemberRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalDecemberRow[record.idSubstance] = 0;
+                }
+
             }
 
             foreach(long key in myModel.TotalJanuaryRow.Keys)
@@ -156,7 +167,7 @@ namespace ODSForms.Controllers
                 if (string.IsNullOrEmpty(pForm[key].ToString()))
                 {
                     ViewBag.EmptyQty = true;
-                    mySubstance.quantity = null;
+                    mySubstance.quantity = -1;
                 }
                 else
                 {

@@ -184,15 +184,21 @@
             for (j = 0; j < inputs.length; j++) {
                 if (rowIndex == 0) {
                     total;
+                    
                 }
-                if (!inputs[j].disabled && inputs[j].value !== "") {
+                if (!inputs[j].disabled && inputs[j].value !== "" && inputs[j].value !== 0 && inputs[j].value !== null && inputs[j].value !== -1) {
+                    console.log("inside");
+                    console.log(inputs[j].value);
                     total += parseFloat(inputs[j].value);
+                } else {
+                    console.log("here")
                 }
             }
         }
 
         //var ths = $("#tot_" + totalName);
         //$(ths(0)).html(total);
+       
         $(document.getElementById("tot_" + totalName)).html(total);
         
     }
@@ -214,7 +220,7 @@
                 if (rowIndex == 0) {
                     total1;
                 }
-                if (!inputsTotJan[j].disabled && inputsTotJan[j].textContent !== "") {
+                if (!inputsTotJan[j].disabled && inputsTotJan[j].textContent !== "" && inputsTotJan[j].value !== -1) {
                     total1 += parseFloat(inputsTotJan[j].textContent);
                 }
             }
@@ -222,11 +228,14 @@
                 if (rowIndex == 0) {
                     total2;
                 }
-                if (!inputsTotDec[j].disabled && inputsTotDec[j].textContent !== "") {
+                if (!inputsTotDec[j].disabled && inputsTotDec[j].textContent !== "" && inputsTotDec[j].value !== -1) {
                     total2 += parseFloat(inputsTotDec[j].textContent);
                 }
             }
             total = [total1 - total2];
+            if (total < 0) {
+                total = 0;
+            }
            
         }
 
@@ -317,6 +326,10 @@
                                         if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                         {
                                             value = (Model.DataTable[row.UseType.ToString() + "." + "01-01" + "." + substance.Id.ToString()]).ToString();
+                                            if( value == "-1")
+                                            {
+                                                value = "";
+                                            }
                                         }
                                     }
 
@@ -397,6 +410,10 @@
                                         if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
                                         {
                                             value = (Model.DataTable[row.UseType.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString();
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
                                         }
                                     }
 
