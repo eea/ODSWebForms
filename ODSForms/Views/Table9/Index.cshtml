@@ -199,6 +199,10 @@
                                             if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
                                             {
                                                 value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
+                                                if (value == "-1")
+                                                {
+                                                    value = "";
+                                                }
                                             }
                                         }
 

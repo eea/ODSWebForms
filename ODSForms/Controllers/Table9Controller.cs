@@ -60,6 +60,10 @@ namespace ODSForms.Controllers
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                if (myModel.TotalRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalRow[record.idSubstance] = 0;
+                }
             }
             if (myModel.SelectedUseTypes.Count == 0) {
                 foreach (UseTypes record in myModel.UseTypes)
@@ -107,7 +111,7 @@ namespace ODSForms.Controllers
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     {
