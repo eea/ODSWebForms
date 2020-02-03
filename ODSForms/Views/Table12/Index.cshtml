@@ -36,6 +36,10 @@
             else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" && $("#txtComments").val() != "") {
                 text = $("#selUseTypes option:selected").text() + ": " + $("#txtComments").val();
             }
+            if ((text.includes("CAS") || text == "@ODSForms.Objects.Constants.cteProcessOther") && $("#txtContainment").val() == "") {
+                alert("Comment is required");
+                return false;
+            }
             var newRow = pattern.replace(/\[PROCESSCODE\]/g, $("#selUseTypes option:selected").data("code"));
             newRow = newRow.replace(/\[PROCESSID\]/g, $("#selUseTypes option:selected").val());
             newRow = newRow.replace("[PROCESSDESC]", $("#selUseTypes option:selected").text() + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
@@ -202,7 +206,7 @@
                                         <input type="hidden" name="hdn_@row.idProcessCode" id="hdn_@row.idProcessCode" value="@row.comment" />
                                         <input type="hidden" name="hdnC_@row.idProcessCode" id="hdnC_@row.idProcessCode" value="@row.containment" />
                                     </td>
-                                    <td rowspan="2" style="text-align:center; margin-top:100%; "><b>Make-up</b><br style="line-height:2em;" />Estimation next year</td>
+                                    <td rowspan="2" style="text-align:center; margin-top:10%; "><b>Make-up</b><br style="line-height:2em;" />Estimation next year</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
