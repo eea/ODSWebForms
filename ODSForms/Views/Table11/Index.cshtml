@@ -121,17 +121,23 @@
     <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Table11", FormMethod.Post, new { id = "reportForm" }))
     {
-        <fieldset>
-            <legend>11. Exports to countries and territoties outside EU</legend>
-            <div class="row">
-                <div class="col-lg-12">
-                    (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)
-                </div>
+    <fieldset>
+        <legend>11. Exports to countries and territoties outside EU</legend>
+        <div class="row">
+            <div class="col-lg-12">
+                (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)
             </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    To start select a use by clicking on the Add button below
-                </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                To start select a use by clicking on the Add button below
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-lg-12">
+                For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU."
+            </div>
             </div>
             <hr style="border-color:transparent;">
             <div class="row">
@@ -154,27 +160,28 @@
                         <tbody>
                             @foreach (ODSForms.Objects.Table11Row row in Model.SelectedUseTypes)
                             {
-                            <tr>
-                                <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
-                                <td>@row.CountryDesc <input type="hidden" id="hdnCountry_@row.UseType" name="hdnCountry_@row.UseType" value="@row.Country" /></td>
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    double value = 0;
-                                    var disable = "";
-
-
-                                    if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()) && substance.Virgin)
+                                <tr>
+                                    <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
+                                    <td>@row.CountryDesc <input type="hidden" id="hdnCountry_@row.UseType" name="hdnCountry_@row.UseType" value="@row.Country" /></td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        value = Double.Parse((Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()].ToString()));
-                                    }
-                                    else {
-                                        disable = " disabled readonly ";
-                                    }
+                                        double value = 0;
+                                        var disable = "";
 
-                                    <td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disable name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
-                                }
-                                <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
-                            </tr>
+
+                                        if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()) && substance.Virgin)
+                                        {
+                                            value = Double.Parse((Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()].ToString()));
+                                        }
+                                        else
+                                        {
+                                            disable = " disabled readonly ";
+                                        }
+
+                                        <td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disable name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                    }
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                                </tr>
                             }
                         </tbody>
                         <tfoot>
@@ -216,7 +223,7 @@
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
                                 <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />
                             </div>
-                        </div>                
+                        </div>
                         <div class="row">
                             <div class="col-lg-4">
                                 Country
@@ -233,7 +240,7 @@
                 </div>
             </div>
 
-        </fieldset>
+    </fieldset>
         <hr style="border-color:transparent;">
         @Html.Partial("_FooterButtons")
     }
