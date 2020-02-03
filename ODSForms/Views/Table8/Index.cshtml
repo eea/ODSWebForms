@@ -370,7 +370,7 @@
 
                                 foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                    <th id="tot_01-01.@substance.Id.ToString()">
+                                    <th style="text-align:right" id="tot_01-01.@substance.Id.ToString()">
                                         @if (Model.TotalJanuaryRow.ContainsKey(substance.Id))
                                         {@Model.TotalJanuaryRow[substance.Id]}
                                     </th>
@@ -429,7 +429,7 @@
 
                                 foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                    <th id="tot_12-31.@substance.Id.ToString()">
+                                    <th style="text-align:right" id="tot_12-31.@substance.Id.ToString()">
                                         @if (Model.TotalDecemberRow.ContainsKey(substance.Id))
                                         {@Model.TotalDecemberRow[substance.Id]}
                                     </th>
@@ -446,7 +446,7 @@
 
                                 foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                    <th id="SupTot_@substance.Id">
+                                    <th style="text-align:right" id="SupTot_@substance.Id">
                                         @if (Model.TotalRow.ContainsKey(substance.Id))
                                         {@Model.TotalRow[substance.Id]}
                                     </th>
