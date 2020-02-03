@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -71,7 +72,7 @@ namespace ODSForms.Controllers
         }
 
         public void StoreForm(FormCollection pForm)
-        {
+            {
             try
             {
                 PageId = Constants.cteScreen14;
@@ -106,7 +107,7 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                        mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(), CultureInfo.InvariantCulture);
                     }
                     db.ReportSubstances.Add(mySubstance);
                 }
