@@ -85,6 +85,7 @@
     }
 
 
+
     function fncAddNeW() {
         if (checkCompleteness() && integrity()) {
             var pattern = "<tr id=\"row_[ROWCOD]\"><td>[COMPANYDESC]<input type=\"hidden\" id=\"hdnC_[ROWCOD].[USETYPE]\" name=\"hdnC_[ROWCOD].[USETYPE]\" value=\"[COMPANYINFO]\" /></td><td>[USETYPEDESC]<input type=\"hidden\" id=\"hdn_[ROWCOD].[USETYPE]\" name=\"hdn_[ROWCOD].[USETYPE]\" value=\"[USETYPE]\" /><input type=\"hidden\" id=\"hdnOD_[ROWCOD].[USETYPE]\" name=\"hdnOD_[ROWCOD].[USETYPE]\" value=\"[OTHERDESC]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCOD]\" /></td></tr>";
@@ -101,7 +102,7 @@
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
             }
-
+            
             newRow = newRow.replace('\[ROWS\]', rows);
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes").val(1);
@@ -110,7 +111,7 @@
             $("#CompanyName").val("");
             $("#CompanyAddress").val("");
             $("#CompanyCountry").val(-1);
-
+            refreshPattern();
         }
         else {
             
