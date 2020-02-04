@@ -295,7 +295,7 @@
                     <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                     <tbody>
                         <!-- Stocks at 01-01 -->
-                        @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes.OrderBy(i => i.Name))
+                        @foreach (ODSForms.Objects.UsesLazyTab8 row in Model.SelectedUseTypes)
                         {
                             <tr>
                                 <td>

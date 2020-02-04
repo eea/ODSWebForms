@@ -41,7 +41,14 @@ namespace ODSForms.Controllers
 
             var myArray = new List<string>{"free release","custom bondage","destruction"};
 
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.usetype == "free release" || ut.usetype == "custom bondage" || ut.usetype == "destruction").ToList();
+            var usetypes1= db.UseTypes.Where(ut => ut.usetype == "free release").ToList();
+            var usetypes2= db.UseTypes.Where(ut =>  ut.usetype == "custom bondage").ToList();
+            var usetypes3 = db.UseTypes.Where(ut => ut.usetype == "destruction").ToList();
+
+            myModel.UseTypes.AddRange(usetypes1);
+            myModel.UseTypes.AddRange(usetypes2);
+            myModel.UseTypes.AddRange(usetypes3);
+
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> recordsJan = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "01-01").OrderBy(rs => rs.useType).ToList();
