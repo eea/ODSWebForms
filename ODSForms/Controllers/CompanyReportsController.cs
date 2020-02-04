@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using ODSEntities;
 using System.Configuration;
 using ODSForms.Objects;
+using System.Collections.Generic;
 
 namespace ODSForms.Controllers
 {
@@ -24,6 +25,7 @@ namespace ODSForms.Controllers
             
             // if (Session["TRAVELER"] != null) Session.Remove("TRAVELER");
             int companyid = ((Traveler)Session["TRAVELER"]).CompanyId;
+            ((Traveler)Session["TRAVELER"]).Substances = new List<SubstanceLazy>();
 
             //TODO remove this
             //myModel.Company = db.Companies.Find(Int32.Parse(ConfigurationManager.AppSettings["COMPANY"]));

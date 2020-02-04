@@ -34,7 +34,7 @@ namespace ODSForms.Controllers
             //If the selected substances are in the Session
             if (((Objects.Traveler)Session["TRAVELER"]).Substances.Count() <1) {
                 //If not in the session we should load on it
-                List<long> selectedSubstances= db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId).Select(rs=> rs.idSubstance).Distinct().ToList<long>();
+                List<long> selectedSubstances= db.SubstancesInReport.Where(rs => rs.reportId == myModel.ReportId).Select(rs=> rs.substanceId).ToList<long>();
 
                 if (selectedSubstances.Count == 0) {
                     List<int> process = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == myModel.ReportId).Select(pbq => pbq.id).ToList();
@@ -62,7 +62,7 @@ namespace ODSForms.Controllers
             {
                 //Get the previous substances
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                List<long> previousSubstances = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId).Select(o => o.idSubstance).Distinct().ToList();
+                List<long> previousSubstances = db.SubstancesInReport.Where(rs => rs.reportId == reportId).Select(rs => rs.substanceId).ToList<long>();
                 previousSubstances.Sort();
                 //Get the new list of substances
                 List<long> actualSubstances = new List<long>();
@@ -84,8 +84,23 @@ namespace ODSForms.Controllers
                 actualSubstances.Sort();
 
                 //Remove previous substances that are no longer selected
-                List<ReportSubstances> reportSubstancesToDelete = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && (previousSubstances.Contains(rs.idSubstance) && !actualSubstances.Contains(rs.idSubstance))).ToList();
-                db.ReportSubstances.RemoveRange(reportSubstancesToDelete);
+                List<SubstancesInReport> ListOfSubatancesInReport = db.SubstancesInReport.Where(rs => rs.reportId == reportId && (previousSubstances.Contains(rs.substanceId) && !actualSubstances.Contains(rs.substanceId))).ToList();
+                List<ReportSubstances> SubstancesToDelete = new List<ReportSubstances>();
+                List<ReportSubstancesProcess> ProcessByQtyToDelete = new List<ReportSubstancesProcess>();
+                foreach (SubstancesInReport SubstanceAndReport in ListOfSubatancesInReport) {
+                    if (db.ReportSubstances.Any(x => x.idSubstance == SubstanceAndReport.substanceId && x.idODSReporting == SubstanceAndReport.reportId))
+                    {
+                   List<ReportSubstances> agregate = db.ReportSubstances.Where(x => x.idSubstance == SubstanceAndReport.substanceId && x.idODSReporting == SubstanceAndReport.reportId).ToList();
+                      SubstancesToDelete.AddRange(agregate);
+                    }
+                    if (db.ReportSubstancesProcess.Any(x => x.idSubstance == SubstanceAndReport.substanceId && x.ProcessByQyt.idODSReporting == SubstanceAndReport.reportId)) { 
+                    List<ReportSubstancesProcess> agregatePBQ = db.ReportSubstancesProcess.Where(x=> x.idSubstance == SubstanceAndReport.substanceId && x.ProcessByQyt.idODSReporting == SubstanceAndReport.reportId).ToList();
+                    ProcessByQtyToDelete.AddRange(agregatePBQ);
+                    }
+                }
+                if (SubstancesToDelete != null) db.ReportSubstances.RemoveRange(SubstancesToDelete);
+                if (ListOfSubatancesInReport != null) db.SubstancesInReport.RemoveRange(ListOfSubatancesInReport);
+                if (ProcessByQtyToDelete != null)  db.ReportSubstancesProcess.RemoveRange(ProcessByQtyToDelete);
 
                 //Add new substances to the reportsubstances collection
                 foreach (int substanceId in actualSubstances)
@@ -95,6 +110,11 @@ namespace ODSForms.Controllers
 
                     ReportSubstances reportSubstance = new ReportSubstances();
                     //reportSubstance.
+                    SubstancesInReport Substances = new SubstancesInReport();
+                    Substances.reportId = reportId;
+                    Substances.substanceId = substanceId;
+
+                    db.SubstancesInReport.Add(Substances);
                 }
 
 

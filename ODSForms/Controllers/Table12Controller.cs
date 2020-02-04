@@ -58,7 +58,41 @@ namespace ODSForms.Controllers
                 row.ProcessComment = process.comment;
                 row.ProcessContaiment = process.containment;
 
+                List<long> idSubstancesInReport = db.SubstancesInReport.Where(x => x.reportId == id).Select(x => x.substanceId).ToList();
+                List<long> idSubstancesInProcess = db.ReportSubstancesProcess.Where(x => x.ProcessByQyt.idODSReporting == id).Select(x => x.idSubstance).Distinct().ToList();
 
+                if(idSubstancesInReport != idSubstancesInProcess)
+                {
+                    List<long> SubstancesIdToAggregate = idSubstancesInReport.Except(idSubstancesInProcess).ToList();
+                    foreach (long substanceID in SubstancesIdToAggregate)
+                    {
+                        var idSubstancesInProcessToCopyParameters = db.ProcessByQyt.First(x => x.idODSReporting == id);
+                        ReportSubstancesProcess NewReportSubstancesInProcess1 = new ReportSubstancesProcess();
+                        NewReportSubstancesInProcess1.estimatedQuantity = null;
+                        NewReportSubstancesInProcess1.idProcessByQty = idSubstancesInProcessToCopyParameters.id;
+                        NewReportSubstancesInProcess1.idSubstance = substanceID;
+                        NewReportSubstancesInProcess1.quantity = null;
+                        NewReportSubstancesInProcess1.idSection = 4;
+                        NewReportSubstancesInProcess1.ReportSections = db.ReportSections.FirstOrDefault(x => x.id == 4);
+                        NewReportSubstancesInProcess1.Substances = db.Substances.FirstOrDefault(x => x.id == substanceID);
+
+                        ReportSubstancesProcess NewReportSubstancesInProcess2 = new ReportSubstancesProcess();
+                        NewReportSubstancesInProcess2.estimatedQuantity = null;
+                        NewReportSubstancesInProcess2.idProcessByQty = idSubstancesInProcessToCopyParameters.id;
+                        NewReportSubstancesInProcess2.idSubstance = substanceID;
+                        NewReportSubstancesInProcess2.quantity = null;
+                        NewReportSubstancesInProcess2.idSection = 5;
+                        NewReportSubstancesInProcess2.ReportSections = db.ReportSections.FirstOrDefault(x => x.id == 5);
+                        NewReportSubstancesInProcess2.Substances = db.Substances.FirstOrDefault(x => x.id == substanceID);
+
+
+
+                        db.ReportSubstancesProcess.Add(NewReportSubstancesInProcess1);
+                        db.ReportSubstancesProcess.Add(NewReportSubstancesInProcess2);
+
+                    }
+                }
+                this.storeInDB();
                 List<ReportSubstancesProcess> recordList = db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty.Value == process.id).OrderBy(rsp => new { rsp.idSection, rsp.idSubstance }).ToList();
                 foreach (ReportSubstancesProcess record in recordList)
                 {
@@ -73,7 +107,7 @@ namespace ODSForms.Controllers
                     myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
                 }
             }
-
+            this.storeInDB();
             return View(myModel);
         }
 

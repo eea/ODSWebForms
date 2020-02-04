@@ -66,6 +66,9 @@
     <Compile Include="License.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
+    <Compile Include="LicenseProcess.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
     <Compile Include="M_Status.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
@@ -106,7 +109,13 @@
     <Compile Include="sessions.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
+    <Compile Include="StocksData.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
     <Compile Include="Substances.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SubstancesInReport.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="sysdiagrams.cs">

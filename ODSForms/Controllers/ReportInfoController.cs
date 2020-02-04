@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using Newtonsoft.Json.Linq;
 using ODSEntities;
 using ODSForms.Objects;
 
@@ -55,7 +56,7 @@ namespace ODSForms.Controllers
         private List<ContactInfo> getFullContactList()
         {
 
-            Newtonsoft.Json.Linq.JObject jObject = null;
+            JObject jObject = null;
             string url =  ((Objects.Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
             string user = ((Objects.Traveler)Session["TRAVELER"]).User;
             string pass = ((Objects.Traveler)Session["TRAVELER"]).Pass;
@@ -65,9 +66,36 @@ namespace ODSForms.Controllers
             user = System.Configuration.ConfigurationManager.AppSettings["DESA_USER"];
             pass = System.Configuration.ConfigurationManager.AppSettings["DESA_PASS"];
 
-            jObject = Objects.HTTPCaller.callTo(url, user, pass);
+            //jObject = Objects.HTTPCaller.callTo(url, user, pass);
             List<ODSEntities.ContactInfo> contactList = new List<ODSEntities.ContactInfo>();
             ODSEntities.ContactInfo contact = null;
+            string json = @"{
+                        'eori_code': 'NREORI1023',
+    'city': 'Casale sul Sile (TV)',
+    'country': 'Italy',
+    'company_id': 1023,
+    'contact_persons': [
+        {
+            'first_name': 'David',
+            'last_name': 'Behringer',
+            'email': 'david.behringer@oekorecherche.de'
+        },
+        {
+            'first_name': 'Felix',
+            'last_name': 'Heydel',
+            'email': 'felix.heydel@oekorecherche.de'
+        },
+        {
+            'first_name': 'fname924',
+            'last_name': 'lname924',
+            'email': '924email@climaOds2010.yyy'
+        }
+    ],
+    'postal_code': 'cp482',
+    'company_name': 'NMORGANIZATION--1023',
+    'address': 'str--482, 1'
+}";
+            jObject = JObject.Parse(json);
             string name = "";
             int id = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             int i = 0;

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -75,7 +76,7 @@ namespace ODSForms.Controllers
         [HttpPost]
         public ActionResult Save(FormCollection pForm)
         {
-            Newtonsoft.Json.Linq.JObject jObject = null;
+            JObject jObject = null;
             string user = "";
             string pass = "";
             string url = "";
@@ -100,7 +101,35 @@ namespace ODSForms.Controllers
                     user = ConfigurationManager.AppSettings["DESA_USER"];
                     pass = ConfigurationManager.AppSettings["DESA_PASS"];
 
-                    jObject = Objects.HTTPCaller.callTo(url, user, pass);
+                    //jObject = Objects.HTTPCaller.callTo(url, user, pass);
+
+                    string json = @"{
+                        'eori_code': 'NREORI1023',
+    'city': 'Casale sul Sile (TV)',
+    'country': 'Italy',
+    'company_id': 1023,
+    'contact_persons': [
+        {
+            'first_name': 'David',
+            'last_name': 'Behringer',
+            'email': 'david.behringer@oekorecherche.de'
+        },
+        {
+            'first_name': 'Felix',
+            'last_name': 'Heydel',
+            'email': 'felix.heydel@oekorecherche.de'
+        },
+        {
+            'first_name': 'fname924',
+            'last_name': 'lname924',
+            'email': '924email@climaOds2010.yyy'
+        }
+    ],
+    'postal_code': 'cp482',
+    'company_name': 'NMORGANIZATION--1023',
+    'address': 'str--482, 1'
+}";
+                   jObject = JObject.Parse(json);
 
 
                     string code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
