@@ -160,7 +160,7 @@
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <th>
+                                        <th style="text-align:right">
                                             @if (Model.TotalRow.ContainsKey(substance.Id))
                                             {@Model.TotalRow[substance.Id]}
                                         </th>

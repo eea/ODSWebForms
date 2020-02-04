@@ -18,6 +18,13 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
+
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            {
+                return RedirectToAction("Index", "LockedScreen");
+            }
+
             PageId = Constants.cteScreen9;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
@@ -53,6 +60,10 @@ namespace ODSForms.Controllers
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                if (myModel.TotalRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalRow[record.idSubstance] = 0;
+                }
             }
             if (myModel.SelectedUseTypes.Count == 0) {
                 foreach (UseTypes record in myModel.UseTypes)
@@ -100,7 +111,7 @@ namespace ODSForms.Controllers
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     {

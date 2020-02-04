@@ -20,6 +20,13 @@ namespace ODSForms.Controllers
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
+
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            {
+                return RedirectToAction("Index", "LockedScreen");
+            }
+
             PageId = Constants.cteScreen4;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
             ViewBag.EmptyQty = false;

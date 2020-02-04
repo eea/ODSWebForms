@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -17,6 +18,13 @@ namespace ODSForms.Controllers
         {
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
+
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
+
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            {
+                return RedirectToAction("Index", "LockedScreen");
+            }
 
             PageId = Constants.cteScreen14;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
@@ -64,7 +72,7 @@ namespace ODSForms.Controllers
         }
 
         public void StoreForm(FormCollection pForm)
-        {
+            {
             try
             {
                 PageId = Constants.cteScreen14;
@@ -99,7 +107,7 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                        mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(), CultureInfo.InvariantCulture);
                     }
                     db.ReportSubstances.Add(mySubstance);
                 }

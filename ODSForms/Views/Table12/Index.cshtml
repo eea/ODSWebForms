@@ -36,6 +36,10 @@
             else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" && $("#txtComments").val() != "") {
                 text = $("#selUseTypes option:selected").text() + ": " + $("#txtComments").val();
             }
+            if ((text.includes("CAS") || text == "@ODSForms.Objects.Constants.cteProcessOther") && $("#txtContainment").val() == "") {
+                alert("Comment is required");
+                return false;
+            }
             var newRow = pattern.replace(/\[PROCESSCODE\]/g, $("#selUseTypes option:selected").data("code"));
             newRow = newRow.replace(/\[PROCESSID\]/g, $("#selUseTypes option:selected").val());
             newRow = newRow.replace("[PROCESSDESC]", $("#selUseTypes option:selected").text() + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
@@ -198,38 +202,38 @@
                             {
                                 <tr id="row1_@row.Process.code.Trim()">
                                     <td rowspan="4">
-                                        @row.Process.description.Trim() <br /> @((row.comment == null)?"": row.comment.Trim())<br /> @row.containment
+                                        @row.Process.description.Trim() <br /> @((row.comment == null) ? "" : row.comment.Trim())<br /> @row.containment
                                         <input type="hidden" name="hdn_@row.idProcessCode" id="hdn_@row.idProcessCode" value="@row.comment" />
                                         <input type="hidden" name="hdnC_@row.idProcessCode" id="hdnC_@row.idProcessCode" value="@row.containment" />
                                     </td>
-                                    <td rowspan="2"><b>Make-up</b><br />Estimation next year</td>
+                                    <td rowspan="2" style="text-align:center; margin-top:10%; "><b>Make-up</b><br style="line-height:2em;" />Estimation next year</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]"/></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]" /></td>
                                     }
-                                    <td rowspan="4" style="width:2%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@row.Process.code')" /></td>
+                                    <td rowspan="4" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@row.Process.code')" /></td>
                                 </tr>
                                 <tr id="row2_@row.Process.code">
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()]" /></td>
                                     }
                                 </tr>
                                 <tr id="row3_@row.Process.code">
-                                    <td rowspan="2"><b>Emissions</b><br />Estimation next year</td>
+                                    <td rowspan="2" style="text-align:center;"><b>Emissions</b><br style="line-height:2em;" />Estimation next year</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" id="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".5." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".5." + substance.Id.ToString()]" /></td>
                                     }
                                 </tr>
                                 <tr id="row4_@row.Process.code">
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther!=@row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()]" /></td>
                                     }
                                 </tr>
                             }
@@ -252,7 +256,7 @@
                                 <td>&nbsp;</td>
                             </tr>
                             <tr>
-                                <td colspan="2"><b>Total Emissions</b></td>
+                                <td colspan="2" ><b>Total Emissions</b></td>
                                 @if (@Model.TotalRow != null)
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)

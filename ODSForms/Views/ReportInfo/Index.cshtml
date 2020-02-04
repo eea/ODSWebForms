@@ -6,9 +6,14 @@
 
         <script>
             $(document).ready(function () {
+                // check if the company data is already validated.
                 if (@Model.Roles.Count() != 0) {
                     validateCompanyData();
                     validateYearTransactions()
+                } else {
+              //disable buttons in order to ensure that the user validates the data.    
+                    activateTY(false);
+                    activateButtons(false);
                 }
                 $(".chk_action").change( function (e) {
             //if the nil is clicked 
@@ -44,9 +49,6 @@
             //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
 
         });
-        //disable buttons in order to ensure that the user validates the data
-        activateTY(false);
-        activateButtons(false);
     });
 
 
@@ -112,7 +114,7 @@
     }
 
     function validateYearTransactions() {
-        if ($("#validateCompany").val() != "Validate company data" || $("#validateCompany").val() != "Company validated"  ) {
+        if ($("#validateCompany").val() != "Validate company data" && $("#validateCompany").val() == "Company validated"  ) {
             if ($("#btnYearTransactions").val() != "Edit company information") {
                 if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
                     $("#hdnYearTransactions").  val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");

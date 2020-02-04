@@ -157,18 +157,8 @@
                                     <td>@row.getDesctruction() <input type="hidden" id="hdn_@row.Desc" name="hdn_@row.Desc" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        var value = "";
 
-
-                                        if (Model.DataTable.ContainsKey(row.Desc.ToString() + "." + substance.Id.ToString()))
-                                        {
-                                            if (Model.DataTable.ContainsKey(row.Desc.ToString() + "." + substance.Id.ToString()))
-                                            {
-                                                value = (Model.DataTable[row.Desc.ToString() + "." + substance.Id.ToString()]).ToString();
-                                            }
-                                        }
-
-                                        <td><input type="number" min="0" step="1" id="val_@row.Desc.ToString().@substance.Id.ToString()" name="val_@row.Desc.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.Code.ToString().@substance.Id.ToString()" name="val_@row.Code.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.Code.ToString() + "." + substance.Id.ToString()]" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.Desc.ToString()" /></td>
                                 </tr>
@@ -181,7 +171,7 @@
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <th>
+                                        <th style="text-align:right">
                                             @if (Model.TotalRow.ContainsKey(substance.Id))
                                             {@Model.TotalRow[substance.Id]}
                                         </th>
