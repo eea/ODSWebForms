@@ -41,6 +41,11 @@
         <EntityTypeShape EntityType="ODSModel.Process" Width="1.5" PointX="5.375" PointY="9.75" />
         <EntityTypeShape EntityType="ODSModel.sysdiagrams1" Width="1.5" PointX="10.375" PointY="0.75" />
         <EntityTypeShape EntityType="ODSModel.License" Width="1.5" PointX="0.75" PointY="10.75" />
+        <EntityTypeShape EntityType="ODSModel.LicenseProcess" Width="1.5" PointX="13.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ODSModel.StocksData" Width="1.5" PointX="10.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ODSModel.SubstancesInReport" Width="1.5" PointX="15.5" PointY="9.625" />
+        <AssociationConnector Association="ODSModel.FK_SubstancesInReport_ODSReporting" />
+        <AssociationConnector Association="ODSModel.FK_SubstancesInReport_Substances" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -74,6 +74,21 @@
           <Property Name="licences" Type="int" />
           <Property Name="useYear" Type="nvarchar" MaxLength="5" />
         </EntityType>
+        <EntityType Name="LicenseProcess">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ODS_code" Type="nvarchar" MaxLength="100" />
+          <Property Name="Company" Type="nvarchar" MaxLength="200" />
+          <Property Name="Type" Type="nvarchar" MaxLength="150" />
+          <Property Name="Member_State" Type="nvarchar" MaxLength="4" />
+          <Property Name="Substance" Type="nvarchar" MaxLength="150" />
+          <Property Name="PAU_use" Type="nvarchar" MaxLength="400" />
+          <Property Name="Value" Type="int" />
+          <Property Name="Process_name_DG_Clima" Type="nvarchar" MaxLength="250" />
+          <Property Name="Year" Type="nvarchar" MaxLength="5" />
+        </EntityType>
         <EntityType Name="M_Status">
           <Key>
             <PropertyRef Name="id" />
@@ -174,6 +189,18 @@
           <Property Name="lastlogged" Type="datetime" Nullable="false" />
           <Property Name="companyId" Type="int" />
         </EntityType>
+        <EntityType Name="StocksData">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="type" Type="nvarchar" MaxLength="250" />
+          <Property Name="code" Type="nvarchar" MaxLength="150" />
+          <Property Name="substance_name_form" Type="nvarchar" MaxLength="150" />
+          <Property Name="is_virgin" Type="bit" />
+          <Property Name="stockYear" Type="nvarchar" MaxLength="150" />
+          <Property Name="result" Type="int" />
+        </EntityType>
         <EntityType Name="Substances">
           <Key>
             <PropertyRef Name="id" />
@@ -183,6 +210,15 @@
           <Property Name="virgin" Type="bit" Nullable="false" />
           <Property Name="common" Type="bit" Nullable="false" />
           <Property Name="mixture" Type="bit" />
+        </EntityType>
+        <EntityType Name="SubstancesInReport">
+          <Key>
+            <PropertyRef Name="reportId" />
+            <PropertyRef Name="substanceId" />
+          </Key>
+          <Property Name="reportId" Type="bigint" Nullable="false" />
+          <Property Name="substanceId" Type="bigint" Nullable="false" />
+          <Property Name="col" Type="int" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -479,6 +515,34 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_SubstancesInReport_ODSReporting">
+          <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="SubstancesInReport" Type="Self.SubstancesInReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ODSReporting">
+              <PropertyRef Name="idODSReporting" />
+            </Principal>
+            <Dependent Role="SubstancesInReport">
+              <PropertyRef Name="reportId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SubstancesInReport_Substances">
+          <End Role="Substances" Type="Self.Substances" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="SubstancesInReport" Type="Self.SubstancesInReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Substances">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SubstancesInReport">
+              <PropertyRef Name="substanceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Validation_ODSReporting">
           <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="0..1">
             <OnDelete Action="Cascade" />
@@ -517,6 +581,7 @@
           <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DestructionTechs" EntityType="Self.DestructionTechs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="License" EntityType="Self.License" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LicenseProcess" EntityType="Self.LicenseProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="M_Status" EntityType="Self.M_Status" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ODSReporting" EntityType="Self.ODSReporting" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Process" EntityType="Self.Process" Schema="dbo" store:Type="Tables" />
@@ -525,7 +590,9 @@
           <EntitySet Name="ReportSubstances" EntityType="Self.ReportSubstances" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ReportSubstancesProcess" EntityType="Self.ReportSubstancesProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sessions" EntityType="Self.sessions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StocksData" EntityType="Self.StocksData" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Substances" EntityType="Self.Substances" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SubstancesInReport" EntityType="Self.SubstancesInReport" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SystemLog" EntityType="Self.SystemLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UseTypes" EntityType="Self.UseTypes" Schema="dbo" store:Type="Tables" />
@@ -606,6 +673,14 @@
           <AssociationSet Name="FK_ReportSubstancesProcess_Substances" Association="Self.FK_ReportSubstancesProcess_Substances">
             <End Role="Substances" EntitySet="Substances" />
             <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SubstancesInReport_ODSReporting" Association="Self.FK_SubstancesInReport_ODSReporting">
+            <End Role="ODSReporting" EntitySet="ODSReporting" />
+            <End Role="SubstancesInReport" EntitySet="SubstancesInReport" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SubstancesInReport_Substances" Association="Self.FK_SubstancesInReport_Substances">
+            <End Role="Substances" EntitySet="Substances" />
+            <End Role="SubstancesInReport" EntitySet="SubstancesInReport" />
           </AssociationSet>
           <AssociationSet Name="FK_Validation_ODSReporting" Association="Self.FK_Validation_ODSReporting">
             <End Role="ODSReporting" EntitySet="ODSReporting" />
@@ -723,6 +798,7 @@
           <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_ODSReporting" FromRole="ODSReporting" ToRole="ReportSubstances" />
           <NavigationProperty Name="Validation" Relationship="Self.FK_Validation_ODSReporting" FromRole="ODSReporting" ToRole="Validation" />
           <NavigationProperty Name="ProcessByQyt" Relationship="ODSModel.FK_ProcessByQyt_ODSReporting" FromRole="ODSReporting" ToRole="ProcessByQyt" />
+          <NavigationProperty Name="SubstancesInReport" Relationship="ODSModel.FK_SubstancesInReport_ODSReporting" FromRole="ODSReporting" ToRole="SubstancesInReport" />
         </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
@@ -795,6 +871,7 @@
           <Property Name="mixture" Type="Boolean" />
           <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_Substances" FromRole="Substances" ToRole="ReportSubstances" />
           <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_Substances" FromRole="Substances" ToRole="ReportSubstancesProcess" />
+          <NavigationProperty Name="SubstancesInReport" Relationship="ODSModel.FK_SubstancesInReport_Substances" FromRole="Substances" ToRole="SubstancesInReport" />
         </EntityType>
         <EntityType Name="SystemLog">
           <Key>
@@ -1145,6 +1222,17 @@
           <Parameter Name="idODSReporting" Mode="In" Type="Int64" />
           </FunctionImport>
           <EntitySet Name="License" EntityType="ODSModel.License" />
+          <EntitySet Name="LicenseProcess" EntityType="ODSModel.LicenseProcess" />
+          <EntitySet Name="StocksData" EntityType="ODSModel.StocksData" />
+          <EntitySet Name="SubstancesInReport" EntityType="ODSModel.SubstancesInReport" />
+          <AssociationSet Name="FK_SubstancesInReport_ODSReporting" Association="ODSModel.FK_SubstancesInReport_ODSReporting">
+            <End Role="ODSReporting" EntitySet="ODSReporting" />
+            <End Role="SubstancesInReport" EntitySet="SubstancesInReport" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SubstancesInReport_Substances" Association="ODSModel.FK_SubstancesInReport_Substances">
+            <End Role="Substances" EntitySet="Substances" />
+            <End Role="SubstancesInReport" EntitySet="SubstancesInReport" />
+          </AssociationSet>
         </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
           <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="0..1" />
@@ -1273,6 +1361,72 @@
           <Property Name="licences" Type="Int32" />
           <Property Name="useYear" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="LicenseProcess">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ODS_code" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Company" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Member_State" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+          <Property Name="Substance" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="PAU_use" Type="String" MaxLength="400" FixedLength="false" Unicode="true" />
+          <Property Name="Value" Type="Int32" />
+          <Property Name="Process_name_DG_Clima" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Year" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StocksData">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="type" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="code" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="substance_name_form" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="is_virgin" Type="Boolean" />
+          <Property Name="stockYear" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="result" Type="Int32" />
+        </EntityType>
+        <EntityType Name="SubstancesInReport">
+          <Key>
+            <PropertyRef Name="reportId" />
+            <PropertyRef Name="substanceId" />
+          </Key>
+          <Property Name="reportId" Type="Int64" Nullable="false" />
+          <Property Name="substanceId" Type="Int64" Nullable="false" />
+          <Property Name="col" Type="Int32" />
+          <NavigationProperty Name="ODSReporting" Relationship="ODSModel.FK_SubstancesInReport_ODSReporting" FromRole="SubstancesInReport" ToRole="ODSReporting" />
+          <NavigationProperty Name="Substances" Relationship="ODSModel.FK_SubstancesInReport_Substances" FromRole="SubstancesInReport" ToRole="Substances" />
+        </EntityType>
+        <Association Name="FK_SubstancesInReport_ODSReporting">
+          <End Type="ODSModel.ODSReporting" Role="ODSReporting" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ODSModel.SubstancesInReport" Role="SubstancesInReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ODSReporting">
+              <PropertyRef Name="idODSReporting" />
+            </Principal>
+            <Dependent Role="SubstancesInReport">
+              <PropertyRef Name="reportId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SubstancesInReport_Substances">
+          <End Type="ODSModel.Substances" Role="Substances" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ODSModel.SubstancesInReport" Role="SubstancesInReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Substances">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SubstancesInReport">
+              <PropertyRef Name="substanceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1533,6 +1687,44 @@
                 <ScalarProperty Name="country" ColumnName="country" />
                 <ScalarProperty Name="ODS_code" ColumnName="ODS_code" />
                 <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LicenseProcess">
+            <EntityTypeMapping TypeName="ODSModel.LicenseProcess">
+              <MappingFragment StoreEntitySet="LicenseProcess">
+                <ScalarProperty Name="Year" ColumnName="Year" />
+                <ScalarProperty Name="Process_name_DG_Clima" ColumnName="Process_name_DG_Clima" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="PAU_use" ColumnName="PAU_use" />
+                <ScalarProperty Name="Substance" ColumnName="Substance" />
+                <ScalarProperty Name="Member_State" ColumnName="Member_State" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Company" ColumnName="Company" />
+                <ScalarProperty Name="ODS_code" ColumnName="ODS_code" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StocksData">
+            <EntityTypeMapping TypeName="ODSModel.StocksData">
+              <MappingFragment StoreEntitySet="StocksData">
+                <ScalarProperty Name="result" ColumnName="result" />
+                <ScalarProperty Name="stockYear" ColumnName="stockYear" />
+                <ScalarProperty Name="is_virgin" ColumnName="is_virgin" />
+                <ScalarProperty Name="substance_name_form" ColumnName="substance_name_form" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SubstancesInReport">
+            <EntityTypeMapping TypeName="ODSModel.SubstancesInReport">
+              <MappingFragment StoreEntitySet="SubstancesInReport">
+                <ScalarProperty Name="col" ColumnName="col" />
+                <ScalarProperty Name="substanceId" ColumnName="substanceId" />
+                <ScalarProperty Name="reportId" ColumnName="reportId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
