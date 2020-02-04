@@ -20,6 +20,7 @@ namespace ODSEntities
             this.ReportSubstances = new HashSet<ReportSubstances>();
             this.Validation = new HashSet<Validation>();
             this.ProcessByQyt = new HashSet<ProcessByQyt>();
+            this.SubstancesInReport = new HashSet<SubstancesInReport>();
         }
     
         public long idODSReporting { get; set; }
@@ -45,5 +46,6 @@ namespace ODSEntities
         public virtual ICollection<ReportSubstances> ReportSubstances { get; set; }
         public virtual ICollection<Validation> Validation { get; set; }
         public virtual ICollection<ProcessByQyt> ProcessByQyt { get; set; }
+        public virtual ICollection<SubstancesInReport> SubstancesInReport { get; set; }
     }
 }
