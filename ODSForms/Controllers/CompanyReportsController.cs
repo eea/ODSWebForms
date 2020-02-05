@@ -86,12 +86,11 @@ namespace ODSForms.Controllers
                 db.ODSReporting.Remove(rep );
                 storeInDB();
             }
-
+            int idCompany = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             //return RedirectToAction("Index");
-
             Models.CompanyReports myModel = new Models.CompanyReports();
             myModel.Company = db.Companies.Find(Int32.Parse(ConfigurationManager.AppSettings["COMPANY"]));
-            myModel.Reports = db.ODSReporting.Where(r => r.company == myModel.Company.id).ToList();
+            myModel.Reports = db.ODSReporting.Where(r => r.company == idCompany).ToList();
 
 
             return PartialView("PartialAjaxReportsView",myModel);

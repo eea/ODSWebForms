@@ -114,7 +114,7 @@
                     $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
                     $("#selUseTypes").val(1);
                     $("#otherType").val("");
-
+                    refreshPattern();
                 }
                  else {
                      // alert("Select a use type.  " + $("#selUseTypes").val());

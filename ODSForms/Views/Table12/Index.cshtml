@@ -45,7 +45,7 @@
             newRow = newRow.replace("[PROCESSDESC]", $("#selUseTypes option:selected").text() + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
 
             var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther");
-            
+
 
             if (isOther) {
                 newRow = newRow.replace("[DESC]", $("#txtComments").val());
@@ -67,17 +67,20 @@
                  emission += "<td><input type=\"number\" name=\"val_" + $("#selUseTypes option:selected").val() + ".5.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
             emissionE += "<td><input type=\"number\" name=\"valE_" + $("#selUseTypes option:selected").val() + ".5.@substance.Id\" lang=\"en-EN\" min=\"0\" step=\1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
                 </text>
+                 
              }
 
+   
+
             newRow = newRow.replace("[MAKEUPS]", makeup).replace("[MAKEUPSESTIMATED]", makeupE).replace("[EMISSIONS]", emission).replace("[EMISSIONSESTIMATED]", emissionE);
-            
+
             $("#dataTable tbody").append(newRow);
              $("#selUseTypes option:selected").attr('disabled', 'disabled');
             $("#selUseTypes").val(-1);
             $("#txtComments").val("");
             $("#txtComments").attr("readonly", "readonly");
             $("#txtContainment ").val("");
-           
+            refreshPattern();
         }
         else {
             alert("Select a use type.");
@@ -87,7 +90,7 @@
 
     function removeTR(pThis) {
         $("#selUseTypes option[data-code=" + pThis + "]").removeAttr('disabled');
-        //get all the inputs from the row in order to substract the  quantities 
+        //get all the inputs from the row in order to substract the  quantities
 
         $("#row1_" + pThis).remove();
         $("#row2_" + pThis).remove();
@@ -96,7 +99,7 @@
     }
 
     $(document).ready(function () {
-        //Remove the generic handler for the calculation of the table 
+        //Remove the generic handler for the calculation of the table
         $(document).off("blur", "#dataTable input[type='number']");
         //replace with a custom function. Try to use only the those inputs you need.
         $(document).on("blur", "#dataTable input[type='number'][name ^='val']:not('[readonly]')",function (e) {
@@ -210,7 +213,7 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number"  id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]" /></td>
                                     }
                                     <td rowspan="4" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@row.Process.code')" /></td>
                                 </tr>
