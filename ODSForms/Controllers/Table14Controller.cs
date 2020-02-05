@@ -59,13 +59,27 @@ namespace ODSForms.Controllers
                 if(!myModel.SelectedDestruction.Any(sut=>sut.Code == row.Code)){
                     myModel.SelectedDestruction.Add(row);
                 }
-                
+
                 //TODO erase
-                myModel.DataTable.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
+                if (record.quantity != null)
+                {
+                    myModel.DataTable.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), Convert.ToInt64(record.quantity.GetValueOrDefault()));
+                }
+                else
+                {
+                    myModel.DataTable.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), null);
+
+                }
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                if(record.quantity == null) { 
+                myModel.TotalRow[record.idSubstance] += null;
+                }
+                else{
+                    myModel.TotalRow[record.idSubstance] +=  Convert.ToInt64(record.quantity.GetValueOrDefault());
+
+                }
             }
 
             return View(myModel);
@@ -91,6 +105,7 @@ namespace ODSForms.Controllers
                 //Get the usetypes selected
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
+
                     int destructionCode = int.Parse(key.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();

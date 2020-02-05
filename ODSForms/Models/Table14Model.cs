@@ -14,9 +14,9 @@ namespace ODSForms.Models
         private List<ODSEntities.DestructionTechs> _destruction = new List<ODSEntities.DestructionTechs>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
-        Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
+        Dictionary<string, decimal?> _dataTable = new Dictionary<string, decimal?>();
         List<Objects.DestructionLazy> _selectedDestruction = new List<Objects.DestructionLazy>();
-        Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
+        Dictionary<long, decimal?> _totalRow = new Dictionary<long, decimal?>();
         
 
 
@@ -60,7 +60,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, decimal> DataTable
+        public Dictionary<string, decimal?> DataTable
         {
             get
             {
@@ -73,7 +73,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<long, decimal> TotalRow
+        public Dictionary<long, decimal?> TotalRow
         {
             get
             {
