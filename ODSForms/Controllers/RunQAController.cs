@@ -7,6 +7,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Text.RegularExpressions;
+using System.Configuration;
 
 namespace ODSForms.Controllers
 {
@@ -33,6 +34,8 @@ namespace ODSForms.Controllers
                     Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances
                 };
 
+                //Before to start to collect and check the data we should to load the data from the BDR (stock and licenses)
+                loadExternalFiles();
 
                 //Execute validation stored procedure wh
                 SqlParameter param1 = new SqlParameter("@idODSreporting", myModel.ReportId);
@@ -55,6 +58,7 @@ namespace ODSForms.Controllers
                 myModel.BlockerCount = blockerCount;
                 myModel.WarningCount = warningCount;
                 myModel.Comment = comment;
+
 
 
                 if (records.Count > 0)
@@ -132,5 +136,166 @@ namespace ODSForms.Controllers
                 return View(myModel);
             }
         }
+
+        private void loadExternalFiles()
+        {
+            loadLicenses();
+            loadStores();
+            loadLicenseProcess();
+        }
+
+        private void loadLicenses()
+        {
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSESDATA"]);
+
+            License newLicense = null;
+            string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
+            string year = ((Traveler)Session["TRAVELER"]).ReportYear;
+
+            if (jObject["result"].ToString() == "Ok")
+            {
+                //Remove previous licenses for the company and year
+                foreach (License oldLicense in db.License.Where(l => l.ODS_code == companyCode && l.useYear == year))
+                {
+                    db.License.Remove(oldLicense);
+                }
+                //Load the new ones
+                foreach (var license in jObject["licences"])
+                {
+                    /*{
+                        "licences": [
+                            {
+                                "substance": "HBFC-31 B1 (virgin)", 
+                                "company_id": 1023, 
+                                "organization_country_name": "IT", 
+                                "year": 2019, 
+                                "use_kind": "free circulation", 
+                                "use_desc": "feedstock", 
+                                "type": "import", 
+                                "quantity": 205
+                            }
+                        ]
+                    }*/
+                    newLicense = new License();
+                    newLicense.Sub_Name = (string)license["substance"];
+                    newLicense.ODS_code = (string)license["company_id"];
+                    newLicense.country = (string)license["organization_country_name"]; //country 
+                    newLicense.useYear = (string)license["year"];
+                    newLicense.Lic_Use_Kind = (string)license["use_kind"];
+                    newLicense.Lic_Use_Desc = (string)license["use_desc"];
+                    newLicense.Lic_Type = (string)license["type"];
+                    newLicense.licences = (int)license["quantity"];
+
+                    db.License.Add(newLicense);
+
+                }
+                storeInDB();
+            }
+            else
+            {
+                //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
+
+            }
+        }
+
+        private void loadStores()
+        {
+
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["STOCKDATA"]);
+
+            StocksData newStock = null;
+            string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
+            string year = ((Traveler)Session["TRAVELER"]).ReportYear;
+
+            if (jObject["result"].ToString() == "Ok")
+            {
+                //Remove previous licenses for the company and year
+                foreach (StocksData oldStock in db.StocksData.Where(l => l.code == companyCode && l.stockYear == year))
+                {
+                    db.StocksData.Remove(oldStock);
+                }
+                //Load the new ones
+                foreach (var stock in jObject["licences"])
+                {
+                    /*How is the response?*/
+                    newStock = new StocksData();
+                    newStock.is_virgin = (((string)stock["substance"]) == "true") ? true : false;
+                    newStock.result = (int)stock["company_id"];
+                    newStock.stockYear = (string)stock["stockYear"]; //country 
+                    newStock.substance_name_form = year;
+                    newStock.code = companyCode;
+
+                    db.StocksData.Add(newStock);
+
+                }
+                storeInDB();
+            }
+            else
+            {
+                //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
+
+            }
+
+        }
+
+        private void loadLicenseProcess()
+        {
+            //LINCESEPROCESSDATA
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LINCESEPROCESSDATA"]);
+
+            LicenseProcess newLicense = null;
+            string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
+            string year = ((Traveler)Session["TRAVELER"]).ReportYear;
+
+            if (jObject["result"].ToString() == "Ok")
+            {
+                //Remove previous licenses for the company and year
+                foreach (LicenseProcess oldLicense in db.LicenseProcess.Where(l => l.ODS_code == companyCode && l.Year == year))
+                {
+                    db.LicenseProcess.Remove(oldLicense);
+                }
+                //Load the new ones
+                foreach (var license in jObject["licences"])
+                {
+                    /*how is the response?*/
+                    newLicense = new LicenseProcess();
+                    newLicense.Company = (string)license["substance"];
+                    newLicense.Member_State = (string)license["company_id"];
+                    newLicense.ODS_code = (string)license["organization_country_name"]; //country 
+                    newLicense.PAU_use = (string)license["year"];
+                    newLicense.Process_name_DG_Clima = (string)license["use_kind"];
+                    newLicense.Substance = (string)license["use_desc"];
+                    newLicense.Type = (string)license["type"];
+                    newLicense.Value = (int)license["quantity"];
+                    newLicense.Year = (string)license["quantity"];
+                    db.LicenseProcess.Add(newLicense);
+                }
+                storeInDB();
+            }
+            else
+            {
+                //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
+
+            }
+
+        }
+
+        private Newtonsoft.Json.Linq.JObject callJson(string pAction)
+        {
+            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + pAction);
+            url = url.Replace("{1}", ConfigurationManager.AppSettings["ODSUSER"]);
+            url = url.Replace("{2}", HttpUtility.UrlEncode(ConfigurationManager.AppSettings["ODSPASS"]));
+
+            //TODO REMOVE MOC
+            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/aggregated_licences&__ac_name=asensjos&__ac_password=disidencia";
+
+            return Objects.HTTPCaller.callToGet(url);
+
+
+        }
+
     }
+
+    
+
 }
