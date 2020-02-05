@@ -31,8 +31,14 @@ namespace ODSForms.Controllers
 
             var myModel = new Models.ReportInfo();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
-            myModel.Year = (DateTime.Today.Year - 1).ToString();
-            
+            if(((Objects.Traveler)Session["TRAVELER"]).ReportYear != "") { 
+            myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
+            }
+            else
+            {
+                myModel.Year = (DateTime.Today.Year - 1).ToString();
+            }
+
 
             myModel.allContacts = getFullContactList();
             long screenID = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
