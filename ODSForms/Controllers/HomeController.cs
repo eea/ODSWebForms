@@ -91,46 +91,17 @@ namespace ODSForms.Controllers
                     user = pForm["user"].Trim();
                     pass = pForm["pass"].Trim();
 
-                    //url = ConfigurationManager.AppSettings["DATAURLBASE"].Replace("[COUNTRY]", ((Objects.Traveler)Session["TRAVELER"]).CompanyCountryCode).Replace("[COMPANY]", ((Objects.Traveler)Session["TRAVELER"]).CompanyCode);
+                    url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + ConfigurationManager.AppSettings["COMPANYDATA"]);
+                    url = url.Replace("{1}", pForm["user"].Trim());
+                    url = url.Replace("{2}", pForm["pass"].Trim());
 
-
-                    
-                    url = ((Objects.Traveler)Session["TRAVELER"]).Envelope +  ConfigurationManager.AppSettings["COMPANYDATA"];
                     //TODO REMOVE MOC
-                    url = "https://bdr-test.eionet.europa.eu/ods/it/ods1/company_details_short";
+                    url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
                     user = ConfigurationManager.AppSettings["DESA_USER"];
                     pass = ConfigurationManager.AppSettings["DESA_PASS"];
 
-                    //jObject = Objects.HTTPCaller.callTo(url, user, pass);
-
-                    string json = @"{
-                        'eori_code': 'NREORI1023',
-    'city': 'Casale sul Sile (TV)',
-    'country': 'Italy',
-    'company_id': 1023,
-    'contact_persons': [
-        {
-            'first_name': 'David',
-            'last_name': 'Behringer',
-            'email': 'david.behringer@oekorecherche.de'
-        },
-        {
-            'first_name': 'Felix',
-            'last_name': 'Heydel',
-            'email': 'felix.heydel@oekorecherche.de'
-        },
-        {
-            'first_name': 'fname924',
-            'last_name': 'lname924',
-            'email': '924email@climaOds2010.yyy'
-        }
-    ],
-    'postal_code': 'cp482',
-    'company_name': 'NMORGANIZATION--1023',
-    'address': 'str--482, 1'
-}";
-                   jObject = JObject.Parse(json);
-
+                    jObject = Objects.HTTPCaller.callToGet(url);
+                   
 
                     string code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
 

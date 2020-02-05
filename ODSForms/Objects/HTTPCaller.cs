@@ -23,12 +23,16 @@ namespace ODSForms.Objects
             //Get the user and passwaor and create a encode string in order to make the proper authoritation
             var byteArray = System.Text.Encoding.ASCII.GetBytes(pUser + ":" + pPass);
             client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", Convert.ToBase64String(byteArray));
+            //MOC looks like the caller is a navigator
+            client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
             var resp = client.GetAsync(pAction).Result;
 
             if (resp.IsSuccessStatusCode)
             {
                 // by calling .Result you are synchronously reading the result
-                jObject = Newtonsoft.Json.Linq.JObject.Parse(resp.Content.ReadAsStringAsync().Result);
+                string json = resp.Content.ReadAsStringAsync().Result;
+                //json = "{\"blas\":" + json + "}";
+                jObject = Newtonsoft.Json.Linq.JObject.Parse(json);
             }
             else
             {
@@ -37,7 +41,71 @@ namespace ODSForms.Objects
             return jObject;
         }
 
-        
+        public static Newtonsoft.Json.Linq.JObject callToGet(string pAction)
+        {
+            //Open the Secutity protocols
+            System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
+                    | System.Net.SecurityProtocolType.Tls
+                    | System.Net.SecurityProtocolType.Tls11
+                    | System.Net.SecurityProtocolType.Tls12;
+
+            var client = new HttpClient();
+            Newtonsoft.Json.Linq.JObject jObject = null;
+            //MOC looks like the caller is a navigator
+            client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
+            var resp = client.GetAsync(pAction).Result;
+
+            if (resp.IsSuccessStatusCode)
+            {
+                // by calling .Result you are synchronously reading the result
+                string json = resp.Content.ReadAsStringAsync().Result;
+                //json = "{\"blas\":" + json + "}";
+                jObject = Newtonsoft.Json.Linq.JObject.Parse(json);
+            }
+            else
+            {
+
+            }
+            return jObject;
+        }
+
+
+        public static Newtonsoft.Json.Linq.JObject callToPost(string pAction, string pGoTo, string pUser, string pPass)
+        {
+            //Open the Secutity protocols
+            System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
+                    | System.Net.SecurityProtocolType.Tls
+                    | System.Net.SecurityProtocolType.Tls11
+                    | System.Net.SecurityProtocolType.Tls12;
+
+            HttpClient client = new HttpClient();
+            Newtonsoft.Json.Linq.JObject jObject = null;
+            //Get the user and passwaor and create a encode string in order to make the proper authoritation
+            var byteArray = System.Text.Encoding.ASCII.GetBytes(pUser + ":" + pPass);
+            client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", Convert.ToBase64String(byteArray));
+            client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
+            var stringContent = new StringContent("{\"came_from\":\"" + pGoTo + "\",\"__ac_name\":\"" + pUser + "\",\"__ac_password\":\"" + pPass + "\"}", System.Text.Encoding.UTF8, "application/json");
+            var resp = client.PostAsync(pAction, stringContent).Result;
+            //var resp = client.GetAsync(pAction).Result;
+
+
+            if (resp.IsSuccessStatusCode)
+            {
+                // by calling .Result you are synchronously reading the result
+                string json = resp.Content.ReadAsStringAsync().Result;
+                //json = "{\"blas\":" + json + "}";
+                jObject = Newtonsoft.Json.Linq.JObject.Parse(json);
+            }
+            else
+            {
+
+            }
+            return jObject;
+        }
+
+
+
+
 
 
 

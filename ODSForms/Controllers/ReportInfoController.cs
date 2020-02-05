@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.Entity;
 using System.Linq;
@@ -18,7 +19,10 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
             if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
+            {
+                return RedirectToAction("Index", "Home");
+            }
+                
 
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
@@ -56,46 +60,18 @@ namespace ODSForms.Controllers
         private List<ContactInfo> getFullContactList()
         {
 
-            JObject jObject = null;
-            string url =  ((Objects.Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
-            string user = ((Objects.Traveler)Session["TRAVELER"]).User;
-            string pass = ((Objects.Traveler)Session["TRAVELER"]).Pass;
-            
-            //TODO REMOVE MOC
-            url = "https://bdr-test.eionet.europa.eu/ods/it/ods1/company_details_short";
-            user = System.Configuration.ConfigurationManager.AppSettings["DESA_USER"];
-            pass = System.Configuration.ConfigurationManager.AppSettings["DESA_PASS"];
+            Newtonsoft.Json.Linq.JObject jObject = null;
+            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + ConfigurationManager.AppSettings["COMPANYDATA"]);
+            url = url.Replace("{1}", ((Objects.Traveler)Session["TRAVELER"]).User);
+            url = url.Replace("{2}", ((Objects.Traveler)Session["TRAVELER"]).Pass);
 
-            //jObject = Objects.HTTPCaller.callTo(url, user, pass);
+            //TODO REMOVE MOC
+            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
+
+            jObject = Objects.HTTPCaller.callToGet(url);
             List<ODSEntities.ContactInfo> contactList = new List<ODSEntities.ContactInfo>();
             ODSEntities.ContactInfo contact = null;
-            string json = @"{
-                        'eori_code': 'NREORI1023',
-    'city': 'Casale sul Sile (TV)',
-    'country': 'Italy',
-    'company_id': 1023,
-    'contact_persons': [
-        {
-            'first_name': 'David',
-            'last_name': 'Behringer',
-            'email': 'david.behringer@oekorecherche.de'
-        },
-        {
-            'first_name': 'Felix',
-            'last_name': 'Heydel',
-            'email': 'felix.heydel@oekorecherche.de'
-        },
-        {
-            'first_name': 'fname924',
-            'last_name': 'lname924',
-            'email': '924email@climaOds2010.yyy'
-        }
-    ],
-    'postal_code': 'cp482',
-    'company_name': 'NMORGANIZATION--1023',
-    'address': 'str--482, 1'
-}";
-            jObject = JObject.Parse(json);
+           
             string name = "";
             int id = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             int i = 0;
@@ -117,11 +93,15 @@ namespace ODSForms.Controllers
 
                 }
                 else {
-                    contact.idContactInfo = (long)new Random(i).Next();
-                    contact.ContactPerson = ((string)contac["first_name"]) + " " + ((string)contac["first_name"]);
+                    //contact.idContactInfo = (long)new Random(i).Next();
+                    contact.ContactPerson = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
                     contact.Email = ((string)contac["email"]);
                     contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
                     contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] :"");
+                    contact.idCompany = id;
+                    contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                    db.ContactInfo.Add(contact);
+                    storeInDB();
                 }
                 contactList.Add(contact);
                 i++;
