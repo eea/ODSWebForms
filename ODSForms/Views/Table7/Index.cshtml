@@ -20,12 +20,7 @@
         }
     }
 
-    function removeTR(pThis) {
-        //$("#selUseTypes option[data-code=" + pThis + "]").removeAttr('disabled');
-        //get all the inputs from the row in order to substract the  quantities 
-        $(document.getElementById("row_" + pThis)).remove();
-        updateQuantitiesTable($("dataTable"));
-    }
+
 
 
     function checkCompleteness() {
@@ -82,7 +77,7 @@
         if (checkCompleteness() && integrity()) {
             var text = $("#selUseTypes option:selected").text();
 
-            var pattern = "<tr id=\"row_[COD]\"><td>[FULLUSETYPE]<input type=\"hidden\" id=\"hdn_[COD].[USETYPE]\" name=\"hdn_[COD].[USETYPE]\" value=\"[USETYPE]\"><input type=\"hidden\" id=\"hdnOD_[COD].[USETYPE]\" name=\"hdn_[COD].[USETYPE]\" value=\"[ODESC]\"></td><td>[CPROCCDESC]<input type=\"hidden\" id=\"hdnCP_[COD].[USETYPE]\" name=\"hdnCP_[COD].[USETYPE]\" value=\"[CUSTOMPROCEDURE]\"></td><td>[COUNTRY]<input type=\"hidden\" id=\"hdnC_[COD].[USETYPE]\" name=\"hdnC_[COD].[USETYPE]\" value=\"[COUNTRYCOD]\"></td>[INPUTS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTr('[COD]')\" data-usertype=\"[COD]\"></span></td></tr>";
+            var pattern = "<tr id=\"row_[COD]\"><td>[FULLUSETYPE]<input type=\"hidden\" id=\"hdn_[COD].[USETYPE]\" name=\"hdn_[COD].[USETYPE]\" value=\"[USETYPE]\"><input type=\"hidden\" id=\"hdnOD_[COD].[USETYPE]\" name=\"hdn_[COD].[USETYPE]\" value=\"[ODESC]\"></td><td>[CPROCCDESC]<input type=\"hidden\" id=\"hdnCP_[COD].[USETYPE]\" name=\"hdnCP_[COD].[USETYPE]\" value=\"[CUSTOMPROCEDURE]\"></td><td>[COUNTRY]<input type=\"hidden\" id=\"hdnC_[COD].[USETYPE]\" name=\"hdnC_[COD].[USETYPE]\" value=\"[COUNTRYCOD]\"></td>[INPUTS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" \" data-usertype=\"[COD]\"></span></td></tr>";
             var rowId = Date.now();
             var newRow = pattern.replace(/\[COD\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
@@ -163,14 +158,6 @@
             return true;
     }
 
-    $(document).ready(function () {
-        $(document).off('click', ".glyphicon-remove");
-        $(document).on('click', ".glyphicon-remove", function (e) {
-            removeTR(this.dataset.usertype);
-            e.preventDefault();
-        });
-
-    });
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>

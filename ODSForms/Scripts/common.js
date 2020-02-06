@@ -29,11 +29,35 @@ $(document).ready(function () {
     });
 
     $("#optUT_15").text("other(specify)");
-
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {
         //check if there is any value in the current row
         var useType_id = $(this).data("usertype");
+        var currentRow = $(this).closest('tr');
+        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var allZeros = true;
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+        if (allZeros) {
+            $("option[value=" + useType_id + "]").removeAttr('disabled');
+            $(this).closest('tr').remove();
+            updateQuantitiesTable($("dataTable"));
+        }
+        else {
+            alert("Before deleting the row you must delete the values already reported");
+        }
+
+
+    });
+
+    $(document).on('click', ".glyphicon-removewithouttype", function (e) {
+        //function removeTR(useType_id) {
+        //check if there is any value in the current row
+        var useType_id = $(this).data("id");
         var currentRow = $(this).closest('tr');
         var inputs = $(currentRow).find($(':input[type="number"]'));
         var allZeros = true;
