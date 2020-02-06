@@ -14,6 +14,7 @@ function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
             async: true,
             success: function (data) {
                 onSuccess(data);
+                console.log("sucess");
             },
             error: function (data) {
                 ReportError(data);
@@ -31,7 +32,8 @@ function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuc
             cache: false,
             async: true,
             success: function (data) {
-                location.href= ("Index","ReportInfo")
+                location.href = ("Index", "ReportInfo");
+                console.log("sucess");
             },
             error: function (data) {
                 ReportError(data);
@@ -47,11 +49,13 @@ $(document).on("keyup", "input[id^=val_]", function () {
 });
 
 $(document).on("click", "#saveBtn", function (e) {
+    console.log("sucess");
     var url = $(this).data("url");
     SaveAjaxForm(url, 'POST', $("form").serialize(), data => { alert("Report saved succesfully"); });
 });
 
 $(document).on("click", "#tabSaveBtn", function (e) {
+    console.log("sucess");
     var url = $(this).data("url");
     var returnUrl = $(this).data("returnurl");
     SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = returnUrl; });
@@ -94,7 +98,9 @@ $(document).ready(function () {
 
 $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
-    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = "/"; });
+    var returnUrl = $(this).data("return");
+    console.log(returnUrl);
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = returnUrl; });
 });
 
 $(document).on("click", "#nextStepBtn", function (e) {
