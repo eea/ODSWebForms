@@ -369,6 +369,7 @@
     <Content Include="Views\LockedScreen\Index.cshtml" />
     <Content Include="Views\LockedScreen\_FooterButtonsLocked.cshtml" />
     <Content Include="Views\LockedScreen\_TablesNavLocked.cshtml" />
+    <Content Include="Views\ReportInfo\_CompanyInfo.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

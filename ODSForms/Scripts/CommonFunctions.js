@@ -14,7 +14,6 @@ function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
             async: true,
             success: function (data) {
                 onSuccess(data);
-                console.log("sucess");
             },
             error: function (data) {
                 ReportError(data);
@@ -33,7 +32,6 @@ function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuc
             async: true,
             success: function (data) {
                 location.href = ("Index", "ReportInfo");
-                console.log("sucess");
             },
             error: function (data) {
                 ReportError(data);
@@ -42,6 +40,8 @@ function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuc
     }
 }
 
+
+
 //Validate that every input has its value greter or equal to their minimum value
 $(document).on("keyup", "input[id^=val_]", function () {
     if ($(this).val() != "" && $(this).val() < $(this).attr("min"))
@@ -49,13 +49,11 @@ $(document).on("keyup", "input[id^=val_]", function () {
 });
 
 $(document).on("click", "#saveBtn", function (e) {
-    console.log("sucess");
     var url = $(this).data("url");
     SaveAjaxForm(url, 'POST', $("form").serialize(), data => { alert("Report saved succesfully"); });
 });
 
 $(document).on("click", "#tabSaveBtn", function (e) {
-    console.log("sucess");
     var url = $(this).data("url");
     var returnUrl = $(this).data("returnurl");
     SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = returnUrl; });

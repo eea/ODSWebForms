@@ -7,8 +7,10 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using Microsoft.ApplicationInsights.Extensibility.Implementation;
 using Newtonsoft.Json.Linq;
 using ODSEntities;
+using ODSForms.Models;
 using ODSForms.Objects;
 
 namespace ODSForms.Controllers
@@ -63,7 +65,125 @@ namespace ODSForms.Controllers
             return View(myModel);
         }
 
-        private List<ContactInfo> getFullContactList()
+        [HttpPost]
+        public ActionResult ReloadCompanyInfo(FormCollection pForm)
+        {
+            JObject jObject = null;
+            string user = "";
+            string pass = "";
+            string url = "";
+            try
+            {
+
+
+                //TODO REMOVE MOC
+                url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
+                user = ConfigurationManager.AppSettings["DESA_USER"];
+                pass = ConfigurationManager.AppSettings["DESA_PASS"];
+
+                jObject = Objects.HTTPCaller.callToGet(url);
+
+
+                string code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+
+                List<ODSEntities.Companies> companies = null;
+                companies = db.Companies.Where(c => c.code == code).ToList();
+                ODSEntities.Companies myCompany = null;
+
+
+                if (companies == null || companies.Count == 0)
+                {
+                    //Is not in our DB
+
+                    myCompany = new ODSEntities.Companies();
+                    myCompany.companyId = code; // (string)jObject["company_id"];
+                    myCompany.address = (string)jObject["address"];
+                    myCompany.city = (string)jObject["city"];
+                    myCompany.code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+                    string countryCode = (string)jObject["country"];
+                    myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                    myCompany.EoriCode = (string)jObject["eori_code"];
+                    myCompany.name = (string)jObject["company_name"];
+                    myCompany.postalCode = (string)jObject["postal_code"];
+                    myCompany.region = "";
+                    myCompany.status = Objects.Constants.cteIncomplete;
+                    myCompany.VatCode = "";
+
+                    db.Companies.Add(myCompany);
+                    storeInDB();
+
+                }
+                else if (companies.Count > 0)
+                {
+                    myCompany = companies[0];
+                    myCompany.companyId = (string)jObject["company_id"];
+                    myCompany.address = (string)jObject["address"];
+                    myCompany.city = (string)jObject["city"];
+                    //myCompany[0].code = (string)jObject["company_id"];
+                    string countryCode = (string)jObject["country"];
+                    myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                    myCompany.EoriCode = (string)jObject["eori_code"];
+                    myCompany.name = (string)jObject["company_name"];
+                    myCompany.postalCode = (string)jObject["postal_code"];
+                    myCompany.region = myCompany.region;
+                    myCompany.VatCode = myCompany.VatCode;
+
+                }
+                else
+                {
+                    //FATAL
+                    //More than one company
+
+                }
+
+
+
+
+                storeInDB();
+                ((Objects.Traveler)Session["TRAVELER"]).CompanyId = myCompany.id;
+                ((Objects.Traveler)Session["TRAVELER"]).CompanyName = myCompany.name;
+                ((Objects.Traveler)Session["TRAVELER"]).CompanyCode = myCompany.code;
+
+                ((Objects.Traveler)Session["TRAVELER"]).User = user;
+                ((Objects.Traveler)Session["TRAVELER"]).Pass = pass;
+
+                var myModel = new Models.ReportInfo();
+                myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
+                myModel.allContacts = getFullContactList();
+                long screenID = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                List<ContactInfo> Contacts = new List<ContactInfo>();
+                if (pForm.AllKeys.Where(ak => ak.Contains("contact_")).Count() > 0)
+                {
+                    //Add the contacts to this reporting
+                    foreach (var contact in pForm.AllKeys.Where(ak => ak.Contains("contact_")))
+                    {
+                        ContactInfo myContact = new ContactInfo();
+                        var contactData = pForm[contact].Split('|');
+                        myContact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                        myContact.idCompany = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+                        //myContact.idContactInfo = long.Parse(contactData[0].ToString());
+                        myContact.ContactPerson = contactData[1].ToString();
+                        myContact.Telephone = contactData[2].ToString();
+                        myContact.FaxNumber = contactData[3].ToString();
+                        myContact.Email = contactData[4].ToString();
+
+                        Contacts.Add(myContact);
+                    }
+                }
+                myModel.Contacts = Contacts;
+                return PartialView("_CompanyInfo", myModel);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+          
+
+        }
+
+    
+
+    private List<ContactInfo> getFullContactList()
         {
 
             Newtonsoft.Json.Linq.JObject jObject = null;
