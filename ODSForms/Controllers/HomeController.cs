@@ -128,7 +128,6 @@ namespace ODSForms.Controllers
                         myCompany.VatCode = "";
 
                         db.Companies.Add(myCompany);
-                        storeInDB();
 
                     }
                     else if (companies.Count > 0 )
@@ -137,7 +136,7 @@ namespace ODSForms.Controllers
                         myCompany.companyId = (string)jObject["company_id"];
                         myCompany.address = (string)jObject["address"];
                         myCompany.city = (string)jObject["city"];
-                        //myCompany[0].code = (string)jObject["company_id"];
+                        myCompany.code = (string)jObject["company_id"];
                         string countryCode = (string)jObject["country"];
                         myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
                         myCompany.EoriCode = (string)jObject["eori_code"];

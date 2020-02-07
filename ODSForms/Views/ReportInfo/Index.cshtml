@@ -83,7 +83,7 @@
          
                     $.ajax({
                         //base address/controller/Action
-                        url: './@Url.Action("ReloadCompanyInfo", "ReportInfo")',
+                        url: '/ReportInfo/ReloadCompanyInfo',
                         type: 'POST',
                         data: $("form").serialize()
                         ,
