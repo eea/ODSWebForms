@@ -80,7 +80,7 @@
             }
 
             function reloadCompanyInfo() {
-         
+                $("#reloadCompany").attr("disabled", "disabled");
                     $.ajax({
                         //base address/controller/Action
                         url: '/ReportInfo/ReloadCompanyInfo',
@@ -96,6 +96,7 @@
                             $("#btnYearTransactions").val("Validate Year and transactions");
                             $("#validateCompany").removeAttr("disabled")
                             activateTY(false);
+                            $("#reloadCompany").removeAttr("disabled");
                             $("#btnYearTransactions").attr("disabled", "disabled");
                             $("#validateCompany").val("Validate company data");
                             enableActionButtons(false);
