@@ -49,6 +49,8 @@ namespace ODSForms.Controllers
 
             myModel.UseTypes = db.UseTypes.Where(ut => ut.export == true).ToList();
 
+            Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
+
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
@@ -60,14 +62,23 @@ namespace ODSForms.Controllers
                 row.OtherDescription = record.subject;
                 row.Country = (int)record.country;
                 row.CountryDesc = record.Countries.name;
+                row.RowCode = myModel.getHash(true);
 
-                //If doesn't exist in the relation of usetypes
-                if (!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
+                //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType and Country. 
+                //The goal is add it, no doesn't matter if the use type is repeated
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.Country == row.Country))
+                {
                     myModel.SelectedUseTypes.Add(row);
+                    rowsByUseType.Add(row.UseType.ToString() + row.Country.ToString(), row.RowCode);
+                    
+                }
+                else {
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.Country];
                 }
                 
+
                 //TODO erase
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),record.quantity.GetValueOrDefault());
+                myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(), ((int)record.quantity.GetValueOrDefault()));
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
@@ -97,15 +108,18 @@ namespace ODSForms.Controllers
                 //Get the usetypes selected
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
-                    int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                    int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    string sKey = key.Substring(key.IndexOf(".") + 1);
+                    string code = key.Replace("val_", "").Replace("." + sKey, "");
+                    int useType = int.Parse(sKey.Split('.')[0]);
+                    int substance = int.Parse(sKey.Split('.')[1]);
+
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
-                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
-                mySubstance.country = int.Parse(pForm["hdnCountry_" + useType]);
+                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + code + "." + +useType].ToString() : "");
+                    mySubstance.country = int.Parse(pForm["hdnC_" + code + "." + +useType]);
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
