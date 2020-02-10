@@ -103,10 +103,10 @@ namespace ODSForms.Controllers
                     jObject = Objects.HTTPCaller.callToGet(url);
                    
 
-                    string code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+                    string companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
 
                     List<ODSEntities.Companies> companies = null;
-                    companies = db.Companies.Where(c => c.code == code ).ToList();
+                    companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
                     ODSEntities.Companies myCompany = null;
 
 
@@ -114,7 +114,9 @@ namespace ODSForms.Controllers
                         //Is not in our DB
 
                         myCompany = new ODSEntities.Companies();
-                        myCompany.companyId = code; // (string)jObject["company_id"];
+                        myCompany.id = db.Companies.Max(c => c.id) + 1;
+                        myCompany.companyId = companyCode; 
+                        myCompany.code = companyCode; // To remove
                         myCompany.address = (string)jObject["address"];
                         myCompany.city = (string)jObject["city"];
                         myCompany.code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
@@ -133,10 +135,10 @@ namespace ODSForms.Controllers
                     else if (companies.Count > 0 )
                     {
                         myCompany = companies[0];
-                        myCompany.companyId = (string)jObject["company_id"];
+                        myCompany.companyId = companyCode;
                         myCompany.address = (string)jObject["address"];
                         myCompany.city = (string)jObject["city"];
-                        myCompany.code = (string)jObject["company_id"];
+                        myCompany.code = companyCode;
                         string countryCode = (string)jObject["country"];
                         myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
                         myCompany.EoriCode = (string)jObject["eori_code"];
@@ -159,7 +161,7 @@ namespace ODSForms.Controllers
                     storeInDB();
                     ((Objects.Traveler)Session["TRAVELER"]).CompanyId = myCompany.id;
                     ((Objects.Traveler)Session["TRAVELER"]).CompanyName = myCompany.name;
-                    ((Objects.Traveler)Session["TRAVELER"]).CompanyCode = myCompany.code;
+                    ((Objects.Traveler)Session["TRAVELER"]).CompanyCode = companyCode;
                     
                     ((Objects.Traveler)Session["TRAVELER"]).User = user;
                     ((Objects.Traveler)Session["TRAVELER"]).Pass = pass;
