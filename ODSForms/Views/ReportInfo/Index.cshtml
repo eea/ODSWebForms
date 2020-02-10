@@ -88,7 +88,6 @@
                         data: $("form").serialize()
                         ,
                         success: function (result) {
-                            console.log(result);
                             $('#CompanyInfo').html(result);
                             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                             $("#Company_EoriCode").removeAttr("readonly");
