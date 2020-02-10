@@ -74,7 +74,14 @@ namespace ODSForms.Controllers
                     myModel.SelectedUseTypes.Add(row);
                 }
             }
-
+            List<UsesLazy> selected = new List<UsesLazy>();
+            selected.Add(myModel.SelectedUseTypes.Where(c=> c.Name == "feedstock in EU").FirstOrDefault());
+            selected.Add(myModel.SelectedUseTypes.Where(c => c.Name == "feedstock outside EU").FirstOrDefault());
+            selected.Add(myModel.SelectedUseTypes.Where(c => c.Name == "destruction").FirstOrDefault());
+        
+                myModel.SelectedUseTypes.Clear();
+            
+            myModel.SelectedUseTypes.AddRange(selected);
             return View(myModel);
         }
 
