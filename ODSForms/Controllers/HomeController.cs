@@ -161,7 +161,7 @@ namespace ODSForms.Controllers
                     storeInDB();
                     ((Objects.Traveler)Session["TRAVELER"]).CompanyId = myCompany.id;
                     ((Objects.Traveler)Session["TRAVELER"]).CompanyName = myCompany.name;
-                    ((Objects.Traveler)Session["TRAVELER"]).CompanyCode = companyCode;
+                    ((Objects.Traveler)Session["TRAVELER"]).CompanyCode = myCompany.code;
                     
                     ((Objects.Traveler)Session["TRAVELER"]).User = user;
                     ((Objects.Traveler)Session["TRAVELER"]).Pass = pass;
