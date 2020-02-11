@@ -9,6 +9,7 @@ namespace ODSForms.Objects
     {
         private int _country = -1;
         private string _countryDesc = "";
+        private string _rowCode = "";
 
         public int Country
         {
@@ -29,6 +30,19 @@ namespace ODSForms.Objects
             set
             {
                 _countryDesc = value;
+            }
+        }
+
+        public string RowCode
+        {
+            get
+            {
+                return _rowCode;
+            }
+
+            set
+            {
+                _rowCode = value;
             }
         }
     }

@@ -58,8 +58,12 @@
         $('#Year option:not(:selected)').attr('disabled', !pActive);
         if (pActive) {
             $('.chk_action').unbind('click');
+            $(".chk_action").removeAttr("disabled");
+
         } else {
             $('.chk_action').click(function () { return false; });
+            $(".chk_action").prop("disabled", "disabled");
+
         }
     }
 
@@ -80,7 +84,7 @@
             }
 
             function reloadCompanyInfo() {
-         
+                $("#reloadCompany").attr("disabled", "disabled");
                     $.ajax({
                         //base address/controller/Action
                         url: '/ReportInfo/ReloadCompanyInfo',
@@ -88,8 +92,8 @@
                         data: $("form").serialize()
                         ,
                         success: function (result) {
-                            console.log(result);
                             $('#CompanyInfo').html(result);
+                            $(".chk_action").prop("disabled", "disabled");
                             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                             $("#Company_EoriCode").removeAttr("readonly");
                             $("#Company_VatCode").removeAttr("readonly");
@@ -97,6 +101,7 @@
                             $("#btnYearTransactions").val("Validate Year and transactions");
                             $("#validateCompany").removeAttr("disabled")
                             activateTY(false);
+                            $("#reloadCompany").removeAttr("disabled");
                             $("#btnYearTransactions").attr("disabled", "disabled");
                             $("#validateCompany").val("Validate company data");
                             enableActionButtons(false);
