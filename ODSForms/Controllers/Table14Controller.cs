@@ -150,7 +150,7 @@ namespace ODSForms.Controllers
         }
 
         [HttpPost]
-        public ActionResult navigate(FormCollection pForm)
+        public ActionResult Navigate(FormCollection pForm)
         {
             try
             {
@@ -158,10 +158,6 @@ namespace ODSForms.Controllers
 
                 if (pForm["submit"].Contains("Next"))
                 {
-                   
-
-
-                  
                     var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
                     var numTable = tables.IndexOf(14);
                     if (tables[numTable + 1] == 15) 
@@ -205,7 +201,5 @@ namespace ODSForms.Controllers
                 return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-
-
     }
 }

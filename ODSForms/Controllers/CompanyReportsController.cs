@@ -14,9 +14,6 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index() 
         {
-
-
-
             PageId = Objects.Constants.cteReportList;
             
             //Check for parameters language, envelope, obligation, schema, companyId

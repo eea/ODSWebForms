@@ -32,7 +32,7 @@ $(document).ready(function () {
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {
         //check if there is any value in the current row
-        var useType_id = $(this).data("usertype");
+        var useType_id = e.toElement.getAttribute('"data-usertype"');
         var currentRow = $(this).closest('tr');
         var inputs = $(currentRow).find($(':input[type="number"]'));
         var allZeros = true;
