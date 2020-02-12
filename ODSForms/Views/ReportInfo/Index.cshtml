@@ -58,12 +58,8 @@
         $('#Year option:not(:selected)').attr('disabled', !pActive);
         if (pActive) {
             $('.chk_action').unbind('click');
-            $(".chk_action").removeAttr("disabled");
-
         } else {
             $('.chk_action').click(function () { return false; });
-            $(".chk_action").prop("disabled", "disabled");
-
         }
     }
 
@@ -93,7 +89,6 @@
                         ,
                         success: function (result) {
                             $('#CompanyInfo').html(result);
-                            $(".chk_action").prop("disabled", "disabled");
                             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                             $("#Company_EoriCode").removeAttr("readonly");
                             $("#Company_VatCode").removeAttr("readonly");
