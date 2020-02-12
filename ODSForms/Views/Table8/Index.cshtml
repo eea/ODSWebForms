@@ -77,6 +77,14 @@
                     } else {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
                     }
+                });
+                $("#closeBtn").on("click", function (e) {
+
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
 
                 });
             } else if (isClickedComment) {
@@ -99,6 +107,16 @@
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
                     }
                 });
+                $("#closeBtn").off("click");
+                $("#closeBtn").on("click", function (e) {
+
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
+
+                });
             }
         } else if (isClickedComment) {
             var title = "";
@@ -115,6 +133,16 @@
             $("#okBtn").on("click", function (e) {
 
                 document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
+
+            });
+            $("#closeBtn").off("click");
+            $("#closeBtn").on("click", function (e) {
+
+                if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && comparsion && newValue != "") {
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                } else {
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                }
 
             });
         } else {
@@ -519,7 +547,7 @@
                 <!-- Modal content-->
                 <div class="modal-content">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
                         <h4 class="modal-title" id="modelTitle"></h4>
                     </div>
                     <div class="modal-body">
