@@ -61,7 +61,10 @@
                 }
                 $("#valC_" + useType.toString() + "01 - 01." + idSubstance.toString()).val(event.target.value);
                 $("#modelTitle").html(title);
-                $("#myModal").modal();
+                $("#myModal").modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
                 $('#newValue').text(newValue.toString());
                 $('#oldValue').text(comparsion.result.toString());
                 $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
@@ -69,28 +72,42 @@
                 $("#okBtn").on("click", function (e) {
 
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
 
                 });
             } else if (isClickedComment) {
                 var title = "";
                 title = '<b>' + substance + '</b> (' + useTypeName + ')';
                 $("#modelTitle").html(title)
-                $("#myModal").modal();
+                $("#myModal").modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
                 $('#oldValue').text('Not Reported');
                 newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
-                $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
                 $("#okBtn").off("click");
                 $("#okBtn").on("click", function (e) {
 
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
-
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
                 });
             }
         } else if (isClickedComment) {
             var title = "";
             title = '<b>' + substance + '</b> (' + useTypeName + ')';
             $("#modelTitle").html(title)
-            $("#myModal").modal();
+            $("#myModal").modal({
+                backdrop: 'static',
+                keyboard: false
+            });
             $('#oldValue').text('Not Reported');
              newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
             $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
@@ -101,6 +118,7 @@
 
             });
         } else {
+            document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
 
         }
         
