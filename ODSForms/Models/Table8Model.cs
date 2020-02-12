@@ -20,7 +20,9 @@ namespace ODSForms.Models
         Dictionary<long, int> _totalJanuaryRow = new Dictionary<long, int>();
         Dictionary<long, int> _totalDecemberRow = new Dictionary<long, int>();
         Dictionary<long, int> _totalRow = new Dictionary<long, int>();
-        
+        List<StocksData> _oldStocksData = new List<StocksData>();
+
+
 
 
 
@@ -34,6 +36,19 @@ namespace ODSForms.Models
             set
             {
                 _selectedSubstances = value;
+            }
+        }
+
+        public List<StocksData> OldStocksData
+        {
+            get
+            {
+                return _oldStocksData;
+            }
+
+            set
+            {
+                _oldStocksData = value;
             }
         }
 

@@ -47,6 +47,37 @@
         }
     }
 
+    function checkTheOldValues(substance, useType, idSubstance, useTypeName) {
+        var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;        
+        var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
+
+        var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
+        console.log(comparsion);
+        if (comparsion) {
+            if (comparsion.result != newValue) {
+                var test = "";
+                test = '<b>' + substance + '</b> (' + useTypeName + ')';
+
+                $("#myModal").modal();
+                $("#valC_" + useType.toString() + "01 - 01." + idSubstance.toString()).val(event.target.value);
+                $("#modelTitle").html(test);
+                $("#myModal").modal();
+                $('#newValue').text(newValue.toString());
+                $('#oldValue').text(comparsion.result.toString());
+
+                $("#okBtn").off("click");
+                $("#okBtn").on("click", function (e) {
+
+                    var conmment = $("#comments").val();
+
+                    $("input[id='" + event.target.name + "']").val(conmment);
+                    e.preventDefault();
+                });
+            }
+        }
+        
+    }
+
     $(document).ready(
         function () {
             var substances = @Html.Raw(Json.Encode(Model.Substances));
@@ -187,11 +218,8 @@
                     
                 }
                 if (!inputs[j].disabled && inputs[j].value !== "" && inputs[j].value !== 0 && inputs[j].value !== null && inputs[j].value !== -1) {
-                    console.log("inside");
-                    console.log(inputs[j].value);
                     total += parseFloat(inputs[j].value);
                 } else {
-                    console.log("here")
                 }
             }
         }
@@ -313,7 +341,7 @@
                                             description = "At 01 January customs bondage";
                                         }
 
-                                    }@description <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
+                                    }@description <input type="hidden"  id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
                                 </td>
 
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -333,7 +361,7 @@
                                         }
                                     }
 
-                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
+                                    <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.UseType, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.UseType).usetype')" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
                                 }
 
                                 <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
@@ -479,7 +507,7 @@
                         <span><b>"1 January stocks"</b> should be equal to <b>"31 December stocks"</b> from previous year. If they are not equal, then revise 1 January stock data or provide an explanation here.</span>
                         <br />
                         <br />
-                        <span><b>"1 January stocks" value (reported) = "31 December stocks" value (previous year) = no stocks</b></span>
+                        <span><b>"1 January stocks" value (reported) = <span id="newValue"></span><br /> "31 December stocks" value (previous year) = <span id="oldValue"></span>"</b></span>
                     </div>
                     <div class="modal-footer">
                         <span>Please provide an explanation here in case of error</span>
