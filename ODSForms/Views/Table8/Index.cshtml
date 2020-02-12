@@ -47,33 +47,48 @@
         }
     }
 
-    function checkTheOldValues(substance, useType, idSubstance, useTypeName) {
+    function checkTheOldValues(substance, useType, idSubstance, useTypeName,isClickedComment) {
         var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;        
         var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
 
         var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
         console.log(comparsion);
-        if (comparsion) {
+        if (comparsion && newValue != "") {
             if (comparsion.result != newValue) {
-                var test = "";
-                test = '<b>' + substance + '</b> (' + useTypeName + ')';
-
-                $("#myModal").modal();
+                var title = "";
+                title = '<b>' + substance + '</b> (' + useTypeName + ')';
+                if (newValue == null || newValue == undefined || newValue == '') {
+                    $("#myModal").modal();
+                }
                 $("#valC_" + useType.toString() + "01 - 01." + idSubstance.toString()).val(event.target.value);
-                $("#modelTitle").html(test);
+                $("#modelTitle").html(title);
                 $("#myModal").modal();
                 $('#newValue').text(newValue.toString());
                 $('#oldValue').text(comparsion.result.toString());
-
+                $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
                 $("#okBtn").off("click");
                 $("#okBtn").on("click", function (e) {
 
-                    var conmment = $("#comments").val();
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
 
-                    $("input[id='" + event.target.name + "']").val(conmment);
-                    e.preventDefault();
                 });
             }
+        } else if (isClickedComment) {
+            var title = "";
+            title = '<b>' + substance + '</b> (' + useTypeName + ')';
+            $("#modelTitle").html(title)
+            $("#myModal").modal();
+            $('#oldValue').text('Not Reported');
+            newValue == null || newValue == undefined || newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
+            $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
+            $("#okBtn").off("click");
+            $("#okBtn").on("click", function (e) {
+
+                document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
+
+            });
+        } else {
+
         }
         
     }
@@ -88,32 +103,7 @@
                 
             });
 
-            
-            $("input[id*='valC_']").on("click", function (event) {
-                var subsAndUsety = this.name.split('_')[1];
-                var subst = search(subsAndUsety.split('.')[2], substances);
-                var usety = searchuseType(subsAndUsety.split('.')[0], useTu);
-                var test = "";
-                if (subst.Virgin == 1) {
-                    test = '<b>'+subst.Code + '(Virgin)</b> (' + usety.Name + ')';
-                } else {
-                    test = '<b>' +subst.Code + '(Non-virgin)</b> (' + usety.Name + ')';
-                }
-
-                $("#comments").val(event.target.value);
-                $("#modelTitle").html(test);
-                $("#myModal").modal();
-                $("#okBtn").off("click");
-                $("#okBtn").on("click", function (e) {
-
-                    var conmment = $("#comments").val();
-
-                    $("input[id='" + event.target.name + "']").val(conmment);
-                    e.preventDefault();
-                });
-                
-               
-            });
+        
 
 
             $("#addUseType").on("click", function () {
@@ -361,7 +351,7 @@
                                         }
                                     }
 
-                                    <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.UseType, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.UseType).usetype')" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
+                                    <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.UseType, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.UseType).usetype',false)" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
                                 }
 
                                 <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
@@ -383,7 +373,7 @@
                                         }
                                     }
 
-                                    <td><input type="text" readonly="readonly" class ="tab8comment" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment"/></td>
+                                    <td><input type="text" readonly="readonly" class ="tab8comment" onclick="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.UseType, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.UseType).usetype',true)" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment"/></td>
                                 }
 
                                 <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
