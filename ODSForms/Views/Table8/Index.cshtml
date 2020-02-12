@@ -52,8 +52,7 @@
         var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
 
         var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
-        console.log(comparsion);
-        if (comparsion && newValue != "") {
+        if (comparsion && newValue != "" ) {
             if (comparsion.result != newValue) {
                 var title = "";
                 title = '<b>' + substance + '</b> (' + useTypeName + ')';
@@ -72,6 +71,20 @@
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
 
                 });
+            } else if (isClickedComment) {
+                var title = "";
+                title = '<b>' + substance + '</b> (' + useTypeName + ')';
+                $("#modelTitle").html(title)
+                $("#myModal").modal();
+                $('#oldValue').text('Not Reported');
+                newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
+                $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
+                $("#okBtn").off("click");
+                $("#okBtn").on("click", function (e) {
+
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
+
+                });
             }
         } else if (isClickedComment) {
             var title = "";
@@ -79,7 +92,7 @@
             $("#modelTitle").html(title)
             $("#myModal").modal();
             $('#oldValue').text('Not Reported');
-            newValue == null || newValue == undefined || newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
+             newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
             $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
             $("#okBtn").off("click");
             $("#okBtn").on("click", function (e) {
