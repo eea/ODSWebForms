@@ -61,12 +61,12 @@ namespace ODSForms.Controllers
                     }
 
                     //TODO erase
-                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(), record.quantity.GetValueOrDefault());
+                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
                     if (!myModel.TotalRow.ContainsKey(record.idSubstance))
                     {
                         myModel.TotalRow.Add(record.idSubstance, 0);
                     }
-                    myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                    myModel.TotalRow[record.idSubstance] += (int)record.quantity.GetValueOrDefault();
                 }
 
                 return View(myModel);
