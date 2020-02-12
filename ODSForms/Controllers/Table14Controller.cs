@@ -108,6 +108,9 @@ namespace ODSForms.Controllers
 
                     int destructionCode = int.Parse(key.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    //string comment = destructionCode == 12 ? pForm[key.Replace("val_", "valC_")].ToString() : null;
+                    var a = key.Replace("val_", "valC_");
+                    string comment = pForm[key.Replace("val_", "valC_")].ToString();
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
@@ -124,6 +127,7 @@ namespace ODSForms.Controllers
                     {
                         mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(), CultureInfo.InvariantCulture);
                     }
+                    mySubstance.comment = comment;
                     db.ReportSubstances.Add(mySubstance);
                 }
                 storeInDB();
