@@ -18,7 +18,6 @@
                                 if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
                                 {
                                     <li class="@(ViewBag.CurrentPage == i ? "active" : "")" style="cursor:pointer">
-                                        <script>console.log(@ViewBag.CurrentPage)</script>
                                         <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@("Table " + i.ToString())</a>
                                     </li>
                                 }
