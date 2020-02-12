@@ -26,14 +26,14 @@
             var substances = @Html.Raw(Json.Encode(Model.Substances));
             var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
 
-
             $("#addDesctTech").on("click", function () {
+                debugger;
                 //if ($("#selUseTypes option:selected").val() != "")
                 if ($("#selDesctTech option:selected").val() != 0 && $("#selDesctTech option:selected").val() != null)
+                {
+                    //alert($("#selUseTypes").val())
+                    var text = $("#selDesctTech option:selected").text().replace('(specify in comments field)', '');
 
-                 {
-                  //   alert($("#selUseTypes").val())
-                    var text = $("#selDesctTech option:selected").text();
                     if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
                         alert("The type other requires a description");
                         return false;
@@ -41,15 +41,21 @@
                     else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() != "") {
                         text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
                     }
-                       var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
-                   //    $("#addDesctTech").attr("disabled", "disabled");
+
+                    text = text + ": " + $("#otherType").val();
+                    var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
+                    //$("#addDesctTech").attr("disabled", "disabled");
+
                     if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
                         newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + $("#selDesctTech option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
                     }
+
                     newRow += "</td>";
+
                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + ("@substance.Virgin" == "False" ? "readonly style=color:graytext;background:buttonface" : "") + "  name=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id\"/></td>";</text>
-                     }
+                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id\"/></td>";</text>
+                    }
+
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  \"data-usertype\"=\"" + $("#selDesctTech option:selected").val()  +"\"  \"></span></td>";
 
                     $("#dataTable tbody").append(newRow);
@@ -57,15 +63,13 @@
                     $("#selDesctTech").val(0);
                     $("#otherType").val("");
                     refreshPattern()
-
                 }
-                 else {
-                     // alert("Select a use type.  " + $("#selUseTypes").val());
+                else {
+                    // alert("Select a use type.  " + $("#selUseTypes").val());
                     alert("Select a destruction technology.  ");
-          //           $("#addDesctTech").attr("enabled", "enabled");
+                    //$("#addDesctTech").attr("enabled", "enabled");
                     return false;
                 }
-
             });
         }
     );
@@ -157,7 +161,7 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
 
-                                        <td><input type="number" min="0" @(!substance.Virgin ? " style=color:graytext;background:buttonface; readonly " : "")   step="1" id="val_@row.Code.ToString().@substance.Id.ToString()" name="val_@row.Code.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.Code.ToString() + "." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.Code.ToString().@substance.Id.ToString()" name="val_@row.Code.ToString().@substance.Id.ToString()" value="@Model.DataTable[row.Code.ToString() + "." + substance.Id.ToString()]" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-removewithouttype" style="cursor:pointer;" data-usertype="@row.Desc.ToString()" /></td>
                                 </tr>
