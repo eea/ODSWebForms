@@ -308,6 +308,11 @@ namespace ODSForms.Controllers
                     //List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
                     //if (records != null) db.ReportSubstances.RemoveRange(records);
                 }
+                //After we have the company an the year of the report, we must load the previous year stock (if exist) of this company in 
+                loadStores();
+
+
+
 
                 this.ResetActorScreens(report);
             }
@@ -316,6 +321,61 @@ namespace ODSForms.Controllers
                 throw ex;
             }
         }
+
+        private Newtonsoft.Json.Linq.JObject callJson(string pAction)
+        {
+            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + pAction);
+            url = url.Replace("{1}", ConfigurationManager.AppSettings["ODSUSER"]);
+            url = url.Replace("{2}", HttpUtility.UrlEncode(ConfigurationManager.AppSettings["ODSPASS"]));
+
+            //TODO REMOVE MOC
+            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/aggregated_licences&__ac_name=asensjos&__ac_password=disidencia";
+
+            return Objects.HTTPCaller.callToGet(url);
+
+
+        }
+
+        private void loadStores()
+        {
+
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["STOCKDATA"]);
+
+            StocksData newStock = null;
+            string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
+            string year = (int.Parse(((Traveler)Session["TRAVELER"]).ReportYear) - 1).ToString();
+
+            if (jObject["result"].ToString() == "Ok")
+            {
+                //Remove previous licenses for the company and year
+                foreach (StocksData oldStock in db.StocksData.Where(l => l.code == companyCode && l.stockYear == year))
+                {
+                    db.StocksData.Remove(oldStock);
+                }
+                //Load the new ones
+                foreach (var stock in jObject["licences"])
+                {
+                    /*How is the response?*/
+                    newStock = new StocksData();
+                    newStock.is_virgin = (((string)stock["substance"]) == "true") ? true : false;
+                    newStock.result = (int)stock["company_id"];
+                    newStock.stockYear = (string)stock["stockYear"]; //country 
+                    newStock.substance_name_form = year;
+                    newStock.code = companyCode;
+
+                    db.StocksData.Add(newStock);
+
+                }
+                storeInDB();
+            }
+            else
+            {
+                //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
+
+            }
+
+        }
+
 
         [HttpPost]
         public ActionResult Save(FormCollection pForm)
