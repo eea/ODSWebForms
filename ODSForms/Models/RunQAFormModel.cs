@@ -9,6 +9,8 @@ namespace ODSForms.Models
 {
     public class RunQAFormModel : TablesModelBase
     {
+        private string _selectedRole = "";
+        private string _status = "";
         private List<ODSEntities.ReportSubstances> _selectedSubstances = new List<ODSEntities.ReportSubstances>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         private List<ODSEntities.ValidationMessages> _validationMessages = new List<ValidationMessages>();
@@ -18,10 +20,7 @@ namespace ODSForms.Models
         private string comment = "";
         private int blockerCount = 0;
         private int warningCount = 0;
-        private string reportActivities = "";
-        private string reportStatus = "";
-        private string trasactionYear = "";
-        //List<> validation = new List<Objects.ValidationLazy>();
+
 
 
 
@@ -36,6 +35,18 @@ namespace ODSForms.Models
             {
                 _selectedSubstances = value;
             }
+        }
+
+        public string SelectedRole
+        {
+            get { return _selectedRole; }
+            set { _selectedRole = value; }
+        }
+
+        public string Status
+        {
+            get { return _status; }
+            set { _status = value; }
         }
 
 
