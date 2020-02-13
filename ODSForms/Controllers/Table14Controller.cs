@@ -68,8 +68,17 @@ namespace ODSForms.Controllers
                 else
                 {
                     myModel.DataTable.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), null);
-
                 }
+
+                if(record.comment != null)
+                {
+                    myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), record.comment.ToString());
+                }
+                else
+                {
+                    myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), null);
+                }
+
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
@@ -105,20 +114,17 @@ namespace ODSForms.Controllers
                 //Get the usetypes selected
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
-
                     int destructionCode = int.Parse(key.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
-                    //string comment = destructionCode == 12 ? pForm[key.Replace("val_", "valC_")].ToString() : null;
-                    var a = key.Replace("val_", "valC_");
-                    string comment = pForm[key.Replace("val_", "valC_")].ToString();
+                    string comment = key.Replace("val_", "").Split('.')[2].ToString();
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.useType = 3;
                     mySubstance.idSubstance = substance;
                     mySubstance.destructionCode = destructionCode;
-                    mySubstance.subject = ((destructionCode == Constants.cteUseTypeOther) ? pForm["hdn_" + destructionCode].ToString() : "");
-                    if (string.IsNullOrEmpty(pForm[key].ToString()))
+                    mySubstance.subject = (destructionCode == Constants.cteUseTypeOther) ? pForm["hdn_" + destructionCode].ToString() : "";
+                    if (string.IsNullOrEmpty(pForm[key].ToString()) || key.Contains("hdn_"))
                     {
                         ViewBag.EmptyQty = true;
                         mySubstance.quantity = null;
