@@ -45,14 +45,14 @@
                     var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
                     //$("#addDesctTech").attr("disabled", "disabled");
 
-                    if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
+                    if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" || $("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther") {
                         newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + $("#selDesctTech option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
                     }
 
                     newRow += "</td>";
 
                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id\"/></td>";</text>
+                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id" + "." + $("#otherType").val() + "\" " + "  name=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id" + "." + $("#otherType").val() + "\"/></td>";</text>
                     }
 
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  \"data-usertype\"=\"" + $("#selDesctTech option:selected").val()  +"\"  \"></span></td>";
@@ -156,7 +156,7 @@
                             @foreach (ODSForms.Objects.DestructionLazy row in Model.SelectedDestruction)
                             {
                                 <tr>
-                                    <td>@row.getDesctruction() <input type="hidden" id="hdn_@row.Desc" name="hdn_@row.Desc" value="@row.OtherDescription" /></td>
+                                    <td>@row.getDesctruction(Model.DataTableComment[row.Code.ToString() + "." + Model.Substances.FirstOrDefault().Id]) <input type="hidden" id="hdn_@row.Desc.Replace("(specify in comments field)", ": " + Model.DataTableComment[row.Code.ToString() + "." + Model.Substances.FirstOrDefault().Id])" name="hdn_@row.Desc.Replace("(specify in comments field)", ": " + Model.DataTableComment[row.Code.ToString() + "." + Model.Substances.FirstOrDefault().Id])" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
 
