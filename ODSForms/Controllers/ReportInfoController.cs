@@ -52,7 +52,7 @@ namespace ODSForms.Controllers
             //If report exits, load the data
             if (screenID != -1 && db.ODSReporting.Any(x => x.idODSReporting == screenID))
             {
-                ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
+                ODSEntities.ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
                 myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == report.idODSReporting)).id;
                 myModel.Contacts = db.ContactInfo.Where(ci => ci.idODSReporting== report.idODSReporting).ToList<ContactInfo>();
                 myModel.Year = report.transactionYear.ToString();
@@ -239,7 +239,7 @@ namespace ODSForms.Controllers
 
 
 
-        void ResetActorScreens(ODSReporting report)
+        void ResetActorScreens(ODSEntities.ODSReporting report)
         {
             var lstScreens = ScreenPerActorType.GetActiveScreens(report.actor_Producer, report.actor_Importer, report.actor_Exporter, report.actor_Destruction, report.actor_ProcessAgent, report.actorFeedstock);
             for (var i = 3; i < 16; i++)
@@ -259,7 +259,7 @@ namespace ODSForms.Controllers
 
                 //Search if exists in order to get the previous roles
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                ODSReporting report = db.ODSReporting.Find(reportId);
+                ODSEntities.ODSReporting report = db.ODSReporting.Find(reportId);
                 if (report != null)
                 {
                     //It exist, check the roles (the NIL doesn't matter)
@@ -409,13 +409,13 @@ namespace ODSForms.Controllers
             }
         }
 
-        private ODSReporting createReport(ODSReporting pReport, FormCollection pForm)
+        private ODSEntities.ODSReporting createReport(ODSEntities.ODSReporting pReport, FormCollection pForm)
         {
             bool idNewRecord = false;
             //Take the report id form the session. If doesn't exist then create it
             if (pReport == null)
             {
-                pReport = new ODSReporting();
+                pReport = new ODSEntities.ODSReporting();
                 idNewRecord = true;
             }
 
@@ -502,7 +502,7 @@ namespace ODSForms.Controllers
             }
         }
 
-        private List<int> getRoles(ODSReporting pReport, bool pExcudeNIL)
+        private List<int> getRoles(ODSEntities.ODSReporting pReport, bool pExcudeNIL)
         {
             List<int> roles = new List<int>();
             if ((bool)pReport.actor_Producer) roles.Add(Constants.cteProducer);
