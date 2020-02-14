@@ -200,6 +200,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\CompanyReportsController.cs" />
     <Compile Include="Controllers\ControllerBase.cs" />
+    <Compile Include="Controllers\GenerateXMLController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CertifyCorrectnessController.cs" />
     <Compile Include="Controllers\LockedScreenController.cs" />
@@ -222,6 +223,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\GenerateXMLModel.cs" />
     <Compile Include="Models\LockedScreenModel.cs" />
     <Compile Include="Models\CompanyReports.cs" />
     <Compile Include="Models\IdentityModels.cs" />
@@ -374,6 +376,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="ViewComponents\" />
+    <Folder Include="Views\GenerateXML\" />
     <Folder Include="Views\Shared\Components\" />
     <Folder Include="Views\ValidationLazy\" />
   </ItemGroup>
