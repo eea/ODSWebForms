@@ -47,6 +47,111 @@
         }
     }
 
+    function checkTheOldValues(substance, useType, idSubstance, useTypeName,isClickedComment) {
+        var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;        
+        var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
+
+        var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
+        if (comparsion && newValue != "" ) {
+            if (comparsion.result != newValue) {
+                var title = "";
+                title = '<b>' + substance + '</b> (' + useTypeName + ')';
+                if (newValue == null || newValue == undefined || newValue == '') {
+                    $("#myModal").modal();
+                }
+                $("#valC_" + useType.toString() + "01 - 01." + idSubstance.toString()).val(event.target.value);
+                $("#modelTitle").html(title);
+                $("#myModal").modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#newValue').text(newValue.toString());
+                $('#oldValue').text(comparsion.result.toString());
+                $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
+                $("#okBtn").off("click");
+                $("#okBtn").on("click", function (e) {
+
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
+                });
+                $("#closeBtn").on("click", function (e) {
+
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
+
+                });
+            } else if (isClickedComment) {
+                var title = "";
+                title = '<b>' + substance + '</b> (' + useTypeName + ')';
+                $("#modelTitle").html(title)
+                $("#myModal").modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#oldValue').text('Not Reported');
+                newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
+                $("#okBtn").off("click");
+                $("#okBtn").on("click", function (e) {
+
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
+                });
+                $("#closeBtn").off("click");
+                $("#closeBtn").on("click", function (e) {
+
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "") {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                    } else {
+                        document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                    }
+
+                });
+            }
+        } else if (isClickedComment) {
+            var title = "";
+            title = '<b>' + substance + '</b> (' + useTypeName + ')';
+            $("#modelTitle").html(title)
+            $("#myModal").modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $('#oldValue').text('Not Reported');
+             newValue == '' ? $('#newValue').text('Not Reported') : $('#newValue').text(newValue.toString());
+            $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
+            $("#okBtn").off("click");
+            $("#okBtn").on("click", function (e) {
+
+                document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
+
+            });
+            $("#closeBtn").off("click");
+            $("#closeBtn").on("click", function (e) {
+
+                if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && comparsion && newValue != "") {
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
+                } else {
+                    document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+                }
+
+            });
+        } else {
+            document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
+
+        }
+        
+    }
+
     $(document).ready(
         function () {
             var substances = @Html.Raw(Json.Encode(Model.Substances));
@@ -57,32 +162,7 @@
                 
             });
 
-            
-            $("input[id*='valC_']").on("click", function (event) {
-                var subsAndUsety = this.name.split('_')[1];
-                var subst = search(subsAndUsety.split('.')[2], substances);
-                var usety = searchuseType(subsAndUsety.split('.')[0], useTu);
-                var test = "";
-                if (subst.Virgin == 1) {
-                    test = '<b>'+subst.Code + '(Virgin)</b> (' + usety.Name + ')';
-                } else {
-                    test = '<b>' +subst.Code + '(Non-virgin)</b> (' + usety.Name + ')';
-                }
-
-                $("#comments").val(event.target.value);
-                $("#modelTitle").html(test);
-                $("#myModal").modal();
-                $("#okBtn").off("click");
-                $("#okBtn").on("click", function (e) {
-
-                    var conmment = $("#comments").val();
-
-                    $("input[id='" + event.target.name + "']").val(conmment);
-                    e.preventDefault();
-                });
-                
-               
-            });
+        
 
 
             $("#addUseType").on("click", function () {
@@ -187,11 +267,8 @@
                     
                 }
                 if (!inputs[j].disabled && inputs[j].value !== "" && inputs[j].value !== 0 && inputs[j].value !== null && inputs[j].value !== -1) {
-                    console.log("inside");
-                    console.log(inputs[j].value);
                     total += parseFloat(inputs[j].value);
                 } else {
-                    console.log("here")
                 }
             }
         }
@@ -313,7 +390,7 @@
                                             description = "At 01 January customs bondage";
                                         }
 
-                                    }@description <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
+                                    }@description <input type="hidden"  id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" />
                                 </td>
 
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -333,7 +410,7 @@
                                         }
                                     }
 
-                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
+                                    <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.UseType, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.UseType).usetype',false)" step="1" id="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="val_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
                                 }
 
                                 <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
@@ -355,7 +432,7 @@
                                         }
                                     }
 
-                                    <td><input type="text" readonly="readonly" class ="tab8comment" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment"/></td>
+                                    <td><input type="text" readonly="readonly" class ="tab8comment" onclick="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.UseType, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.UseType).usetype',true)" id="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" name="valC_@row.UseType.ToString().01-01.@substance.Id.ToString()" value="@comment"/></td>
                                 }
 
                                 <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>-->
@@ -470,7 +547,7 @@
                 <!-- Modal content-->
                 <div class="modal-content">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
                         <h4 class="modal-title" id="modelTitle"></h4>
                     </div>
                     <div class="modal-body">
@@ -479,7 +556,7 @@
                         <span><b>"1 January stocks"</b> should be equal to <b>"31 December stocks"</b> from previous year. If they are not equal, then revise 1 January stock data or provide an explanation here.</span>
                         <br />
                         <br />
-                        <span><b>"1 January stocks" value (reported) = "31 December stocks" value (previous year) = no stocks</b></span>
+                        <span><b>"1 January stocks" value (reported) = <span id="newValue"></span><br /> "31 December stocks" value (previous year) = <span id="oldValue"></span>"</b></span>
                     </div>
                     <div class="modal-footer">
                         <span>Please provide an explanation here in case of error</span>

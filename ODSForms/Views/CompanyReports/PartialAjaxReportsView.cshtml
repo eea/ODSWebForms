@@ -31,7 +31,8 @@
             <td style="text-align:center"><span class=" @(((bool)@item.actor_Destruction) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
             <td>
                 @Html.ActionLink(" ", "Edit", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-edit", @title = "Edit" }) |
-                @Ajax.ActionLink(" ", "Delete", new { id = item.idODSReporting }, new AjaxOptions {  UpdateTargetId = "currentReports", InsertionMode = InsertionMode.ReplaceWith, HttpMethod = "POST" }, new { @class = "glyphicon glyphicon-trash", @title = "Delete" })
+                @Html.ActionLink(" ", "Index", "GenerateXML", new { pid = item.idODSReporting }, new { @class = "glyphicon glyphicon-download", @title = "Download" }) |
+                @Ajax.ActionLink(" ", "Delete", new { id = item.idODSReporting }, new AjaxOptions {  UpdateTargetId = "currentReports", InsertionMode = InsertionMode.Replace, HttpMethod = "POST" }, new { @class = "glyphicon glyphicon-trash", @title = "Delete" })
             </td>
         </tr>
     }

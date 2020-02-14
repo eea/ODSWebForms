@@ -88,7 +88,6 @@ $(document).ready(function () {
 $(document).ready(function () {
     $("#dSuggest").keypress(function () {
         var dInput = $('input:text[name=dSuggest]').val();
-        console.log(dInput);
         $(".dDimension:contains('" + dInput + "')").css("display", "block");
     });
 });
@@ -97,7 +96,6 @@ $(document).ready(function () {
 $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
     var returnUrl = $(this).data("return");
-    console.log(returnUrl);
     SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = returnUrl; });
 });
 

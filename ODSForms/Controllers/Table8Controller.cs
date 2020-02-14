@@ -38,9 +38,9 @@ namespace ODSForms.Controllers
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
-
+            var modelYearForStocks = Int32.Parse(myModel.Year)-1;
+            myModel.OldStocksData = db.StocksData.Where(x => x.code == myModel.CompanyCode && x.stockYear == modelYearForStocks.ToString()).ToList();
             var myArray = new List<string>{"free release","custom bondage","destruction"};
-
             var usetypes1= db.UseTypes.Where(ut => ut.usetype == "free release").ToList();
             var usetypes2= db.UseTypes.Where(ut =>  ut.usetype == "custom bondage").ToList();
             var usetypes3 = db.UseTypes.Where(ut => ut.usetype == "destruction").ToList();

@@ -15,6 +15,7 @@ namespace ODSForms.Models
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
         Dictionary<string, decimal?> _dataTable = new Dictionary<string, decimal?>();
+        Dictionary<string, string> _dataTableComment = new Dictionary<string, string>();
         List<Objects.DestructionLazy> _selectedDestruction = new List<Objects.DestructionLazy>();
         Dictionary<long, decimal?> _totalRow = new Dictionary<long, decimal?>();
         
@@ -70,6 +71,19 @@ namespace ODSForms.Models
             set
             {
                 _dataTable = value;
+            }
+        }
+
+        public Dictionary<string, string> DataTableComment
+        {
+            get
+            {
+                return _dataTableComment;
+            }
+
+            set
+            {
+                _dataTableComment = value;
             }
         }
 

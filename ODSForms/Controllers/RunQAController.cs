@@ -31,8 +31,13 @@ namespace ODSForms.Controllers
                     CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName,
                     ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId,
                     Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear,
-                    Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances
+                    Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances,
                 };
+
+                   var statusID =  db.ODSReporting.First(x => x.idODSReporting == myModel.ReportId).status;
+                   myModel.Status = db.M_Status.First(x => x.id == statusID).status;
+
+                myModel.SelectedRole = this.GetRoleNames(myModel.ReportId);
 
                 //Before to start to collect and check the data we should to load the data from the BDR (stock and licenses)
                 loadExternalFiles();

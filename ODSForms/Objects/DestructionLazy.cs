@@ -64,9 +64,9 @@ namespace ODSForms.Objects
             }
         }
 
-        public string getDesctruction()
+        public string getDesctruction(string comment)
         {
-            return Desc + ((OtherDescription != "") ? ":" + OtherDescription : ""); 
+            return Desc.Replace("(specify in comments field)", ": " + comment) + ((OtherDescription != "") ? ":" + OtherDescription : ""); 
         }
 
     }

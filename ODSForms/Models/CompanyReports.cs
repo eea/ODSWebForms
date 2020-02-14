@@ -22,7 +22,7 @@ namespace ODSForms.Models
             }
         }
 
-        public List<ODSReporting> Reports
+        public List<ODSEntities.ODSReporting> Reports
         {
             get
             {
