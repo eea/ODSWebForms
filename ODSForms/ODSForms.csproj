@@ -202,6 +202,7 @@
     <Compile Include="Controllers\ControllerBase.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CertifyCorrectnessController.cs" />
+    <Compile Include="Controllers\LoadReportController.cs" />
     <Compile Include="Controllers\LockedScreenController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Controllers\ReportInfoController.cs" />
@@ -222,6 +223,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\LoadReportModel.cs" />
     <Compile Include="Models\LockedScreenModel.cs" />
     <Compile Include="Models\CompanyReports.cs" />
     <Compile Include="Models\IdentityModels.cs" />
@@ -262,6 +264,8 @@
     <Compile Include="Objects\UsesLazy.cs" />
     <Compile Include="Objects\UsesLazyTab8.cs" />
     <Compile Include="Objects\ValidationLazy.cs" />
+    <Compile Include="Objects\XMLObjects.cs" />
+    <Compile Include="Objects\XMLReport.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Resources\Resource1.en.Designer.cs" />
     <Compile Include="Resources\Resource1.en1.Designer.cs">
@@ -370,6 +374,8 @@
     <Content Include="Views\LockedScreen\_FooterButtonsLocked.cshtml" />
     <Content Include="Views\LockedScreen\_TablesNavLocked.cshtml" />
     <Content Include="Views\ReportInfo\_CompanyInfo.cshtml" />
+    <Content Include="Views\LoadReport\Index.cshtml" />
+    <Content Include="Views\LoadReport\PartialloadReportResult.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

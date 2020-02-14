@@ -1,0 +1,91 @@
+﻿@model ODSForms.Models.LoadReportModel
+@{
+    ViewBag.Title = "Index";
+}
+<script>
+    $(document).ready(function () {
+        $(document).on("click", "#btnUpload", function (e) {
+            /*var formdata = new FormData(); //FormData object
+            var fileInput = document.getElementById('fileInput');
+            for (i = 0; i < fileInput.files.length; i++) {
+                formdata.append(fileInput.files[i].name, fileInput.files[i]);
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/Home/Upload');
+            xhr.send(formdata);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    alert(xhr.responseText);
+                }
+            }*/
+            var form = new FormData($('#uploader')[0])
+            var fileInput = document.getElementById('xmlFile');
+            form.append(fileInput.files[0].name, fileInput.files[0]);
+
+
+            $.ajax({
+                url: '@Url.Action("Upload", "LoadReport")/',
+                type: 'POST',
+                enctype: 'multipart/form-data',
+                processData: false,  // Important!
+                contentType: false,
+                data: new FormData($('#uploader')[0]),
+                cache: false,
+                async: true,
+                success: function (data) {
+                    onSuccessResponse(data);
+                },
+                error: function (data) {
+                    onErrorResponse(data);
+                }
+            });
+        });
+    });
+
+
+
+
+    function onSuccessResponse(pData) {
+        alert(pData);
+    }
+
+    function onErrorResponse(pData) {
+        alert(pData);
+    }
+    
+</script>
+<h2>Ozone-Depleting Substances Reporting</h2>
+<div class="container-fluid">
+    <!-- Company info -->
+    <div class="row">
+        <div class="col-lg-6"></div>
+        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)</div>
+        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
+        <div class="col-lg-2"></div>
+    </div>
+    <div title="info">
+        <h3>Introduction</h3>
+        <p>
+            Use this for to load a report from an XML file
+        </p>
+        <form id="uploader">
+            <div class="row">
+                <div class="col-lg-4"></div>
+                <div class="col-lg-8"><input type="file" id="xmlFile" name="xmlFile" /></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4"></div>
+                <div class="col-lg-8">
+                    <input type="button" id="btnUpload" value="Upload file" />
+                </div>
+            </div>
+            <div id="reportResult" class="row" style="display:none;">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-4">
+                    @Html.Partial("PartialloadReportResult", Model)
+                </div>
+                <div class="col-lg-2"></div>
+            </div>
+        </form>
+    </div>
+</div>
