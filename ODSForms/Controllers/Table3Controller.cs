@@ -126,8 +126,8 @@ namespace ODSForms.Controllers
                     else
                     {
                         mySubstance.quantity = decimal.Parse(pForm[key].ToString());
-                        db.ReportSubstances.Add(mySubstance);
                     }
+                    db.ReportSubstances.Add(mySubstance);
 
                 }
                 storeInDB();

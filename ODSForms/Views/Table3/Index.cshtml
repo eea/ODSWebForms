@@ -30,6 +30,7 @@
 
 
             $("#addUseType").on("click", function () {
+
                 //if ($("#selUseTypes option:selected").val() != "")
                 if ($("#selUseTypes option:selected").val() != 1  && $("#selUseTypes option:selected").val() != null)
 
@@ -43,14 +44,14 @@
                     else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
                         text = text + ": "+ $("#otherType").val();
                     }
-                       var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
+                       var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>" + text;
                    //    $("#addUseType").attr("disabled", "disabled");
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
                         newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
                     }
                     newRow += "</td>";
                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" " +  ("@substance.Virgin" == "False"?"disabled":"")  + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" " + ("@substance.Virgin" == "False" ?" style =color:graytext;background:buttonface; readonly ":"")  + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
                      }
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  data-usertype=\"" + $("#selUseTypes option:selected").val()  +"\"  \"></span></td>";
 
@@ -166,7 +167,7 @@
                                         var disabled = "";
                                         if (!substance.Virgin)
                                         {
-                                            disabled = "disabled";
+                                            disabled = " readonly style =color:graytext;background:buttonface; ";
                                         }
                                         else
                                         {
