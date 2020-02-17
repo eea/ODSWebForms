@@ -30,49 +30,72 @@
 
 
             $("#addUseType").on("click", function () {
+                if (integrity()) {
+                    //if ($("#selUseTypes option:selected").val() != "")
+                    if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null) {
+                        //   alert($("#selUseTypes").val())
+                        var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
+                        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
+                            alert("The type other requires a description");
+                            return false;
+                        }
+                        else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
+                            text = text + ": " + $("#otherType").val();
+                        }
+                        var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
+                        //    $("#addUseType").attr("disabled", "disabled");
+                        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
+                            newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "\" value=\"" + $("#otherType").val() + "\"/>";
+                        }
+                        newRow += "</td>";
+                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" " + ("@substance.Virgin" == "False" ? "disabled" : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+                     }
+                        newRow += "<td><span class=\"glyphicon glyphicon-remove\" onclick=\"refreshOptions("+$("#selUseTypes option:selected").val()+")\" style=\"cursor:pointer;\"  data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  \"></span></td>";
 
-                //if ($("#selUseTypes option:selected").val() != "")
-                if ($("#selUseTypes option:selected").val() != 1  && $("#selUseTypes option:selected").val() != null)
+                        if ($("#selUseTypes option:selected").val() != other) {
+                            $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
+                        }
 
-                 {
-                  //   alert($("#selUseTypes").val())
-                    var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
-                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                        alert("The type other requires a description");
+                        $("#dataTable tbody").append(newRow);
+                        $("#selUseTypes").val(1);
+                        $("#otherType").val("");
+                        updateQuantitiesTable($("dataTable"));
+                        refreshPattern();
+
+                    }
+                    else {
+                        // alert("Select a use type.  " + $("#selUseTypes").val());
+                        alert("Select a use type.  ");
+                        //           $("#addUseType").attr("enabled", "enabled");
                         return false;
                     }
-                    else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                        text = text + ": "+ $("#otherType").val();
-                    }
-                       var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>" + text;
-                   //    $("#addUseType").attr("disabled", "disabled");
-                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                        newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
-                    }
-                    newRow += "</td>";
-                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" " + ("@substance.Virgin" == "False" ?" style =color:graytext;background:buttonface; readonly ":"")  + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
-                     }
-                    newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  data-usertype=\"" + $("#selUseTypes option:selected").val()  +"\"  \"></span></td>";
-
-                    $("#dataTable tbody").append(newRow);
-                    $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-                    $("#selUseTypes").val(1);
-                    $("#otherType").val("");
-                    updateQuantitiesTable($("dataTable"));
-                    refreshPattern(); 
-
+                } else {
+                    alert('The desciption of the other type cant duplicated')
                 }
-                 else {
-                     // alert("Select a use type.  " + $("#selUseTypes").val());
-                     alert("Select a use type.  ");
-          //           $("#addUseType").attr("enabled", "enabled");
-                    return false;
-                }
-
             });
         }
     );
+
+    function refreshOptions(usetype) {
+        $("#optUT_" + usetype).removeAttr("disabled");
+    }
+
+    function integrity() {
+        if (document.getElementsByClassName("hiddenDescription").length > 1) {
+            var valueTableDescriptions;
+            var valueActualDescriptions = $("#otherType").val();
+            var elementsDesciption = document.getElementsByClassName("hiddenDescription");
+            for (var i = 0; i < elementsDesciption.length; i++) {
+                if (valueActualDescriptions != "" && elementsDesciption.item(i).value == valueActualDescriptions) {
+                    return false;
+                }
+            }
+        } else {
+            return true;
+        }
+        return true;
+    }
 
     function formIsValid() {
         anyRowEmpty = false;
@@ -159,31 +182,31 @@
                         <tbody>
                             @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
                             {
-                                <tr>
-                                    <td>@row.getUseType() <input type="hidden" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                            <tr>
+                                <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType" name="hdn_@row.UseType" value="@row.OtherDescription" /></td>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var value = "";
+                                    var disabled = "";
+                                    if (!substance.Virgin)
                                     {
-                                        var value = "";
-                                        var disabled = "";
-                                        if (!substance.Virgin)
-                                        {
-                                            disabled = " readonly style =color:graytext;background:buttonface; ";
-                                        }
-                                        else
-                                        {
+                                        disabled = "disabled";
+                                    }
+                                    else
+                                    {
 
+                                        if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
+                                        {
                                             if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
                                             {
-                                                if (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString()))
-                                                {
-                                                    value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
-                                                }
+                                                value = (Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString()]).ToString();
                                             }
                                         }
-                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
-                                </tr>
+                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString()" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                }
+                                <td><span onclick="refreshOptions('@row.UseType.ToString()')" class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                            </tr>
                             }
                         </tbody>
                         <tfoot>
@@ -217,7 +240,7 @@
                                 <select id="selUseTypes" onchange="openOther();">
                                     @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
                                     {
-                                        <option id="optUT_@usetype.id" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id)) ? " disabled=disabled" : "")>@usetype.usetype</option>
+                                        <option id="optUT_@usetype.id" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")>@usetype.usetype</option>
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
