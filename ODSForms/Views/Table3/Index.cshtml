@@ -35,7 +35,7 @@
                     if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null) {
                         //   alert($("#selUseTypes").val())
                         var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
-                        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
+                        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {//ODSForms.Objects.Constants.cteOtherOption
                             alert("The type other requires a description");
                             return false;
                         }
@@ -77,13 +77,18 @@
         }
     );
 
+    function enableCommentIfIsOther(){
+        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
+            $("#selUseTypes option:selected").removeAttr("disabled")
+        }
+    }
+
     function refreshOptions(usetype) {
         $("#optUT_" + usetype).removeAttr("disabled");
     }
 
     function integrity() {
         if (document.getElementsByClassName("hiddenDescription").length > 1) {
-            var valueTableDescriptions;
             var valueActualDescriptions = $("#otherType").val();
             var elementsDesciption = document.getElementsByClassName("hiddenDescription");
             for (var i = 0; i < elementsDesciption.length; i++) {
@@ -240,7 +245,7 @@
                                 <select id="selUseTypes" onchange="openOther();">
                                     @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
                                     {
-                                        <option id="optUT_@usetype.id" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")>@usetype.usetype</option>
+                                        <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")>@usetype.usetype</option>
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
