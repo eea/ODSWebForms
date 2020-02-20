@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
+
+
 namespace ODSForms.Models
 {
     // NOTA: El código generado puede requerir, como mínimo, .NET Framework 4.5 o .NET Core/Standard 2.0.
@@ -13,6 +15,7 @@ namespace ODSForms.Models
     [System.Xml.Serialization.XmlRootAttribute(Namespace = "", IsNullable = false)]
     public partial class ODSReporting
     {
+        private string noNamespaceSchemaLocationField = string.Empty;
 
         private ODSReportingGeneralReportData generalReportDataField;
 
@@ -20,7 +23,21 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantities oDSQuantitiesField;
 
-        private object commentsField;
+        private string commentsField;
+
+
+        [System.Xml.Serialization.XmlAttribute(AttributeName = "noNamespaceSchemaLocation", Namespace = "http://www.w3.org/2001/XMLSchema-instance")]
+        public string NoNamespaceSchemaLocation
+        {
+            get
+            {
+                return "http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd";
+            }
+            set
+            {
+                this.noNamespaceSchemaLocationField = value;
+            }
+        }
 
         /// <remarks/>
         public ODSReportingGeneralReportData GeneralReportData
@@ -63,7 +80,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Comments
+        
+        public string Comments
         {
             get
             {
@@ -85,7 +103,7 @@ namespace ODSForms.Models
 
         private ODSReportingGeneralReportDataCompany companyField;
 
-        private System.DateTime submissionDateField;
+        private string submissionDateField;
 
         private ODSReportingGeneralReportDataTransactionYear transactionYearField;
 
@@ -107,8 +125,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType = "date")]
-        public System.DateTime SubmissionDate
+        
+        public string SubmissionDate
         {
             get
             {
@@ -181,7 +199,7 @@ namespace ODSForms.Models
 
         private string eoriCodeField;
 
-        private object vatCodeField;
+        private string vatCodeField;
 
         private ODSReportingGeneralReportDataCompanyActor actorField;
 
@@ -267,7 +285,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object VatCode
+
+        public string VatCode
         {
             get
             {
@@ -316,9 +335,9 @@ namespace ODSForms.Models
 
         private string streetAddressField;
 
-        private object cityField;
+        private string cityField;
 
-        private object regionField;
+        private string regionField;
 
         private string postalCodeField;
 
@@ -336,7 +355,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object City
+        public string City
         {
             get
             {
@@ -349,7 +368,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Region
+        
+        public string Region
         {
             get
             {
@@ -424,7 +444,7 @@ namespace ODSForms.Models
 
         private string telephoneField;
 
-        private object faxNumberField;
+        private string faxNumberField;
 
         private string emailField;
 
@@ -444,7 +464,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object FaxNumber
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string FaxNumber
         {
             get
             {
@@ -682,32 +703,33 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantities
     {
 
-        private List<ODSReportingODSQuantitiesTotalProduction> totalProductionField = new List<ODSReportingODSQuantitiesTotalProduction>();
+        private ODSReportingODSQuantitiesTotalProduction totalProductionField = new ODSReportingODSQuantitiesTotalProduction();
 
-        private List<ODSReportingODSQuantitiesIndustrialRationalisation> industrialRationalisationField = new List<ODSReportingODSQuantitiesIndustrialRationalisation>();
+        private ODSReportingODSQuantitiesIndustrialRationalisation industrialRationalisationField = new ODSReportingODSQuantitiesIndustrialRationalisation();
 
-        private ODSReportingODSQuantitiesRecycledReclaimedQuantity[] recycledReclaimedField;
+        private List<ODSReportingODSQuantitiesRecycledReclaimedQuantity> recycledReclaimedField = new List<ODSReportingODSQuantitiesRecycledReclaimedQuantity>();
 
-        private ODSReportingODSQuantitiesTotalRecieved totalRecievedField;
+        private ODSReportingODSQuantitiesTotalRecieved totalRecievedField = new ODSReportingODSQuantitiesTotalRecieved();
 
-        private ODSReportingODSQuantitiesTotalImports totalImportsField;
+        private ODSReportingODSQuantitiesTotalImports totalImportsField = new ODSReportingODSQuantitiesTotalImports();
 
-        private ODSReportingODSQuantitiesStockQuantity[] totalStocksField;
+        private ODSReportingODSQuantitiesTotalStocks totalStocksField = new ODSReportingODSQuantitiesTotalStocks();
 
-        private ODSReportingODSQuantitiesStockQuantity1[] producerStocksField;
+        private ODSReportingODSQuantitiesProducerStocks producerStocksField = new ODSReportingODSQuantitiesProducerStocks();
 
-        private ODSReportingODSQuantitiesSalesEUMarket salesEUMarketField;
+        private ODSReportingODSQuantitiesSalesEUMarket salesEUMarketField = new ODSReportingODSQuantitiesSalesEUMarket();
 
-        private ODSReportingODSQuantitiesExportFromEU exportFromEUField;
+        private ODSReportingODSQuantitiesExportFromEU exportFromEUField = new ODSReportingODSQuantitiesExportFromEU();
 
-        private ODSReportingODSQuantitiesPauFdst pauFdstField;
+        private ODSReportingODSQuantitiesPauFdst pauFdstField = new ODSReportingODSQuantitiesPauFdst();
 
-        private object useWithinReportingField;
+        private string useWithinReportingField;
 
-        private ODSReportingODSQuantitiesDestruction destructionField;
+        private ODSReportingODSQuantitiesDestruction destructionField = new ODSReportingODSQuantitiesDestruction();
 
         /// <remarks/>
-        public List<ODSReportingODSQuantitiesTotalProduction> TotalProduction
+        [System.Xml.Serialization.XmlElementAttribute("TotalProduction")]
+        public ODSReportingODSQuantitiesTotalProduction TotalProduction
         {
             get
             {
@@ -720,7 +742,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public List<ODSReportingODSQuantitiesIndustrialRationalisation> IndustrialRationalisation
+        public ODSReportingODSQuantitiesIndustrialRationalisation IndustrialRationalisation
         {
             get
             {
@@ -734,7 +756,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlArrayItemAttribute("RecycledReclaimedQuantity", IsNullable = false)]
-        public ODSReportingODSQuantitiesRecycledReclaimedQuantity[] RecycledReclaimed
+        public List<ODSReportingODSQuantitiesRecycledReclaimedQuantity> RecycledReclaimed
         {
             get
             {
@@ -773,8 +795,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        [System.Xml.Serialization.XmlArrayItemAttribute("StockQuantity", IsNullable = false)]
-        public ODSReportingODSQuantitiesStockQuantity[] TotalStocks
+        
+        public ODSReportingODSQuantitiesTotalStocks TotalStocks
         {
             get
             {
@@ -787,8 +809,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        [System.Xml.Serialization.XmlArrayItemAttribute("StockQuantity", IsNullable = false)]
-        public ODSReportingODSQuantitiesStockQuantity1[] ProducerStocks
+        public ODSReportingODSQuantitiesProducerStocks ProducerStocks
         {
             get
             {
@@ -840,7 +861,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object UseWithinReporting
+        public string UseWithinReporting
         {
             get
             {
@@ -873,10 +894,11 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesTotalProduction
     {
 
-        private ODSReportingODSQuantitiesTotalProductionProductionQuantity productionQuantityField;
+        private List<ODSReportingODSQuantitiesTotalProductionProductionQuantity> productionQuantityField = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantity>();
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesTotalProductionProductionQuantity ProductionQuantity
+        [System.Xml.Serialization.XmlElementAttribute("ProductionQuantity")]
+        public List<ODSReportingODSQuantitiesTotalProductionProductionQuantity> ProductionQuantity
         {
             get
             {
@@ -977,7 +999,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantitySubstanceCode substanceCodeField;
 
-        private int valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantitySubstanceCode SubstanceCode
@@ -993,7 +1015,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public int Value
+        public string Value
         {
             get
             {
@@ -1053,10 +1075,11 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesIndustrialRationalisation
     {
 
-        private ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity companyQuantityField;
+        private List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity> companyQuantityField = new List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity>();
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity CompanyQuantity
+        [System.Xml.Serialization.XmlElementAttribute("CompanyQuantity")]
+        public List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity> CompanyQuantity
         {
             get
             {
@@ -1080,7 +1103,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantitySubject subjectField;
 
-        private ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity[] quantityField;
+        private List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity> quantityField = new List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity>();
 
         /// <remarks/>
         public ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityCompany Company
@@ -1110,7 +1133,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity> Quantity
         {
             get
             {
@@ -1130,14 +1153,15 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityCompany
     {
 
-        private object companyNameField;
+        private string companyNameField;
 
-        private object companyAddressField;
+        private string companyAddressField;
 
         private ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityCompanyCountry countryField;
 
         /// <remarks/>
-        public object CompanyName
+
+        public string CompanyName
         {
             get
             {
@@ -1150,7 +1174,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object CompanyAddress
+ 
+        public string CompanyAddress
         {
             get
             {
@@ -1224,6 +1249,7 @@ namespace ODSForms.Models
     {
 
         private string usetypeField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -1238,6 +1264,18 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -1247,9 +1285,9 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity
     {
 
-        private ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantitySubstanceCode substanceCodeField;
+        private ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantitySubstanceCode substanceCodeField = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantitySubstanceCode();
 
-        private object valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantitySubstanceCode SubstanceCode
@@ -1265,7 +1303,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Value
+        
+        public string Value
         {
             get
             {
@@ -1303,6 +1342,7 @@ namespace ODSForms.Models
             }
         }
 
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlTextAttribute()]
         public string Value
@@ -1327,7 +1367,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesRecycledReclaimedQuantitySubject subjectField;
 
-        private ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity[] quantityField;
+        private List<ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity> quantityField = new List<ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity>();
 
         /// <remarks/>
         public ODSReportingODSQuantitiesRecycledReclaimedQuantitySubject Subject
@@ -1344,7 +1384,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity> Quantity
         {
             get
             {
@@ -1365,6 +1405,7 @@ namespace ODSForms.Models
     {
 
         private string usetypeField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -1379,6 +1420,20 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
+
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -1390,7 +1445,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantitySubstanceCode substanceCodeField;
 
-        private object valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantitySubstanceCode SubstanceCode
@@ -1406,7 +1461,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Value
+        
+        public string Value
         {
             get
             {
@@ -1444,6 +1500,7 @@ namespace ODSForms.Models
             }
         }
 
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlTextAttribute()]
         public string Value
@@ -1466,10 +1523,11 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesTotalRecieved
     {
 
-        private ODSReportingODSQuantitiesTotalRecievedCompanyQuantity companyQuantityField;
+        private List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantity> companyQuantityField = new List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantity>();
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesTotalRecievedCompanyQuantity CompanyQuantity
+        [System.Xml.Serialization.XmlElementAttribute("CompanyQuantity")]
+        public List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantity> CompanyQuantity
         {
             get
             {
@@ -1493,7 +1551,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesTotalRecievedCompanyQuantitySubject subjectField;
 
-        private ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity[] quantityField;
+        private List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity> quantityField = new List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity>();
 
         /// <remarks/>
         public ODSReportingODSQuantitiesTotalRecievedCompanyQuantityCompany Company
@@ -1523,7 +1581,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity> Quantity
         {
             get
             {
@@ -1637,6 +1695,7 @@ namespace ODSForms.Models
     {
 
         private string usetypeField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -1651,6 +1710,19 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -1662,7 +1734,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantitySubstanceCode substanceCodeField;
 
-        private ushort valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantitySubstanceCode SubstanceCode
@@ -1678,7 +1750,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public ushort Value
+        public string Value
         {
             get
             {
@@ -1738,10 +1810,10 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesTotalImports
     {
 
-        private ODSReportingODSQuantitiesTotalImportsImportQuantity importQuantityField;
+        private List<ODSReportingODSQuantitiesTotalImportsImportQuantity> importQuantityField = new List<ODSReportingODSQuantitiesTotalImportsImportQuantity>();
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesTotalImportsImportQuantity ImportQuantity
+        public List<ODSReportingODSQuantitiesTotalImportsImportQuantity> ImportQuantity
         {
             get
             {
@@ -1767,7 +1839,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesTotalImportsImportQuantitySubject subjectField;
 
-        private ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity[] quantityField;
+        private List<ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity> quantityField = new List<ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity>();
 
         /// <remarks/>
         public ODSReportingODSQuantitiesTotalImportsImportQuantityCountry Country
@@ -1810,7 +1882,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity> Quantity
         {
             get
             {
@@ -1831,7 +1903,8 @@ namespace ODSForms.Models
     {
 
         private string descField;
-
+        private string valueField;
+       
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
         public string desc
@@ -1845,6 +1918,20 @@ namespace ODSForms.Models
                 this.descField = value;
             }
         }
+
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -1855,6 +1942,7 @@ namespace ODSForms.Models
     {
 
         private string usetypeField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -1869,6 +1957,19 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -1880,7 +1981,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesTotalImportsImportQuantityQuantitySubstanceCode substanceCodeField;
 
-        private object valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesTotalImportsImportQuantityQuantitySubstanceCode SubstanceCode
@@ -1896,7 +1997,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Value
+        public string Value
         {
             get
             {
@@ -1948,22 +2049,44 @@ namespace ODSForms.Models
             }
         }
     }
-
     /// <remarks/>
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantity
+    public partial class ODSReportingODSQuantitiesTotalStocks
     {
 
-        private ODSReportingODSQuantitiesStockQuantitySubject subjectField;
+        private List<ODSReportingODSQuantitiesTotalStocksStockQuantity> stocksQuantityField = new List<ODSReportingODSQuantitiesTotalStocksStockQuantity>();
 
-        private ODSReportingODSQuantitiesStockQuantityQuantity[] quantityField;
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute("StocksQuantity")]
+        public List<ODSReportingODSQuantitiesTotalStocksStockQuantity> StocksQuantity
+        {
+            get
+            {
+                return this.stocksQuantityField;
+            }
+            set
+            {
+                this.stocksQuantityField = value;
+            }
+        }
+    }
+    /// <remarks/>
+    [System.SerializableAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
+    public partial class ODSReportingODSQuantitiesTotalStocksStockQuantity
+    {
+
+        private ODSReportingODSQuantitiesTotalStocksStockQuantitySubject subjectField;
+
+        private List<ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity> quantityField;
 
         private string dateField;
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesStockQuantitySubject Subject
+        public ODSReportingODSQuantitiesTotalStocksStockQuantitySubject Subject
         {
             get
             {
@@ -1977,7 +2100,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesStockQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity> Quantity
         {
             get
             {
@@ -2008,7 +2131,7 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantitySubject
+    public partial class ODSReportingODSQuantitiesTotalStocksStockQuantitySubject
     {
 
         private string usetypeField;
@@ -2026,16 +2149,17 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
+
     }
 
     /// <remarks/>
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantityQuantity
+    public partial class ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity
     {
 
-        private ODSReportingODSQuantitiesStockQuantityQuantitySubstanceCode substanceCodeField;
+        private ODSReportingODSQuantitiesTotalStocksStockQuantityQuantitySubstanceCode substanceCodeField;
 
         private string valueField;
 
@@ -2044,7 +2168,7 @@ namespace ODSForms.Models
         private string stocksPrevYearField;
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesStockQuantityQuantitySubstanceCode SubstanceCode
+        public ODSReportingODSQuantitiesTotalStocksStockQuantityQuantitySubstanceCode SubstanceCode
         {
             get
             {
@@ -2101,7 +2225,7 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantityQuantitySubstanceCode
+    public partial class ODSReportingODSQuantitiesTotalStocksStockQuantityQuantitySubstanceCode
     {
 
         private bool virginField;
@@ -2141,17 +2265,41 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantity1
+    public partial class ODSReportingODSQuantitiesProducerStocks
     {
 
-        private ODSReportingODSQuantitiesStockQuantitySubject1 subjectField;
+        private List<ODSReportingODSQuantitiesProducerStocksStockQuantity> stocksQuantityField = new List<ODSReportingODSQuantitiesProducerStocksStockQuantity>();
 
-        private ODSReportingODSQuantitiesStockQuantityQuantity1[] quantityField;
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute("StocksQuantity")]
+        public List<ODSReportingODSQuantitiesProducerStocksStockQuantity> StocksQuantity
+        {
+            get
+            {
+                return this.stocksQuantityField;
+            }
+            set
+            {
+                this.stocksQuantityField = value;
+            }
+        }
+    }
+
+    /// <remarks/>
+    [System.SerializableAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
+    public partial class ODSReportingODSQuantitiesProducerStocksStockQuantity
+    {
+
+        private ODSReportingODSQuantitiesProducerStocksStockQuantitySubject subjectField;
+
+        private List<ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity> quantityField;
 
         private string dateField;
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesStockQuantitySubject1 Subject
+        public ODSReportingODSQuantitiesProducerStocksStockQuantitySubject Subject
         {
             get
             {
@@ -2165,7 +2313,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesStockQuantityQuantity1[] Quantity
+        public List<ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity> Quantity
         {
             get
             {
@@ -2196,10 +2344,11 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantitySubject1
+    public partial class ODSReportingODSQuantitiesProducerStocksStockQuantitySubject
     {
 
         private string usetypeField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -2214,34 +2363,9 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
-    }
-
-    /// <remarks/>
-    [System.SerializableAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantityQuantity1
-    {
-
-        private ODSReportingODSQuantitiesStockQuantityQuantitySubstanceCode1 substanceCodeField;
-
-        private object valueField;
-
         /// <remarks/>
-        public ODSReportingODSQuantitiesStockQuantityQuantitySubstanceCode1 SubstanceCode
-        {
-            get
-            {
-                return this.substanceCodeField;
-            }
-            set
-            {
-                this.substanceCodeField = value;
-            }
-        }
-
-        /// <remarks/>
-        public object Value
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
         {
             get
             {
@@ -2258,7 +2382,45 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesStockQuantityQuantitySubstanceCode1
+    public partial class ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity
+    {
+
+        private ODSReportingODSQuantitiesProducerStocksStockQuantityQuantitySubstanceCode substanceCodeField;
+
+        private string valueField;
+
+        /// <remarks/>
+        public ODSReportingODSQuantitiesProducerStocksStockQuantityQuantitySubstanceCode SubstanceCode
+        {
+            get
+            {
+                return this.substanceCodeField;
+            }
+            set
+            {
+                this.substanceCodeField = value;
+            }
+        }
+
+        /// <remarks/>
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
+    }
+
+    /// <remarks/>
+    [System.SerializableAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
+    public partial class ODSReportingODSQuantitiesProducerStocksStockQuantityQuantitySubstanceCode
     {
 
         private bool virginField;
@@ -2301,10 +2463,11 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesSalesEUMarket
     {
 
-        private ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity saleEUQuantityField;
+        private List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity> saleEUQuantityField = new List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity>();
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity SaleEUQuantity
+        [System.Xml.Serialization.XmlElementAttribute("SaleEUQuantity")]
+        public List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity> SaleEUQuantity
         {
             get
             {
@@ -2328,7 +2491,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantitySubject subjectField;
 
-        private ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity[] quantityField;
+        private List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity> quantityField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityCompany Company
@@ -2358,7 +2521,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity> Quantity
         {
             get
             {
@@ -2378,14 +2541,14 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityCompany
     {
 
-        private object companyNameField;
+        private string companyNameField;
 
-        private object companyAddressField;
+        private string companyAddressField;
 
         private ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityCompanyCountry countryField;
 
         /// <remarks/>
-        public object CompanyName
+        public string CompanyName
         {
             get
             {
@@ -2398,7 +2561,8 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object CompanyAddress
+        
+        public string CompanyAddress
         {
             get
             {
@@ -2432,6 +2596,7 @@ namespace ODSForms.Models
     {
 
         private string descField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -2446,6 +2611,19 @@ namespace ODSForms.Models
                 this.descField = value;
             }
         }
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -2456,6 +2634,7 @@ namespace ODSForms.Models
     {
 
         private string usetypeField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -2470,6 +2649,18 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -2481,7 +2672,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantitySubstanceCode substanceCodeField;
 
-        private object valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantitySubstanceCode SubstanceCode
@@ -2497,7 +2688,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Value
+        public string Value
         {
             get
             {
@@ -2557,10 +2748,11 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesExportFromEU
     {
 
-        private ODSReportingODSQuantitiesExportFromEUExportQuantity exportQuantityField;
+        private List<ODSReportingODSQuantitiesExportFromEUExportQuantity> exportQuantityField = new List<ODSReportingODSQuantitiesExportFromEUExportQuantity>();
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesExportFromEUExportQuantity ExportQuantity
+        [System.Xml.Serialization.XmlElementAttribute("ExportQuantity")]
+        public List<ODSReportingODSQuantitiesExportFromEUExportQuantity> ExportQuantity
         {
             get
             {
@@ -2584,7 +2776,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesExportFromEUExportQuantitySubject subjectField;
 
-        private ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity[] quantityField;
+        private List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity> quantityField = new List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity>();
 
         /// <remarks/>
         public ODSReportingODSQuantitiesExportFromEUExportQuantityCountry Country
@@ -2614,7 +2806,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity> Quantity
         {
             get
             {
@@ -2635,6 +2827,9 @@ namespace ODSForms.Models
     {
 
         private string descField;
+        private string valuefield;
+
+      
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -2649,6 +2844,20 @@ namespace ODSForms.Models
                 this.descField = value;
             }
         }
+
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valuefield;
+            }
+            set
+            {
+                this.valuefield = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -2659,6 +2868,7 @@ namespace ODSForms.Models
     {
 
         private string usetypeField;
+        private string valuefield;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -2673,6 +2883,20 @@ namespace ODSForms.Models
                 this.usetypeField = value;
             }
         }
+
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valuefield;
+            }
+            set
+            {
+                this.valuefield = value;
+            }
+        }
     }
 
     /// <remarks/>
@@ -2684,7 +2908,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesExportFromEUExportQuantityQuantitySubstanceCode substanceCodeField;
 
-        private object valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesExportFromEUExportQuantityQuantitySubstanceCode SubstanceCode
@@ -2700,7 +2924,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Value
+        public string Value
         {
             get
             {
@@ -2760,12 +2984,13 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesPauFdst
     {
 
-        private ODSReportingODSQuantitiesPauFdstProcessQuantity processQuantityField;
+        private List<ODSReportingODSQuantitiesPauFdstProcessQuantity> processQuantityField = new List<ODSReportingODSQuantitiesPauFdstProcessQuantity>();
 
-        private object commentsField;
+        private string commentsField;
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesPauFdstProcessQuantity ProcessQuantity
+        [System.Xml.Serialization.XmlElementAttribute("ProcessQuantity")]
+        public List<ODSReportingODSQuantitiesPauFdstProcessQuantity> ProcessQuantity
         {
             get
             {
@@ -2778,7 +3003,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Comments
+        public string Comments
         {
             get
             {
@@ -2800,9 +3025,9 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesPauFdstProcessQuantityProcess processField;
 
-        private ODSReportingODSQuantitiesPauFdstProcessQuantityQuantity[] emissionsField;
+        private List<ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity> emissionsField = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity>();
 
-        private ODSReportingODSQuantitiesPauFdstProcessQuantityQuantity1[] makeUpField;
+        private List<ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity> makeUpField = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity>();
 
         /// <remarks/>
         public ODSReportingODSQuantitiesPauFdstProcessQuantityProcess Process
@@ -2819,7 +3044,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlArrayItemAttribute("Quantity", IsNullable = false)]
-        public ODSReportingODSQuantitiesPauFdstProcessQuantityQuantity[] Emissions
+        public List<ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity> Emissions
         {
             get
             {
@@ -2833,7 +3058,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlArrayItemAttribute("Quantity", IsNullable = false)]
-        public ODSReportingODSQuantitiesPauFdstProcessQuantityQuantity1[] MakeUp
+        public List<ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity> MakeUp
         {
             get
             {
@@ -2938,17 +3163,17 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityQuantity
+    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity
     {
 
-        private ODSReportingODSQuantitiesPauFdstProcessQuantityQuantitySubstanceCode substanceCodeField;
+        private ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityEmissionsSubstanceCode substanceCodeField;
 
-        private byte valueField;
+        private string valueField;
 
-        private byte estimatedValueField;
+        private string estimatedValueField;
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesPauFdstProcessQuantityQuantitySubstanceCode SubstanceCode
+        public ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityEmissionsSubstanceCode SubstanceCode
         {
             get
             {
@@ -2961,7 +3186,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public byte Value
+        public string Value
         {
             get
             {
@@ -2974,7 +3199,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public byte EstimatedValue
+        public string EstimatedValue
         {
             get
             {
@@ -2991,7 +3216,7 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityQuantitySubstanceCode
+    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityEmissionsSubstanceCode
     {
 
         private bool virginField;
@@ -3031,17 +3256,17 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityQuantity1
+    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity
     {
 
-        private ODSReportingODSQuantitiesPauFdstProcessQuantityQuantitySubstanceCode1 substanceCodeField;
+        private ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityMakeUpSubstanceCode substanceCodeField;
 
-        private ushort valueField;
+        private string valueField;
 
-        private ushort estimatedValueField;
+        private string estimatedValueField;
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesPauFdstProcessQuantityQuantitySubstanceCode1 SubstanceCode
+        public ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityMakeUpSubstanceCode SubstanceCode
         {
             get
             {
@@ -3054,7 +3279,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public ushort Value
+        public string Value
         {
             get
             {
@@ -3067,7 +3292,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public ushort EstimatedValue
+        public string EstimatedValue
         {
             get
             {
@@ -3084,7 +3309,7 @@ namespace ODSForms.Models
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
-    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityQuantitySubstanceCode1
+    public partial class ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityMakeUpSubstanceCode
     {
 
         private bool virginField;
@@ -3127,10 +3352,11 @@ namespace ODSForms.Models
     public partial class ODSReportingODSQuantitiesDestruction
     {
 
-        private ODSReportingODSQuantitiesDestructionDestructionQuantity destructionQuantityField;
+        private List<ODSReportingODSQuantitiesDestructionDestructionQuantity> destructionQuantityField = new List<ODSReportingODSQuantitiesDestructionDestructionQuantity>();
 
         /// <remarks/>
-        public ODSReportingODSQuantitiesDestructionDestructionQuantity DestructionQuantity
+        [System.Xml.Serialization.XmlElementAttribute("DestructionQuantity")]
+        public List<ODSReportingODSQuantitiesDestructionDestructionQuantity> DestructionQuantity
         {
             get
             {
@@ -3152,7 +3378,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesDestructionDestructionQuantityDestructionTechnology destructionTechnologyField;
 
-        private ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity[] quantityField;
+        private List<ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity> quantityField = new List<ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity>();
 
         /// <remarks/>
         public ODSReportingODSQuantitiesDestructionDestructionQuantityDestructionTechnology DestructionTechnology
@@ -3169,7 +3395,7 @@ namespace ODSForms.Models
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Quantity")]
-        public ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity[] Quantity
+        public List<ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity> Quantity
         {
             get
             {
@@ -3190,6 +3416,7 @@ namespace ODSForms.Models
     {
 
         private string codeField;
+        private string valueField;
 
         /// <remarks/>
         [System.Xml.Serialization.XmlAttributeAttribute()]
@@ -3202,6 +3429,20 @@ namespace ODSForms.Models
             set
             {
                 this.codeField = value;
+            }
+        }
+
+        /// <remarks/>
+        [System.Xml.Serialization.XmlTextAttribute()]
+        public string Value
+        {
+            get
+            {
+                return this.valueField;
+            }
+            set
+            {
+                this.valueField = value;
             }
         }
     }
