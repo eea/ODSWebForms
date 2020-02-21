@@ -22,7 +22,6 @@ namespace ODSForms.Controllers
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
-
             else
             {
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
@@ -106,27 +105,39 @@ namespace ODSForms.Controllers
                 PageId = Constants.cteScreen3;
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
-                var myModel = new Models.Table3Model();
-                myModel.CompanyId = ((Traveler)Session["TRAVELER"]).CompanyId;
-                myModel.CompanyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
-                myModel.CompanyName = ((Traveler)Session["TRAVELER"]).CompanyName;
-                myModel.ReportId = ((Traveler)Session["TRAVELER"]).ReportId;
-                myModel.Year = ((Traveler)Session["TRAVELER"]).ReportYear;
-                myModel.Substances = ((Traveler)Session["TRAVELER"]).Substances;
+                var myModel = new Models.Table3Model
+                {
+                    CompanyId = ((Traveler)Session["TRAVELER"]).CompanyId,
+                    CompanyCode = ((Traveler)Session["TRAVELER"]).CompanyCode,
+                    CompanyName = ((Traveler)Session["TRAVELER"]).CompanyName,
+                    ReportId = ((Traveler)Session["TRAVELER"]).ReportId,
+                    Year = ((Traveler)Session["TRAVELER"]).ReportYear,
+                    Substances = ((Traveler)Session["TRAVELER"]).Substances
+                };
                 // Tab list to Producer profile actor_type = actor_Producer
                 // Eventually in TAB3 but must be done in List_Substances before entering here
                 // List whose 2nd value is 1: indicates the visible tabs
 
                 ViewBag.EmptyQty = false;
 
+                //We determine how many other (id 15) registries there are on the table, so we can store every one of them
                 var hdnNumbers = new List<int>();
+                var hdnNumber = 0;
+
                 foreach (string hdnKey in pForm.AllKeys.Where(ak => ak.Contains("hdn_15")))
                 {
                     hdnNumbers.Add(int.Parse(hdnKey.Split('.')[1]));
                 }
 
-                //var hdnNumber = hdnNumbers != null ? hdnNumbers.Min() : 0;
-                var hdnNumber = 0;
+                var otherSubstances = new List<string>();
+
+                foreach (string hdnKey in pForm.AllKeys.Where(ak => ak.Contains("val_15")))
+                {
+                    otherSubstances.Add(hdnKey);
+                }
+
+                //We store the first substance Id of the sequence, that way we know when we have stored a whole line of the table.
+                int firstOtherSubstance = otherSubstances.Count > 0 ? int.Parse(otherSubstances.FirstOrDefault().Split('.')[1]) : 0;
 
                 //Get the usetypes selected
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
@@ -141,10 +152,11 @@ namespace ODSForms.Controllers
                         idSection = PageId, //To know in which section we should store
                         idSubstance = substance,
                         useType = useType,
-                        subject = (useType == Constants.cteUseTypeOther && virgin != true) ? pForm["hdn_" + useType + "." + hdnNumbers[hdnNumber]].ToString() : ""
+                        subject = (useType == Constants.cteUseTypeOther && !virgin && substance == firstOtherSubstance) ? pForm["hdn_" + useType + "." + hdnNumbers[hdnNumber]].ToString() : ""
                     };
 
-                    hdnNumber = (useType == Constants.cteUseTypeOther && virgin != true) ? hdnNumber+1 : hdnNumber;
+                    //We only add the hdnNumber when we are sure that we have reached the end of the substances we have to store
+                    hdnNumber = (useType == Constants.cteUseTypeOther && !virgin && substance == firstOtherSubstance) ? hdnNumber+1 : hdnNumber;
 
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                         mySubstance.quantity = null;

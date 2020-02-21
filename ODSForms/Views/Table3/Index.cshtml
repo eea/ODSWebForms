@@ -9,12 +9,12 @@
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("readonly")
-        //    $("#addUseType").attr("enabled", "enabled");
+            //$("#addUseType").attr("enabled", "enabled");
         }
         else {
             $("#otherType").attr("readonly", "readonly");
             $("#otherType").val("");
-    //        $("#addUseType").attr("enabled", "enabled");
+            //$("#addUseType").attr("enabled", "enabled");
         }
     }
 
@@ -74,7 +74,7 @@
                 }
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" onclick=\"refreshOptions("+$("#selUseTypes option:selected").val()+")\" style=\"cursor:pointer;\"  data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  \"></span></td>";
 
-                    if ($("#selUseTypes option:selected").val() != other) {
+                if ($("#selUseTypes option:selected").val() != other) {
                     $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
                 }
 
@@ -216,7 +216,6 @@
 
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        
                                         var value = "";
                                         var disabled = "";
                                         if (!substance.Virgin)
