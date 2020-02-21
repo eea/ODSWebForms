@@ -108,11 +108,11 @@
     }
 
     function integrity() {
-        if (document.getElementsByClassName("hiddenDescription").length > 1) {
-            var valueActualDescriptions = $("#otherType").val();
+        if (document.getElementsByClassName("hiddenDescription").length > 0) {
+            var valueCurrentDescriptions = $("#otherType").val();
             var elementsDesciption = document.getElementsByClassName("hiddenDescription");
             for (var i = 0; i < elementsDesciption.length; i++) {
-                if (valueActualDescriptions != "" && elementsDesciption.item(i).value == valueActualDescriptions) {
+                if (valueCurrentDescriptions != "" && elementsDesciption.item(i).value == valueCurrentDescriptions) {
                     return false;
                 }
             }
