@@ -14,9 +14,9 @@ namespace ODSForms.Models
         private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
-        List<Tuple<string, decimal>> _dataTable = new List<Tuple<string, decimal>>();
+        Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
         List<Objects.UsesLazy> _selectedUseTypes = new List<Objects.UsesLazy>();
-        Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
+        Dictionary<string, decimal> _totalRow = new Dictionary<string, decimal>();
         
 
 
@@ -60,7 +60,7 @@ namespace ODSForms.Models
             }
         }
 
-        public List<Tuple<string, decimal>> DataTable
+        public Dictionary<string, decimal> DataTable
         {
             get
             {
@@ -73,7 +73,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<long, decimal> TotalRow
+        public Dictionary<string, decimal> TotalRow
         {
             get
             {

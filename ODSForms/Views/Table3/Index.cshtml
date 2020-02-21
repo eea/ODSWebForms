@@ -81,6 +81,7 @@
                 $("#dataTable tbody").append(newRow);
                 $("#selUseTypes").val(1);
                 $("#otherType").val("");
+                $("#otherType").attr("readonly", "readonly");
                 updateQuantitiesTable($("dataTable"));
                 refreshPattern();
 
@@ -210,33 +211,27 @@
                         <tbody>
                             @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
                             {
-                                <tr>
-                                    <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@hdnNumber" name="hdn_@row.UseType.@hdnNumber" value="@row.OtherDescription" /></td>
-                                    @if (row.UseType == 15) { hdnNumber++; }
+                            <tr>
+                                <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@hdnNumber" name="hdn_@row.UseType.@hdnNumber" value="@row.OtherDescription" /></td>
+                                @if (row.UseType == 15) { hdnNumber++; }
 
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var value = "";
+                                    var disabled = "";
+                                    if (!substance.Virgin)
                                     {
-                                        var value = "";
-                                        var disabled = "";
-                                        if (!substance.Virgin)
-                                        {
-                                            disabled = " readonly style =color:graytext;background:buttonface; ";
-                                        }
-                                        else
-                                        {
-                                            foreach (var item in Model.DataTable)
-                                            {
-                                                if (item.Item1.Contains(row.UseType.ToString() + "." + substance.Id.ToString()))
-                                                {
-                                                    value = (item.Item2.ToString());
-                                                }
-                                            }
-                                        }
-                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" value="@value" /></td>
-                                        valNumber++;
+                                        disabled = " readonly style =color:graytext;background:buttonface; ";
                                     }
-                                    <td><span onclick="refreshOptions('@row.UseType.ToString()')" class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
-                                </tr>
+                                    else
+                                    {
+                                        value = Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + valNumber].ToString();
+                                    }
+                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" value="@value" /></td>
+                                    valNumber++;
+                                }
+                                <td><span onclick="refreshOptions('@row.UseType.ToString()')" class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                            </tr>
                             }
                         </tbody>
                         <tfoot>
@@ -247,8 +242,8 @@
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <th style="text-align:right">
-                                            @if (Model.TotalRow.ContainsKey(substance.Id))
-                                            {@Model.TotalRow[substance.Id]}
+                                            @if (Model.TotalRow.ContainsKey(substance.Id.ToString()))
+                                            {@Model.TotalRow[substance.Id.ToString()]}
                                         </th>
                                     }
                                 }

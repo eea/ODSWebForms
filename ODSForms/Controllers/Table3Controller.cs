@@ -67,14 +67,14 @@ namespace ODSForms.Controllers
                         myModel.SelectedUseTypes.Add(row);
                     }
 
-                    myModel.DataTable.Add(new Tuple<string, decimal>(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + recordNumber, (int)record.quantity.GetValueOrDefault()));
+                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + recordNumber, (int)record.quantity.GetValueOrDefault());
 
-                    if (!myModel.TotalRow.ContainsKey(record.idSubstance))
+                    if (!myModel.TotalRow.ContainsKey(record.idSubstance.ToString()))
                     {
-                        myModel.TotalRow.Add(record.idSubstance, 0);
+                        myModel.TotalRow.Add(record.idSubstance.ToString() + "." + recordNumber, 0);
                     }
 
-                    myModel.TotalRow[record.idSubstance] += (int)record.quantity.GetValueOrDefault();
+                    myModel.TotalRow[record.idSubstance.ToString() + "." + recordNumber] += (int)record.quantity.GetValueOrDefault();
                     recordNumber++;
                 }
 
@@ -176,7 +176,9 @@ namespace ODSForms.Controllers
                 //Get all the records for this table (idSection)
                 records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
 
-                //We create a key using the combination for each row (useType) and colunm (substance)
+                var recordNumber = 0;
+
+                //We create a key using the combination for each row (useType) and column (substance)
                 foreach (ReportSubstances record in records)
                 {
                     UsesLazy row = new UsesLazy
@@ -187,20 +189,25 @@ namespace ODSForms.Controllers
                         OtherDescription = record.subject
                     };
 
-                    //If doesn't exist in the relation of usetypes
+                    //If doesn't exist in the relation of usetypes and is not "Other"
                     if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
                     {
                         myModel.SelectedUseTypes.Add(row);
                     }
-
-                    myModel.DataTable.Add(new Tuple<string, decimal>(record.useType.ToString() + "." + record.idSubstance.ToString(), record.quantity.GetValueOrDefault()));
-
-                    if (!myModel.TotalRow.ContainsKey(record.idSubstance))
+                    else if (myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType) && row.UseType == 15 && !string.IsNullOrEmpty(row.OtherDescription))
                     {
-                        myModel.TotalRow.Add(record.idSubstance, 0);
+                        myModel.SelectedUseTypes.Add(row);
                     }
 
-                    myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + recordNumber, record.quantity.GetValueOrDefault());
+
+                    if (!myModel.TotalRow.ContainsKey(record.idSubstance.ToString()))
+                    {
+                        myModel.TotalRow.Add(record.idSubstance.ToString() + "." + recordNumber.ToString(), 0);
+                    }
+
+                    myModel.TotalRow[record.idSubstance.ToString() + "." + recordNumber.ToString()] += record.quantity.GetValueOrDefault();
+                    recordNumber++;
                 }
             }
             catch (Exception ex)
