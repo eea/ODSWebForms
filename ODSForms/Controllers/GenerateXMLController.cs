@@ -155,7 +155,7 @@ namespace ODSForms.Controllers
                         }
 
                         var quantity = "";
-                        if ((int)reportSubstances.quantity != -1)
+                        if ((int?)reportSubstances.quantity != -1 && reportSubstances.quantity != null)
                         {
                             quantity = ((int)reportSubstances.quantity).ToString();
                         }
@@ -224,7 +224,7 @@ namespace ODSForms.Controllers
                         }
 
                         var quantity = "";
-                        if ((int)reportSubstance.quantity != -1)
+                        if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
                         {
                             quantity = ((int)reportSubstance.quantity).ToString();
                         }
@@ -284,7 +284,7 @@ namespace ODSForms.Controllers
                         substanceCode = reportSubstance.Substances.code + "(non-virgin)";
                     }
                     var quantity = "";
-                    if ((int)reportSubstance.quantity != -1)
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
                     {
                         quantity = ((int)reportSubstance.quantity).ToString();
                     }
@@ -352,7 +352,7 @@ namespace ODSForms.Controllers
                         substanceCode = reportSubstance.Substances.code + "(non-virgin)";
                     }
                     var quantity = "";
-                    if ((int)reportSubstance.quantity != -1)
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
                     {
                         quantity = ((int)reportSubstance.quantity).ToString();
                     }
@@ -428,7 +428,7 @@ namespace ODSForms.Controllers
                         substanceCode = reportSubstance.Substances.code + "(non-virgin)";
                     }
                     var quantity = "";
-                    if ((int)reportSubstance.quantity != -1)
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
                     {
                         quantity = ((int)reportSubstance.quantity).ToString();
                     }
@@ -492,7 +492,7 @@ namespace ODSForms.Controllers
                     oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
 
                     var quantity = "";
-                    if((int)reportSubstance.quantity != -1)
+                    if((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
                     {
                         quantity = ((int)reportSubstance.quantity).ToString();
                     }
@@ -554,7 +554,7 @@ namespace ODSForms.Controllers
                     }
 
                     var quantity = "";
-                    if ((int)reportSubstance.quantity != -1)
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
                     {
                         quantity = ((int)reportSubstance.quantity).ToString();
                     }
