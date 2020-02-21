@@ -1813,6 +1813,7 @@ namespace ODSForms.Models
         private List<ODSReportingODSQuantitiesTotalImportsImportQuantity> importQuantityField = new List<ODSReportingODSQuantitiesTotalImportsImportQuantity>();
 
         /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute("ImportQuantity")]
         public List<ODSReportingODSQuantitiesTotalImportsImportQuantity> ImportQuantity
         {
             get
