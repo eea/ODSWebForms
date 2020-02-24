@@ -41,7 +41,7 @@ namespace ODSForms.Controllers
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
             var modelYearForStocks = Int32.Parse(myModel.Year)-1;
             myModel.OldStocksData = db.StocksData.Where(x => x.code == myModel.CompanyCode && x.stockYear == modelYearForStocks.ToString()).ToList();
-
+            
             myModel.UseTypes.AddRange(db.UseTypes.Where(ut => Constants.arrTSuseType.Contains(ut.id)).OrderByDescending(ut => ut.id.ToString().Length).ThenBy(ut => ut.id).ToList());
 
             //Get all the records for this table (idSection)

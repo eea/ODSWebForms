@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web;
 
@@ -58,9 +59,9 @@ namespace ODSForms.Objects
         public const int ctePSFeedstockEU = 32;
         public const int ctePSFeedstockNotEU = 33;
         public const int ctePSDestruction = 3;
-        public static List<int> arrPSSuseType = new List<int>() { 3, 32, 33 };
+        public static List<int> arrPSSuseType = ConfigurationManager.AppSettings["PSUSETYPE"].ToString().Split(',').Select(Int32.Parse).ToList(); 
         //For the TolatStocks, the codes of the for feedstock use in EU, and feedstock use outside EU
-        //Those literals came from the old app
-        public static List<int> arrTSuseType = new List<int>() { 30, 31, 3 };
+        //Those literals come from the old app
+        public static List<int> arrTSuseType = ConfigurationManager.AppSettings["TSUSETYPE"].ToString().Split(',').Select(Int32.Parse).ToList();
     }
 }

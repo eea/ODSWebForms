@@ -37,7 +37,8 @@ namespace ODSForms.Controllers
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
 
             //Get the type for this screen
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.id== Constants.ctePSFeedstockEU || ut.id == Constants.ctePSFeedstockNotEU || ut.id == Constants.ctePSDestruction).ToList();
+            //myModel.UseTypes = db.UseTypes.Where(ut => ut.id== Constants.ctePSFeedstockEU || ut.id == Constants.ctePSFeedstockNotEU || ut.id == Constants.ctePSDestruction).ToList();
+            myModel.UseTypes.AddRange(db.UseTypes.Where(ut => Constants.arrPSSuseType.Contains(ut.id)).OrderByDescending(ut => ut.id.ToString().Length).ThenBy(ut => ut.id).ToList());
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
