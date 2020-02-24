@@ -9,7 +9,6 @@ namespace ODSForms.Models
 {
     public class Table4Model : TablesModelBase
     {
-
         private List<ODSEntities.ReportSubstances> _selectedSubstances = new List<ODSEntities.ReportSubstances>();
         private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
@@ -18,9 +17,6 @@ namespace ODSForms.Models
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
         List<Objects.UsesCompanyLazy> _selectedUseTypes = new List<Objects.UsesCompanyLazy>();
         Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
-
-
-
 
         public List<ReportSubstances> SelectedSubstances
         {
