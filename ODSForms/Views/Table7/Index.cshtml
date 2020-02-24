@@ -77,7 +77,7 @@
         if (checkCompleteness() && integrity()) {
             var text = $("#selUseTypes option:selected").text();
 
-            var pattern = "<tr id=\"row_[COD]\"><td>[FULLUSETYPE]<input type=\"hidden\" id=\"hdn_[COD].[USETYPE]\" name=\"hdn_[COD].[USETYPE]\" value=\"[USETYPE]\"><input type=\"hidden\" id=\"hdnOD_[COD].[USETYPE]\" name=\"hdn_[COD].[USETYPE]\" value=\"[ODESC]\"></td><td>[CPROCCDESC]<input type=\"hidden\" id=\"hdnCP_[COD].[USETYPE]\" name=\"hdnCP_[COD].[USETYPE]\" value=\"[CUSTOMPROCEDURE]\"></td><td>[COUNTRY]<input type=\"hidden\" id=\"hdnC_[COD].[USETYPE]\" name=\"hdnC_[COD].[USETYPE]\" value=\"[COUNTRYCOD]\"></td>[INPUTS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" \" data-usertype=\"[COD]\"></span></td></tr>";
+            var pattern = "<tr id=\"row_[COD]\"><td>[FULLUSETYPE]<input type=\"hidden\" id=\"hdn_[COD].[USETYPE]\" name=\"hdn_[COD].[USETYPE]\" value=\"[USETYPE]\"><input type=\"hidden\" id=\"hdnOD_[COD].[USETYPE]\" name=\"hdnOD_[COD].[USETYPE]\" value=\"[ODESC]\"></td><td>[CPROCCDESC]<input type=\"hidden\" id=\"hdnCP_[COD].[USETYPE]\" name=\"hdnCP_[COD].[USETYPE]\" value=\"[CUSTOMPROCEDURE]\"></td><td>[COUNTRY]<input type=\"hidden\" id=\"hdnC_[COD].[USETYPE]\" name=\"hdnC_[COD].[USETYPE]\" value=\"[COUNTRYCOD]\"></td>[INPUTS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" \" data-usertype=\"[COD]\"></span></td></tr>";
             var rowId = Date.now();
             var newRow = pattern.replace(/\[COD\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
@@ -216,7 +216,10 @@
                                
                             <tr id="row_@row.RowCode">
                                 
-                                <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
+                                <td>@row.getUseType() 
+                                    <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" />
+                                    <input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" />
+                                </td>
                                 <td>@row.CustomProcess <input type="hidden" id="hdnCP_@row.RowCode.@row.UseType" name="hdnCP_@row.RowCode.@row.UseType" value="@row.CustomProcess" /></td>
                                 <td>@row.CPCountry <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.CPCountryId" /></td>
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)

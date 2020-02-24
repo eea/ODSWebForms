@@ -1836,7 +1836,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesTotalImportsImportQuantityCountry countryField;
 
-        private object customsProcedureField;
+        private string customsProcedureField;
 
         private ODSReportingODSQuantitiesTotalImportsImportQuantitySubject subjectField;
 
@@ -1856,7 +1856,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object CustomsProcedure
+        public string CustomsProcedure
         {
             get
             {
@@ -2060,7 +2060,7 @@ namespace ODSForms.Models
         private List<ODSReportingODSQuantitiesTotalStocksStockQuantity> stocksQuantityField = new List<ODSReportingODSQuantitiesTotalStocksStockQuantity>();
 
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute("StocksQuantity")]
+        [System.Xml.Serialization.XmlElementAttribute("StockQuantity")]
         public List<ODSReportingODSQuantitiesTotalStocksStockQuantity> StocksQuantity
         {
             get
@@ -2272,7 +2272,7 @@ namespace ODSForms.Models
         private List<ODSReportingODSQuantitiesProducerStocksStockQuantity> stocksQuantityField = new List<ODSReportingODSQuantitiesProducerStocksStockQuantity>();
 
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute("StocksQuantity")]
+        [System.Xml.Serialization.XmlElementAttribute("StockQuantity")]
         public List<ODSReportingODSQuantitiesProducerStocksStockQuantity> StocksQuantity
         {
             get
@@ -3457,7 +3457,7 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesDestructionDestructionQuantityQuantitySubstanceCode substanceCodeField;
 
-        private object valueField;
+        private string valueField;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesDestructionDestructionQuantityQuantitySubstanceCode SubstanceCode
@@ -3473,7 +3473,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public object Value
+        public string Value
         {
             get
             {

@@ -388,6 +388,7 @@ namespace ODSForms.Controllers
                 string countryVal = "";
                 string countryDesc = "";
 
+
                 //Customprocedure
                 string customProcedure = "";
 
@@ -444,6 +445,8 @@ namespace ODSForms.Controllers
                 oDSQuantitiesTotalImportsImportQuantity.Country.Value = countryVal;
                 oDSQuantitiesTotalImportsImportQuantity.Country.desc = countryDesc;
 
+                oDSQuantitiesTotalImportsImportQuantity.CustomsProcedure = customProcedure;
+
                 oDSQuantitiesTotalImportsImportQuantity.Subject.usetype = subjectUsetype;
                 oDSQuantitiesTotalImportsImportQuantity.Subject.Value = subjectValue;
 
@@ -456,8 +459,9 @@ namespace ODSForms.Controllers
             foreach (var stocks in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.stocksDate}).Distinct().ToList())
             {
                 ODSReportingODSQuantitiesTotalStocksStockQuantity oDSReportingODSQuantitiesTotalStocksStockQuantity = new ODSReportingODSQuantitiesTotalStocksStockQuantity();
-                
-                
+
+                string date = "";
+
                 //Subject 
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.Subject = new ODSReportingODSQuantitiesTotalStocksStockQuantitySubject();
 
@@ -469,6 +473,7 @@ namespace ODSForms.Controllers
 
                 foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
                 {
+                    date = reportSubstance.stocksDate;
 
                     //Subject
                     subjectUsetype = reportSubstance.UseTypes.usetype;
@@ -509,6 +514,7 @@ namespace ODSForms.Controllers
 
                     oDSReportingODSQuantitiesTotalStocksStockQuantity.Quantity.Add(oDSQuantitiesTotalStocksStockQuantityQuantity);
                 }
+                oDSReportingODSQuantitiesTotalStocksStockQuantity.date = date;
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.Subject.usetype = subjectUsetype;
 
                 xml.ODSQuantities.TotalStocks.StocksQuantity.Add(oDSReportingODSQuantitiesTotalStocksStockQuantity);
@@ -622,10 +628,15 @@ namespace ODSForms.Controllers
                     {
                         substanceCode = reportSubstance.Substances.code + "(non-virgin)";
                     }
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
                     oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
 
-                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.Value = ((int)reportSubstance.quantity).ToString();
+                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.Value = quantity;
 
                     oDSQuantitiesSalesEUMarketSaleEUQuantity.Quantity.Add(oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity);
                 }
@@ -686,10 +697,17 @@ namespace ODSForms.Controllers
                     {
                         substanceCode = reportSubstance.Substances.code + "(non-virgin)";
                     }
+
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+
                     oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
 
-                    oDSQuantitiesExportFromEUExportQuantityQuantity.Value = ((int)reportSubstance.quantity).ToString();
+                    oDSQuantitiesExportFromEUExportQuantityQuantity.Value = quantity;
 
                     oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity.Add(oDSQuantitiesExportFromEUExportQuantityQuantity);
                 }
@@ -791,8 +809,10 @@ namespace ODSForms.Controllers
 
 
                 xml.ODSQuantities.PauFdst.ProcessQuantity.Add(reportingODSQuantitiesPauFdstProcessQuantity);
-            }
+                xml.ODSQuantities.PauFdst.Comments = "";
 
+            }
+            
 
             xml.ODSQuantities.UseWithinReporting = "";
 
@@ -842,10 +862,17 @@ namespace ODSForms.Controllers
                     {
                         substanceCode = reportSubstance.Substances.code + "(non-virgin)";
                     }
+
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
 
-                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Value = ((int)reportSubstance.quantity).ToString();
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Value = quantity;
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantity.Quantity.Add(oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity);
                 }
