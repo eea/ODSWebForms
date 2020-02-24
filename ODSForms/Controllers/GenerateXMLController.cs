@@ -32,10 +32,10 @@ namespace ODSForms.Controllers
             xml.GeneralReportData = new Models.ODSReportingGeneralReportData();
 
             xml.GeneralReportData.status = odsReporting.M_Status.status;
-            xml.GeneralReportData.lang = odsReporting.Companies.code;
+            xml.GeneralReportData.lang = "en";
 
             xml.GeneralReportData.Company = new Models.ODSReportingGeneralReportDataCompany();
-            xml.GeneralReportData.Company.status = odsReporting.Companies.status.ToString();
+            xml.GeneralReportData.Company.status = odsReporting.Companies.M_Status.status;
             xml.GeneralReportData.Company.CompanyId = odsReporting.Companies.companyId;
             xml.GeneralReportData.Company.CompanyName = odsReporting.Companies.name;
 
@@ -43,7 +43,7 @@ namespace ODSForms.Controllers
 
             xml.GeneralReportData.Company.PostalAddress.StreetAddress = odsReporting.Companies.address;
             xml.GeneralReportData.Company.PostalAddress.City = odsReporting.Companies.city;
-            xml.GeneralReportData.Company.PostalAddress.Region = odsReporting.Companies.region;
+            xml.GeneralReportData.Company.PostalAddress.Region = odsReporting.Companies.region.Trim();
             xml.GeneralReportData.Company.PostalAddress.PostalCode = odsReporting.Companies.postalCode;
 
             xml.GeneralReportData.Company.Country = new Models.ODSReportingGeneralReportDataCompanyCountry();
@@ -75,14 +75,20 @@ namespace ODSForms.Controllers
             xml.GeneralReportData.Company.Actor.ProcessAgent = ((bool)odsReporting.actor_ProcessAgent);
             xml.GeneralReportData.Company.Actor.Feedstock = ((bool)odsReporting.actorFeedstock);
             xml.GeneralReportData.Company.Actor.Destruction = ((bool)odsReporting.actor_Destruction);
-            
-            // xml.GeneralReportData.SubmissionDate = ((DateTime)odsReporting.submissionDate);
+
+            string submissionDate = "";
+            if(((DateTime?)odsReporting.submissionDate).ToString() == null)
+            {
+                submissionDate = ((DateTime)odsReporting.submissionDate).ToString();
+            }
+                
+            xml.GeneralReportData.SubmissionDate = submissionDate;
 
             xml.GeneralReportData.TransactionYear = new Models.ODSReportingGeneralReportDataTransactionYear();
 
             xml.GeneralReportData.TransactionYear.valid = ((bool)odsReporting.transactionYear_valid);
             xml.GeneralReportData.TransactionYear.Value = odsReporting.transactionYear.ToString();
-
+            
             //ODSSubstances
 
             foreach (SubstancesInReport reportSubstances in db.SubstancesInReport.Where(sir => sir.reportId == odsReporting.idODSReporting).ToList())
@@ -111,83 +117,784 @@ namespace ODSForms.Controllers
 
             //TotalProduction
 
-            xml.ODSQuantities.TotalProduction = new List<ODSReportingODSQuantitiesTotalProduction>();
-
-            //xml.ODSQuantities.TotalProduction.ProductionQuantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantity>();
-            //xml.ODSQuantities.TotalProduction.ProductionQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantity>();
             
-            foreach (int useType in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3).Select(rs => rs.useType).Distinct().ToList())
+
+            xml.ODSQuantities.TotalProduction.ProductionQuantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantity>();
+            
+            foreach (var useType in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3).Select(rs => new { rs.useType, rs.subject}).Distinct().ToList())
             {
-                 ODSReportingODSQuantitiesTotalProduction oDSReportingODSQuantitiesTotalProduction = new ODSReportingODSQuantitiesTotalProduction();
-                foreach(ReportSubstances reportSubstances in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3 && rs.useType == useType).ToList())
+                ODSReportingODSQuantitiesTotalProductionProductionQuantity oDSReportingODSQuantitiesTotalProduction = new ODSReportingODSQuantitiesTotalProductionProductionQuantity();
+                oDSReportingODSQuantitiesTotalProduction.Subject = new ODSReportingODSQuantitiesTotalProductionProductionQuantitySubject();
+                string ut = "";
+                string utod = "";
+                oDSReportingODSQuantitiesTotalProduction.Quantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstances in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3 && rs.useType == useType.useType && rs.subject == useType.subject).ToList())
                 {
 
-                    oDSReportingODSQuantitiesTotalProduction.ProductionQuantity = new ODSReportingODSQuantitiesTotalProductionProductionQuantity();
-                    oDSReportingODSQuantitiesTotalProduction.ProductionQuantity.Subject = new ODSReportingODSQuantitiesTotalProductionProductionQuantitySubject();
+                    ut = reportSubstances.UseTypes.usetype;
+                    utod = reportSubstances.subject;
 
-                    oDSReportingODSQuantitiesTotalProduction.ProductionQuantity.Subject.usetype = reportSubstances.UseTypes.usetype;
 
-                    oDSReportingODSQuantitiesTotalProduction.ProductionQuantity.Subject.Value = reportSubstances.comment;
-
-                    
 
                     ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantity oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity = new ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantity();
                     oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantitySubstanceCode();
-                    oDSReportingODSQuantitiesTotalProduction.ProductionQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantity>();
+                    
 
-                    foreach (ReportSubstances reportSubstances2 in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3 && rs.useType == reportSubstances.useType).ToList())
-                    {
+                   // foreach (ReportSubstances reportSubstances2 in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3 && rs.useType == reportSubstances.useType).ToList())
+                    //{
 
                         var substanceCode = "";
-                        if (reportSubstances2.Substances.virgin == true)
+                        if (reportSubstances.Substances.virgin == true)
                         {
-                            substanceCode = reportSubstances2.Substances.code + "(virgin)";
+                            substanceCode = reportSubstances.Substances.code + "(virgin)";
                         }
                         else
                         {
-                            substanceCode = reportSubstances2.Substances.code + "(non-virgin)";
+                            substanceCode = reportSubstances.Substances.code + "(non-virgin)";
+                        }
+
+                        var quantity = "";
+                        if ((int?)reportSubstances.quantity != -1 && reportSubstances.quantity != null)
+                        {
+                            quantity = ((int)reportSubstances.quantity).ToString();
                         }
                         oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.Value = substanceCode;
-                        oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.virgin = reportSubstances2.Substances.virgin;
+                        oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.virgin = reportSubstances.Substances.virgin;
 
-                        oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.Value = (int)reportSubstances2.quantity;
+                        oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.Value = quantity;
 
-                        oDSReportingODSQuantitiesTotalProduction.ProductionQuantity.Quantity.Add(oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity);
-                    }
-                    
+                        oDSReportingODSQuantitiesTotalProduction.Quantity.Add(oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity);
+                    //}
                 }
-                xml.ODSQuantities.TotalProduction.Add(oDSReportingODSQuantitiesTotalProduction);
+                oDSReportingODSQuantitiesTotalProduction.Subject.usetype = ut;
+                oDSReportingODSQuantitiesTotalProduction.Subject.Value = utod;
+                //oDSReportingODSQuantitiesTotalProduction.Subject.usetype = db.UseTypes.Find(useType).usetype;
+
+                //oDSReportingODSQuantitiesTotalProduction.Subject.Value = reportSubstances.comment;
+
+                xml.ODSQuantities.TotalProduction.ProductionQuantity.Add(oDSReportingODSQuantitiesTotalProduction);
             }
 
             //IndustrialRationalisation
 
-            xml.ODSQuantities.IndustrialRationalisation = new List<ODSReportingODSQuantitiesIndustrialRationalisation>();
-
-            foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 4).ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 4).Select(rs => new { rs.useType, rs.company, rs.subject}).Distinct().ToList())
             {
-                ODSReportingODSQuantitiesIndustrialRationalisation oDSReportingODSQuantitiesIndustrialRationalisation = new ODSReportingODSQuantitiesIndustrialRationalisation();
-                oDSReportingODSQuantitiesIndustrialRationalisation.CompanyQuantity = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity();
-                oDSReportingODSQuantitiesIndustrialRationalisation.CompanyQuantity.Company = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityCompany();
-                oDSReportingODSQuantitiesIndustrialRationalisation.CompanyQuantity.Company.Country = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityCompanyCountry();
+                ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity();
+                //Company
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Company = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityCompany();
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Company.Country = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityCompanyCountry();
+                string companyName = "";
+                string companyAddress = "";
+                string countryValue = "";
+                string countryDesc = "";
 
-                oDSReportingODSQuantitiesIndustrialRationalisation.CompanyQuantity.Company.CompanyName = reportSubstance.CompaniesLazy1.name;
-                oDSReportingODSQuantitiesIndustrialRationalisation.CompanyQuantity.Company.CompanyAddress = reportSubstance.CompaniesLazy1.address;
-                oDSReportingODSQuantitiesIndustrialRationalisation.CompanyQuantity.Company.Country.desc = reportSubstance.CompaniesLazy1.Countries.code;
-                oDSReportingODSQuantitiesIndustrialRationalisation.CompanyQuantity.Company.Country.Value = reportSubstance.CompaniesLazy1.Countries.name;
+                //Subject 
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Subject = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantitySubject();
 
-                xml.ODSQuantities.IndustrialRationalisation.Add(oDSReportingODSQuantitiesIndustrialRationalisation);
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Quantity = new List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 4 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                {
+
+                    companyName = reportSubstance.CompaniesLazy1.name;
+                    companyAddress = reportSubstance.CompaniesLazy1.address;
+                    countryValue = reportSubstance.CompaniesLazy1.Countries.code;
+                    countryDesc = reportSubstance.CompaniesLazy1.Countries.name.Trim();
+
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity();
+
+                        var substanceCode = "";
+                        if (reportSubstance.Substances.virgin == true)
+                        {
+                            substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        }
+                        else
+                        {
+                            substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        }
+
+                        var quantity = "";
+                        if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                        {
+                            quantity = ((int)reportSubstance.quantity).ToString();
+                        }
+                        oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.Value = substanceCode;
+                        oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                        oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.Value = quantity;
+
+                        oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Quantity.Add(oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity);
+                    
+                
+                }
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Company.CompanyName = companyName;
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Company.CompanyAddress = companyAddress;
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Company.Country.Value = countryValue;
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Company.Country.desc = countryDesc;
+
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Subject.usetype = subjectUsetype;
+                oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Subject.Value = subjectValue;
+
+                xml.ODSQuantities.IndustrialRationalisation.CompanyQuantity.Add(oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity);
+
+            }
+
+            //RecycledReclaimed
+
+            foreach (int useType in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 5).Select(rs => rs.useType).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesRecycledReclaimedQuantity oDSQuantitiesRecycledReclaimedQuantity = new ODSReportingODSQuantitiesRecycledReclaimedQuantity();
+
+                //Subject 
+                oDSQuantitiesRecycledReclaimedQuantity.Subject = new ODSReportingODSQuantitiesRecycledReclaimedQuantitySubject();
+
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSQuantitiesRecycledReclaimedQuantity.Quantity = new List<ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 5 && rs.useType == useType).ToList())
+                {
+                    
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity oDSQuantitiesRecycledReclaimedQuantityQuantity = new ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity();
+
+                    oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantitySubstanceCode();
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+                    oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesRecycledReclaimedQuantityQuantity.Value = quantity;
+
+                    oDSQuantitiesRecycledReclaimedQuantity.Quantity.Add(oDSQuantitiesRecycledReclaimedQuantityQuantity);
+
+
+                }
+                
+                oDSQuantitiesRecycledReclaimedQuantity.Subject.usetype = subjectUsetype;
+                oDSQuantitiesRecycledReclaimedQuantity.Subject.Value = subjectValue;
+
+                xml.ODSQuantities.RecycledReclaimed.Add(oDSQuantitiesRecycledReclaimedQuantity);
+
+            }
+
+            //TotalRecived
+
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 6).Select(rs => new { rs.useType, rs.company, rs.subject }).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesTotalRecievedCompanyQuantity oDSReportingODSQuantitiesTotalRecievedCompanyQuantity = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantity();
+                //Company
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Company = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantityCompany();
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Company.Country = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantityCompanyCountry();
+                string companyName = "";
+                string companyAddress = "";
+                string countryValue = "";
+                string countryDesc = "";
+
+                //Subject 
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Subject = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantitySubject();
+
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 6 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                {
+
+                    companyName = reportSubstance.CompaniesLazy1.name;
+                    companyAddress = reportSubstance.CompaniesLazy1.address;
+                    countryValue = reportSubstance.CompaniesLazy1.Countries.code;
+                    countryDesc = reportSubstance.CompaniesLazy1.Countries.name.Trim();
+
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity oDSQuantitiesTotalRecievedCompanyQuantityQuantity = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity();
+                    oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantitySubstanceCode();
+
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+                    oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesTotalRecievedCompanyQuantityQuantity.Value = quantity;
+
+                    oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Quantity.Add(oDSQuantitiesTotalRecievedCompanyQuantityQuantity);
+
+
+                }
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Company.CompanyName = companyName;
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Company.CompanyAddress = companyAddress;
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Company.Country.Value = countryValue;
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Company.Country.desc = countryDesc;
+
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Subject.usetype = subjectUsetype;
+                oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Subject.Value = subjectValue;
+
+                xml.ODSQuantities.TotalRecieved.CompanyQuantity.Add(oDSReportingODSQuantitiesTotalRecievedCompanyQuantity);
 
             }
 
 
-                //create the XML File
+            //TotalImports
 
-                MemoryStream stream = new MemoryStream();
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 7).Select(rs => new { rs.useType, rs.country, rs.subject }).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesTotalImportsImportQuantity oDSQuantitiesTotalImportsImportQuantity = new ODSReportingODSQuantitiesTotalImportsImportQuantity();
+                //Country
+                oDSQuantitiesTotalImportsImportQuantity.Country = new ODSReportingODSQuantitiesTotalImportsImportQuantityCountry();
+                
+                string countryVal = "";
+                string countryDesc = "";
+
+
+                //Customprocedure
+                string customProcedure = "";
+
+                //Subject 
+                oDSQuantitiesTotalImportsImportQuantity.Subject = new ODSReportingODSQuantitiesTotalImportsImportQuantitySubject();
+
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSQuantitiesTotalImportsImportQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 7 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                {
+
+                    //Country
+                    countryVal = reportSubstance.Countries.code;
+                    countryDesc = reportSubstance.Countries.name.Trim();
+
+                    //CustomProcedure
+                    customProcedure = reportSubstance.customProcedure;
+
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity oDSQuantitiesTotalImportsImportQuantityQuantity = new ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity();
+                    oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesTotalImportsImportQuantityQuantitySubstanceCode();
+
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+                    oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesTotalImportsImportQuantityQuantity.Value = quantity;
+
+                    oDSQuantitiesTotalImportsImportQuantity.Quantity.Add(oDSQuantitiesTotalImportsImportQuantityQuantity);
+
+
+                }
+
+                oDSQuantitiesTotalImportsImportQuantity.Country.Value = countryVal;
+                oDSQuantitiesTotalImportsImportQuantity.Country.desc = countryDesc;
+
+                oDSQuantitiesTotalImportsImportQuantity.CustomsProcedure = customProcedure;
+
+                oDSQuantitiesTotalImportsImportQuantity.Subject.usetype = subjectUsetype;
+                oDSQuantitiesTotalImportsImportQuantity.Subject.Value = subjectValue;
+
+                xml.ODSQuantities.TotalImports.ImportQuantity.Add(oDSQuantitiesTotalImportsImportQuantity);
+
+            }
+
+            //TotalStocks
+
+            foreach (var stocks in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.stocksDate}).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesTotalStocksStockQuantity oDSReportingODSQuantitiesTotalStocksStockQuantity = new ODSReportingODSQuantitiesTotalStocksStockQuantity();
+
+                string date = "";
+
+                //Subject 
+                oDSReportingODSQuantitiesTotalStocksStockQuantity.Subject = new ODSReportingODSQuantitiesTotalStocksStockQuantitySubject();
+
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSReportingODSQuantitiesTotalStocksStockQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
+                {
+                    date = reportSubstance.stocksDate;
+
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity oDSQuantitiesTotalStocksStockQuantityQuantity = new ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity();
+                    oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesTotalStocksStockQuantityQuantitySubstanceCode();
+                    
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+
+                    oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+
+                    var quantity = "";
+                    if((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+
+                    List<StocksData> r = db.StocksData.Where(sd => sd.code == odsReporting.Companies.companyId
+                                                                                    && sd.stockYear == (odsReporting.transactionYear - 1).ToString() && sd.type == reportSubstance.UseTypes.usetype
+                                                                                    && sd.is_virgin == reportSubstance.Substances.virgin && sd.substance_name_form == substanceCode).ToList();
+
+                    var previousYear = (r!=null && r.Count > 0)? r.Select(sd => sd.result).First().ToString(): "";
+
+                    oDSQuantitiesTotalStocksStockQuantityQuantity.Value = quantity;
+                    oDSQuantitiesTotalStocksStockQuantityQuantity.Description = reportSubstance.comment;
+                    oDSQuantitiesTotalStocksStockQuantityQuantity.stocksPrevYear = previousYear;
+
+                    oDSReportingODSQuantitiesTotalStocksStockQuantity.Quantity.Add(oDSQuantitiesTotalStocksStockQuantityQuantity);
+                }
+                oDSReportingODSQuantitiesTotalStocksStockQuantity.date = date;
+                oDSReportingODSQuantitiesTotalStocksStockQuantity.Subject.usetype = subjectUsetype;
+
+                xml.ODSQuantities.TotalStocks.StocksQuantity.Add(oDSReportingODSQuantitiesTotalStocksStockQuantity);
+
+            }
+
+
+            //ProducerStocks
+
+            foreach (var stocks in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9).Select(rs => new { rs.useType, rs.stocksDate }).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesProducerStocksStockQuantity oDSReportingODSQuantitiesProducerStocksStockQuantity = new ODSReportingODSQuantitiesProducerStocksStockQuantity();
+
+
+                //Subject 
+                oDSReportingODSQuantitiesProducerStocksStockQuantity.Subject = new ODSReportingODSQuantitiesProducerStocksStockQuantitySubject();
+
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSReportingODSQuantitiesProducerStocksStockQuantity.Quantity = new List<ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
+                {
+
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity oDSQuantitiesProducerStocksStockQuantityQuantity = new ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity();
+                    oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesProducerStocksStockQuantityQuantitySubstanceCode();
+
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+                    oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+
+                    oDSQuantitiesProducerStocksStockQuantityQuantity.Value = quantity;
+
+                    oDSReportingODSQuantitiesProducerStocksStockQuantity.Quantity.Add(oDSQuantitiesProducerStocksStockQuantityQuantity);
+                }
+                oDSReportingODSQuantitiesProducerStocksStockQuantity.Subject.usetype = subjectUsetype;
+                oDSReportingODSQuantitiesProducerStocksStockQuantity.Subject.Value = subjectValue;
+
+                xml.ODSQuantities.ProducerStocks.StocksQuantity.Add(oDSReportingODSQuantitiesProducerStocksStockQuantity);
+
+            }
+
+
+            //SaleEUMarquet
+
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 10).Select(rs => new { rs.useType, rs.company }).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity oDSQuantitiesSalesEUMarketSaleEUQuantity = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity();
+
+                //Company
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Company = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityCompany();
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Company.Country = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityCompanyCountry();
+                string companyName = "";
+                string companyAddress = "";
+                string countryValue = "";
+                string countryDesc = "";
+
+                //Subject 
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Subject = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantitySubject();
+
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Quantity = new List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 10 && rs.company == company.company && rs.useType == company.useType ).ToList())
+                {
+
+                    //Company
+                    companyName = reportSubstance.CompaniesLazy1.name;
+                    companyAddress = reportSubstance.CompaniesLazy1.address;
+                    countryValue = reportSubstance.CompaniesLazy1.Countries.code;
+                    countryDesc = reportSubstance.CompaniesLazy1.Countries.name.Trim();
+
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity();
+                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantitySubstanceCode();
+
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+
+                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.Value = quantity;
+
+                    oDSQuantitiesSalesEUMarketSaleEUQuantity.Quantity.Add(oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity);
+                }
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Company.CompanyName = companyName;
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Company.CompanyAddress = companyAddress;
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Company.Country.Value = countryValue;
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Company.Country.desc = countryDesc;
+
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Subject.usetype = subjectUsetype;
+                oDSQuantitiesSalesEUMarketSaleEUQuantity.Subject.Value = subjectValue;
+
+                xml.ODSQuantities.SalesEUMarket.SaleEUQuantity.Add(oDSQuantitiesSalesEUMarketSaleEUQuantity);
+
+            }
+
+            //ExportFromEU
+
+            foreach (var country in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 11).Select(rs => new { rs.country, rs.subject }).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesExportFromEUExportQuantity oDSReportingODSQuantitiesExportFromEUExportQuantity = new ODSReportingODSQuantitiesExportFromEUExportQuantity();
+
+                //Company
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.Country = new ODSReportingODSQuantitiesExportFromEUExportQuantityCountry();
+                
+                string countryValue = "";
+                string countryDesc = "";
+
+                //Subject 
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.Subject = new ODSReportingODSQuantitiesExportFromEUExportQuantitySubject();
+
+                string subjectUsetype = "";
+                string subjectValue = "";
+
+                //Quantity
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity = new List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 11 && rs.country == country.country && rs.subject == country.subject).ToList())
+                {
+
+                    //Country                   
+                    countryValue = reportSubstance.Countries.code;
+                    countryDesc = reportSubstance.Countries.name.Trim();
+
+                    //Subject
+                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectValue = reportSubstance.subject;
+
+                    //Quantity
+                    ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity oDSQuantitiesExportFromEUExportQuantityQuantity = new ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity();
+                    oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesExportFromEUExportQuantityQuantitySubstanceCode();
+
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+
+                    oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+
+                    oDSQuantitiesExportFromEUExportQuantityQuantity.Value = quantity;
+
+                    oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity.Add(oDSQuantitiesExportFromEUExportQuantityQuantity);
+                }
+
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.Country.Value = countryValue;
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.Country.desc = countryDesc;
+
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.Subject.usetype = subjectUsetype;
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.Subject.Value = subjectValue;
+
+                xml.ODSQuantities.ExportFromEU.ExportQuantity.Add(oDSReportingODSQuantitiesExportFromEUExportQuantity);
+
+            }
+
+
+            //PauFdst
+            foreach(ProcessByQyt paufdst in db.ProcessByQyt.Where(pbq => pbq.idODSReporting == odsReporting.idODSReporting).ToList())
+            {
+                ODSReportingODSQuantitiesPauFdstProcessQuantity reportingODSQuantitiesPauFdstProcessQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantity();
+                reportingODSQuantitiesPauFdstProcessQuantity.Process = new ODSReportingODSQuantitiesPauFdstProcessQuantityProcess();
+
+                reportingODSQuantitiesPauFdstProcessQuantity.Process.code = paufdst.Process.shortdesc;
+                reportingODSQuantitiesPauFdstProcessQuantity.Process.comment = paufdst.comment;
+                reportingODSQuantitiesPauFdstProcessQuantity.Process.containment = paufdst.containment;
+                reportingODSQuantitiesPauFdstProcessQuantity.Process.substance = paufdst.Process.SubstanceCode;
+                reportingODSQuantitiesPauFdstProcessQuantity.Process.Value = paufdst.Process.description;
+
+                reportingODSQuantitiesPauFdstProcessQuantity.Emissions = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity>();
+
+                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 4).ToList())
+                {
+                    ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity();
+                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityEmissionsSubstanceCode();
+                    var substanceCode = "";
+                    if (reportSubstaceProcess.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstaceProcess.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstaceProcess.Substances.code + "(non-virgin)";
+                    }
+                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode.Value = substanceCode;
+                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode.virgin = reportSubstaceProcess.Substances.virgin;
+
+                    var emissionsValue = "";
+                    if (reportSubstaceProcess.quantity != null)
+                    {
+                        emissionsValue = ((int)reportSubstaceProcess.quantity).ToString();
+                    }
+
+                    var emissionsEstimatedValue = "";
+                    if (reportSubstaceProcess.estimatedQuantity != null)
+                    {
+                        emissionsEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString();
+                    }
+
+                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.Value = emissionsValue;
+                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.EstimatedValue = emissionsEstimatedValue;
+
+                    reportingODSQuantitiesPauFdstProcessQuantity.Emissions.Add(reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity);
+
+
+                }
+
+                reportingODSQuantitiesPauFdstProcessQuantity.MakeUp = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity>();
+                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 5).ToList())
+                {
+                    ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity();
+                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityMakeUpSubstanceCode();
+                    var substanceCode = "";
+                    if (reportSubstaceProcess.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstaceProcess.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstaceProcess.Substances.code + "(non-virgin)";
+                    }
+                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode.Value = substanceCode;
+                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode.virgin = reportSubstaceProcess.Substances.virgin;
+
+                    var makeUpValue = "";
+                    if(reportSubstaceProcess.quantity != null)
+                    {
+                        makeUpValue = ((int)reportSubstaceProcess.quantity).ToString();
+                    }
+
+                    var makeUpEstimatedValue = "";
+                    if (reportSubstaceProcess.estimatedQuantity!= null)
+                    {
+                        makeUpEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString();
+                    }
+                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.Value = makeUpValue;
+                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.EstimatedValue = makeUpEstimatedValue;
+
+                    reportingODSQuantitiesPauFdstProcessQuantity.MakeUp.Add(reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity);
+                }
+
+
+                xml.ODSQuantities.PauFdst.ProcessQuantity.Add(reportingODSQuantitiesPauFdstProcessQuantity);
+                xml.ODSQuantities.PauFdst.Comments = "";
+
+            }
+            
+
+            xml.ODSQuantities.UseWithinReporting = "";
+
+            //Destruction
+
+            foreach (var destruction in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 14).Select(rs => new { rs.destructionCode, rs.subject }).Distinct().ToList())
+            {
+                ODSReportingODSQuantitiesDestructionDestructionQuantity oDSReportingODSQuantitiesDestructionDestructionQuantity = new ODSReportingODSQuantitiesDestructionDestructionQuantity();
+
+              
+
+                //DestructionTech 
+                oDSReportingODSQuantitiesDestructionDestructionQuantity.DestructionTechnology = new ODSReportingODSQuantitiesDestructionDestructionQuantityDestructionTechnology();
+
+                string destructionTech = "";
+                string destructionTechCode = "";
+
+                //Quantity
+                oDSReportingODSQuantitiesDestructionDestructionQuantity.Quantity = new List<ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity>();
+
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 14 && rs.destructionCode == destruction.destructionCode && rs.subject == destruction.subject).ToList())
+                {
+
+                    //Subject
+                    destructionTechCode = reportSubstance.DestructionTechs.code;
+
+                    if(reportSubstance.DestructionTechs.code == "other")
+                    {
+
+                         destructionTech = reportSubstance.subject;
+                    }else
+                    {
+                        destructionTech = reportSubstance.DestructionTechs.desc;
+                    }
+                   
+
+                    //Quantity
+                    ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity = new ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity();
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesDestructionDestructionQuantityQuantitySubstanceCode();
+
+                    var substanceCode = "";
+                    if (reportSubstance.Substances.virgin == true)
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                    }
+                    else
+                    {
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                    }
+
+                    var quantity = "";
+                    if ((int?)reportSubstance.quantity != -1 && reportSubstance.quantity != null)
+                    {
+                        quantity = ((int)reportSubstance.quantity).ToString();
+                    }
+
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.Value = substanceCode;
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Value = quantity;
+
+                    oDSReportingODSQuantitiesDestructionDestructionQuantity.Quantity.Add(oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity);
+                }
+
+
+                oDSReportingODSQuantitiesDestructionDestructionQuantity.DestructionTechnology.Value = destructionTech;
+                oDSReportingODSQuantitiesDestructionDestructionQuantity.DestructionTechnology.code = destructionTechCode;
+
+                xml.ODSQuantities.Destruction.DestructionQuantity.Add(oDSReportingODSQuantitiesDestructionDestructionQuantity);
+
+            }
+
+
+            xml.Comments = odsReporting.comments;
+            //create the XML File
+
+            MemoryStream stream = new MemoryStream();
 
                  serializer.Serialize(stream, xml);
 
             stream.Position = 0;
-            return File(stream, "application/xml", "TestODS.xml");
+            return File(stream, "application/xml", "Ozone_Depleting_Substances.xml");
 
         }
     }

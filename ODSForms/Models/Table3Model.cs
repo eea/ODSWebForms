@@ -16,7 +16,7 @@ namespace ODSForms.Models
         //data table
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
         List<Objects.UsesLazy> _selectedUseTypes = new List<Objects.UsesLazy>();
-        Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
+        Dictionary<string, decimal> _totalRow = new Dictionary<string, decimal>();
         
 
 
@@ -73,7 +73,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<long, decimal> TotalRow
+        public Dictionary<string, decimal> TotalRow
         {
             get
             {

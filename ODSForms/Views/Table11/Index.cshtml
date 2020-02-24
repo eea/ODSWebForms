@@ -50,7 +50,7 @@
             var disable = "";
             var rows = "";
              @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>rows += "<td><input type=\"number\" pattern=\"^[0-9]\" lang=\"en-EN\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\"  @((!substance.Virgin)? " style =color:graytext;background:buttonface; readonly ":"")  /></td>";</text>
+                <text>rows += "<td><input type=\"number\" pattern=\"^[0-9]\" lang=\"en-EN\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" /></td>";</text>
             }
             newRow = newRow.replace('\[ROWS\]', rows);
 
@@ -185,7 +185,7 @@
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
 
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>
@@ -200,19 +200,14 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         int value = 0;
-                                        var disable = "";
+                                      
 
 
-                                        if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) && substance.Virgin)
-                                        {
+                                        
                                             value =Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()];
-                                        }
-                                        else
-                                        {
-                                            disable = " readonly style =color:graytext;background:buttonface; ";
-                                        }
 
-                                        <td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" @disable name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+
+                                        <td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.RowCode" /></td>
                                 </tr>
