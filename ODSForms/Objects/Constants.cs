@@ -51,5 +51,14 @@ namespace ODSForms.Objects
         public const int cteDestructionOther = 12;
 
         public static Dictionary<int,string> cteCustomProcedures = new Dictionary<int,string>{ { -1, "" }, { 0, "Free circulation" }, { 1, "Re-export" }, { 2, "Re-import" }, { 3, "Transit" } };
+
+
+        //For the ProducerStocks, the codes of the for feedstock use in EU, and feedstock use outside EU
+        //Those literals came from the old app
+        public const int ctePSFeedstockEU = 32;
+        public const int ctePSFeedstockNotEU = 33;
+        public const int ctePSDestruction = 3;
+
+
     }
 }

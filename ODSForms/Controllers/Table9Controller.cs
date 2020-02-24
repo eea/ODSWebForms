@@ -36,23 +36,13 @@ namespace ODSForms.Controllers
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
 
-
-            myModel.UseTypes = db.UseTypes.Where(ut => ut.usetype == "feedstock in EU" || ut.usetype == "feedstock outside EU" || ut.usetype == "destruction").ToList();
+            //Get the type for this screen
+            myModel.UseTypes = db.UseTypes.Where(ut => ut.id== Constants.ctePSFeedstockEU || ut.id == Constants.ctePSFeedstockNotEU || ut.id == Constants.ctePSDestruction).ToList();
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
-                Objects.UsesLazy row = new Objects.UsesLazy();
-                row.Id = record.idQty;
-                row.UseType = record.useType;
-                row.Name = record.UseTypes.usetype;
-                row.OtherDescription = record.subject;
-
-                //If doesn't exist in the relation of usetypes add row
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
-                    myModel.SelectedUseTypes.Add(row);
-                }
                 //Value
                 myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(),((int)record.quantity.GetValueOrDefault()));
                 //Total
@@ -65,23 +55,13 @@ namespace ODSForms.Controllers
                     myModel.TotalRow[record.idSubstance] = 0;
                 }
             }
-            if (myModel.SelectedUseTypes.Count == 0) {
-                foreach (UseTypes record in myModel.UseTypes)
-                {
-                    Objects.UsesLazy row = new Objects.UsesLazy();
-                    row.UseType = record.id;
-                    row.Name = record.usetype;
-                    myModel.SelectedUseTypes.Add(row);
-                }
+            foreach (UseTypes record in myModel.UseTypes)
+            {
+                Objects.UsesLazy row = new Objects.UsesLazy();
+                row.UseType = record.id;
+                row.Name = record.usetype;
+                myModel.SelectedUseTypes.Add(row);
             }
-            List<UsesLazy> selected = new List<UsesLazy>();
-            selected.Add(myModel.SelectedUseTypes.Where(c=> c.Name == "feedstock in EU").FirstOrDefault());
-            selected.Add(myModel.SelectedUseTypes.Where(c => c.Name == "feedstock outside EU").FirstOrDefault());
-            selected.Add(myModel.SelectedUseTypes.Where(c => c.Name == "destruction").FirstOrDefault());
-        
-                myModel.SelectedUseTypes.Clear();
-            
-            myModel.SelectedUseTypes.AddRange(selected);
             return View(myModel);
         }
 
