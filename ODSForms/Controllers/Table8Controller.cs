@@ -32,6 +32,7 @@ namespace ODSForms.Controllers
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table8Model();
+
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             myModel.CompanyCode= ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
             myModel.CompanyName= ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
@@ -40,15 +41,8 @@ namespace ODSForms.Controllers
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
             var modelYearForStocks = Int32.Parse(myModel.Year)-1;
             myModel.OldStocksData = db.StocksData.Where(x => x.code == myModel.CompanyCode && x.stockYear == modelYearForStocks.ToString()).ToList();
-            var myArray = new List<string>{"free release","custom bondage","destruction"};
-            var usetypes1= db.UseTypes.Where(ut => ut.usetype == "free release").ToList();
-            var usetypes2= db.UseTypes.Where(ut =>  ut.usetype == "custom bondage").ToList();
-            var usetypes3 = db.UseTypes.Where(ut => ut.usetype == "destruction").ToList();
 
-            myModel.UseTypes.AddRange(usetypes1);
-            myModel.UseTypes.AddRange(usetypes2);
-            myModel.UseTypes.AddRange(usetypes3);
-
+            myModel.UseTypes.AddRange(db.UseTypes.Where(ut => Constants.arrTSuseType.Contains(ut.id)).OrderByDescending(ut => ut.id.ToString().Length).ThenBy(ut => ut.id).ToList());
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> recordsJan = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "01-01").OrderBy(rs => rs.useType).ToList();
@@ -68,7 +62,7 @@ namespace ODSForms.Controllers
                 }
                 //Value
                 myModel.DataTable.Add(record.useType.ToString() + "." + record.stocksDate.ToString() + "." + record.idSubstance.ToString() ,((int)record.quantity.GetValueOrDefault()));
-                myModel.DataTableCommnet.Add(record.useType.ToString() + "." + record.stocksDate.ToString() + "." + record.idSubstance.ToString(), record.comment.ToString());
+                myModel.DataTableCommnet.Add(record.useType.ToString() + "." + record.stocksDate.ToString() + "." + record.idSubstance.ToString(), ((record.comment!=null)? record.comment:""));
                 //TotalJanuary
                 if (!myModel.TotalJanuaryRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalJanuaryRow.Add(record.idSubstance, 0);
@@ -93,10 +87,10 @@ namespace ODSForms.Controllers
                 
 
                 //If doesn't exist in the relation of usetypes add row
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
-                {
-                    myModel.SelectedUseTypes.Add(row);
-                }
+                //if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
+                //{
+                //    myModel.SelectedUseTypes.Add(row);
+                //}
                 //Value
                 myModel.DataTable.Add(record.useType.ToString() + "." + record.stocksDate.ToString()+ "." + record.idSubstance.ToString() , (int)(record.quantity.GetValueOrDefault()));
                 
@@ -119,15 +113,15 @@ namespace ODSForms.Controllers
                 myModel.TotalRow[key] = myModel.TotalJanuaryRow[key] - myModel.TotalDecemberRow[key];
 
             }
-            if (myModel.SelectedUseTypes.Count == 0) {
-                foreach (UseTypes record in myModel.UseTypes)
-                {
-                    Objects.UsesLazyTab8 row = new Objects.UsesLazyTab8();
-                    row.UseType = record.id;
-                    row.Name = record.usetype;
-                    myModel.SelectedUseTypes.Add(row);
-                }
-            }
+            //if (myModel.SelectedUseTypes.Count == 0) {
+            //    foreach (UseTypes record in myModel.UseTypes)
+            //    {
+            //        Objects.UsesLazyTab8 row = new Objects.UsesLazyTab8();
+            //        row.UseType = record.id;
+            //        row.Name = record.usetype;
+            //        myModel.SelectedUseTypes.Add(row);
+            //    }
+            //}
 
             return View(myModel);
         }
