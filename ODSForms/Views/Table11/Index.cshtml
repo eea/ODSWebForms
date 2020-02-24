@@ -185,7 +185,7 @@
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
 
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "" : "(No virgin)")</th>
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>
