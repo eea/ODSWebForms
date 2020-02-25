@@ -326,7 +326,7 @@
                                     {
                                         if (Model.DataTable.ContainsKey(row.id.ToString() + "." + "01-01" + "." + substance.Id.ToString()))
                                         {
-                                            value = (Model.DataTable[row.id.ToString() + "." + "01-01" + "." + substance.Id.ToString()]).ToString();
+                                            value = Model.DataTable.ContainsKey(row.id.ToString() + "." + "01-01" + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + "01-01" + "." + substance.Id.ToString()]).ToString() : "";
                                             if( value == "-1")
                                             {
                                                 value = "";
@@ -394,7 +394,7 @@
                                     {
                                         if (Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
                                         {
-                                            value = (Model.DataTable[row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString();
+                                            value = Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString() : "";
                                             if (value == "-1")
                                             {
                                                 value = "";

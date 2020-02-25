@@ -118,7 +118,7 @@
                                         {
                                             if (Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
                                             {
-                                                value = (Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()]).ToString();
+                                                value = Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()]).ToString() : "";
                                                 if (value == "-1")
                                                 {
                                                     value = "";

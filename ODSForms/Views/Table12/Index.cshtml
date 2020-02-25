@@ -213,7 +213,7 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number"  id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".4." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number"  id="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@(Model.DataTable.ContainsKey(row.code + ".4." + substance.Id.ToString()) ? Model.DataTable[row.code + ".4." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                     <td rowspan="4" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@row.Process.code')" /></td>
                                 </tr>
@@ -221,7 +221,7 @@
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@(Model.DataTableEstimated.ContainsKey(row.code + ".4." + substance.Id.ToString()) ? Model.DataTableEstimated[row.code + ".4." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                 </tr>
                                 <tr id="row3_@row.Process.code">
@@ -229,14 +229,14 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        <td><input type="number" id="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTable[row.code + ".5." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" id="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="val_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@(Model.DataTable.ContainsKey(row.code + ".5." + substance.Id.ToString()) ? Model.DataTable[row.code + ".5." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                 </tr>
                                 <tr id="row4_@row.Process.code">
                                     <!-- Estimation -->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" id="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" name="valE_@row.idProcessCode.ToString().5.@substance.Id.ToString()" lang="en-EN" min="0" step="0.001" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@(Model.DataTableEstimated.ContainsKey(row.code + ".5." + substance.Id.ToString()) ? Model.DataTableEstimated[row.code + ".5." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                 </tr>
                             }
