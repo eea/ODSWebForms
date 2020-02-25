@@ -14,10 +14,6 @@ namespace ODSForms.Controllers
 
         public ActionResult Index()
         {
-
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
-
             long id = ((Traveler)Session["TRAVELER"]).ReportId; ;
 
             if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
@@ -52,13 +48,12 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
-            var recordNumber = 0;
+            Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
 
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records)
             {
-                UsesCompanyLazy row = new UsesCompanyLazy
+                Table4Row row = new Table4Row
                 {
                     Id = record.idQty,
                     UseType = record.useType,
@@ -70,20 +65,23 @@ namespace ODSForms.Controllers
                     CompanyAddress = record.CompaniesLazy1.address,
                     CompanyCountryId = (int)record.CompaniesLazy1.country,
                     CompanyCountryCode = record.CompaniesLazy1.Countries.code,
-                    CompanyCountry = record.CompaniesLazy1.Countries.name
+                    CompanyCountry = record.CompaniesLazy1.Countries.name,
+                    RowCode = myModel.getHash(true)
                 };
 
-                //If doesn't exist in the relation of usetypes and is not "Other"
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
+                //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Substance, and Other Description exists.
+                //The goal is add it, it doesn't matter if the use type is repeated
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription))
                 {
                     myModel.SelectedUseTypes.Add(row);
+                    rowsByUseType.Add(record.useType.ToString() + row.OtherDescription, row.RowCode);
                 }
-                else if (myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType) && row.UseType == 15 && !string.IsNullOrEmpty(row.OtherDescription))
+                else
                 {
-                    myModel.SelectedUseTypes.Add(row);
+                    row.RowCode = rowsByUseType[record.useType.ToString() + row.OtherDescription];
                 }
 
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + recordNumber, (int)record.quantity.GetValueOrDefault());
+                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
 
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance))
                 {
@@ -91,7 +89,6 @@ namespace ODSForms.Controllers
                 }
 
                 myModel.TotalRow[record.idSubstance] += (int)record.quantity.GetValueOrDefault();
-                recordNumber++;
             }
 
             return View(myModel);
@@ -116,40 +113,13 @@ namespace ODSForms.Controllers
 
                 //Get the usetypes selected
                 ViewBag.EmptyQty = false;
-
-                //We determine how many other (id 15) registries there are on the table, so we can store every one of them
-                var hdnNumbers = new List<int>();
-                var hdnNumber = 0;
-
-                foreach (string hdnKey in pForm.AllKeys.Where(ak => ak.Contains("hdn_15")))
-                {
-                    hdnNumbers.Add(int.Parse(hdnKey.Split('.')[1]));
-                }
-
-                //We get all comment numbers and we store them in a list
-                var hdnCNumbers = new List<int>();
-                var hdnCNumber = -1;
-
-                foreach (string hdnCKey in pForm.AllKeys.Where(ak => ak.Contains("hdn_C_15")))
-                {
-                    hdnCNumbers.Add(int.Parse(hdnCKey.Split('.')[1]));
-                }
-
-                //We get all substances that fall under "Other" use type (id 15)
-                var otherSubstances = new List<string>();
-
-                foreach (string valKey in pForm.AllKeys.Where(ak => ak.Contains("val_15")))
-                {
-                    otherSubstances.Add(valKey);
-                }
-
-                //We store the first substance Id of the sequence, that way we know when we have stored a whole line of the table.
-                int firstOtherSubstance = otherSubstances.Count > 0 ? int.Parse(otherSubstances.FirstOrDefault().Split('.')[1]) : 0;
+                Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
 
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    string rowCode = key.Replace("val_", "").Split('.')[2];
 
                     ReportSubstances mySubstance = new ReportSubstances
                     {
@@ -157,11 +127,8 @@ namespace ODSForms.Controllers
                         idSection = PageId, //To know in which section we should store
                         idSubstance = substance,
                         useType = useType,
-                        subject = (useType == Constants.cteUseTypeOther && substance == firstOtherSubstance) ? pForm["hdn_" + useType + "." + hdnNumbers[hdnNumber]].ToString() : ""
+                        subject = pForm["hdn_" + useType + "." + rowCode].ToString()
                     };
-
-                    //We only add the hdnNumber when we are sure that we have reached the end of the substances we have to store
-                    hdnNumber = (useType == Constants.cteUseTypeOther && substance == firstOtherSubstance) ? hdnNumber + 1 : hdnNumber;
 
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
@@ -175,18 +142,17 @@ namespace ODSForms.Controllers
 
                     //Store the company if doesn't exist
                     int companyId = -1;
-                    hdnCNumber = (useType == Constants.cteUseTypeOther && substance == firstOtherSubstance) ? hdnCNumber + 1 : hdnCNumber;
                     
-                    string companyName = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[1] : pForm["hdn_C_" + useType].ToString().Split(';')[1];
-                    string companyAddress = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[2] : pForm["hdn_C_" + useType].ToString().Split(';')[2];
-                    int companyCountry = useType == Constants.cteUseTypeOther ? int.Parse(pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[3]) : int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[3]);
+                    string companyName = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[1] : pForm["hdn_C_" + useType].ToString().Split(';')[1];
+                    string companyAddress = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[2] : pForm["hdn_C_" + useType].ToString().Split(';')[2];
+                    int companyCountry = useType == Constants.cteUseTypeOther ? int.Parse(pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[3]) : int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[3]);
 
                     //First check if it has an id
                     CompaniesLazy myCompany = null;
 
-                    if (useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[0] != "" : pForm["hdn_C_" + useType].ToString().Split(';')[0] != "")
+                    if (useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[0] != "" : pForm["hdn_C_" + useType].ToString().Split(';')[0] != "")
                     {
-                        companyId = useType == Constants.cteUseTypeOther ? int.Parse(pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[0]) : int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[0]);
+                        companyId = useType == Constants.cteUseTypeOther ? int.Parse(pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[0]) : int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[0]);
                         myCompany = db.CompaniesLazy.Find(companyId);
                     }
                     else if (db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).Count() > 0)
@@ -200,9 +166,9 @@ namespace ODSForms.Controllers
                         myCompany = new CompaniesLazy
                         {
                             //[0] is the id
-                            name = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[1] : pForm["hdn_C_" + useType].ToString().Split(';')[1],
-                            address = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[2] : pForm["hdn_C_" + useType].ToString().Split(';')[2],
-                            country = useType == Constants.cteUseTypeOther ? int.Parse(pForm["hdn_C_" + useType + "." + hdnCNumbers[hdnCNumber]].ToString().Split(';')[3]) : int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[3])
+                            name = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[1] : pForm["hdn_C_" + useType].ToString().Split(';')[1],
+                            address = useType == Constants.cteUseTypeOther ? pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[2] : pForm["hdn_C_" + useType].ToString().Split(';')[2],
+                            country = useType == Constants.cteUseTypeOther ? int.Parse(pForm["hdn_C_" + useType + "." + rowCode].ToString().Split(';')[3]) : int.Parse(pForm["hdn_C_" + useType].ToString().Split(';')[3])
                         };
                         db.CompaniesLazy.Add(myCompany);
                         storeInDB(); //The company must exist
