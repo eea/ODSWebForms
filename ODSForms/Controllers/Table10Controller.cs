@@ -15,9 +15,6 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
-
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
             if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)

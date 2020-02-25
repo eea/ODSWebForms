@@ -16,6 +16,47 @@ namespace ODSForms.Controllers
     {
         protected ODSDB db = new ODSDB();
         private int pageId = -1;
+        /// <summary>
+        /// Prevents to do something in each action call if the session is lost
+        /// Except in the Home controller, because the first time there is no session
+        /// </summary>
+        /// <param name="context">Context of the request</param>
+        protected override void OnActionExecuting(ActionExecutingContext context)
+        {
+            
+            if (Session["TRAVELER"] == null && context.ActionDescriptor.ControllerDescriptor.ControllerName!="Home")
+            {
+                if (System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"] == "")
+                {
+                    context.Result = RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    context.Result = Redirect(System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"]);
+                }
+            }
+            base.OnActionExecuting(context);
+        }
+        /// <summary>
+        /// Checks and redirects if neccesary to a proper page when the session is lost.
+        /// </summary>
+        protected ActionResult checkSession() {
+            if (Session["TRAVELER"] == null)
+            {
+                if (System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"] == "")
+                {
+                    return RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    return Redirect(System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"]);
+                }
+            }
+            else {  
+                return null;
+            }
+        }
+
 
         /*
         public ActionResult ChangeLanguage(string language)
@@ -31,7 +72,9 @@ namespace ODSForms.Controllers
             return RedirectToAction("Index");
         }
         */    
-
+        /// <summary>
+        /// Sets and returns the page id
+        /// </summary>
         protected int PageId
         {
             get
@@ -44,10 +87,11 @@ namespace ODSForms.Controllers
                 pageId = value;
             }
         }
-
-
-        
-
+        /// <summary>
+        /// Common fucntion to store all the data inserted, deleted or updated in the data base. 
+        /// ussing the entty Framework
+        /// </summary>
+        /// <returns></returns>
         protected bool storeInDB()
         {
             try
@@ -84,14 +128,19 @@ namespace ODSForms.Controllers
                 return false;
             }
         }
-
-      
-
+   /// <summary>
+   /// Gets the roles for the current report
+   /// </summary>
+   /// <param name="idsreporting">Id of the report</param>
+   /// <returns></returns>
         protected string GetRoleNames(long idsreporting)
         {
             var str = new StringBuilder();
             var rep = db.ODSReporting.Where(rp => rp.idODSReporting == idsreporting).FirstOrDefault();
-            if (rep.actor_Producer.GetValueOrDefault()) str.Append("Producer");
+            if (rep.actor_Producer.GetValueOrDefault())
+            {
+                str.Append("Producer");
+            }
 
             if (rep.actor_Importer.GetValueOrDefault())
             {
@@ -127,7 +176,10 @@ namespace ODSForms.Controllers
             return str.ToString();
         }
 
-
+        /// <summary>
+        /// Eliminates the database conection
+        /// </summary>
+        /// <param name="disposing"></param>
         protected override void Dispose(bool disposing)
         {
             if (disposing)
