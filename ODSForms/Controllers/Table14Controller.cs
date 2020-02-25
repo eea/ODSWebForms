@@ -183,7 +183,7 @@ namespace ODSForms.Controllers
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {
-                    int page = PageId - 1;
+                    int page = PageId - 2;
                     while (!((Objects.Traveler)Session["TRAVELER"]).Screens.ContainsKey(page) && page > 3)
                     {
                         page--;

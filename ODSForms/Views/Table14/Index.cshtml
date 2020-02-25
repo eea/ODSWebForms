@@ -160,7 +160,7 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.Code.ToString().@substance.Id.ToString().@Model.DataTableComment.FirstOrDefault().Value" name="val_@row.Code.ToString().@substance.Id.ToString().@Model.DataTableComment.FirstOrDefault().Value" value="@Model.DataTable[row.Code.ToString() + "." + substance.Id.ToString()]" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.Code.ToString().@substance.Id.ToString().@Model.DataTableComment.FirstOrDefault().Value" name="val_@row.Code.ToString().@substance.Id.ToString().@Model.DataTableComment.FirstOrDefault().Value" value="@(Model.DataTable.ContainsKey(row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.Desc.ToString()" /></td>
                                 </tr>

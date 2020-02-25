@@ -225,7 +225,7 @@
                                     }
                                     else
                                     {
-                                        value = Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + valNumber].ToString();
+                                        value = Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + valNumber) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + valNumber].ToString() : "";
                                     }
                                     <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" value="@value" /></td>
                                     valNumber++;
