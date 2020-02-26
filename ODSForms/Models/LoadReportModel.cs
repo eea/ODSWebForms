@@ -5,24 +5,24 @@ using System.Web;
 
 namespace ODSForms.Models
 {
-    public class LoadReportModel: ModelBase
+    public class LoadReportModel: TablesModelBase
     {
 
-        private ODSEntities.Companies _company;
-        private string _file = "";
+        //private ODSEntities.Companies _company;
+        //private string _file = "";
 
-        public ODSEntities.Companies Company
-        {
-            get
-            {
-                return _company;
-            }
+        //public ODSEntities.Companies Company
+        //{
+        //    get
+        //    {
+        //        return _company;
+        //    }
 
-            set
-            {
-                _company = value;
-            }
-        }
+        //    set
+        //    {
+        //        _company = value;
+        //    }
+        //}
     
 
 

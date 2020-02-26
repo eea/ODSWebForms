@@ -21,8 +21,10 @@
             var form = new FormData($('#uploader')[0])
             var fileInput = document.getElementById('xmlFile');
             form.append(fileInput.files[0].name, fileInput.files[0]);
-
-
+            $("#reportResult").hide();
+            $("#lblResult").text("");
+            $("#tblResults > tbody").html("");
+            $('#overlay').css("display", "block");
             $.ajax({
                 url: '@Url.Action("Upload", "LoadReport")/',
                 type: 'POST',
@@ -34,33 +36,80 @@
                 async: true,
                 success: function (data) {
                     onSuccessResponse(data);
+
                 },
                 error: function (data) {
                     onErrorResponse(data);
+
                 }
             });
         });
     });
 
-
-
-
     function onSuccessResponse(pData) {
-        alert(pData);
+
+        if (pData.response == "FATAL" || pData.response == "FAIL") {
+            $("#lblResult").text(pData.message);
+            $.each(pData.data, function (i, item) {
+                $("#tblResults > tbody").append("<tr><td>" + pData.data[i] + "</td></tr>");
+            });
+        }
+        else {
+            $("#lblResult").text(pData.message);
+        }
+        $('#overlay').css("display", "none");
+        $("#reportResult").show();
     }
 
     function onErrorResponse(pData) {
+        $('#overlay').css("display", "none");
         alert(pData);
     }
     
 </script>
+<style>
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba( 255, 255, 255, .8 ) url('http://i.stack.imgur.com/FhHRx.gif') 50% 50% no-repeat;
+    }
+
+    #overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        background: rgba( 255, 255, 255, .8 ) url('http://i.stack.imgur.com/FhHRx.gif') 50% 50% no-repeat;
+        filter: alpha(opacity=50);
+        -moz-opacity: 0.5;
+        opacity: 0.5;
+        display: none;
+    }
+
+        #overlay span {
+            padding: 5px;
+            border-radius: 5px;
+            color: #000;
+            background-color: #fff;
+            position: relative;
+            top: 50%;
+        }
+
+</style>
 <h2>Ozone-Depleting Substances Reporting</h2>
 <div class="container-fluid">
     <!-- Company info -->
     <div class="row">
         <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)</div>
-        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
+        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.CompanyCode)</div>
+        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
         <div class="col-lg-2"></div>
     </div>
     <div title="info">
@@ -80,12 +129,13 @@
                 </div>
             </div>
             <div id="reportResult" class="row" style="display:none;">
-                <div class="col-lg-2"></div>
-                <div class="col-lg-4">
+                <div class="col-lg-1"></div>
+                <div class="col-lg-10">
                     @Html.Partial("PartialloadReportResult", Model)
                 </div>
-                <div class="col-lg-2"></div>
+                <div class="col-lg-1"></div>
             </div>
         </form>
     </div>
 </div>
+<div id="overlay" ></div>

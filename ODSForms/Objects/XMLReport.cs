@@ -34,6 +34,7 @@ namespace ODSForms.Objects
         private List<XMLSubstance> _substances = null;
         private List<XMLTotalProduction> _totalnodes = null;
         private List<XMLODSQuantities> _nodes = null;
+        private string _comment = "";
 
         public XMLReport() {
             _general = new XMLGeneralData();
@@ -42,10 +43,28 @@ namespace ODSForms.Objects
             _nodes = new List<XMLODSQuantities>();
         }
 
+        public void CheckCommon()
+        {
+            List<string> _errors = new List<string>();
+
+            if (_general.Company.ID.Length < 2) _errors.Add("Company id is a wrong id");
+            if (_general.Company.Name.Length < 2) _errors.Add("Company name is a wrong name");
+            if ( _general.Company.Country.Code.Length > 2) _errors.Add("Company country code is a wrong code");
+            if ( _general.Company.Country.Desc =="") _errors.Add("Company country description is empty");
+            if (_general.Company.Contacts.Count > 3) _errors.Add("Company has too many contacts");
+            if (_general.Company.Contacts.Count == 0) _errors.Add("Company must have a least one contact");
+            if (_general.Company.ID.Length < 2) _errors.Add("Company id is a wrong id");
+            if (_general.Company.ID.Length < 2) _errors.Add("Company id is a wrong id");
+
+
+
+        }
+
         public XMLGeneralData General { get { return _general;} set { _general = value; } }
         public List<XMLSubstance> Substances { get { return _substances;} set { _substances = value; } }
         public List<XMLTotalProduction> TotalNodes { get { return _totalnodes;} set { _totalnodes = value; } }
         public List<XMLODSQuantities> Nodes { get { return _nodes;} set { _nodes = value; } }
+        public string Comments { get { return _comment; } set { _comment = value; } }
     }
     public class XMLGeneralData {
         private string _status = "";
@@ -53,6 +72,7 @@ namespace ODSForms.Objects
         private string _submissiondate = "";
         private string _transactionyear = "";
         private bool _validyear = false;
+        
 
         public XMLGeneralData() {
             _company = new XMLCompany();
@@ -245,16 +265,16 @@ namespace ODSForms.Objects
     }
     public class XMLSalesEUMarket : XMLODSQuantities
     {
-        private List<XMLStockQuantity> _elements = null;
+        private List<XMLSaleEUQuantity> _elements = null;
 
         public XMLSalesEUMarket()
         {
-            _elements = new List<XMLStockQuantity>();
+            _elements = new List<XMLSaleEUQuantity>();
             type = this.GetType();
         }
 
-        public List<XMLStockQuantity> Elements { get { return _elements;} set { _elements = value; } }
-        public void addElement(XMLStockQuantity pQuantity)
+        public List<XMLSaleEUQuantity> Elements { get { return _elements;} set { _elements = value; } }
+        public void addElement(XMLSaleEUQuantity pQuantity)
         {
             _elements.Add(pQuantity);
         }
@@ -345,8 +365,8 @@ namespace ODSForms.Objects
     }
     public class XMLQuantityExtended: XMLQuantity
     { //SubstanceValue
-        private int _aditionalValue = 0;
-        public int AditionalValue { get { return _aditionalValue;} set { _aditionalValue = value; } }
+        private string _aditionalValue = "";
+        public string AditionalValue { get { return _aditionalValue;} set { _aditionalValue = value; } }
     }
     public class XMLQuantityStockQuantity : XMLQuantity
     { //SubstanceValue
@@ -356,9 +376,9 @@ namespace ODSForms.Objects
     }
     public class XMLQuantityPauFdst : XMLQuantity
     { //SubstanceValue
-        private int EstimatedValue = 0;
+        private int _estimatedValue = 0;
 
-        public int EstimatedValue1 { get { return EstimatedValue;} set { EstimatedValue = value; } }
+        public int EstimatedValue { get { return _estimatedValue; } set { _estimatedValue = value; } }
     }
     public class XMLCompanyLazy
     {

@@ -224,6 +224,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\JSONResponseModel.cs" />
     <Compile Include="Models\LoadReportModel.cs" />
     <Compile Include="Models\GenerateXMLModel.cs" />
     <Compile Include="Models\LockedScreenModel.cs" />
