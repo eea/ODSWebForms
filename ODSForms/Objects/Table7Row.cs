@@ -7,6 +7,44 @@ using System.Web;
 
 namespace ODSForms.Objects
 {
+    public class Table3Row : UsesLazy
+    {
+        private string _rowCode = "";
+
+        public string RowCode
+        {
+            get
+            {
+                return _rowCode;
+            }
+
+            set
+            {
+                _rowCode = value;
+            }
+        }
+
+    }
+
+    public class Table4Row : UsesCompanyLazy
+    {
+        private string _rowCode = "";
+
+        public string RowCode
+        {
+            get
+            {
+                return _rowCode;
+            }
+
+            set
+            {
+                _rowCode = value;
+            }
+        }
+
+    }
+
     public class Table6Row: UsesCompanyLazy
     {
         private string _rowCode = "";

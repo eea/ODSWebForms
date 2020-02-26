@@ -20,8 +20,6 @@
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
     var submit_clicked = false;
-    var hdnNumber = 0;
-    var valNumber = 0;
 
     $(document).ready(
         function () {
@@ -33,17 +31,6 @@
         var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
         var submit_clicked = false;
         var submitted = "";
-        hdnNumber = 0;
-        valNumber = 0;
-
-        var inputs = $("#dataTable").find("input");
-        if (inputs != null) {
-            for (var i = 0; i < inputs.length; i++)
-            {
-                hdnNumber = inputs[i].id.includes("hdn_15") ? parseInt(inputs[i].id.split('.')[1]) + 1 : hdnNumber;
-                valNumber = inputs[i].id.includes("val_") ? parseInt(inputs[i].id.split('.')[2]) + 1 : valNumber;
-            }
-        }
 
         $("#addUseType").on("click", function () {
             if (integrity()) {
@@ -59,18 +46,17 @@
                     text = text + ": "+ $("#otherType").val();
                 }
 
+                var rowId = Date.now();
                 var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>" + text;
 
                 if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                    newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "." + hdnNumber + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "." + hdnNumber + "\" value=\"" + $("#otherType").val() + "\"/>";
-                    hdnNumber++;
+                    newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#otherType").val() + "\"/>";
                 }
 
                 newRow += "</td>";
 
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + valNumber + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + valNumber + "\"/></td>";</text>
-                    <text>valNumber++;</text>
+                    <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
                 }
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" onclick=\"refreshOptions("+$("#selUseTypes option:selected").val()+")\" style=\"cursor:pointer;\"  data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  \"></span></td>";
 
@@ -84,15 +70,15 @@
                 $("#otherType").attr("readonly", "readonly");
                 updateQuantitiesTable($("dataTable"));
                 refreshPattern();
+                }
 
-            }
                 else {
-                    // alert("Select a use type.  " + $("#selUseTypes").val());
                     alert("Select a use type.  ");
-        //           $("#addUseType").attr("enabled", "enabled");
-                return false;
+                    return false;
+                }
             }
-            } else {
+
+            else {
                 alert('The desciption of the other type cant duplicated')
             }
         });
@@ -177,9 +163,6 @@
     <hr style="border-color:transparent;">
     @using (Html.BeginForm("Navigate", "Table3", FormMethod.Post, new { id = "reportForm" }))
     {
-        var hdnNumber = 0;
-        var valNumber = 0;
-
         <fieldset>
             <legend>3. Total production</legend>
             <div class="row">
@@ -209,11 +192,10 @@
                         </thead>
                         <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                         <tbody>
-                            @foreach (ODSForms.Objects.UsesLazy row in Model.SelectedUseTypes)
+                            @foreach (ODSForms.Objects.Table3Row row in Model.SelectedUseTypes)
                             {
-                            <tr>
-                                <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@hdnNumber" name="hdn_@row.UseType.@hdnNumber" value="@row.OtherDescription" /></td>
-                                @if (row.UseType == 15) { hdnNumber++; }
+                            <tr id="@row.RowCode">
+                                <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
 
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
@@ -225,10 +207,9 @@
                                     }
                                     else
                                     {
-                                        value = Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + valNumber) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + valNumber].ToString() : "";
+                                        value = Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString();
                                     }
-                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@valNumber" value="@value" /></td>
-                                    valNumber++;
+                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
                                 }
                                 <td><span onclick="refreshOptions('@row.UseType.ToString()')" class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
                             </tr>
