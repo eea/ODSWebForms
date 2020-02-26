@@ -204,7 +204,7 @@
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.Id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.Id.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.RowCode.ToString() + "." + row.UseType.ToString()+ "." + substance.Id.ToString())) ? Model.DataTable[row.RowCode.ToString() + "." + row.UseType.ToString() +  "." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.RowCode" /></td>
                                 </tr>
