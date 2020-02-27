@@ -1064,7 +1064,7 @@ namespace ODSForms.Controllers
             List<string> lst = pNode.SelectNodes("StockQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
             foreach (string value in lst)
             {
-                if (pNode.SelectNodes("StockQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                if (pNode.SelectNodes("StockQuantity/Subject[@usetype='" + value + "']").Count != 2 && value != "other")
                 {
                     throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalStocks/StockQuantity.");
                 }
@@ -1319,7 +1319,7 @@ namespace ODSForms.Controllers
             List<string> lst = pNode.SelectNodes("ProcessQuantity/Process//@code").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
             foreach (string value in lst)
             {
-                if (pNode.SelectNodes("ProcessQuantity/Emissions/Quantity/Subject[@usetype='" + value + "']").Count > 1 && value== "000 FDST other")
+                if (pNode.SelectNodes("ProcessQuantity/Emissions/Quantity/Subject[@usetype='" + value + "']").Count > 1 && value!= "000 FDST other")
                 {
                     throw new XMLValidationException("The usetype " + value + " appears more than one time in PauFdst/ProcessQuantity.");
                 }
@@ -1333,9 +1333,10 @@ namespace ODSForms.Controllers
                     ProcessByQyt myElement = new ProcessByQyt();
                     myElement.idODSReporting = pIdODSReporting;
                     myElement.idProcessCode = process;
-                    myElement.comment = element.SelectSingleNode("Process").Attributes["comment"].Value; ;
-                    myElement.containment = element.SelectSingleNode("Process").Attributes["containment"].Value; ;
-                    myElement.code = element.SelectSingleNode("Process").Attributes["code"].Value; ;
+                    myElement.comment = element.SelectSingleNode("Process").Attributes["comment"].Value; 
+                    myElement.containment = element.SelectSingleNode("Process").Attributes["containment"].Value;
+                    //element.SelectSingleNode("Process").Attributes["code"].Value has the short description of the process
+                    myElement.code = db.Process.Find(process).code; 
                     db.ProcessByQyt.Add(myElement);
                     storeInDB();
                     foreach (XmlNode quantity in element.SelectNodes("Emissions/Quantity"))
@@ -1346,7 +1347,7 @@ namespace ODSForms.Controllers
                             if (isInSubstanceList(pIdODSReporting, substance))
                             {
                                 ReportSubstancesProcess myElementChild = new ReportSubstancesProcess();
-                                myElementChild.idQtyProcess = myElement.id;
+                                myElementChild.idProcessByQty = myElement.id;
                                 myElementChild.idSection = 4;
                                 myElementChild.idSubstance = substance;
                                 if (quantity.SelectSingleNode("Value").InnerText != "") {
@@ -1376,7 +1377,7 @@ namespace ODSForms.Controllers
                             if (isInSubstanceList(pIdODSReporting, substance))
                             {
                                 ReportSubstancesProcess myElementChild = new ReportSubstancesProcess();
-                                myElementChild.idQtyProcess = myElement.id;
+                                myElementChild.idProcessByQty = myElement.id;
                                 myElementChild.idSection = 5;
                                 myElementChild.idSubstance = substance;
                                 if (quantity.SelectSingleNode("Value").InnerText != "")
@@ -1399,6 +1400,7 @@ namespace ODSForms.Controllers
                             _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                         }
                     }
+                    storeInDB();
                 }
                 else
                 {
