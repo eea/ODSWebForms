@@ -24,14 +24,15 @@ namespace ODSForms.Controllers
             PageId = Constants.cteScreen4;
             ViewBag.RoleTitle = GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
             ViewBag.EmptyQty = false;
-            var myModel = new Models.Table4Model();
-            myModel.CompanyId = ((Traveler)Session["TRAVELER"]).CompanyId;
-            myModel.CompanyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
-            myModel.CompanyName = ((Traveler)Session["TRAVELER"]).CompanyName;
-            myModel.ReportId = ((Traveler)Session["TRAVELER"]).ReportId;
-            myModel.Year = ((Traveler)Session["TRAVELER"]).ReportYear;
-            myModel.Substances = ((Traveler)Session["TRAVELER"]).Substances;
-            myModel.Countries = new List<Countries>
+            var myModel = new Models.Table4Model
+            {
+                CompanyId = ((Traveler)Session["TRAVELER"]).CompanyId,
+                CompanyCode = ((Traveler)Session["TRAVELER"]).CompanyCode,
+                CompanyName = ((Traveler)Session["TRAVELER"]).CompanyName,
+                ReportId = ((Traveler)Session["TRAVELER"]).ReportId,
+                Year = ((Traveler)Session["TRAVELER"]).ReportYear,
+                Substances = ((Traveler)Session["TRAVELER"]).Substances,
+                Countries = new List<Countries>
             {
                 new Countries()
                 {
@@ -42,7 +43,9 @@ namespace ODSForms.Controllers
                     name = "",
                     ReportSubstances = null
                 }
+            }
             };
+
             myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).ToList());
             myModel.UseTypes = db.UseTypes.Where(ut=> ut.production==true && ut.usetype != "emissions during production").ToList();
 

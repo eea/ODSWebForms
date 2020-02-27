@@ -79,7 +79,7 @@
             }
 
             else {
-                alert('The desciption of the other type cant duplicated')
+                alert('The description of the "Other" type cannot be duplicated')
             }
         });
     }
@@ -97,9 +97,9 @@
     function integrity() {
         if (document.getElementsByClassName("hiddenDescription").length > 0) {
             var valueCurrentDescriptions = $("#otherType").val();
-            var elementsDesciption = document.getElementsByClassName("hiddenDescription");
-            for (var i = 0; i < elementsDesciption.length; i++) {
-                if (valueCurrentDescriptions != "" && elementsDesciption.item(i).value == valueCurrentDescriptions) {
+            var elementsDescription = document.getElementsByClassName("hiddenDescription");
+            for (var i = 0; i < elementsDescription.length; i++) {
+                if (valueCurrentDescriptions != "" && elementsDescription.item(i).value == valueCurrentDescriptions) {
                     return false;
                 }
             }
