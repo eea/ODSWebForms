@@ -28,7 +28,13 @@ $(document).ready(function () {
         e.preventDefault();
     });
 
-    $("#optUT_15").text("other(specify)");
+    var OPTUT_15_OTHER = "other";
+    var OPTUT_15_OTHER_CHANGED = "other (specify)";
+
+    if ($("#optUT_15").text() == OPTUT_15_OTHER) {
+        $("#optUT_15").text(OPTUT_15_OTHER_CHANGED);
+    }
+
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {
         //check if there is any value in the current row

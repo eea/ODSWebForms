@@ -464,7 +464,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        [System.Xml.Serialization.XmlTextAttribute()]
+        
         public string FaxNumber
         {
             get
