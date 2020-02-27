@@ -77,7 +77,7 @@ namespace ODSForms.Objects
 
     public class Table12RowBis
     {
-
+        private string _rowCode = "";
         private string processCode = "";
         private string processComment = "";
         private string processContaiment = "";
@@ -87,6 +87,19 @@ namespace ODSForms.Objects
 
         private long _substanceId = 0;
         private string _substanceCode = "";
+
+        public string RowCode
+        {
+            get
+            {
+                return _rowCode;
+            }
+
+            set
+            {
+                _rowCode = value;
+            }
+        }
 
         public string ProcessCode
         {
