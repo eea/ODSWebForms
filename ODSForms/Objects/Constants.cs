@@ -42,7 +42,8 @@ namespace ODSForms.Objects
         public const int ctelockedScreen = 16;
         public const int cteNIL = 17;
 
-
+        public const string stocksStart = "01-01";
+        public const string stocksEnd = "12-31";
 
         public const int cteCreationMode = 0;
         public const int cteEditionMode = 1;
