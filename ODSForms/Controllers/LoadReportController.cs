@@ -1324,7 +1324,8 @@ namespace ODSForms.Controllers
                     throw new XMLValidationException("The usetype " + value + " appears more than one time in PauFdst/ProcessQuantity.");
                 }
             }
-
+            //Store in the field the coments for this element
+            db.ODSReporting.Find(pIdODSReporting).PauFdstcomments = pNode.SelectSingleNode("Comments").InnerText;
             foreach (XmlNode element in pNode.SelectNodes("ProcessQuantity"))
             {
                 int process = getProccessIdByDesc(element.SelectSingleNode("Process").Attributes["code"].Value);
@@ -1400,11 +1401,13 @@ namespace ODSForms.Controllers
                             _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                         }
                     }
+
+
                     storeInDB();
                 }
                 else
                 {
-                    //Usetype doesn't exists, markit as error
+                    //Usetype doesn't exists, mark it as error
                     _errors.Add("The process " + element.SelectSingleNode("Process").Attributes["code"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the proccess list");
                 }
             }

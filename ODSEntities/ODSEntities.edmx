@@ -117,6 +117,7 @@
           <Property Name="transactionYear_valid" Type="bit" />
           <Property Name="comments" Type="nvarchar" MaxLength="2000" />
           <Property Name="useWithinReporting" Type="nvarchar(max)" />
+          <Property Name="PauFdstcomments" Type="nvarchar" MaxLength="2000" />
         </EntityType>
         <EntityType Name="Process">
           <Key>
@@ -799,6 +800,7 @@
           <NavigationProperty Name="Validation" Relationship="Self.FK_Validation_ODSReporting" FromRole="ODSReporting" ToRole="Validation" />
           <NavigationProperty Name="ProcessByQyt" Relationship="ODSModel.FK_ProcessByQyt_ODSReporting" FromRole="ODSReporting" ToRole="ProcessByQyt" />
           <NavigationProperty Name="SubstancesInReport" Relationship="ODSModel.FK_SubstancesInReport_ODSReporting" FromRole="ODSReporting" ToRole="SubstancesInReport" />
+          <Property Name="PauFdstcomments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
@@ -1505,6 +1507,7 @@
           <EntitySetMapping Name="ODSReporting">
             <EntityTypeMapping TypeName="ODSModel.ODSReporting">
               <MappingFragment StoreEntitySet="ODSReporting">
+                <ScalarProperty Name="PauFdstcomments" ColumnName="PauFdstcomments" />
                 <ScalarProperty Name="idODSReporting" ColumnName="idODSReporting" />
                 <ScalarProperty Name="status" ColumnName="status" />
                 <ScalarProperty Name="xml_lang" ColumnName="xml_lang" />

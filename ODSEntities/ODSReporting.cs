@@ -39,6 +39,7 @@ namespace ODSEntities
         public Nullable<bool> transactionYear_valid { get; set; }
         public string comments { get; set; }
         public string useWithinReporting { get; set; }
+        public string PauFdstcomments { get; set; }
     
         public virtual Companies Companies { get; set; }
         public virtual ICollection<ContactInfo> ContactInfo { get; set; }
