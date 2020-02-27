@@ -127,7 +127,7 @@ namespace ODSForms.Controllers
                         idSection = PageId, //To know in which section we should store
                         idSubstance = substance,
                         useType = useType,
-                        subject = pForm["hdn_" + useType + "." + rowCode].ToString()
+                        subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType + "." + rowCode].ToString() : "")
                     };
 
                     if (string.IsNullOrEmpty(pForm[key].ToString()))

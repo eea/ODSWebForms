@@ -56,8 +56,8 @@ namespace ODSForms.Controllers
             {
                 ODSReportingGeneralReportDataCompanyContactInfo contacInfoXML = new ODSReportingGeneralReportDataCompanyContactInfo();
                 contacInfoXML.ContactPerson = contactInfo.ContactPerson;
-                contacInfoXML.Email = contactInfo.Email;
                 contacInfoXML.FaxNumber = contactInfo.FaxNumber;
+                contacInfoXML.Email = contactInfo.Email;
                 contacInfoXML.Telephone = contactInfo.Telephone;
 
 
@@ -77,9 +77,9 @@ namespace ODSForms.Controllers
             xml.GeneralReportData.Company.Actor.Destruction = ((bool)odsReporting.actor_Destruction);
 
             string submissionDate = "";
-            if(((DateTime?)odsReporting.submissionDate).ToString() == null)
+            if(((DateTime?)odsReporting.submissionDate).ToString() != null && ((DateTime?)odsReporting.submissionDate).ToString() != "")
             {
-                submissionDate = ((DateTime)odsReporting.submissionDate).ToString();
+                submissionDate = ((DateTime)odsReporting.submissionDate).ToString("yyyy-MM-dd");
             }
                 
             xml.GeneralReportData.SubmissionDate = submissionDate;
@@ -456,9 +456,11 @@ namespace ODSForms.Controllers
 
             //TotalStocks
 
-            foreach (var stocks in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.stocksDate}).Distinct().ToList())
+            foreach (var stocks in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.stocksDate}).Distinct().OrderBy(rs => rs.stocksDate).ToList())
             {
                 ODSReportingODSQuantitiesTotalStocksStockQuantity oDSReportingODSQuantitiesTotalStocksStockQuantity = new ODSReportingODSQuantitiesTotalStocksStockQuantity();
+
+                
 
                 string date = "";
 
@@ -510,10 +512,14 @@ namespace ODSForms.Controllers
 
                     oDSQuantitiesTotalStocksStockQuantityQuantity.Value = quantity;
                     oDSQuantitiesTotalStocksStockQuantityQuantity.Description = reportSubstance.comment;
-                    oDSQuantitiesTotalStocksStockQuantityQuantity.stocksPrevYear = previousYear;
+
+                    if (reportSubstance.stocksDate == "01-01") {
+                        oDSQuantitiesTotalStocksStockQuantityQuantity.stocksPrevYear = previousYear;
+                    }
 
                     oDSReportingODSQuantitiesTotalStocksStockQuantity.Quantity.Add(oDSQuantitiesTotalStocksStockQuantityQuantity);
                 }
+
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.date = date;
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.Subject.usetype = subjectUsetype;
 
@@ -535,12 +541,13 @@ namespace ODSForms.Controllers
                 string subjectUsetype = "";
                 string subjectValue = "";
 
+               
                 //Quantity
                 oDSReportingODSQuantitiesProducerStocksStockQuantity.Quantity = new List<ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity>();
 
                 foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
                 {
-
+                    oDSReportingODSQuantitiesProducerStocksStockQuantity.date = reportSubstance.stocksDate;
                     //Subject
                     subjectUsetype = reportSubstance.UseTypes.usetype;
                     subjectValue = reportSubstance.subject;
@@ -566,6 +573,8 @@ namespace ODSForms.Controllers
                     }
                     oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+
+                    
 
                     oDSQuantitiesProducerStocksStockQuantityQuantity.Value = quantity;
 
@@ -885,8 +894,12 @@ namespace ODSForms.Controllers
 
             }
 
-
-            xml.Comments = odsReporting.comments;
+            string comments = "";
+                if(odsReporting.comments != "" && odsReporting.comments != null)
+            {
+                comments = odsReporting.comments;
+            }
+            xml.Comments = comments;
             //create the XML File
 
             MemoryStream stream = new MemoryStream();
