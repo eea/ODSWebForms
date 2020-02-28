@@ -1340,7 +1340,7 @@ namespace ODSForms.Controllers
                     myElement.code = db.Process.Find(process).code; 
                     db.ProcessByQyt.Add(myElement);
                     storeInDB();
-                    foreach (XmlNode quantity in element.SelectNodes("Emissions/Quantity"))
+                    foreach (XmlNode quantity in element.SelectNodes("MakeUp/Quantity"))
                     {
                         long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
                         if (substance > -1)
@@ -1370,7 +1370,7 @@ namespace ODSForms.Controllers
                             _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                         }
                     }
-                    foreach (XmlNode quantity in element.SelectNodes("MakeUp/Quantity"))
+                    foreach (XmlNode quantity in element.SelectNodes("Emissions/Quantity"))
                     {
                         long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
                         if (substance > -1)

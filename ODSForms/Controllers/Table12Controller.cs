@@ -13,12 +13,10 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
+  
+            long reportId = ((Traveler)Session["TRAVELER"]).ReportId; ;
 
-            long id = ((Traveler)Session["TRAVELER"]).ReportId; ;
-
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == reportId).status == 4)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
@@ -35,83 +33,38 @@ namespace ODSForms.Controllers
                 Year = ((Traveler)Session["TRAVELER"]).ReportYear,
                 Substances = ((Traveler)Session["TRAVELER"]).Substances,
                 Processes = db.Process.ToList()
+                
             };
+
+            myModel.Comments = db.ODSReporting.Find(myModel.ReportId).PauFdstcomments;
+
+            Dictionary<int, string> typeList = new Dictionary<int, string>{{ 4, "Make-up" },{ 5, "Emission" }};
+
+            List<long> idSubstancesInReport = db.SubstancesInReport.Where(x => x.reportId == reportId).Select(x => x.substanceId).ToList();
 
             //get all the processes for this report 
-            var list = db.ProcessByQyt.ToList();
-            myModel.ProcessByQyts = list.Where(pbq => pbq.idODSReporting == ((Traveler)Session["TRAVELER"]).ReportId).ToList();
-
-            Dictionary<int, string> typeList = new Dictionary<int, string>
-            {
-                { 4, "Make-up" },
-                { 5, "Emission" }
-            };
-
+            //myModel.ProcessByQyts = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == reportId).ToList();
+            
+            myModel.ProcessByQyts = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == reportId).ToList();
             foreach (ProcessByQyt process in myModel.ProcessByQyts)
             {
                 //Get the process. Each process has 2 sections, each section has 2 values per substance
-                List<long> idSubstancesInReport = db.SubstancesInReport.Where(x => x.reportId == id).Select(x => x.substanceId).ToList();
-                List<long> idSubstancesInProcess = db.ReportSubstancesProcess.Where(x => x.ProcessByQyt.idODSReporting == id).Select(x => x.idSubstance).Distinct().ToList();
+                string rowCode = process.id.ToString() + "." + process.idProcessCode.ToString();
 
-                if (idSubstancesInReport != idSubstancesInProcess)
+                List<ReportSubstancesProcess> records = db.ReportSubstancesProcess.Where(x => x.idProcessByQty == process.id).OrderBy(rsp => new { rsp.idSection, rsp.idSubstance }).ToList();
+                foreach (ReportSubstancesProcess record in records)
                 {
-                    List<long> SubstancesIdToAggregate = idSubstancesInReport.Except(idSubstancesInProcess).ToList();
+                    
+                    myModel.DataTable.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance , (record.quantity!=null)? ((int)record.quantity.GetValueOrDefault()).ToString():"");
+                    myModel.DataTableEstimated.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance, (record.estimatedQuantity != null) ? ((int)record.estimatedQuantity.GetValueOrDefault()).ToString():"");
 
-                    foreach (long substanceID in SubstancesIdToAggregate)
+                    if (!myModel.TotalRow.ContainsKey(record.idSection.ToString() + "." + record.idSubstance))
                     {
-                        var idSubstancesInProcessToCopyParameters = db.ProcessByQyt.First(x => x.idODSReporting == id);
-
-                        ReportSubstancesProcess NewReportSubstancesInProcess1 = new ReportSubstancesProcess
-                        {
-                            estimatedQuantity = null,
-                            idProcessByQty = idSubstancesInProcessToCopyParameters.id,
-                            idSubstance = substanceID,
-                            quantity = null,
-                            idSection = 4,
-                            ReportSections = db.ReportSections.FirstOrDefault(x => x.id == 4),
-                            Substances = db.Substances.FirstOrDefault(x => x.id == substanceID)
-                        };
-
-                        ReportSubstancesProcess NewReportSubstancesInProcess2 = new ReportSubstancesProcess
-                        {
-                            estimatedQuantity = null,
-                            idProcessByQty = idSubstancesInProcessToCopyParameters.id,
-                            idSubstance = substanceID,
-                            quantity = null,
-                            idSection = 5,
-                            ReportSections = db.ReportSections.FirstOrDefault(x => x.id == 5),
-                            Substances = db.Substances.FirstOrDefault(x => x.id == substanceID)
-                        };
-
-                        db.ReportSubstancesProcess.Add(NewReportSubstancesInProcess1);
-                        db.ReportSubstancesProcess.Add(NewReportSubstancesInProcess2);
-                    }
-                }
-
-                List<ReportSubstancesProcess> recordList = db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty.Value == process.id).OrderBy(rsp => new { rsp.idSection, rsp.idSubstance }).ToList();
-
-                foreach (ReportSubstancesProcess record in recordList)
-                {
-                    Table12RowBis row = new Table12RowBis
-                    {
-                        //Process
-                        ProcessCode = process.code,
-                        ProcessComment = process.comment,
-                        ProcessContaiment = process.containment,
-                        RowCode = myModel.getHash(true)
-                    };
-
-                    //idSection (two possibles, Makeup and Emission)
-                    //Store the values quantity and estimated
-                    myModel.DataTable.Add(row.ProcessCode + process.id + "." + record.idSection.ToString() + "." + record.idSubstance + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
-                    myModel.DataTableEstimated.Add(row.ProcessCode + process.id + "." + record.idSection.ToString() + "." + record.idSubstance + "." + row.RowCode, (int)record.estimatedQuantity.GetValueOrDefault());
-
-                    if (!myModel.TotalRow.ContainsKey(record.idSection.ToString() + "." + record.idSubstance + "." + row.RowCode))
-                    {
-                        myModel.TotalRow.Add(record.idSection.ToString() + "." + record.idSubstance + "." + row.RowCode, 0);
+                        myModel.TotalRow.Add(record.idSection.ToString() + "." + record.idSubstance, 0);
                     }
 
-                    myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance + "." + row.RowCode] += (int)record.quantity.GetValueOrDefault();
+                    myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] += (int)record.quantity.GetValueOrDefault();
+
                 }
             }
 
@@ -127,6 +80,7 @@ namespace ODSForms.Controllers
                 //Get the previous usetype for this secction
                 long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
                 List<ProcessByQyt> records = db.ProcessByQyt.Where(rs => rs.idODSReporting == reportId).ToList();
+                db.ODSReporting.Find(reportId).PauFdstcomments = pForm["txtPauFsdtComments"];
 
                 foreach (ProcessByQyt process in records)
                 {
@@ -142,21 +96,30 @@ namespace ODSForms.Controllers
                 {
                     //val_@row.idProcessCode.ToString().4.@substance.Id.ToString()
                     //valE_@row.idProcessCode.ToString().4.@substance.Id.ToString()
-                    int idProcess = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                    int idSection = int.Parse(key.Replace("val_", "").Split('.')[1]);
-                    int idSubstance = int.Parse(key.Replace("val_", "").Split('.')[2]);
-                    string rowCode = key.Replace("val_", "").Split('.')[3];
-                    List<ProcessByQyt> process = db.ProcessByQyt.Where(pbq => pbq.idProcessCode == idProcess && pbq.idODSReporting == reportId).ToList();
-                    ProcessByQyt newProcess = new ProcessByQyt();
+                    string rowCode = key.Replace("val_", "").Split('.')[0]; //unique id
+                    int idProcess = int.Parse(key.Replace("val_", "").Split('.')[1]);
+                    int idSection = int.Parse(key.Replace("val_", "").Split('.')[2]);
+                    int idSubstance = int.Parse(key.Replace("val_", "").Split('.')[3]);
+                    string comment = pForm["hdn_" + rowCode + "." + idProcess.ToString()];
+                    List<ProcessByQyt> process = null;
 
+                    if (idProcess == Constants.cteProcessOther)
+                    {
+                        process = db.ProcessByQyt.Where(pbq => pbq.idProcessCode == idProcess && pbq.idODSReporting == reportId && pbq.comment == comment).ToList();
+                    }
+                    else {
+                        process = db.ProcessByQyt.Where(pbq => pbq.idProcessCode == idProcess && pbq.idODSReporting == reportId).ToList();
+                    }
+                    
+                    ProcessByQyt newProcess = new ProcessByQyt();
                     //check if process has been stored previously. If not, create & save it
                     if (process == null || process.Count == 0)
                     {
                         newProcess.idODSReporting = reportId;
                         newProcess.idProcessCode = idProcess;
                         newProcess.code = db.Process.Find(idProcess).code;
-                        newProcess.comment = pForm["hdn_" + idProcess.ToString() + "." + rowCode];
-                        newProcess.containment = pForm["hdnC_" + idProcess.ToString() + "." + rowCode];
+                        newProcess.comment = pForm["hdn_" + rowCode+ "." + idProcess.ToString()];
+                        newProcess.containment = pForm["hdnC_" + rowCode  + "." + idProcess.ToString()];
                         db.ProcessByQyt.Add(newProcess);
                         storeInDB();
                     }
@@ -169,14 +132,23 @@ namespace ODSForms.Controllers
                     {
                         idProcessByQty = newProcess.id,
                         idSection = idSection,
-                        idSubstance = idSubstance,
-                        quantity = (pForm[key] == "") ? (decimal?)null : decimal.Parse(pForm[key]),
-                        estimatedQuantity = (pForm[key.Replace("val_", "valE_")] == "") ? (decimal?)null : decimal.Parse(pForm[key.Replace("val_", "valE_")]) //They travel in cupple
+                        idSubstance = idSubstance
                     };
-
+                    if (pForm[key] != "")
+                    {
+                        newSubstance.quantity = decimal.Parse(pForm[key]);
+                    }
+                    if (pForm[key.Replace("val_", "valE_")] != "")
+                    {
+                        newSubstance.estimatedQuantity = decimal.Parse(pForm[key.Replace("val_", "valE_")]);
+                    }
                     db.ReportSubstancesProcess.Add(newSubstance);
+
                     storeInDB();
                 }
+
+                
+
             }
             catch (Exception ex)
             {

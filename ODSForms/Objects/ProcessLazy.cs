@@ -11,6 +11,7 @@ namespace ODSForms.Objects
         private string _code = "";
         private string _Description = "";
         private string _needDesc = "";
+        private string _substanceCode = "";
 
         public long Id
         {
@@ -38,6 +39,18 @@ namespace ODSForms.Objects
             }
         }
 
+        public string SubstanceCode
+        {
+            get
+            {
+                return _substanceCode;
+            }
+
+            set
+            {
+                _substanceCode = value;
+            }
+        }
         public string Description
         {
             get
@@ -63,5 +76,7 @@ namespace ODSForms.Objects
                 _needDesc = value;
             }
         }
+
+
     }
   }

@@ -15,11 +15,13 @@ namespace ODSForms.Models
         private List<ODSEntities.ProcessByQyt> _processByQyts = new List<ProcessByQyt>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
-        Dictionary<string, int> _dataTable = new Dictionary<string, int>();
-        Dictionary<string, int> _dataTableEstimated = new Dictionary<string, int>();
+        Dictionary<string, string> _dataTable = new Dictionary<string, string>();
+        Dictionary<string, string> _dataTableEstimated = new Dictionary<string, string>();
         List<Objects.ProcessLazy> _selectedProcess= new List<Objects.ProcessLazy>();
         Dictionary<string, int> _totalRow = new Dictionary<string, int>();
-         
+
+        private string _comments = "";
+
         public List<ReportSubstances> SelectedSubstances
         {
             get
@@ -59,7 +61,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, int> DataTable
+        public Dictionary<string, string> DataTable
         {
             get
             {
@@ -72,7 +74,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, int> DataTableEstimated
+        public Dictionary<string, string> DataTableEstimated
         {
             get
             {
@@ -125,6 +127,22 @@ namespace ODSForms.Models
             }
         }
 
+        public string Comments
+        {
+            get
+            {
+                return _comments;
+            }
 
+            set
+            {
+                _comments = value;
+            }
+        }
+
+        public string clearDescription(string pDesc)
+        {
+            return pDesc.Replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
+        }
     }
 }
