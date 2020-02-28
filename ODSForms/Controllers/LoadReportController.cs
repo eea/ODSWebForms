@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.Entity;
 using System.IO;
@@ -66,7 +67,8 @@ namespace ODSForms.Controllers
                     //settings.CloseInput = true;
                     settings.ValidationEventHandler += ValidationCallBack;
                     settings.ValidationType = ValidationType.Schema;
-                    settings.Schemas.Add(null, "C:\\proyectos\\ODS\\ODSReport.xsd");
+                    //System.Web.Hosting.HostingEnvironment.MapPath("~/SomePath")
+                    settings.Schemas.Add(null, System.Web.Hosting.HostingEnvironment.MapPath(ConfigurationManager.AppSettings["LOADXSD"])); 
 
                     StringReader r = new StringReader(xml);
                     XmlReader validatingReader = XmlReader.Create(r, settings);
