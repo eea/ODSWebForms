@@ -228,25 +228,21 @@
             var inputsTotDec = $(rows[rowIndex]).find("th[id*='tot_12-31." + totalName + "']");
 
             for (j = 0; j < inputsTotJan.length; j++) {
-                if (rowIndex == 0) {
-                    total1;
-                }
+                //if (rowIndex == 0) {total1;}
                 if (!inputsTotJan[j].disabled && inputsTotJan[j].textContent !== "" && inputsTotJan[j].value !== -1) {
                     total1 += parseFloat(inputsTotJan[j].textContent);
                 }
             }
             for (j = 0; j < inputsTotDec.length; j++) {
-                if (rowIndex == 0) {
-                    total2;
-                }
+                //if (rowIndex == 0) {total2;}
                 if (!inputsTotDec[j].disabled && inputsTotDec[j].textContent !== "" && inputsTotDec[j].value !== -1) {
                     total2 += parseFloat(inputsTotDec[j].textContent);
                 }
             }
             total = [total1 - total2];
-            if (total < 0) {
-                total = 0;
-            }
+            //if (total < 0) {
+            //    total = 0;
+            //}
 
         }
 
