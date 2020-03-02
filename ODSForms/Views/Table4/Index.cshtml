@@ -38,11 +38,11 @@
             //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
             var text = $("#selUseTypes option:selected").text().replace('(specify)', '').trim();
             var rowId = Date.now();
-            var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
+            var newRow = "<tr id=\"row_" + rowId + "\"><td>";
 
             //Company
             newRow += $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").text();
-            newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text() + "\"/>";
+            newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text() + "\"/>";
             newRow += "</td>";
                 
             //UseType
@@ -125,12 +125,14 @@
         var response = true;
         var newRowCompany = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code").toUpperCase() + ";" + $("#CompanyCountry option:selected").text());
         var newRowUseType = $("#selUseTypes option:selected").val();
-
+       
         //Other type is selected for the same country/company
         $("#dataTable > tbody > tr").each(function (index, tr) {
-            var element = document.getElementById("hdn_C_" + newRowUseType + "." + this.id);
-            var element2 = document.getElementById("hdn_" + newRowUseType + "." + this.id);
+            var rowCode = this.id.replace("row_", "");
+            var element = document.getElementById("hdn_C_" + newRowUseType + "." + rowCode);
+            var element2 = document.getElementById("hdn_" + newRowUseType + "." + rowCode);
             if ($(element).val() != null) {
+               
                 if ($(element).val().toLowerCase() == newRowCompany.toLowerCase() && newRowUseType != @ODSForms.Objects.Constants.cteUseTypeOther) {
                     alert("The combination of company, country and use type already exits in the data table.");
                     response = false;
