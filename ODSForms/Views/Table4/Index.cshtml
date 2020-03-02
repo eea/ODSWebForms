@@ -33,7 +33,7 @@
     };
 
     function fncAddNeW() {
-        if (integrity()) {
+        if (integrity() && validateCombination()) {
             //check if the mandatory fields are filled
             allFilled = true;
 
@@ -108,9 +108,9 @@
                 newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  )\"></span></td>";
                 newRow += "</tr>";
 
-                if ($("#selUseTypes option:selected").val() != "@ODSForms.Objects.Constants.cteUseTypeOther") {
+                @*if ($("#selUseTypes option:selected").val() != "@ODSForms.Objects.Constants.cteUseTypeOther") {
                     $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-                }
+                }*@
 
                 $("#dataTable tbody").append(newRow);
                 $("#selUseTypes").val(1);
@@ -145,6 +145,24 @@
             return true;
         }
         return true;
+    }
+
+    function validateCombination() {
+        //JQuery doesn't recognize those elements with a '.' in the ID.  
+        var toReturn = true;
+        $("#dataTable > tbody > tr").each(function (index, tr) {
+            var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
+            var code = $("#selUseTypes option:selected").val()/* + "." + tr.id.replace("row_", "")*/;
+
+            if ($(document.getElementById("hdn_C_" + code)).length > 0
+                && $(document.getElementById("hdn_C_" + code)).val().toLowerCase().indexOf(company) > -1
+            ) {
+                alert("The combination of the selected values already exits in the data table");
+                toReturn = false;
+                return false;
+            }
+        })
+        return toReturn;
     }
 
     function formIsValid() {
