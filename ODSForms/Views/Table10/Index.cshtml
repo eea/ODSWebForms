@@ -67,19 +67,29 @@
 
     function integrity() {
         var toReturn = true;
-        $("#dataTable > tbody > tr").each(function (index, tr) {
-            var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
-            var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
-            if (
-                $(document.getElementById("hdn_" + code)).length > 0
-                && $(document.getElementById("hdn_" + code)).val() == $("#selUseTypes option:selected").val()
-                && $(document.getElementById("hdnC_" + code)).val().toLowerCase().indexOf(company) > -1
+        var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
+        var otherType = $("#selUseTypes option:selected").val();
+        if (otherType == @ODSForms.Objects.Constants.cteUseTypeOther) {
+            otherType = otherType + $("#otherType").val();
+        }
 
-            ) {
-                alert("The combination of the selected values already exits in the data table");
-                toReturn = false;
-                return false;
+        $("#dataTable > tbody > tr").each(function (index, tr) {
+            var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
+            var element = document.getElementById("hdn_" + code);
+            var element2 = document.getElementById("hdnC_" + code);
+            
+            if ($(element).length > 0) {
+                var otherTypeInTable = $(element).val();
+                if (otherTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
+                    otherTypeInTable = otherTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
+                }
+                if (otherTypeInTable == otherType && $(element2).val().toLowerCase().indexOf(company) > -1) {
+                    alert("The combination of the selected values already exits in the data table");
+                    toReturn = false;
+                    return false;
+                } 
             }
+            
         })
         return toReturn;
     }
@@ -206,7 +216,7 @@
                             @foreach (ODSForms.Objects.Table10Row row in Model.SelectedUseTypes)
                             {
                             <tr id="@row.RowCode">
-                                <td>@row.getCompany() <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.getMediumCompany()" /></td>
+                                <td>@row.getCompany().Trim() <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.getMediumCompany().Trim()" /></td>
                                 <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
@@ -254,7 +264,12 @@
                                 @Html.TextBox("CompanyAddress", "")
                             </div><div class="col-lg-4">
                                 Country:
-                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
+                                      <select id="CompanyCountry" name="CompanyCountry">
+                                          @foreach (ODSEntities.Countries country in Model.Countries)
+                                          {
+                                              <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
+                                          }
+                                      </select>
                             </div>
                         </div>
                         <div class="row">

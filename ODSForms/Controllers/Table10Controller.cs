@@ -69,15 +69,15 @@ namespace ODSForms.Controllers
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Company, Country. 
                 //The goal is add it, no doesn't matter if the use type is repeated
-                if (!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType && sut.CompanyId == row.CompanyId && sut.CompanyCountryId == row.CompanyCountryId)){
+                if (!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription  && sut.CompanyId == row.CompanyId && sut.CompanyCountryId == row.CompanyCountryId)){
                     myModel.SelectedUseTypes.Add(row);
                     //In order to select the same row for the same  UseType, Country and Process combination, store in the dictonary
-                    rowsByUseType.Add(row.UseType.ToString() + row.CompanyId.ToString() + row.CompanyCountryId.ToString(), row.RowCode);
+                    rowsByUseType.Add(row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CompanyId.ToString() + row.CompanyCountryId.ToString(), row.RowCode);
                 }
                 else
                 {
                     //If the combination exists, the recover the rowcode
-                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.CompanyId.ToString() + row.CompanyCountryId];
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CompanyId.ToString() + row.CompanyCountryId];
 
                 }
 
