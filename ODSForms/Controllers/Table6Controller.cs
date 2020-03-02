@@ -77,15 +77,15 @@ namespace ODSForms.Controllers
                 row.CompanyCountry = record.CompaniesLazy1.Countries.name;
 
                 //If doesn't exist in the relation of usetypes
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.CompanyId == row.CompanyId && sut.CompanyCountryCode == row.CompanyCountryCode))
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription && sut.CompanyId == row.CompanyId && sut.CompanyCountryCode == row.CompanyCountryCode))
                 {
                     myModel.SelectedUseTypes.Add(row);
-                    rowsByUseType.Add(row.UseType.ToString() + row.CompanyId.ToString() + row.CompanyCountryCode, row.RowCode);
+                    rowsByUseType.Add(row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CompanyId.ToString() + row.CompanyCountryCode, row.RowCode);
                 }
                 else
                 {
                     //If the combination exists, the recover the rowcode
-                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.CompanyId.ToString() + row.CompanyCountryCode];
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CompanyId.ToString() + row.CompanyCountryCode];
 
                 }
 
@@ -144,18 +144,12 @@ namespace ODSForms.Controllers
                     }
 
                     //Store the company if doesn't exist
-                    int companyId = -1;
-                    string companyName = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
-                    string companyAddress = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
-                    int companyCountry = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
+                    string companyName = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0];
+                    string companyAddress = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
+                    int companyCountry = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2]);
                     //First check if it has an id
                     ODSEntities.CompaniesLazy myCompany = null;
-                    if (pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0] != "")
-                    {
-                        companyId = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0]);
-                        myCompany = db.CompaniesLazy.Find(companyId);
-                    }
-                    else if (db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).Count() > 0)
+                   if (db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).Count() > 0)
                     {
                         //If not, check if it has the same name in the same address in the same country
                         myCompany = db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).First();
@@ -165,9 +159,9 @@ namespace ODSForms.Controllers
                         //If not create it
                         myCompany = new ODSEntities.CompaniesLazy();
                         //[0] is the id
-                        myCompany.name = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
-                        myCompany.address = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
-                        myCompany.country = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
+                        myCompany.name = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0];
+                        myCompany.address = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
+                        myCompany.country = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2]);
                         db.CompaniesLazy.Add(myCompany);
                         storeInDB(); //The company must exist
                     }

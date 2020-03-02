@@ -31,7 +31,6 @@
             $("#CompanyName").css("border", "");
         }
 
-
         if ($("#CompanyAddress").val() == "") {
             $("#CompanyAddress").css("border", "1px solid red")
             allFilled = false;
@@ -52,9 +51,14 @@
             $("#selUseTypes").css("border", "1px solid red")
             allFilled = false;
         }
+        else if ($("#selUseTypes option:selected").val() == @ODSForms.Objects.Constants.cteUseTypeOther && $("#otherType").val() == "") {
+            $("#otherType").css("border", "1px solid red");
+        }
         else {
             $("#selUseTypes").css("border", "");
+            $("#otherType").css("border", "");
         }
+        
         if (!allFilled) {
             alert("Missing mandatory values");
         }
@@ -70,7 +74,7 @@
             var newRow = pattern.replace(/\[ROWCOD\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
             newRow = newRow.replace(/\[COMPANYDESC\]/g, $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").text());
-            newRow = newRow.replace(/\[COMPANYINFO\]/g, ";" + $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text());
+            newRow = newRow.replace(/\[COMPANYINFO\]/g, $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text());
 
             newRow = newRow.replace(/\[USETYPEDESC\]/g, $("#selUseTypes option:selected").text().replace('(specify)', '') + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? ":" + $("#otherType").val():"" ));
             newRow = newRow.replace("\[OTHERDESC\]", $("#otherType").val() );
@@ -97,14 +101,20 @@
     function integrity() {
         //JQuery doesn't recognize those elements with a '.' in the ID.  
         var toReturn = true;
-        $("#dataTable > tbody > tr").each(function (index, tr) {
-            var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
-            var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
+        var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
+        var useType = $("#selUseTypes option:selected").val()
+        if (useType == @ODSForms.Objects.Constants.cteUseTypeOther) {
+            useType = useType + $("#otherType").val();
+        }
 
-            if ($(document.getElementById("hdnC_" + code)).length > 0 
-                && $(document.getElementById("hdnC_" + code)).val().toLowerCase().indexOf(company) > -1
-                    && $(document.getElementById("hdn_" + code)).val() == $("#selUseTypes option:selected").val()
-            ){
+        $("#dataTable > tbody > tr").each(function (index, tr) {
+            var code = this.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
+            var companyInTable = document.getElementById("hdnC_" + code);
+            var useTypeInTable = $(document.getElementById("hdn_" + code)).val();
+            if (useTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
+                useTypeInTable = useTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
+            }
+            if ($(companyInTable).length > 0 && $(companyInTable).val().toLowerCase().indexOf(company) > -1 && useType == useTypeInTable){
                 alert("The combination of the selected values already exits in the data table");
                 toReturn = false;
                 return false;
@@ -200,7 +210,7 @@
                             @foreach (ODSForms.Objects.Table6Row row in Model.SelectedUseTypes)
                             {
                                 <tr  id="row_@row.RowCode">
-                                    <td>@row.getCompany() <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.getMediumCompany()" /></td>
+                                    <td>@row.getCompany().Trim() <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.getFullCompany().Trim()" /></td>
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
@@ -246,7 +256,12 @@
                                 @Html.TextBox("CompanyAddress", "")
                             </div><div class="col-lg-4">
                                 Country:
-                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
+                                      <select id="CompanyCountry" name="CompanyCountry">
+                                          @foreach (ODSEntities.Countries country in Model.Countries)
+                                          {
+                                              <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
+                                          }
+                                      </select>
                             </div>
                         </div>
                         <div class="row">
