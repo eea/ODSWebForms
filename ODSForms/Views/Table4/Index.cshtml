@@ -33,130 +33,129 @@
     };
 
     function fncAddNeW() {
-        if (integrity() && validateCombination()) {
-            //check if the mandatory fields are filled
-            allFilled = true;
+        if (fncIsValid() && integrity() ) {
+            // if ($("#selUseTypes option:selected").val() != "" && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
+            //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
+            var text = $("#selUseTypes option:selected").text().replace('(specify)', '').trim();
+            var rowId = Date.now();
+            var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
 
-            if ($("#CompanyName").val() == "") {
-                $("#CompanyName").css("border", "1px solid red")
-                allFilled = false;
-            }
-            else {
-                $("#CompanyName").css("border", "");
-            }
-
-
-            if ($("#CompanyAddress").val() == "") {
-                $("#CompanyAddress").css("border", "1px solid red")
-                allFilled = false;
-            }
-            else {
-                $("#CompanyAddress").css("border", "");
-            }
-            if ($("#CompanyCountry").val() == "0") {
-                $("#CompanyCountry").css("border", "1px solid red")
-                allFilled = false;
-            }
-            else {
-                $("#CompanyCountry").css("border", "");
-            }
-
-
-            if ($("#selUseTypes").val() == 1) {
-                $("#selUseTypes").css("border", "1px solid red")
-                allFilled = false;
-            }
-            else {
-                $("#selUseTypes").css("border", "");
-            }
-
-            if (allFilled) {
-                // if ($("#selUseTypes option:selected").val() != "" && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
-                //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
-                var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
-                var rowId = Date.now();
-                var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>";
-
-                //Company
-                newRow += $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").text();
-                if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                    newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\";" + $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text() + "\"/>";
-                }
-                else {
-                    newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "\" value=\";" + $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text() + "\"/>";
-                }
-                newRow += "</td>";
+            //Company
+            newRow += $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").text();
+            newRow += "<input type=\"hidden\" id=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_C_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text() + "\"/>";
+            newRow += "</td>";
                 
-                //UseType
-                if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                    alert("The type other requires a description");
-                    return false;
-                }
-                else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                    text = text + ": " + $("#otherType").val();
-                }
-                newRow += "<td>" + text;
-                if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                    newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#otherType").val() + "\"/>";
-                }
-                newRow += "</td>";
-                //Each substance
-                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + "name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
-                }
-
-                newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  )\"></span></td>";
-                newRow += "</tr>";
-
-                @*if ($("#selUseTypes option:selected").val() != "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                    $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-                }*@
-
-                $("#dataTable tbody").append(newRow);
-                $("#selUseTypes").val(1);
-                $("#otherType").val("");
-                $("#otherType").attr("readonly", "readonly");
-                $("#CompanyName").val("");
-                $("#CompanyAddress").val("");
-                $("#CompanyCountry").val(0);
-                refreshPattern();
-
-            }
-            else {
-                alert("Missing mandatory values");
+            //UseType
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
+                alert("The type other requires a description");
                 return false;
+            }else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
+                text = text + ":" + $("#otherType").val();
             }
-        }
-        else {
-            alert('The description of the "Other" type cannot be duplicated')
+            newRow += "<td>" + text;
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
+                newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#otherType").val() + "\"/>";
+            }
+            newRow += "</td>";
+            //Each substance
+            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + "name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
+            }
+
+            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  )\"></span></td>";
+            newRow += "</tr>";
+
+            @*if ($("#selUseTypes option:selected").val() != "@ODSForms.Objects.Constants.cteUseTypeOther") {
+                $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
+            }*@
+
+            $("#dataTable tbody").append(newRow);
+            $("#selUseTypes").val(1);
+            $("#otherType").val("");
+            $("#otherType").attr("readonly", "readonly");
+            $("#CompanyName").val("");
+            $("#CompanyAddress").val("");
+            $("#CompanyCountry").val(0);
+            refreshPattern();
         }
     }
 
+    function fncIsValid() {
+        //check if the mandatory fields are filled
+        allFilled = true;
+
+        if ($("#CompanyName").val() == "") {
+            $("#CompanyName").css("border", "1px solid red")
+            allFilled = false;
+        }else {
+            $("#CompanyName").css("border", "");
+        }
+        if ($("#CompanyAddress").val() == "") {
+            $("#CompanyAddress").css("border", "1px solid red")
+            allFilled = false;
+        }else {
+            $("#CompanyAddress").css("border", "");
+        }
+        if ($("#CompanyCountry").val() == "0") {
+            $("#CompanyCountry").css("border", "1px solid red")
+            allFilled = false;
+        }else {
+            $("#CompanyCountry").css("border", "");
+        }
+        if ($("#selUseTypes").val() == 1) {
+            $("#selUseTypes").css("border", "1px solid red")
+            allFilled = false;
+        }else if ($("#selUseTypes option:selected").val() == @ODSForms.Objects.Constants.cteUseTypeOther && $("#otherType").val()=="") {
+            $("#otherType").css("border", "1px solid red");
+        } else {
+            $("#selUseTypes").css("border", "");
+            $("#otherType").css("border", "");
+        }
+
+        if (!allFilled) {
+           alert("Missing mandatory values");
+        }
+        return allFilled;
+    }
+
+
+
+
     function integrity() {
-        if (document.getElementsByClassName("hiddenDescription").length > 0) {
-            var valueCurrentDescriptions = $("#otherType").val();
-            var elementsDescription = document.getElementsByClassName("hiddenDescription");
-            for (var i = 0; i < elementsDescription.length; i++) {
-                if (valueCurrentDescriptions != "" && elementsDescription.item(i).value == valueCurrentDescriptions) {
+        var response = true;
+        var newRowCompany = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code").toUpperCase() + ";" + $("#CompanyCountry option:selected").text());
+        var newRowUseType = $("#selUseTypes option:selected").val();
+
+        //Other type is selected for the same country/company
+        $("#dataTable > tbody > tr").each(function (index, tr) {
+            var element = document.getElementById("hdn_C_" + newRowUseType + "." + this.id);
+            var element2 = document.getElementById("hdn_" + newRowUseType + "." + this.id);
+            if ($(element).val() != null) {
+                if ($(element).val().toLowerCase() == newRowCompany.toLowerCase() && newRowUseType != @ODSForms.Objects.Constants.cteUseTypeOther) {
+                    alert("The combination of company, country and use type already exits in the data table.");
+                    response = false;
+                    return false;
+                }
+                else if ($(element).val().toLowerCase() == newRowCompany.toLowerCase() && newRowUseType == @ODSForms.Objects.Constants.cteUseTypeOther && $(element2).val() == $("#otherType").val()) {
+                    alert("The combination of company, country, the use type 'Other' and it's description already exits in the data table.");
+                    response = false;
                     return false;
                 }
             }
-        } else {
-            return true;
-        }
-        return true;
+
+        });
+        return response;
     }
 
     function validateCombination() {
+        return true;
         //JQuery doesn't recognize those elements with a '.' in the ID.  
         var toReturn = true;
+        var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code").toUpperCase() + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
+       
+        var code = $("#selUseTypes option:selected").val()/* + "." + tr.id.replace("row_", "")*/;
         $("#dataTable > tbody > tr").each(function (index, tr) {
-            var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
-            var code = $("#selUseTypes option:selected").val()/* + "." + tr.id.replace("row_", "")*/;
-
-            if ($(document.getElementById("hdn_C_" + code)).length > 0
-                && $(document.getElementById("hdn_C_" + code)).val().toLowerCase().indexOf(company) > -1
-            ) {
+            if ($(document.getElementById("hdn_C_" + code)).length > 0 && $(document.getElementById("hdn_C_" + code)).val().toLowerCase().indexOf(company) > -1 ) {
                 alert("The combination of the selected values already exits in the data table");
                 toReturn = false;
                 return false;
@@ -250,14 +249,7 @@
                             @foreach (ODSForms.Objects.Table4Row row in Model.SelectedUseTypes)
                             {
                             <tr id="@row.RowCode">
-                                @if (row.UseType == 15)
-                                {
-                                    <td>@row.getCompany() <input type="hidden" class="hiddenDescription" id="hdn_C_@row.UseType.@row.RowCode" name="hdn_C_@row.UseType.@row.RowCode" value="@row.getFullCompany()" /></td>
-                                }
-                                else
-                                {
-                                    <td>@row.getCompany() <input type="hidden" class="hiddenDescription" id="hdn_C_@row.UseType" name="hdn_C_@row.UseType" value="@row.getFullCompany()" /></td>
-                                }
+                                <td>@row.getCompany() <input type="hidden" class="hiddenDescription" id="hdn_C_@row.UseType.@row.RowCode" name="hdn_C_@row.UseType.@row.RowCode" value="@row.getFullCompany()" /></td>
                                 <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
 
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -306,9 +298,15 @@
                             <div class="col-lg-4">
                                 Company address:
                                 @Html.TextBox("CompanyAddress", "")
-                            </div><div class="col-lg-4">
+                            </div>
+                            <div class="col-lg-4">
                                 Country:
-                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
+                                <select id="CompanyCountry" name="CompanyCountry">
+                                    @foreach (ODSEntities.Countries country in Model.Countries)
+                                    {
+                                    <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
+                                    }
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -316,7 +314,7 @@
                                 <select id="selUseTypes" onchange="openOther();">
                                     @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
                                     {
-                                        <option id="optUT_@usetype.id" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id)) ? " disabled=disabled" : "")>@usetype.usetype</option>
+                                        <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })

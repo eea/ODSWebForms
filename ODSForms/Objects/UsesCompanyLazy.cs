@@ -105,7 +105,7 @@ namespace ODSForms.Objects
         public string getFullCompany()
         {
 
-            return _companyId.ToString() + ";" + _companyName + ";" + _companyAddress + ";" + _companyCountryId + ";" + _companyCountryCode + ";" + _companyCountry;
+            return  _companyName + ";" + _companyAddress + ";" + _companyCountryId + ";" + _companyCountryCode + ";" + _companyCountry.Trim();
         }
     }
 }
