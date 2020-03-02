@@ -74,14 +74,14 @@ namespace ODSForms.Controllers
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Substance, and Other Description exists.
                 //The goal is add it, it doesn't matter if the use type is repeated
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription))
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription && sut.CompanyId == row.CompanyId && sut.CompanyCountryCode == row.CompanyCountryCode))
                 {
                     myModel.SelectedUseTypes.Add(row);
-                    rowsByUseType.Add(record.useType.ToString() + row.OtherDescription, row.RowCode);
+                    rowsByUseType.Add(record.useType.ToString() + row.OtherDescription + row.CompanyId.ToString() + row.CompanyCountryCode, row.RowCode);
                 }
                 else
                 {
-                    row.RowCode = rowsByUseType[record.useType.ToString() + row.OtherDescription];
+                    row.RowCode = rowsByUseType[record.useType.ToString() + row.OtherDescription + row.CompanyId.ToString() + row.CompanyCountryCode];
                 }
 
                 myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
