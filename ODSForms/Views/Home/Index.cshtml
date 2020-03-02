@@ -1,27 +1,28 @@
 ﻿@{
     ViewBag.Title = "Home Page";
 }
-
-<h2>This is a secure zone</h2>
-<p class="container-fluid">
-    Please, identify yourself:
-    @using (Html.BeginForm("Save", "Home", FormMethod.Post))
-    { 
-<div class="row">
-    <div class="col-lg-3"></div>
-    <div class="col-lg-6">
-        <div class="row">
-            <div class="col-lg-4"> User: </div>
-            <div class="col-lg-8"> <input type="text" name="user" placeholder="user" /></div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4"> Password: </div>
-            <div class="col-lg-8"> <input type="password" name="pass" placeholder="password" /></div>
-        </div>
-        <div class="row">
-            <div class="col-lg-12"> <input type="submit" value="Login" />  <input type="button" value="Cancel" /></div>
-        </div>
-    </div>
-    <div class="col-lg-3"></div>
+<div id="workarea">
+    <h1>This is a secure zone</h1>
+    <p class="container-fluid">
+        Please, identify yourself:
+        @using (Html.BeginForm("Save", "Home", FormMethod.Post))
+        {
+            <div class="row">
+                <div class="col-lg-3"></div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-4"> User: </div>
+                        <div class="col-lg-8"> <input type="text" name="user" placeholder="user" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4"> Password: </div>
+                        <div class="col-lg-8"> <input type="password" name="pass" placeholder="password" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12"> <input type="submit" value="Login" />  <input type="button" value="Cancel" /></div>
+                    </div>
+                </div>
+                <div class="col-lg-3"></div>
+            </div>
+        }
 </div>
-    }

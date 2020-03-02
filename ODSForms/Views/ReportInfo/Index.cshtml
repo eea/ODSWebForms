@@ -203,28 +203,25 @@
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
             {
                
-            <fieldset>
-                <legend>Company information</legend>
+            <div id="workarea">
+                <h2><span>Company information</span></h2>
                 @Html.Partial("_CompanyInfo")
 
-            </fieldset>
+            </div>
                 <hr style="border-color:transparent;">
-                <fieldset>
-                    <legend>Year to be reported</legend>
+                <div id="workarea">
+                    <h2><span>Year to be reported</span></h2>
                     <div class="row">
                         <div class="col-lg-1"></div>
                         <div class="col-lg-4">Year to report</div>
                         <div class="col-lg-6">
-
                             @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
-
                         </div>
                         <div class="col-lg-1"></div>
                     </div>
-                </fieldset>
-                <hr style="border-color:transparent;">
-                <fieldset>
-                    <legend>Transactions to be reported</legend>
+                </div>
+                <div id="workarea">
+                    <h2><span>Transactions to be reported</span></h2>
                     <div class="actions_container">
                         <ul>
                             @foreach (var action in Model.Actions.OrderBy(a => a.Value.Id))
@@ -273,8 +270,7 @@
                             </div>
                         </div>
                     </div>
-                </fieldset>
-                <hr style="border-color:transparent;">
+                </div>
                 @Html.Partial("_FooterButtons")
 
             }

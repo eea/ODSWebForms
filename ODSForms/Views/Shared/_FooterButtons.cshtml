@@ -1,31 +1,33 @@
-﻿<div class="row">
+﻿<div id="menuribbon"></div>
+<hr style="border-color:transparent;">
+<div class="row">
     <div class="col-lg-12" style="text-align:left;padding:5px;">
         @if (ViewBag.CurrentPage != 20)
         {
             if (ViewBag.CurrentPage > 1)
             {
-                <input type="button" name="previousStepBtn" value="&lt;&lt; Previous step" class="btn btn-default" style="width:131px" id="previousStepBtn" />
+                <input type="button" name="previousStepBtn" value="&lt;&lt; Previous step" class="btn btn-default btn-primary" style="width:131px" id="previousStepBtn" />
             }
             <!--<input type="submit" name="submit" value="Cancel" class="btn btn-default" style="width:131px" />-->
             if (ViewBag.CurrentPage < 15)
             {
-                <input type="button" id="nextStepBtn" name="nextStepBtn" value="Next step &gt;&gt; " class="btn btn-default" style="width:131px" id="nextStepBtn" />
+                <input type="button" id="nextStepBtn" name="nextStepBtn" value="Next step &gt;&gt; " class="btn btn-default btn-primary" style="width:131px" id="nextStepBtn" />
             }
             if (ViewBag.CurrentPage != 15)
             {
-                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Url.Action("Index","CompanyReports")" value="Save & Close" class="btn btn-default" style="width:131px" />
-                <input type="button" id="saveBtn" name="save" value="Save" data-url="@Url.Action("Save")" class="btn btn-default" style="width:131px" />
+                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Url.Action("Index","CompanyReports")" value="Save & Close" class="btn btn-success" style="width:131px" />
+                <input type="button" id="saveBtn" name="save" value="Save" data-url="@Url.Action("Save")" class="btn btn-success" style="width:131px" />
             }
         }
         @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20 && ViewBag.CurrentPage != 15)
         {
-            <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="Run QA" class="btn btn-default" style="width:131px" id="runQABtn" />
+            <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="Run QA" class="btn btn-success" style="width:131px" id="runQABtn" />
         }
         @if (ViewBag.CurrentPage == 20)
         {
             <!-- <input type="submit" name="submit" value="Return" class="btn btn-default" style="width:131px" />-->
         }
 
-        <input type="button" name="cancel" value="Cancel" class="btn btn-default" style="width:131px" onclick="location.href='@Url.Action("Index","CompanyReports")'" />
+        <input type="button" name="cancel" value="Cancel" class="btn btn-success" style="width:131px" onclick="location.href='@Url.Action("Index","CompanyReports")'" />
     </div>
 </div>
