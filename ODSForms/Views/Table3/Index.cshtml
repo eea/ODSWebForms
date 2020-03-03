@@ -160,11 +160,10 @@
         <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
     </div>
     @Html.Partial("_TablesNav")
-    <hr style="border-color:transparent;">
     @using (Html.BeginForm("Navigate", "Table3", FormMethod.Post, new { id = "reportForm" }))
     {
-        <fieldset>
-            <legend>3. Total production</legend>
+        <div id="workarea">
+            <h2><span>3. Total production</span></h2>
             <div class="row">
                 <div class="col-lg-12">
                     (All quantities in kilograms, do not use any commas, points or spaces)
@@ -179,7 +178,7 @@
             <div class="row">
                 <div class="col-lg-2"></div>
                 <div class="col-lg-8">
-                    <table id="dataTable" border="1" style="width:100%;">
+                    <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
                                 <th style="width:20%;">USE</th><!--Create the header-->
@@ -194,25 +193,25 @@
                         <tbody>
                             @foreach (ODSForms.Objects.Table3Row row in Model.SelectedUseTypes)
                             {
-                            <tr id="@row.RowCode">
-                                <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
+                                <tr id="@row.RowCode">
+                                    <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
 
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    var value = "";
-                                    var disabled = "";
-                                    if (!substance.Virgin)
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        disabled = " readonly style =color:graytext;background:buttonface; ";
+                                        var value = "";
+                                        var disabled = "";
+                                        if (!substance.Virgin)
+                                        {
+                                            disabled = " readonly style =color:graytext;background:buttonface; ";
+                                        }
+                                        else
+                                        {
+                                            value = Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString();
+                                        }
+                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
                                     }
-                                    else
-                                    {
-                                        value = Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString();
-                                    }
-                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
-                                }
-                                <td><span onclick="refreshOptions('@row.UseType.ToString()')" class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
-                            </tr>
+                                    <td><span onclick="refreshOptions('@row.UseType.ToString()')" class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                                </tr>
                             }
                         </tbody>
                         <tfoot>
@@ -240,7 +239,7 @@
             <div class="row">
                 <div class="col-lg-12">
                     <fieldset>
-                        <legend>Add new</legend>
+                        <h2>Add new</h2>
                         <div class="row">
                             <div class="col-lg-12">
                                 <select id="selUseTypes" onchange="openOther();">
@@ -256,9 +255,7 @@
                     </fieldset>
                 </div>
             </div>
-
-        </fieldset>
-        <hr style="border-color:transparent;">
+        </div>
         @Html.Partial("_FooterButtons")
     }
 </div>

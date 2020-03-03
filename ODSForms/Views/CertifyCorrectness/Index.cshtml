@@ -49,7 +49,6 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>
-<hr style="border-color:transparent;">
 <div class="container-fluid">
     <!-- Company info -->
     <div class="row">
@@ -59,12 +58,10 @@
         <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
     </div>
     @Html.Partial("_TablesNav")
-    <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "CertifyCorrectness", FormMethod.Post, new { id = "reportForm" }))
     {
-        
-    <fieldset>
-        <legend>Certify correctness</legend>
+    <div id="workarea">
+        <h2><span>Certify correctness</span></h2>
         <div class="row">
             <div class="col-lg-12">
                 <strong>
@@ -100,8 +97,7 @@
             <em>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button</em>
         </div>
 
-    </fieldset>
-        <hr style="border-color:transparent;">
+    </div>
         @Html.Partial("_FooterButtons")
     }
 </div>

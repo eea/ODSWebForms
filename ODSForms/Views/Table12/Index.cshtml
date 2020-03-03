@@ -187,7 +187,6 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <h2>User @ViewBag.RoleTitle</h2>
-<hr style="border-color:transparent;">
 <div class="container-fluid">
     <!-- Company info -->
     <div class="row">
@@ -197,11 +196,10 @@
         <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
     </div>
     @Html.Partial("_TablesNav")
-    <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Table12", FormMethod.Post, new { id = "reportForm" }))
     {
-    <fieldset>
-        <legend>Feedstock and process agent use within the reporting undertaking</legend>
+    <div id="workarea">
+        <h2><span>Feedstock and process agent use within the reporting undertaking</span></h2>
         <div class="row">
             <div class="col-lg-12">
                 (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
@@ -216,7 +214,7 @@
         <div class="row">
             <div class="col-lg-2"></div>
             <div class="col-lg-8">
-                <table id="dataTable" border="1" style="width:100%;">
+                <table id="dataTable" class="table" border="1" style="width:100%;">
                     <thead>
                         <tr>
                             <th style="width:40%;" colspan="2">Process</th>
@@ -313,7 +311,7 @@
         <div class="row">
             <div class="col-lg-12">
                 <fieldset>
-                    <legend>Add new</legend>
+                    <h2>Add new</h2>
                     <div class="row">
                         <div class="col-lg-12">
                             <select id="selUseTypes" onchange="openOther();">
@@ -350,8 +348,7 @@
                 </fieldset>
             </div>
         </div>
-    </fieldset>
-        <hr style="border-color:transparent;">
+    </div>
         @Html.Partial("_FooterButtons")
     }
 </div>
