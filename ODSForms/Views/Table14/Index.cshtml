@@ -154,19 +154,20 @@
     }
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
-<h2>User @ViewBag.RoleTitle</h2>
-<div class="container-fluid">
+<div class="container-fluid" id="workarea">
+    <h1>User @ViewBag.RoleTitle</h1>
+    <hr style="border-color:transparent;">
     <!-- Company info -->
     <div class="row">
         <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.CompanyCode)</div>
-        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
-        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
+        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
+        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("Navigate", "Table14", FormMethod.Post, new { id = "reportForm" }))
     {
-        <div id="workarea">
+        <div>
             <h2><span>14. Quantities detroyed in your facility</span></h2>
             <div class="row">
                 <div class="col-lg-12">
@@ -217,10 +218,10 @@
                                 <td><b>Total</b></td>
 
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                                <td style="text-align:right">
+                                <th style="text-align:right">
                                     @if (Model.TotalRow.ContainsKey(substance.Id))
                                     {@Model.TotalRow[substance.Id]}
-                                </td>
+                                </th>
                                 }
                                 <td>&nbsp;</td>
                             </tr>

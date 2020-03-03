@@ -189,27 +189,25 @@
         @Scripts.Render("~/Scripts/CommonFunctions.js")
         <style>
         </style>
-        <h2>New report: Company, actions and year data</h2>
-        <hr style="border-color:transparent;">
-        <div class="container-fluid">
+        <div class="container-fluid" id="workarea">
+            <h1>New report: Company, actions and year data</h1>
+            <hr style="border-color:transparent;">
             <!-- Company info -->
             <div class="row">
                 <div class="col-lg-6"></div>
-                <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)</div>
-                <div class="col-lg-2">Company: @Html.DisplayFor(model => model.Company.name)</div>
-                <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+                <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.Company.code)</h1></div>
+                <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.Company.name)</h1></div>
+                <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
             </div>
             @Html.Partial("_TablesNav")
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
             {
-               
-            <div id="workarea">
-                <h2><span>Company information</span></h2>
-                @Html.Partial("_CompanyInfo")
-
-            </div>
+                <fieldset>
+                    <h2><span>Company information</span></h2>
+                    @Html.Partial("_CompanyInfo")
+                </fieldset>
                 <hr style="border-color:transparent;">
-                <div id="workarea">
+                <fieldset>
                     <h2><span>Year to be reported</span></h2>
                     <div class="row">
                         <div class="col-lg-1"></div>
@@ -219,8 +217,9 @@
                         </div>
                         <div class="col-lg-1"></div>
                     </div>
-                </div>
-                <div id="workarea">
+                </fieldset>
+                <hr style="border-color:transparent;">
+                <fieldset>
                     <h2><span>Transactions to be reported</span></h2>
                     <div class="actions_container">
                         <ul>
@@ -270,7 +269,8 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </fieldset>
+                <hr style="border-color:transparent;">
                 @Html.Partial("_FooterButtons")
 
             }

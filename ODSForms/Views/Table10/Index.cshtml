@@ -170,19 +170,20 @@
     }
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
-<h2>User @ViewBag.RoleTitle</h2>
-<div class="container-fluid">
+<div class="container-fluid" id="workarea">
+    <h1>User @ViewBag.RoleTitle</h1>
+    <hr style="border-color:transparent;">
     <!-- Company info -->
     <div class="row">
         <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.CompanyCode)</div>
-        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
-        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
+        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
+        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("navigate", "Table10", FormMethod.Post, new { id = "reportForm" }))
     {
-        <div id="workarea">
+        <div>
             <h2><span>10. Placing on the EU market during the reporting year (sales etc.)</span></h2>
             <div class="row">
                 <div class="col-lg-12">
@@ -213,15 +214,15 @@
                         <tbody>
                             @foreach (ODSForms.Objects.Table10Row row in Model.SelectedUseTypes)
                             {
-                            <tr id="@row.RowCode">
-                                <td>@row.getCompany().Trim() <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.getMediumCompany().Trim()" /></td>
-                                <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <td><input type="number" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "")"/></td>
-                                }
-                                <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this);" /></td>
-                            </tr>
+                                <tr id="@row.RowCode">
+                                    <td>@row.getCompany().Trim() <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.getMediumCompany().Trim()" /></td>
+                                    <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <td><input type="number" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+                                    }
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this);" /></td>
+                                </tr>
                             }
                         </tbody>
                         <tfoot>
@@ -262,12 +263,12 @@
                                 @Html.TextBox("CompanyAddress", "")
                             </div><div class="col-lg-4">
                                 Country:
-                                      <select id="CompanyCountry" name="CompanyCountry">
-                                          @foreach (ODSEntities.Countries country in Model.Countries)
-                                          {
-                                              <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
-                                          }
-                                      </select>
+                                <select id="CompanyCountry" name="CompanyCountry">
+                                    @foreach (ODSEntities.Countries country in Model.Countries)
+                                    {
+                                        <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
+                                    }
+                                </select>
                             </div>
                         </div>
                         <div class="row">
