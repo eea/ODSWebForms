@@ -16,6 +16,9 @@ namespace ODSForms.Controllers
         // GET: RunQA
         public ActionResult Index()
         {
+
+            
+
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
@@ -59,6 +62,9 @@ namespace ODSForms.Controllers
                 {
                     comment = "no comment";
                 };
+
+
+                
 
                 myModel.BlockerCount = blockerCount;
                 myModel.WarningCount = warningCount;

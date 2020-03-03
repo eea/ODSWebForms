@@ -31,11 +31,11 @@ namespace ODSForms.Controllers
 
             xml.GeneralReportData = new Models.ODSReportingGeneralReportData();
 
-            xml.GeneralReportData.status = odsReporting.M_Status.status;
+            xml.GeneralReportData.status = odsReporting.M_Status.status.Trim();
             xml.GeneralReportData.lang = "en";
 
             xml.GeneralReportData.Company = new Models.ODSReportingGeneralReportDataCompany();
-            xml.GeneralReportData.Company.status = odsReporting.Companies.M_Status.status;
+            xml.GeneralReportData.Company.status = odsReporting.Companies.M_Status.status.Trim();
             xml.GeneralReportData.Company.CompanyId = odsReporting.Companies.companyId;
             xml.GeneralReportData.Company.CompanyName = odsReporting.Companies.name;
 
