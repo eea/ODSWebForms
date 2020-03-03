@@ -56,11 +56,21 @@
 
     function integrity() {
         var toReturn = true;
+        var useType = $("#selUseTypes option:selected").val();
+        if (useType ==@ODSForms.Objects.Constants.cteUseTypeOther) {
+            useType = useType + $("#otherType").val();
+        }
         $("#dataTable > tbody > tr").each(function (index, tr) {
             var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
+            var useTypeinTable = $(document.getElementById("hdn_" + code)).val();
+            if (useTypeinTable ==@ODSForms.Objects.Constants.cteUseTypeOther) {
+                useTypeinTable = useTypeinTable + $(document.getElementById("hdnOD_" + code)).val()
+            }
+
+            alert(useTypeinTable +" / "+ useType)
             if (
                 $(document.getElementById("hdn_" + code)).length > 0
-                && $(document.getElementById("hdn_" + code)).val() == $("#selUseTypes option:selected").val()
+                && useTypeinTable == useType
                 && $(document.getElementById("hdnCP_" + code)).val() == $("#customsProcedure option:selected").text()
                 && $(document.getElementById("hdnC_" + code)).val() ==  $("#CompanyCountry option:selected").val()
                 

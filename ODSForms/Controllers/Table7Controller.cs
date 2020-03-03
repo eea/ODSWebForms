@@ -75,15 +75,15 @@ namespace ODSForms.Controllers
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Country and Process exists in the SelectedUseTypes. 
                 //The goal is add it, no doesn't matter if the use type is repeated
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.CPCountryId == row.CPCountryId && sut.CustomProcess == row.CustomProcess))
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription && sut.CPCountryId == row.CPCountryId && sut.CustomProcess == row.CustomProcess))
                 {
                     myModel.SelectedUseTypes.Add(row);
                     //In order to select the same row for the same  UseType, Country and Process combination, store in the dictonary
-                    rowsByUseType.Add(row.UseType.ToString()+ row.CPCountryId.ToString() + row.CustomProcess, row.RowCode);
+                    rowsByUseType.Add(row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CPCountryId.ToString() + row.CustomProcess, row.RowCode);
                 }
                 else {
                     //If the combination exists, the recover the rowcode
-                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.CPCountryId.ToString() + row.CustomProcess];
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CPCountryId.ToString() + row.CustomProcess];
 
                 }
 

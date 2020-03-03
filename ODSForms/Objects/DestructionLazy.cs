@@ -11,6 +11,7 @@ namespace ODSForms.Objects
         private int _code = -1;
         private string _desc = "";
         private string _otherDescription = "";
+        private string _comment = "";
 
         public long Id
         {
@@ -64,9 +65,22 @@ namespace ODSForms.Objects
             }
         }
 
-        public string getDesctruction(string comment)
+        public string Comment {
+            get
+            {
+                return _comment;
+            }
+
+            set
+            {
+                _comment = value;
+            }
+        }
+
+
+        public string getDesctruction()
         {
-            return Desc.Replace("(specify in comments field)", ": " + comment) + ((OtherDescription != "") ? ":" + OtherDescription : ""); 
+            return Desc.Replace("(specify in comments field)", ": " + _comment) + ((_otherDescription != "") ? ":" + _otherDescription : ""); 
         }
 
     }

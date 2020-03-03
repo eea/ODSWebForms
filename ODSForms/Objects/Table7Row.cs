@@ -83,6 +83,23 @@ namespace ODSForms.Objects
 
     }
 
+    public class Table14Row : DestructionLazy {
+        private string _rowCode = "";
+
+        public string RowCode
+        {
+            get
+            {
+                return _rowCode;
+            }
+
+            set
+            {
+                _rowCode = value;
+            }
+        }
+
+    }
 
     public class Table7Row:UsesLazy
     {

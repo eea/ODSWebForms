@@ -43,6 +43,8 @@
             var newRow = pattern.replace(/\[ROWCODE\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
             newRow = newRow.replace(/\[USETYPEDESC\]/g, $("#selUseTypes option:selected").text().replace('(specify)', '') + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? " : " + $("#otherType").val() : ""));
+            newRow = newRow.replace(/\[OTHERDESC\]/g, (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? $("#otherType").val() : ""));
+
             newRow = newRow.replace(/\[COUNTRYCODE\]/g, $("#CompanyCountry option:selected").val());
             newRow = newRow.replace("\[COUNTRY\]", $("#CompanyCountry option:selected").text());
 
@@ -68,14 +70,21 @@
         if ($("#selUseTypes").val() == 1) {
             $("#selUseTypes").css("border", "1px solid red")
             allFilled = false;
-        }else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {
-           //alert("The type other requires a description");
+        } else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {
+            //alert("The type other requires a description");
             $("#otherType").css("border", "1px solid red")
             allFilled = false;
         }
-        if ($("#CompanyCountry").val() == 1) {
-            $("#CompanyCountry").css("border", "1px solid red")
+        else {
+            $("#CompanyCountry").css("border", "");
+            $("#otherType").css("border", "")
+        }
+        
+        if ($("#CompanyCountry option:selected").length == 0 || $("#CompanyCountry option:selected").val() == 0) {
+            $("#CompanyCountry").css("border", "1px solid red");
             allFilled = false;
+        } else {
+            $("#CompanyCountry").css("border", "");
         }
         if (!allFilled) {
             alert("Missing mandatory values");
@@ -87,12 +96,21 @@
     function integrity() {
         var toReturn = true;
         var country = $("#CompanyCountry option:selected").val();
-        $("#dataTable > tbody > tr").each(function (index, tr) {
+        var useType = $("#selUseTypes option:selected").val();
+        if (useType == @ODSForms.Objects.Constants.cteUseTypeOther) {
+            useType = useType + $("#otherType").val();
+        }
 
+        $("#dataTable > tbody > tr").each(function (index, tr) {
             var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
+            var useTypeInTable = $(document.getElementById("hdn_" + code)).val();
+            if (useTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
+                useTypeInTable = useTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
+            }
+            alert(useType +" / "+ useTypeInTable)
             if (
                 $(document.getElementById("hdn_" + code)).length > 0
-                && $(document.getElementById("hdn_" + code)).val() == $("#selUseTypes option:selected").val()
+                && useType == useTypeInTable
                 && $(document.getElementById("hdnC_" + code)).val() == country
             ) {
                 alert("The combination of the selected values already exits in the data table");
