@@ -18,58 +18,103 @@
         }
     }
 
-    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
+    var substances = JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
+
+
+    function removeTR(pThis) {
+        var useType_id = $(pThis).closest('tr')[0].id.replace("row_", "");
+        $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
+        $(this).closest('tr').remove();
+    }
+
+    function checkCompleteness() {
+        if ($("#selDesctTech option:selected").length == 0 || $("#selDesctTech option:selected").val() == null) {
+            alert("The destruction technology is mandatory.");
+            return false;
+        }
+        else if ($("#selDesctTech option:selected").val() == @ODSForms.Objects.Constants.cteDestructionOther && $("#otherType").val() == "") {
+            alert("The type other requires a description.");
+            return false;
+
+        }
+        return true;
+    }
+
+    function integrity() {
+        var toReturn = true;
+        var otherType = $("#selDesctTech option:selected").val();
+        if (otherType == @ODSForms.Objects.Constants.cteDestructionOther) {
+            otherType = otherType + $("#otherType").val();
+        }
+        $("#dataTable > tbody > tr").each(function (index, tr) {
+            var code = tr.id.replace("row_", "") + "." + $("#selDesctTech option:selected").val();
+            var otherTypeInTable ="";
+            if ($(document.getElementById("hdn_" + code)).length > 0) {
+                otherTypeInTable = $(document.getElementById("hdn_" + code)).val();
+               
+                if (otherTypeInTable == @ODSForms.Objects.Constants.cteDestructionOther) {
+                    otherTypeInTable = otherTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
+                }
+            }
+            if (otherTypeInTable == otherType) {
+                alert("The combination of the selected values already exits in the data table");
+                toReturn = false;
+                return false;
+            }
+        });
+        return toReturn;
+    }
+
+
+       
+
+
+    function addDestrTech() {
+        if (checkCompleteness() && integrity())
+        {
+            //alert($("#selUseTypes").val())
+            var text = $("#selDesctTech option:selected").text().replace('(specify in comments field)', '');
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() != "") {
+                text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
+            }
+            var rowId = Date.now();
+            var newRow = "<tr id=\"row_" + rowId + "\">";
+            //rowId = rowId + "." + $("#selDesctTech option:selected").val();
+            newRow += "<td>" + text ;
+            newRow += "<input type=\"hidden\" id=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
+            newRow += "<input type=\"hidden\" id=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
+            newRow += "<input type=\"hidden\" id=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#otherType").val() + "\"/>";
+            newRow += "</td>";
+
+            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + rowId + "."  + $("#selDesctTech option:selected").val() + ".@substance.Id\"/></td>";</text>
+            }
+
+            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  onclick=\"removeTR('row_" + rowId + "','" + $("#selDesctTech option:selected").val() + "')\" ></span></td>";
+
+            $("#dataTable tbody").append(newRow);
+            if ($("#selDesctTech option:selected").val() != @ODSForms.Objects.Constants.cteDestructionOther) {
+                $("#selDesctTech option[value=" + $("#selDesctTech option:selected").val() + "]").attr('disabled', '');
+            }
+            $("#selDesctTech").val(0);
+            $("#otherType").val("");
+            refreshPattern();
+            updateQuantitiesTable("dataTable");
+        }
+    }
+
+    function removeTR(pThis, pCode) {
+        $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
+        //alert("");
+        $(document.getElementById( pThis)).remove();
+        updateQuantitiesTable("dataTable");
+
+    }
 
 
     $(document).ready(
         function () {
-            var substances = @Html.Raw(Json.Encode(Model.Substances));
-            var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
-
-            $("#addDesctTech").on("click", function () {
-                //if ($("#selUseTypes option:selected").val() != "")
-                if ($("#selDesctTech option:selected").val() != 0 && $("#selDesctTech option:selected").val() != null)
-                {
-                    //alert($("#selUseTypes").val())
-                    var text = $("#selDesctTech option:selected").text().replace('(specify in comments field)', '');
-
-                    if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                        alert("The type other requires a description");
-                        return false;
-                    }
-                    else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() != "") {
-                        text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
-                    }
-
-                    text = text + ": " + $("#otherType").val();
-                    var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
-                    //$("#addDesctTech").attr("disabled", "disabled");
-
-                    if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" || $("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther") {
-                        newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + $("#selDesctTech option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
-                    }
-
-                    newRow += "</td>";
-
-                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id" + "." + $("#otherType").val() + "\" " + "  name=\"val_" + $("#selDesctTech option:selected").val() + ".@substance.Id" + "." + $("#otherType").val() + "\"/></td>";</text>
-                    }
-
-                    newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  \"data-usertype\"=\"" + $("#selDesctTech option:selected").val()  +"\"  \"></span></td>";
-
-                    $("#dataTable tbody").append(newRow);
-                    $("#selDesctTech option[value=" + $("#selDesctTech option:selected").val() + "]").attr('disabled', '');
-                    $("#selDesctTech").val(0);
-                    $("#otherType").val("");
-                    refreshPattern()
-                }
-                else {
-                    // alert("Select a use type.  " + $("#selUseTypes").val());
-                    alert("Select a destruction technology.  ");
-                    //$("#addDesctTech").attr("enabled", "enabled");
-                    return false;
-                }
-            });
+            $(document).off('click', ".glyphicon-remove");
         }
     );
 
@@ -153,36 +198,35 @@
                         </thead>
                         <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                         <tbody>
-                            @foreach (ODSForms.Objects.DestructionLazy row in Model.SelectedDestruction)
+                            @foreach (ODSForms.Objects.Table14Row row in Model.SelectedDestruction)
                             {
-                                <tr>
-                                    <td>@row.getDesctruction(Model.DataTableComment[row.Code.ToString() + "." + Model.Substances.FirstOrDefault().Id]) <input type="hidden" id="hdn_@row.Desc.Replace("(specify in comments field)", ": " + Model.DataTableComment[row.Code.ToString() + "." + Model.Substances.FirstOrDefault().Id])" name="hdn_@row.Desc.Replace("(specify in comments field)", ": " + Model.DataTableComment[row.Code.ToString() + "." + Model.Substances.FirstOrDefault().Id])" value="@row.OtherDescription" /></td>
+                                <tr id="row_@row.RowCode">
+                                    <td>@row.getDesctruction() 
+                                        <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
+                                        <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
+                                        <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />
+                                    </td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-
-                                        <td><input type="number" min="0" step="1" id="val_@row.Code.ToString().@substance.Id.ToString().@Model.DataTableComment.FirstOrDefault().Value" name="val_@row.Code.ToString().@substance.Id.ToString().@Model.DataTableComment.FirstOrDefault().Value" value="@(Model.DataTable.ContainsKey(row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@(Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.Desc.ToString()" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode)" /></td>
                                 </tr>
                             }
                         </tbody>
                         <tfoot>
                             <tr>
                                 <td><b>Total</b></td>
-                                @if (@Model.TotalRow != null)
-                                {
-                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        <th style="text-align:right">
-                                            @if (Model.TotalRow.ContainsKey(substance.Id))
-                                            {@Model.TotalRow[substance.Id]}
-                                        </th>
-                                    }
+
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                                <td style="text-align:right">
+                                    @if (Model.TotalRow.ContainsKey(substance.Id))
+                                    {@Model.TotalRow[substance.Id]}
+                                </td>
                                 }
                                 <td>&nbsp;</td>
                             </tr>
                         </tfoot>
-
                     </table>
                 </div>
                 <div class="col-lg-2">
@@ -198,11 +242,11 @@
                                 <select id="selDesctTech" onchange="openOther();">
                                     @foreach (ODSEntities.DestructionTechs desctruction in Model.Destruction)
                                     {
-                                        <option id="optUT_@desctruction.id" value="@desctruction.id" @((Model.SelectedDestruction.Any(sut => sut.Code == desctruction.id)) ? " disabled=disabled" : "")>@desctruction.desc</option>
+                                        <option id="optUT_@desctruction.id" value="@desctruction.id" @((Model.SelectedDestruction.Any(sut => sut.Code == desctruction.id) &&  desctruction.id !=ODSForms.Objects.Constants.cteDestructionOther) ? " disabled=disabled" : "")>@desctruction.desc.Trim()</option>
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addDesctTech" value="Add use type" class="btn btn-default" />
+                                <input type="button" id="addDesctTech" value="Add use type" class="btn btn-default" onclick="addDestrTech();" />
                             </div>
                         </div>
                     </fieldset>

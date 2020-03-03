@@ -66,14 +66,14 @@ namespace ODSForms.Controllers
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType and Country. 
                 //The goal is add it, no doesn't matter if the use type is repeated
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.Country == row.Country))
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription &&  sut.Country == row.Country))
                 {
                     myModel.SelectedUseTypes.Add(row);
-                    rowsByUseType.Add(row.UseType.ToString() + row.Country.ToString(), row.RowCode);
+                    rowsByUseType.Add(row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.Country.ToString(), row.RowCode);
                     
                 }
                 else {
-                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.Country];
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.Country];
                 }
                 
 
@@ -118,7 +118,7 @@ namespace ODSForms.Controllers
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
-                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + code + "." + +useType].ToString() : "");
+                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." + +useType].ToString() : "");
                     mySubstance.country = int.Parse(pForm["hdnC_" + code + "." + +useType]);
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {

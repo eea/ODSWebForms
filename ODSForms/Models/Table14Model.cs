@@ -14,12 +14,12 @@ namespace ODSForms.Models
         private List<ODSEntities.DestructionTechs> _destruction = new List<ODSEntities.DestructionTechs>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         //data table
-        Dictionary<string, decimal?> _dataTable = new Dictionary<string, decimal?>();
+        Dictionary<string, int> _dataTable = new Dictionary<string, int>();
         Dictionary<string, string> _dataTableComment = new Dictionary<string, string>();
         List<Objects.DestructionLazy> _selectedDestruction = new List<Objects.DestructionLazy>();
-        Dictionary<long, decimal?> _totalRow = new Dictionary<long, decimal?>();
-        
+        Dictionary<long, int> _totalRow = new Dictionary<long, int>();
 
+        private string _rowCode = "";
 
 
         public List<ReportSubstances> SelectedSubstances
@@ -61,7 +61,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, decimal?> DataTable
+        public Dictionary<string,int> DataTable
         {
             get
             {
@@ -87,7 +87,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<long, decimal?> TotalRow
+        public Dictionary<long, int> TotalRow
         {
             get
             {
@@ -110,6 +110,16 @@ namespace ODSForms.Models
             set
             {
                 _selectedDestruction = value;
+            }
+        }
+
+        public string RowCode {
+            get {
+                return _rowCode;
+            }
+            set
+            {
+                _rowCode=value;
             }
         }
     }

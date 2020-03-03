@@ -16,11 +16,7 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
-
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
-
             if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
             {
                 return RedirectToAction("Index", "LockedScreen");
@@ -49,45 +45,34 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.destructionCode).ToList();
+
+            Dictionary<string, string> rowsByDestructionTech = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
-                Objects.DestructionLazy row = new Objects.DestructionLazy();
+                Objects.Table14Row row = new Objects.Table14Row();
                 row.Id = record.idQty;
                 row.Code = record.destructionCode.Value;
                 row.Desc = record.DestructionTechs.desc;
+                row.Comment = record.comment;
+                row.RowCode = myModel.getHash(true);
+
                 //If doesn't exist in the relation of usetypes
-                if(!myModel.SelectedDestruction.Any(sut=>sut.Code == row.Code)){
+                if (!myModel.SelectedDestruction.Any(sut => sut.Code == row.Code && sut.OtherDescription == row.OtherDescription))
+                {
                     myModel.SelectedDestruction.Add(row);
+                    rowsByDestructionTech.Add(row.Code.ToString() + row.OtherDescription.GetHashCode(), row.RowCode);
                 }
-
-                //TODO erase
-                if (record.quantity != null)
-                {
-                    myModel.DataTable.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), Convert.ToInt64(record.quantity.GetValueOrDefault()));
+                else {
+                    row.RowCode = rowsByDestructionTech[row.Code.ToString() + row.OtherDescription.GetHashCode()];
                 }
-                else
-                {
-                    myModel.DataTable.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), null);
-                }
-
-                if(record.comment != null)
-                {
-                    myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), record.comment.ToString());
-                }
-                else
-                {
-                    myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), null);
-                }
-
+                myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
+                //myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (record.comment != null)?record.comment:"");
+                
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                if(record.quantity == null) { 
-                myModel.TotalRow[record.idSubstance] += null;
-                }
-                else{
-                    myModel.TotalRow[record.idSubstance] +=  Convert.ToInt64(record.quantity.GetValueOrDefault());
-
+                if(record.quantity != null) { 
+                    myModel.TotalRow[record.idSubstance] +=  (int)record.quantity.GetValueOrDefault();
                 }
             }
 
@@ -114,17 +99,20 @@ namespace ODSForms.Controllers
                 //Get the usetypes selected
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
-                    int destructionCode = int.Parse(key.Replace("val_", "").Split('.')[0]);
-                    int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
-                    string comment = key.Replace("val_", "").Split('.')[2].ToString();
+                    string sKey = key.Substring(key.IndexOf(".") + 1);
+                    string code = key.Replace("val_", "").Replace("." + sKey, "");
+                    int destructionCode = int.Parse(sKey.Replace("val_", "").Split('.')[0]);
+                    int substance = int.Parse(sKey.Replace("val_", "").Split('.')[1]);
+
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.useType = 3;
                     mySubstance.idSubstance = substance;
                     mySubstance.destructionCode = destructionCode;
-                    mySubstance.subject = (destructionCode == Constants.cteUseTypeOther) ? pForm["hdn_" + destructionCode].ToString() : "";
-                    if (string.IsNullOrEmpty(pForm[key].ToString()) || key.Contains("hdn_"))
+                    mySubstance.comment = pForm["hdnC_" + code + "." + destructionCode.ToString()];
+                    mySubstance.subject = (destructionCode == Constants.cteUseTypeOther) ? pForm["hdnOD_" + destructionCode].ToString() : "";
+                    if (string.IsNullOrEmpty(pForm[key]))
                     {
                         ViewBag.EmptyQty = true;
                         mySubstance.quantity = null;
@@ -133,7 +121,7 @@ namespace ODSForms.Controllers
                     {
                         mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(), CultureInfo.InvariantCulture);
                     }
-                    mySubstance.comment = comment;
+                    
                     db.ReportSubstances.Add(mySubstance);
                 }
                 storeInDB();
