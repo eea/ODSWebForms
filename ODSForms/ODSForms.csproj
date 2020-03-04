@@ -318,6 +318,8 @@
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.min.js" />
     <Content Include="Scripts\_references.js" />
+    <Content Include="Views\Shared\images\eea-print-logo.gif" />
+    <Content Include="Views\Shared\images\eealogo-1.gif" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
