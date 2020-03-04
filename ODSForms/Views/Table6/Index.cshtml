@@ -164,14 +164,27 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
-    <h1>User @ViewBag.RoleTitle</h1>
-    <hr style="border-color:transparent;">
-    <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
-        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
-        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+        <h1>User @ViewBag.RoleTitle</h1>
+        <!-- Company info -->
+        <div class="col-lg-2" style="float:right;">
+            <table>
+                <tbody>
+                    <tr>
+                        <td style="padding: 5px">CompanyID: </td>
+                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyCode)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px">Company: </td>
+                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyName)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px">Transaction year: </td>
+                        <td style="padding: 5px">@Html.DisplayFor(model => model.Year)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("navigate", "Table6", FormMethod.Post, new { id = "reportForm" }))

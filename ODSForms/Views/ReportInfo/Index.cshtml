@@ -190,16 +190,29 @@
         <style>
         </style>
         <div class="container-fluid" id="workarea">
-            <h1>New report: Company, actions and year data</h1>
-            <hr style="border-color:transparent;">
-            <!-- Company info -->
             <div class="row">
-                <div class="col-lg-6"></div>
-                <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.Company.code)</h1></div>
-                <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.Company.name)</h1></div>
-                <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+                <h1>New report: Company, actions and year data</h1>
+                <!-- Company info -->
+                <div class="col-lg-2" style="float:right;">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 5px">CompanyID: </td>
+                                <td style="padding: 5px">@Html.DisplayFor(model => model.Company.code)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px">Company: </td>
+                                <td style="padding: 5px">@Html.DisplayFor(model => model.Company.name)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px">Transaction year: </td>
+                                <td style="padding: 5px">@Html.DisplayFor(model => model.Year)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            @Html.Partial("_TablesNav")
+            @*@Html.Partial("_TablesNav")*@
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
             {
                 <fieldset>
