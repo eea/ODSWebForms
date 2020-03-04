@@ -35,7 +35,7 @@
         <div class="row">
             <div class="col-lg-1"></div>
             <div class="col-lg-4">Country</div>
-            <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.country, new { @readonly = "readonly", @style = "width:60px;" }) - @Html.TextBoxFor(o => o.Company.Countries.name, new { @readonly = "readonly" }) </div>
+            <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.country, new { @readonly = "readonly", @style = "width:25px;" }) - @Html.TextBoxFor(o => o.Company.Countries.name, new { @readonly = "readonly", @style = "width:135px;" }) </div>
             <div class="col-lg-1"></div>
         </div>
         <div class="row">
@@ -50,15 +50,6 @@
             <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.VatCode)</div>
             <div class="col-lg-1"></div>
         </div>
-        <div class="row">
-            <div class="col-lg-12" style="text-align:right;padding:10px;">
-                @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
-                <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" class="btn btn-default" />
-
-                <input type="button" id="reloadCompany" value="Reload Company Info." onclick="reloadCompanyInfo();" class="btn btn-default" />
-            </div>
-        </div>
-
     </div>
     <div class="col-lg-6" id="CompanyInfo">
         <!--Contacts-->
@@ -97,6 +88,14 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-7" style="text-align:right;padding:10px;">
+            @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
+            <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" class="btn btn-success" />
+
+            <input type="button" id="reloadCompany" value="Reload Company Info." onclick="reloadCompanyInfo();" class="btn btn-primary" />
         </div>
     </div>
 </div>

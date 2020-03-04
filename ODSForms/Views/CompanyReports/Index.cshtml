@@ -40,11 +40,22 @@
 <div class="container-fluid" id="workarea">
     <h1>Ozone-Depleting Substances Reporting</h1>
     <!-- Company info -->
-    <div class="row">
+    @*<div class="row" style="text-align:right">
         <div class="col-lg-6"></div>
-        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.Company.code)</h1></div>
-        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.Company.name)</h1></div>
+        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)<br>Company: @Html.DisplayFor(model => model.Company.name)</div>
         <div class="col-lg-2"></div>
+    </div>*@
+    <div class="col-lg-2" style="float:right">
+        <table>
+            <tbody>
+                <tr>
+                    <td>CompanyID: @Html.DisplayFor(model => model.Company.code)</td>
+                </tr>
+                <tr>
+                    <td>Company: @Html.DisplayFor(model => model.Company.name)</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
     <div title="info">
         <h2>Introduction</h2>
@@ -87,11 +98,10 @@
         @Html.Partial("PartialAjaxReportsView", Model)
     </div>
     <div id="controlButton">
-        <input type="button" id="newReport" value="New Report" onclick="newReport()" class="btn btn-default" style="width: 175px" />
-        <input type="button" id="onGoingReport" value="Ongoing Reports" onclick="showCurrentReports()" class="btn btn-default" style="width: 175px" />
-        <input type="button" id="loadReport" value="Load Report" onclick="loadReport()" class="btn btn-default" style="width: 175px" />
-        <input type="button" id="prefilling" value="Prefilling" onclick="" class="btn btn-default" style="width: 175px" />
-        <input type="button" id="uploadXML" value="Upload existing XML file" onclick="" class="btn btn-default" />
+        <input type="button" id="newReport" value="New Report" onclick="newReport()" class="btn btn-success" style="width: 175px" />
+        <input type="button" id="onGoingReport" value="Ongoing Reports" onclick="showCurrentReports()" class="btn btn-primary" style="width: 175px" />
+        @*<input type="button" id="prefilling" value="Prefilling" onclick="" class="btn btn-default" style="width: 175px" />*@
+        <input type="button" id="uploadXML" value="Upload existing XML file" onclick="" class="btn btn-primary" />
     </div>
 </div>
 @section scripts{

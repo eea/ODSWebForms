@@ -210,15 +210,18 @@
                 <fieldset>
                     <h2><span>Year to be reported</span></h2>
                     <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Year to report</div>
                         <div class="col-lg-6">
-                            @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Year to report</div>
+                                <div class="col-lg-6">
+                                    @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
+                                </div>
+                                <div class="col-lg-1"></div>
+                            </div>
                         </div>
-                        <div class="col-lg-1"></div>
                     </div>
                 </fieldset>
-                <hr style="border-color:transparent;">
                 <fieldset>
                     <h2><span>Transactions to be reported</span></h2>
                     <div class="actions_container">
@@ -258,7 +261,7 @@
                             <div class="col-lg-1"></div>
                             <div class="col-lg-5">
                                 <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
-                                <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Confirm the information on transactions (Year, Activities)" class="btn btn-default" />
+                                <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Confirm the information on transactions (Year, Activities)" class="btn btn-primary" />
                             </div>
                             <div class="col-lg-6"></div>
                         </div>
@@ -270,7 +273,6 @@
                         </div>
                     </div>
                 </fieldset>
-                <hr style="border-color:transparent;">
                 @Html.Partial("_FooterButtons")
 
             }

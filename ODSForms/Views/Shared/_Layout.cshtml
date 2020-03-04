@@ -16,27 +16,19 @@
 
 </head>
 <body class="fullscreen">
-    <div class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-            </div>
-            <div class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">
-                    <li>@Html.ActionLink("Start", "Index", "CompanyReports")</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
-                    <!--
-                        <li>@Html.ActionLink("ES", "ChangeLanguage", new { language = "es" }, null)</li>
-                        <li>@Html.ActionLink("EN", "ChangeLanguage", new { language = "en" }, null)</li>
-        -->
-                </ul>
-            </div>
+    <div id="toolribbon">
+        <div id="lefttools">
+            <a id="eealink" href="https://www.eea.europa.eu/">EEA</a>
+            <a id="ewlink" href="http://www.ewindows.eu.org/">EnviroWindows</a>
         </div>
     </div>
+    <div id="pagehead">
+        <a href="/"><img src="/images/eea-print-logo.gif" alt="Logo" id="logo"></a>
+        <div id="networktitle">Eionet</div>
+        <div id="sitetitle">Web Questionnaires</div>
+        <div id="sitetagline">This service is part of Reportnet</div>
+    </div>
+    <div id="menuribbon"></div>
     <div class="container body-content" id="container">
         @RenderBody()
         <hr />
@@ -47,5 +39,10 @@
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+    <div id="pagefoot" style="max-width: none;">
+        <p><a href="mailto:helpdesk@eionet.europa.eu">E-mail</a> | <a href="mailto:helpdesk@eionet.europa.eu?subject=Feedback%20from%20the%20WebQ2%20website">Feedback</a></p>
+        <p><a href="https://www.eea.europa.eu/"><b>European Environment Agency</b></a>
+        <br>Kgs. Nytorv 6, DK-1050 Copenhagen K, Denmark</p>
+    </div>
 </body>
 </html>
