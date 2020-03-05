@@ -58,22 +58,19 @@
 <div class="container-fluid" id="workarea">
     <!-- Company info -->
     <div class="row">
-        <h1>New report: Company, actions and year data</h1>
+        <h1 style="float:left; margin-left:25px">New report: Company, actions and year data</h1>
         <!-- Company info -->
-        <div class="col-lg-2" style="float:right;">
-            <table>
+        <div style="float:right; margin-right:15px">
+            <table style="border:solid; padding: 10px; border-width: 1px">
                 <tbody>
                     <tr>
-                        <td style="padding: 5px">CompanyID: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyCode)</td>
+                        <td style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</td>
                     </tr>
                     <tr>
-                        <td style="padding: 5px">Company: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyName)</td>
+                        <td style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</td>
                     </tr>
                     <tr>
-                        <td style="padding: 5px">Transaction year: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.Year)</td>
+                        <td style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</td>
                     </tr>
                 </tbody>
             </table>
