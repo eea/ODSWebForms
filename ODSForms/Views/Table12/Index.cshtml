@@ -12,13 +12,23 @@
     }
 </style>
 <script>
+    $(document).ready(
+        function () {
+            $("#txtComments").on("click", function () {
+                $("#myModal").modal();
+            });
+
+            $("#okBtn").on("click", function (e) {
+                document.getElementById('txtComments').value = $('#comments').val();
+            });
+        }
+    );
+
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther") {
-            $("#txtComments").removeAttr("readonly")
             $("#txtComments").removeAttr("hidden")
         }
         else {
-            $("#txtComments").attr("readonly", "readonly");
             $("#txtComments").attr("hidden", "true");
             $("#txtComments").val("");
         }
@@ -110,6 +120,7 @@
             $("#selUseTypes").val(-1);
             $("#txtComments").val("");
             $("#txtComments").attr("readonly", "readonly");
+            $("#txtComments").attr("hidden", "true");
             $("#txtContainment ").val("");
             refreshPattern();
         }
@@ -333,7 +344,7 @@
                                     <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
                                 }
                             </select>
-                            @Html.TextBox("txtComments", "", new { @readonly = "readonly", @hidden = "true" })
+                            @Html.TextBox("txtComments", "", new { @readonly = "readonly", @hidden = "true", @class = "tab8comment" })
                         </div>
                     </div>
                     <div class="row">
@@ -361,6 +372,21 @@
                 </fieldset>
             </div>
         </div>
+        <div id="myModal" class="modal fade" role="dialog">
+                <div class="modal-dialog commentpopUp">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title" id="modelTitle">Add comment</h4>
+                        </div>
+                        <div class="modal-body">
+                            <textarea id="comments" style="width:100%"></textarea>
+                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
     </div>
         @Html.Partial("_FooterButtons")
     }
