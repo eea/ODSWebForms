@@ -15,9 +15,11 @@
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther") {
             $("#txtComments").removeAttr("readonly")
+            $("#txtComments").removeAttr("hidden")
         }
         else {
             $("#txtComments").attr("readonly", "readonly");
+            $("#txtComments").attr("hidden", "true");
             $("#txtComments").val("");
         }
     }
@@ -188,22 +190,19 @@
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1>User @ViewBag.RoleTitle</h1>
+        <h1 style="float:left">User @ViewBag.RoleTitle</h1>
         <!-- Company info -->
         <div class="col-lg-2" style="float:right;">
-            <table>
+            <table style="border:solid; padding: 10px; border-width: 1px">
                 <tbody>
                     <tr>
-                        <td style="padding: 5px">CompanyID: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyCode)</td>
+                        <td style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</td>
                     </tr>
                     <tr>
-                        <td style="padding: 5px">Company: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyName)</td>
+                        <td style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</td>
                     </tr>
                     <tr>
-                        <td style="padding: 5px">Transaction year: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.Year)</td>
+                        <td style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</td>
                     </tr>
                 </tbody>
             </table>
@@ -334,7 +333,7 @@
                                     <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
                                 }
                             </select>
-                            @Html.TextBox("txtComments", "", new { @readonly = "readonly" })
+                            @Html.TextBox("txtComments", "", new { @readonly = "readonly", @hidden = "true" })
                         </div>
                     </div>
                     <div class="row">
@@ -344,7 +343,7 @@
                     </div>
                     <div class="row">
                         <div class="col-lg-12">
-                            <input type="button" id="addUseType" value="Add Process" class="btn btn-default" onclick="fncAddNeW();" />
+                            <input type="button" id="addUseType" value="Add Process" class="btn btn-success" onclick="fncAddNeW();" />
                         </div>
                     </div>
                 </fieldset>
@@ -353,7 +352,7 @@
         <div class="row">
             <div class="cal-lg-12">
                 <fieldset>
-                    <legend>Add a comment</legend>
+                    <h2>Add a comment</h2>
                     <div class="row">
                         <div class="col-lg-12">
                             <textarea id="txtPauFsdtComments" name="txtPauFsdtComments" maxlength="2000" style="width:100%">@Model.Comments</textarea>

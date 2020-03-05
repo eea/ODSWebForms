@@ -39,18 +39,16 @@
 
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1>Ozone-Depleting Substances Reporting</h1>
+        <h1 style="float:left">Ozone-Depleting Substances Reporting</h1>
         <!-- Company info -->
         <div class="col-lg-2" style="float:right;">
-            <table>
+            <table style="border:solid; padding: 10px; border-width: 1px">
                 <tbody>
                     <tr>
-                        <td style="padding: 5px">CompanyID: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.Company.code)</td>
+                        <td style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.Company.code)</td>
                     </tr>
                     <tr>
-                        <td style="padding: 5px">Company: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.Company.name)</td>
+                        <td style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.Company.name)</td>
                     </tr>
                 </tbody>
             </table>
@@ -59,7 +57,7 @@
     <div title="info">
         <h2>Introduction</h2>
         <p>
-        This form is to be used by:
+            This form is to be used by:
             <ul style="margin-left:3em;">
                 <li>
                     <b>Producers</b> of controlled substances;

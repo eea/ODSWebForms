@@ -103,14 +103,22 @@
         }
 
 </style>
-<h2>Ozone-Depleting Substances Reporting</h2>
-<div class="container-fluid">
+<div class="container-fluid" id="workarea">
     <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.CompanyCode)</div>
-        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
-        <div class="col-lg-2"></div>
+        <h1 style="float:left">Ozone-Depleting Substances Reporting</h1>
+        <div class="col-lg-2" style="float:right;">
+            <table style="border:solid; padding: 10px; border-width: 1px">
+                <tbody>
+                    <tr>
+                        <td style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
     <div title="info">
         <h3>Introduction</h3>
@@ -120,12 +128,12 @@
         <form id="uploader">
             <div class="row">
                 <div class="col-lg-4"></div>
-                <div class="col-lg-8"><input type="file" id="xmlFile" name="xmlFile" /></div>
+                <div class="col-lg-8"><input type="file" class="btn btn-success" id="xmlFile" name="xmlFile" /></div>
             </div>
             <div class="row">
                 <div class="col-lg-4"></div>
                 <div class="col-lg-8">
-                    <input type="button" id="btnUpload" value="Upload file" />
+                    <input type="button" id="btnUpload" class="btn btn-success" value="Upload file" />
                 </div>
             </div>
             <div id="reportResult" class="row" style="display:none;">

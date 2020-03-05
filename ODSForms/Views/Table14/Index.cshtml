@@ -9,10 +9,12 @@
     function openOther(pStatus) {
         if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther") {
             $("#otherType").removeAttr("readonly")
+            $("#otherType").removeAttr("hidden")
         //    $("#addDesctTech").attr("enabled", "enabled");
         }
         else {
             $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
             $("#otherType").val("");
     //        $("#addDesctTech").attr("enabled", "enabled");
         }
@@ -156,22 +158,19 @@
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1>User @ViewBag.RoleTitle</h1>
+        <h1 style="float:left">User @ViewBag.RoleTitle</h1>
         <!-- Company info -->
         <div class="col-lg-2" style="float:right;">
-            <table>
+            <table style="border:solid; padding: 10px; border-width: 1px">
                 <tbody>
                     <tr>
-                        <td style="padding: 5px">CompanyID: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyCode)</td>
+                        <td style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</td>
                     </tr>
                     <tr>
-                        <td style="padding: 5px">Company: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.CompanyName)</td>
+                        <td style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</td>
                     </tr>
                     <tr>
-                        <td style="padding: 5px">Transaction year: </td>
-                        <td style="padding: 5px">@Html.DisplayFor(model => model.Year)</td>
+                        <td style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</td>
                     </tr>
                 </tbody>
             </table>
@@ -257,8 +256,8 @@
                                         <option id="optUT_@desctruction.id" value="@desctruction.id" @((Model.SelectedDestruction.Any(sut => sut.Code == desctruction.id) &&  desctruction.id !=ODSForms.Objects.Constants.cteDestructionOther) ? " disabled=disabled" : "")>@desctruction.desc.Trim()</option>
                                     }
                                 </select>
-                                @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addDesctTech" value="Add use type" class="btn btn-default" onclick="addDestrTech();" />
+                                @Html.TextBox("otherType", "", new { @readonly = "readonly", @hidden = "true" })
+                                <input type="button" id="addDesctTech" value="Add use type" class="btn btn-success" onclick="addDestrTech();" />
                             </div>
                         </div>
                     </fieldset>
