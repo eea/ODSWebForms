@@ -217,19 +217,11 @@
         <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
         <!-- Company info -->
         <div style="float:right;">
-            <table style="border:solid; padding: 10px; border-width: 1px">
-                <tbody>
-                    <tr>
-                        <td style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</td>
-                    </tr>
-                </tbody>
-            </table>
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
         </div>
     </div>
     @Html.Partial("_TablesNav")
@@ -308,45 +300,41 @@
                 <div class="col-lg-12">
                     <fieldset>
                         <h2>Add new</h2>
-                        <table style="float: left">
-                            <tbody>
-                                <tr>
-                                    <td style="padding: 5px">Company name:</td>
-                                    <td style="padding: 5px">@Html.TextBox("CompanyName", "")</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 5px">Company address:</td>
-                                    <td style="padding: 5px">@Html.TextBox("CompanyAddress", "")</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 5px">Country:</td>
-                                    <td style="padding: 5px">
-                                        <select id="CompanyCountry" name="CompanyCountry">
-                                            @foreach (ODSEntities.Countries country in Model.Countries)
-                                            {
-                                                <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
-                                            }
-                                        </select>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table style="float: left; margin-left: 50px">
-                            <tbody>
-                                <tr class="row">
-                                    <td>
-                                        <select id="selUseTypes" onchange="openOther();">
-                                            @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                            {
-                                                <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
-                                            }
-                                        </select>
-                                        @Html.TextBox("otherType", "", new { @readonly = "readonly", @hidden = "true", @class = "tab8comment" })
-                                        <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <ul style="float:left; margin:0px; list-style:none">
+                            <li style="padding: 5px">
+                                <span>Company name:</span>
+                                <span style="margin-left:20px">@Html.TextBox("CompanyName", "")</span>
+                            </li>
+                            <li style="padding: 5px">
+                                <span>Company address:</span>
+                                <span style="margin-left:5px">@Html.TextBox("CompanyAddress", "")</span>
+                            </li>
+                            <li style="padding: 5px">
+                                <span>Country:</span>
+                                <span style="margin-left:70px">
+                                    <select id="CompanyCountry" name="CompanyCountry">
+                                        @foreach (ODSEntities.Countries country in Model.Countries)
+                                        {
+                                            <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
+                                        }
+                                    </select>
+                                </span>
+                            </li>
+                        </ul>
+                        <ul style="float: left; margin:0px; margin-left: 50px; list-style:none">
+                            <li class="row">
+                                <span>
+                                    <select id="selUseTypes" onchange="openOther();">
+                                        @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                        {
+                                            <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
+                                        }
+                                    </select>
+                                    @Html.TextBox("otherType", "", new { @readonly = "readonly", @hidden = "true", @class = "tab8comment" })
+                                    <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
+                                </span>
+                            </li>
+                        </ul>
                     </fieldset>
                 </div>
             </div>

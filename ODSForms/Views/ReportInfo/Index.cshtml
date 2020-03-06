@@ -194,19 +194,11 @@
                 <h1 style="float:left; margin-left: 15px">New report: Company, actions and year data</h1>
                 <!-- Company info -->
                 <div style="float:right; margin-right: 15px">
-                    <table style="border:solid; padding: 10px; border-width: 1px">
-                        <tbody>
-                            <tr>
-                                <td style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.Company.code)</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.Company.name)</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <ul style="border:solid; border-width: 1px; list-style:none">
+                        <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.Company.code)</li>
+                        <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.Company.name)</li>
+                        <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+                    </ul>
                 </div>
             </div>
             @*@Html.Partial("_TablesNav")*@
