@@ -249,7 +249,7 @@
                                     }
 
                                 }
-                                <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+                                <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label style="display:inline; padding:0px" for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
 
                             }
                         </ul>
