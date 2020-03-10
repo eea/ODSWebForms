@@ -217,11 +217,19 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
-                                      
+
+                                        if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
+                                        {
+                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString() : "";
+
+                                            if (value == "0")
+                                            {
+                                                value = "";
+                                            }
+                                        }
 
 
-                                        
-                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "";
+                                        //value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "";
 
 
                                         <td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
@@ -258,6 +266,11 @@
                 <div class="col-lg-12">
                     <fieldset>
                         <h2>Add new</h2>
+                        <div class="row">
+                            <div class="col-lg-4">
+                                Use Type
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-lg-12">
                                 <select id="selUseTypes" onchange="openOther();">

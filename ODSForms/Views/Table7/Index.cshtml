@@ -24,7 +24,7 @@
 
 
     function checkCompleteness() {
-        if ($("#customsProcedure option:selected").val() == "") {
+        if ($("#customsProcedure option:selected").val() == "-1") {
             $("#customsProcedure").css("border", "1px solid red")
             alert("Missing mandatory values");
             return false;
@@ -222,7 +222,7 @@
                             <!--  CAUTION locate company name -->
                             @foreach (ODSForms.Objects.Table7Row row in Model.SelectedUseTypes)
                             {
-                               
+
                             <tr id="row_@row.RowCode">
                                 
                                 <td>@row.getUseType() 
@@ -240,6 +240,10 @@
                                         if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                         {
                                             value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString(): "";
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
                                         }
                                     }
                                     <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
@@ -285,6 +289,11 @@
                             <div class="col-lg-4">
                                 Country:
                                 @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-4">
+                                Use Type
                             </div>
                         </div>
                         <div class="row">

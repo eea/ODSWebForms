@@ -83,6 +83,11 @@ namespace ODSForms.Controllers
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+
+                if (myModel.TotalRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalRow[record.idSubstance] = 0;
+                }
             }
 
             return View(myModel);

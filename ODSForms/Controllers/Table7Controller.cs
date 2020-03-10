@@ -86,14 +86,22 @@ namespace ODSForms.Controllers
                     row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CPCountryId.ToString() + row.CustomProcess];
 
                 }
-
+                
                 //Store the value under the proper combination (line, UseType, Country and Process )
                 myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(),((int)record.quantity.GetValueOrDefault()));
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 //Add to the total of the susbtance
-                myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                if (record.quantity != null && record.quantity != -1){ 
+                    myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+
+                if (myModel.TotalRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalRow[record.idSubstance] = 0;
+                }
+
             }
 
             return View(myModel);
@@ -133,7 +141,7 @@ namespace ODSForms.Controllers
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     {

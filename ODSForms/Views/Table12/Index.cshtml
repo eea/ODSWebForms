@@ -41,6 +41,8 @@
     function fncIsValid() {
         var response = true;
         if ($("#selUseTypes option:selected").val() == null) {
+            $("#selUseTypes").css("border", "1px solid red")
+            alert("Missing mandatory values");
             response = false;
         } else if ($("#selUseTypes option:selected").val() == @ODSForms.Objects.Constants.cteProcessOther && $("#txtComments").val() == "") {
             alert("The type other requires a description");
@@ -313,6 +315,11 @@
             <div class="col-lg-12">
                 <fieldset>
                     <h2>Add new</h2>
+                    <div class="row">
+                        <div class="col-lg-4">
+                            Process
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-lg-12">
                             <select id="selUseTypes" onchange="openOther();">
