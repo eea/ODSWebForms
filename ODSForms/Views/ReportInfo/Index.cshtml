@@ -190,16 +190,18 @@
         <style>
         </style>
         <div class="container-fluid" id="workarea">
-            <h1>New report: Company, actions and year data</h1>
-            <hr style="border-color:transparent;">
-            <!-- Company info -->
             <div class="row">
-                <div class="col-lg-6"></div>
-                <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.Company.code)</h1></div>
-                <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.Company.name)</h1></div>
-                <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+                <h1 style="float:left; margin-left: 15px">New report: Company, actions and year data</h1>
+                <!-- Company info -->
+                <div style="float:right; margin-right: 15px">
+                    <ul style="border:solid; border-width: 1px; list-style:none">
+                        <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.Company.code)</li>
+                        <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.Company.name)</li>
+                        <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+                    </ul>
+                </div>
             </div>
-            @Html.Partial("_TablesNav")
+            @*@Html.Partial("_TablesNav")*@
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
             {
                 <fieldset>
@@ -247,7 +249,7 @@
                                     }
 
                                 }
-                                <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+                                <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label style="display:inline; padding:0px" for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
 
                             }
                         </ul>

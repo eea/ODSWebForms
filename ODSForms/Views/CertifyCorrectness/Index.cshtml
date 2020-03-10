@@ -49,14 +49,16 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
-    <h1>User @ViewBag.RoleTitle</h1>
-    <hr style="border-color:transparent;">
-    <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
-        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
-        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <!-- Company info -->
+        <div style="float:right;">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
+        </div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("navigate", "CertifyCorrectness", FormMethod.Post, new { id = "reportForm" }))
@@ -91,7 +93,7 @@
         <br>
         <div>
             @Html.HiddenFor(x => x.Status)
-            <input type="button" id="saveBtn" name="save" value="Certify Correctness"  class="btn btn-default"   onclick="fncGoToFinishAndMakAsSubmitted()">
+            <input type="button" id="saveBtn" name="save" value="Certify Correctness"  class="btn btn-success"   onclick="fncGoToFinishAndMakAsSubmitted()">
         </div>
         <br>
         <div>

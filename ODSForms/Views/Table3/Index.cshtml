@@ -8,13 +8,11 @@
 <script>
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-            //$("#addUseType").attr("enabled", "enabled");
+            $("#otherType").removeAttr("hidden")
         }
         else {
-            $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
             $("#otherType").val("");
-            //$("#addUseType").attr("enabled", "enabled");
         }
     }
 
@@ -68,6 +66,7 @@
                 $("#selUseTypes").val(1);
                 $("#otherType").val("");
                 $("#otherType").attr("readonly", "readonly");
+                $("#otherType").attr("hidden", "true");
                 updateQuantitiesTable($("dataTable"));
                 refreshPattern();
                 }
@@ -81,6 +80,14 @@
             else {
                 alert('The description of the "Other" type cannot be duplicated')
             }
+        });
+
+        $("#otherType").on("click", function () {
+            $("#myModal").modal();
+        });
+
+        $("#okBtn").on("click", function (e) {
+            document.getElementById('otherType').value = $('#comments').val();
         });
     }
 
@@ -150,14 +157,16 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
-    <h1>User @ViewBag.RoleTitle</h1>
-    <hr style="border-color:transparent;">
-    <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
-        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
-        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <!-- Company info -->
+        <div style="float:right;">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
+        </div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("Navigate", "Table3", FormMethod.Post, new { id = "reportForm" }))
@@ -253,11 +262,26 @@
                                         <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")>@usetype.usetype</option>
                                     }
                                 </select>
-                                @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />
+                                @Html.TextBox("otherType", "", new { @readonly = "readonly", @hidden = "true", @class = "tab8comment" })
+                                <input type="button" id="addUseType" value="Add use type" class="btn btn-success" />
                             </div>
                         </div>
                     </fieldset>
+                </div>
+            </div>
+            <div id="myModal" class="modal fade" role="dialog">
+                <div class="modal-dialog commentpopUp">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title" id="modelTitle">Add comment</h4>
+                        </div>
+                        <div class="modal-body">
+                            <textarea id="comments" style="width:100%"></textarea>
+                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -7,21 +7,27 @@
 
 
 <script>
+    $(document).ready(
+        function () {
+            $("#otherType").on("click", function () {
+                $("#myModal").modal();
+            });
+
+            $("#okBtn").on("click", function (e) {
+                document.getElementById('otherType').value = $('#comments').val();
+            });
+        }
+    );
 
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-
+            $("#otherType").removeAttr("hidden")
         }
         else {
-            $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
             $("#otherType").val("");
-
         }
     }
-
-
-
 
     function checkCompleteness() {
         if ($("#customsProcedure option:selected").val() == "-1") {
@@ -110,10 +116,10 @@
             $("#selUseTypes").val(1);
             $("#otherType").val("");
             $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
             $("#customsProcedure").val(-1);
             $("#CompanyCountry").val(-1);
             refreshPattern();
-
         }
     }
    
@@ -171,14 +177,16 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
-    <h1>User @ViewBag.RoleTitle</h1>
-    <hr style="border-color:transparent;">
-    <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
-        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
-        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <!-- Company info -->
+        <div style="float:right;">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
+        </div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("navigate", "Table7", FormMethod.Post, new { id = "reportForm" }))
@@ -281,15 +289,40 @@
                 <div class="col-lg-12">
                     <fieldset>
                         <h2>Add new</h2>
-                        <div class="row">
-                            <div class="col-lg-4">
-                                Customs procedure:
-                                @Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures,"Key","Value"))
-                            </div>
-                            <div class="col-lg-4">
-                                Country:
-                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
-                            </div>
+                        <ul style="float:left; margin:0px; list-style:none">
+                            <li style="padding: 5px">
+                                <span>Customs procedure:</span>
+                                <span style="margin-left:5px">@Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures, "Key", "Value"))</span>
+                            </li>
+                            <li style="padding: 5px">
+                                <span>Country:</span>
+                                <span style="margin-left:77px">@Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))</span>
+                            </li>
+                        </ul>
+                        <ul style="float: left; margin:0px; margin-left: 50px; list-style:none">
+                            <li class="row">
+                                <span>
+                                    <select id="selUseTypes" onchange="openOther();">
+                                        @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                        {
+                                            <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
+                                        }
+                                    </select>
+                                    @Html.TextBox("otherType", "", new { @readonly = "readonly", @hidden = "true", @class = "tab8comment" })
+                                    <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
+                                </span>
+                            </li>
+                        </ul>
+                    </fieldset>
+                </div>
+            </div>
+            <div id="myModal" class="modal fade" role="dialog">
+                <div class="modal-dialog commentpopUp">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title" id="modelTitle">Add comment</h4>
                         </div>
                         <div class="row">
                             <div class="col-lg-4">
@@ -307,8 +340,11 @@
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
                                 <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();"/>
                             </div>
+                        <div class="modal-body">
+                            <textarea id="comments" style="width:100%"></textarea>
+                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
                         </div>
-                    </fieldset>
+                    </div>
                 </div>
             </div>
         </div>

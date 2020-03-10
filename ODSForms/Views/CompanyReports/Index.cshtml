@@ -38,29 +38,20 @@
 </script>
 
 <div class="container-fluid" id="workarea">
-    <h1>Ozone-Depleting Substances Reporting</h1>
-    <!-- Company info -->
-    @*<div class="row" style="text-align:right">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.Company.code)<br>Company: @Html.DisplayFor(model => model.Company.name)</div>
-        <div class="col-lg-2"></div>
-    </div>*@
-    <div class="col-lg-2" style="float:right">
-        <table>
-            <tbody>
-                <tr>
-                    <td>CompanyID: @Html.DisplayFor(model => model.Company.code)</td>
-                </tr>
-                <tr>
-                    <td>Company: @Html.DisplayFor(model => model.Company.name)</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="row">
+        <h1 style="float:left; margin-left:15px">Ozone-Depleting Substances Reporting</h1>
+        <!-- Company info -->
+        <div style="float:right; margin-right:15px">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.Company.code)</li>
+                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.Company.name)</li>
+            </ul>
+        </div>
     </div>
     <div title="info">
         <h2>Introduction</h2>
         <p>
-        This form is to be used by:
+            This form is to be used by:
             <ul style="margin-left:3em;">
                 <li>
                     <b>Producers</b> of controlled substances;
@@ -100,8 +91,9 @@
     <div id="controlButton">
         <input type="button" id="newReport" value="New Report" onclick="newReport()" class="btn btn-success" style="width: 175px" />
         <input type="button" id="onGoingReport" value="Ongoing Reports" onclick="showCurrentReports()" class="btn btn-primary" style="width: 175px" />
+        <input type="button" id="loadReport" value="Load Report" onclick="loadReport()" class="btn btn-primary" style="width: 175px" />
         @*<input type="button" id="prefilling" value="Prefilling" onclick="" class="btn btn-default" style="width: 175px" />*@
-        <input type="button" id="uploadXML" value="Upload existing XML file" onclick="" class="btn btn-primary" />
+        @*<input type="button" id="uploadXML" value="Upload existing XML file" onclick="" class="btn btn-primary" />*@
     </div>
 </div>
 @section scripts{
