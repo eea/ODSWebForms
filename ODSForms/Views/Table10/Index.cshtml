@@ -32,7 +32,7 @@
 
     function checkCompleteness() {
         var allFilled = true;
-        
+
         if ($("#CompanyName").val() == "") {
             $("#CompanyName").css("border", "1px solid red")
             allFilled = false;
@@ -89,7 +89,7 @@
             var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
             var element = document.getElementById("hdn_" + code);
             var element2 = document.getElementById("hdnC_" + code);
-            
+
             if ($(element).length > 0) {
                 var otherTypeInTable = $(element).val();
                 if (otherTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
@@ -99,9 +99,9 @@
                     alert("The combination of the selected values already exits in the data table");
                     toReturn = false;
                     return false;
-                } 
+                }
             }
-            
+
         })
         return toReturn;
     }
@@ -124,7 +124,7 @@
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
             }
-            
+
             newRow = newRow.replace('\[ROWS\]', rows);
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes").val(1);
@@ -137,7 +137,7 @@
             refreshPattern();
         }
         else {
-            
+
             return false;
         }
     }
@@ -344,14 +344,17 @@
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
                                 <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()" />
                             </div>
-                        <div class="modal-body">
-                            <textarea id="comments" style="width:100%"></textarea>
-                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                            <div class="modal-body">
+                                <textarea id="comments" style="width:100%"></textarea>
+                                <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            @Html.Partial("_FooterButtons")
+
         </div>
-        @Html.Partial("_FooterButtons")
     }
+
 </div>

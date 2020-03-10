@@ -68,7 +68,7 @@
             $("#selUseTypes").css("border", "");
             $("#otherType").css("border", "");
         }
-        
+
         if (!allFilled) {
             alert("Missing mandatory values");
         }
@@ -109,7 +109,7 @@
     }
 
     function integrity() {
-        //JQuery doesn't recognize those elements with a '.' in the ID.  
+        //JQuery doesn't recognize those elements with a '.' in the ID.
         var toReturn = true;
         var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
         var useType = $("#selUseTypes option:selected").val()
@@ -318,14 +318,17 @@
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
                                 <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()" />
                             </div>
-                        <div class="modal-body">
-                            <textarea id="comments" style="width:100%"></textarea>
-                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                            <div class="modal-body">
+                                <textarea id="comments" style="width:100%"></textarea>
+                                <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            @Html.Partial("_FooterButtons")
+
         </div>
-        @Html.Partial("_FooterButtons")
     }
+
 </div>

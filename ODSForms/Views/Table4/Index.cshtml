@@ -64,7 +64,7 @@
             }
             newRow += "</td>";
             //Each substance
-            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances) {
                 <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + "name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
             }
 
@@ -362,15 +362,18 @@
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
                                 <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()" />
                             </div>
-                        <div class="modal-body">
-                            <textarea id="comments" style="width:100%"></textarea>
-                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                            <div class="modal-body">
+                                <textarea id="comments" style="width:100%"></textarea>
+                                <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
 
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            @Html.Partial("_FooterButtons")
+
         </div>
-        @Html.Partial("_FooterButtons")
     }
+
 </div>

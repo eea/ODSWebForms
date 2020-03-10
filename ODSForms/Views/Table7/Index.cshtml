@@ -79,7 +79,7 @@
                 && useTypeinTable == useType
                 && $(document.getElementById("hdnCP_" + code)).val() == $("#customsProcedure option:selected").text()
                 && $(document.getElementById("hdnC_" + code)).val() ==  $("#CompanyCountry option:selected").val()
-                
+
             ) {
                 alert("The combination of the selected values already exits in the data table");
                 toReturn = false;
@@ -122,7 +122,7 @@
             refreshPattern();
         }
     }
-   
+
 
     function formIsValid() {
 
@@ -211,7 +211,7 @@
                         <thead>
                             <tr>
                                 <!--// CAUTION locate company name
-    // Here there is a column additional (Companies' names) (before USE column)-->
+                                // Here there is a column additional (Companies' names) (before USE column)-->
                                 <th style="width:20%;">USE</th><!--Company name-->
                                 <th style="width:20%;">Customs procedure</th>   <!--Substance-->
                                 <th style="width:20%;">Source country</th>   <!--Substance-->
@@ -231,9 +231,10 @@
                             @foreach (ODSForms.Objects.Table7Row row in Model.SelectedUseTypes)
                             {
 
-                            <tr id="row_@row.RowCode">
-                                
-                                <td>@row.getUseType() 
+                                <tr id="row_@row.RowCode">
+
+                                    <td>
+                                        @row.getUseType()
                                     <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" />
                                     <input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" />
                                 </td>
@@ -247,7 +248,7 @@
                                     {
                                         if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                         {
-                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString(): "";
+                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString() : "";
                                             if (value == "-1")
                                             {
                                                 value = "";
@@ -259,7 +260,7 @@
                                 <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.RowCode" /></td>
                             </tr>
 
-                    }
+                            }
                         </tbody>
                         <tfoot>
                             <tr>
@@ -338,16 +339,19 @@
                                     }
                                 </select>
                                 @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();"/>
+                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();" />
                             </div>
-                        <div class="modal-body">
-                            <textarea id="comments" style="width:100%"></textarea>
-                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                            <div class="modal-body">
+                                <textarea id="comments" style="width:100%"></textarea>
+                                <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            @Html.Partial("_FooterButtons")
+
         </div>
-        @Html.Partial("_FooterButtons")
     }
+
 </div>
