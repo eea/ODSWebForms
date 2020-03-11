@@ -15,14 +15,14 @@ namespace ODSForms.Controllers
         {
             long id = ((Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
             else
             {
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
-                PageId = Constants.cteScreen3;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen3).First().id; //PageId = Constants.cteScreen3;
 
                 var myModel = new Models.Table3Model
                 {
@@ -86,7 +86,7 @@ namespace ODSForms.Controllers
         {
             try
             {
-                PageId = Constants.cteScreen3;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen3).First().id;
 
                 //Get the previous usetype for this secction
                 long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
@@ -102,7 +102,7 @@ namespace ODSForms.Controllers
                 }
 
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
-                PageId = Constants.cteScreen3;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen3).First().id;
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
                 var myModel = new Models.Table3Model

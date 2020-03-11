@@ -15,20 +15,15 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
-
-
-        
-
+             
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
 
-            PageId = Constants.cteScreen8;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen8).First().id;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table8Model();
@@ -128,7 +123,7 @@ namespace ODSForms.Controllers
 
         public void StoreForm(FormCollection pForm)
         {
-            PageId = Constants.cteScreen8;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen8).First().id;
             //Get the previous usetype for this secction
             long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();

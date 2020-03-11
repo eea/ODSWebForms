@@ -17,12 +17,12 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
 
-            PageId = Constants.cteScreen14;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen14).First().id; //PageId = Constants.cteScreen14;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table14Model();
@@ -88,7 +88,7 @@ namespace ODSForms.Controllers
             {
             try
             {
-                PageId = Constants.cteScreen14;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen14).First().id;
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.destructionCode).ToList();
