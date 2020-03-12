@@ -141,3 +141,13 @@ input[type=number] {
 .tab8comment {
     background-color:lightblue;
 }
+
+.xfControl {
+    *display: inline !important;
+    display: inline-block !important;
+}
+
+.xfControl div {
+    *display: inline !important;
+    display: inline-block !important;
+}

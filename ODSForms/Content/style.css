@@ -450,14 +450,7 @@ label {
 #rTotPro div div.xfOutput{
     width:7.8em;
 }
-.xfControl{
-    *display: inline !important;
-    display: inline-block !important;
-}
-.xfControl div{
-    *display: inline !important;
-    display: inline-block !important;
-}
+
 .rem-btn-style span{
     color: #FFCC00;
 }
