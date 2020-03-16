@@ -93,6 +93,32 @@
             }
         }
 
+        function readCookie(name) {
+
+            var nameEQ = name + "=";
+            var cookieArray = document.cookie.split(';');
+
+            for (var i = 0; i < cookieArray.length; i++) {
+                var selectedCookie = cookieArray[i];
+                while (selectedCookie.charAt(0) == ' ') {
+                    selectedCookie = selectedCookie.substring(1, selectedCookie.length);
+                }
+                if (selectedCookie.indexOf(nameEQ) == 0) {
+                    return decodeURIComponent(selectedCookie.substring(nameEQ.length, selectedCookie.length));
+                }
+            }
+
+            return null;
+
+        }
+
+        var languageCookie = readCookie("Language");
+
+        var idDiv = "lan_div_" + languageCookie;
+        selectLanguageXfReadOnly(idDiv);
+        var idBtn = "lan_div_" + languageCookie + "-value";
+        selectLanguageBtnDisabled(idBtn);
+
     </script>
 
     <div id="pagefoot" style="max-width: none;">
