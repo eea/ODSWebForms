@@ -29,7 +29,7 @@
     }
 
     function checkCompleteness() {
-        if ($("#selDesctTech option:selected").length == 0 || $("#selDesctTech option:selected").val() == null) {
+        if ($("#selDesctTech option:selected").val() == "0") {
             alert("The destruction technology is mandatory.");
             return false;
         }

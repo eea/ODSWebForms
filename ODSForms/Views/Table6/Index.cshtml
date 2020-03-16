@@ -54,6 +54,7 @@
         }
         else if ($("#selUseTypes option:selected").val() == @ODSForms.Objects.Constants.cteUseTypeOther && $("#otherType").val() == "") {
             $("#otherType").css("border", "1px solid red");
+            allFilled = false;
         }
         else {
             $("#selUseTypes").css("border", "");
@@ -113,7 +114,9 @@
             var companyInTable = document.getElementById("hdnC_" + code);
             var useTypeInTable = $(document.getElementById("hdn_" + code)).val();
             if (useTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
-                useTypeInTable = useTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
+
+                    useTypeInTable = useTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
+
             }
             if ($(companyInTable).length > 0 && $(companyInTable).val().toLowerCase().indexOf(company) > -1 && useType == useTypeInTable){
                 alert("The combination of the selected values already exits in the data table");
