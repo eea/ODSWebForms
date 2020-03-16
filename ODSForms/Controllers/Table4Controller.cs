@@ -139,7 +139,7 @@ namespace ODSForms.Controllers
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     {

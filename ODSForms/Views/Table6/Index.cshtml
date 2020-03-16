@@ -6,25 +6,16 @@
 }
 
 <script>
-    $(document).ready(
-        function () {
-            $("#otherType").on("click", function () {
-                $("#myModal").modal();
-            });
-
-            $("#okBtn").on("click", function (e) {
-                document.getElementById('otherType').value = $('#comments').val();
-            });
-        }
-    );
-
+  
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("hidden")
+            $("#otherTypeLa").removeAttr("hidden")
         }
         else {
             $("#otherType").attr("hidden", "true");
             $("#otherType").val("");
+            $("#otherTypeLa").attr("hidden", "true");
             $("#addUseType").attr("enabled", "enabled");
         }
     }
@@ -68,7 +59,7 @@
             $("#selUseTypes").css("border", "");
             $("#otherType").css("border", "");
         }
-
+        
         if (!allFilled) {
             alert("Missing mandatory values");
         }
@@ -99,8 +90,8 @@
             //$("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
             $("#selUseTypes").val(1);
             $("#otherType").val("");
-            $("#otherType").attr("readonly", "readonly");
             $("#otherType").attr("hidden", "true");
+            $("#otherTypeLa").attr("hidden", "true");
             $("#CompanyName").val("");
             $("#CompanyAddress").val("");
             $("#CompanyCountry").val(-1);
@@ -109,7 +100,7 @@
     }
 
     function integrity() {
-        //JQuery doesn't recognize those elements with a '.' in the ID.
+        //JQuery doesn't recognize those elements with a '.' in the ID.  
         var toReturn = true;
         var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
         var useType = $("#selUseTypes option:selected").val()
@@ -179,9 +170,9 @@
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
-                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
-                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
-                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
             </ul>
         </div>
     </div>
@@ -189,15 +180,15 @@
     @using (Html.BeginForm("navigate", "Table6", FormMethod.Post, new { id = "reportForm" }))
     {
         <div>
-            <h2><span>6. Quantities received from undertakings in the EU (e.g. purchases)</span></h2>
+            <h2><span>@ODSForms.Resources.Resource.p6_h2</span></h2>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
+                    @ODSForms.Resources.Resource.p6_formHelpText
                 </div>
             </div>
             <div class="row">
                 <div class="col-lg-12">
-                    To start select a use by clicking on the Add button below
+                    @ODSForms.Resources.Resource.p_first_select_use
                 </div>
             </div>
             <hr style="border-color:transparent;">
@@ -207,8 +198,8 @@
                     <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="width:20%;">Suplier</th><!--Create the header-->
-                                <th style="width:20%;">USE</th>
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p6_supplier</th><!--Create the header-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p4_use</th>
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
                                     <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
@@ -224,7 +215,13 @@
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.RowCode.ToString() + "." + row.UseType.ToString()+ "." + substance.Id.ToString())) ? Model.DataTable[row.RowCode.ToString() + "." + row.UseType.ToString() +  "." + substance.Id.ToString()].ToString() : "")" /></td>
+                                        var value = ((Model.DataTable.ContainsKey(row.RowCode.ToString() + "." + row.UseType.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.RowCode.ToString() + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "");
+
+                                        if(value == "-1")
+                                        {
+                                            value = "";
+                                        }
+                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.RowCode" /></td>
                                 </tr>
@@ -232,7 +229,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>Total</b></td>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
                                 <td>&nbsp;</td>
                                 @if (@Model.TotalRow != null)
                                 {
@@ -255,18 +252,18 @@
             <div class="row">
                 <div class="col-lg-12">
                     <fieldset>
-                        <h2>Add new</h2>
+                        <h2>@ODSForms.Resources.Resource.label_add_row</h2>
                         <ul style="float:left; margin:0px; list-style:none">
                             <li style="padding: 5px">
-                                <span>Company name:</span>
+                                <span>@ODSForms.Resources.Resource.companyName:</span>
                                 <span style="margin-left:20px">@Html.TextBox("CompanyName", "")</span>
                             </li>
                             <li style="padding: 5px">
-                                <span>Company address:</span>
+                                <span>@ODSForms.Resources.Resource.companyAddress:</span>
                                 <span style="margin-left:5px">@Html.TextBox("CompanyAddress", "")</span>
                             </li>
                             <li style="padding: 5px">
-                                <span>Country:</span>
+                                <span>@ODSForms.Resources.Resource.country:</span>
                                 <span style="margin-left:70px">
                                     <select id="CompanyCountry" name="CompanyCountry">
                                         @foreach (ODSEntities.Countries country in Model.Countries)
@@ -279,56 +276,35 @@
                         </ul>
                         <ul style="float: left; margin:0px; margin-left: 50px; list-style:none">
                             <li class="row">
-                                <span>
+
+                                <div class="col-lg-6">@ODSForms.Resources.Resource.usetype</div>
+                                <div id="otherTypeLa" hidden="hidden" class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
+
+
+                            </li>
+                            <li class="row">
+
+                                <div class="col-lg-6">
                                     <select id="selUseTypes" onchange="openOther();">
                                         @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
                                         {
                                             <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
                                         }
                                     </select>
-                                    @Html.TextBox("otherType", "", new { @readonly = "readonly", @hidden = "true", @class = "tab8comment" })
+                                </div>
+                                <div class="col-lg-5">
+                                    @Html.TextBox("otherType", "", new { @hidden = "true" })
+                                </div>
+                                <div class="col-lg-1">
                                     <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
-                                </span>
+                                </div>
+
                             </li>
                         </ul>
                     </fieldset>
                 </div>
             </div>
-            <div id="myModal" class="modal fade" role="dialog">
-                <div class="modal-dialog commentpopUp">
-                    <!-- Modal content-->
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title" id="modelTitle">Add comment</h4>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-4">
-                                Use Type
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <select id="selUseTypes" onchange="openOther();">
-                                    @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                    {
-                                        <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
-                                    }
-                                </select>
-                                @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW()" />
-                            </div>
-                            <div class="modal-body">
-                                <textarea id="comments" style="width:100%"></textarea>
-                                <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            @Html.Partial("_FooterButtons")
-
         </div>
+        @Html.Partial("_FooterButtons")
     }
-
 </div>

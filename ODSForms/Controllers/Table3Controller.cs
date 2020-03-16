@@ -140,7 +140,7 @@ namespace ODSForms.Controllers
 
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     { 

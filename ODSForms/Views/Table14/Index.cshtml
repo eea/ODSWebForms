@@ -6,24 +6,16 @@
 }
 
 <script>
-    $(document).ready(
-        function () {
-            $("#otherType").on("click", function () {
-                $("#myModal").modal();
-            });
 
-            $("#okBtn").on("click", function (e) {
-                document.getElementById('otherType').value = $('#comments').val();
-            });
-        }
-    );
 
     function openOther(pStatus) {
         if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther") {
             $("#otherType").removeAttr("hidden")
+            $("#otherTypeLa").removeAttr("hidden")
         }
         else {
             $("#otherType").attr("hidden", "true");
+            $("#otherTypeLa").attr("hidden", "true");
             $("#otherType").val("");
         }
     }
@@ -37,8 +29,7 @@
     }
 
     function checkCompleteness() {
-        if ($("#selDesctTech option:selected").length == 0 || $("#selDesctTech option:selected").val() == 0) {
-            $("#selDesctTech").css("border", "1px solid red");
+        if ($("#selDesctTech option:selected").length == 0 || $("#selDesctTech option:selected").val() == null) {
             alert("The destruction technology is mandatory.");
             return false;
         }
@@ -46,12 +37,10 @@
             alert("The type other requires a description.");
             return false;
 
-        } else {
-            $("#selDesctTech").css("border", "");
         }
         return true;
     }
-    
+
     function integrity() {
         var toReturn = true;
         var otherType = $("#selDesctTech option:selected").val();
@@ -60,7 +49,7 @@
         }
         $("#dataTable > tbody > tr").each(function (index, tr) {
             var code = tr.id.replace("row_", "") + "." + $("#selDesctTech option:selected").val();
-            var otherTypeInTable ="";
+            var otherTypeInTable = "";
             if ($(document.getElementById("hdn_" + code)).length > 0) {
                 otherTypeInTable = $(document.getElementById("hdn_" + code)).val();
                
@@ -86,8 +75,8 @@
         {
             //alert($("#selUseTypes").val())
             var text = $("#selDesctTech option:selected").text().replace('(specify in comments field)', '');
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() != "") {
-                text = $("#selUseTypes option:selected").text() + ": " + $("#otherType").val();
+            if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() != "") {
+                text = $("#selDesctTech option:selected").text() + ": " + $("#otherType").val();
             }
             var rowId = Date.now();
             var newRow = "<tr id=\"row_" + rowId + "\">";
@@ -111,6 +100,7 @@
             $("#selDesctTech").val(0);
             $("#otherType").val("");
             $("#otherType").attr("hidden", "true");
+            $("#otherTypeLa").attr("hidden", "true");
             refreshPattern();
             updateQuantitiesTable("dataTable");
         }
@@ -119,8 +109,7 @@
     function removeTR(pThis, pCode) {
         $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
         //alert("");
-        $(document.getElementById(pThis)).remove();
-        $(document.getElementById("row_" + pThis)).remove();
+        $(document.getElementById( pThis)).remove();
         updateQuantitiesTable("dataTable");
 
     }
@@ -174,9 +163,9 @@
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
-                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
-                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
-                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
             </ul>
         </div>
     </div>
@@ -184,15 +173,15 @@
     @using (Html.BeginForm("Navigate", "Table14", FormMethod.Post, new { id = "reportForm" }))
     {
         <div>
-            <h2><span>14. Quantities detroyed in your facility</span></h2>
+            <h2><span>@ODSForms.Resources.Resource.p13_h2</span></h2>
             <div class="row">
                 <div class="col-lg-12">
-                    Report only quantities destroyed by your facility. Quantities sent for destruction elsewhere need to be reported in table 10.(all quantities in kilograms, do not use any commas, points or spaces)
+                    @ODSForms.Resources.Resource.p13_formHelpText @ODSForms.Resources.Resource.p13_formHelpText2
                 </div>
             </div>
             <div class="row">
                 <div class="col-lg-12">
-                    To start select a use by clicking on the Add button below
+                    @ODSForms.Resources.Resource.p_first_select_use
                 </div>
             </div>
             <hr style="border-color:transparent;">
@@ -202,7 +191,7 @@
                     <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="width:20%;">Destruction technology</th><!--Create the header-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p13_destruction</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
 
@@ -215,37 +204,34 @@
                         <tbody>
                             @foreach (ODSForms.Objects.Table14Row row in Model.SelectedDestruction)
                             {
-                                <tr id="row_@row.RowCode">
-                                    <td>@row.getDesctruction() 
-                                        <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
-                                        <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
-                                        <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />
-                                    </td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        //<td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@(Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+                            <tr id="row_@row.RowCode">
+                                <td>
+                                    @row.getDesctruction()
+                                <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
+                                <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
+                                <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />
+                            </td>
 
-                                        var value = "";
+                            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                            {
+                                var value = "";
 
-                                        if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()))
-                                        {
-                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
+                                value = Model.DataTable.ContainsKey(row.RowCode.ToString() + "." + row.Code + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
 
-                                            if (value == "-1")
-                                            {
-                                                value = "";
-                                            }
-                                        }
+                                if(value == "-1")
+                                {
+                                    value = "";
+                                }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" /></td>
-                                    }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id)" /></td>
-                                </tr>
+                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.@substance.Id.ToString()" value="@value" /></td>
+                            }
+                            <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode)" /></td>
+                            </tr>
                             }
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>Total</b></td>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
 
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                                 <th style="text-align:right">
@@ -265,40 +251,30 @@
             <div class="row">
                 <div class="col-lg-12">
                     <fieldset>
-                        <h2>Add new</h2>
-                        <div class="row">
-                            <div class="col-lg-4">
-                                Destruction technology
-                            </div>
-                        </div>
+                        <h2>@ODSForms.Resources.Resource.label_add_row</h2>
                         <div class="row">
                             <div class="col-lg-12">
+                                <div class="col-lg-4">@ODSForms.Resources.Resource.p13_destruction</div>
+                                <div id="otherTypeLa" hidden="hidden" class="col-lg-2">@ODSForms.Resources.Resource.label_other</div>
+                            </div>
+                            <div class="col-lg-4">
                                 <select id="selDesctTech" onchange="openOther();">
                                     @foreach (ODSEntities.DestructionTechs desctruction in Model.Destruction)
                                     {
-                                        <option id="optUT_@desctruction.id" value="@desctruction.id" @((Model.SelectedDestruction.Any(sut => sut.Code == desctruction.id) &&  desctruction.id !=ODSForms.Objects.Constants.cteDestructionOther) ? " disabled=disabled" : "")>@desctruction.desc.Trim()</option>
+                                        <option id="optUT_@desctruction.id" value="@desctruction.id" @((Model.SelectedDestruction.Any(sut => sut.Code == desctruction.id) && desctruction.id != ODSForms.Objects.Constants.cteDestructionOther) ? " disabled=disabled" : "")>@desctruction.desc.Trim()</option>
                                     }
                                 </select>
-                                @Html.TextBox("otherType", "", new { @readonly = "readonly", @hidden = "true", @class = "tab8comment" })
-                                <input type="button" id="addDesctTech" value="Add use type" class="btn btn-success" onclick="addDestrTech();" />
                             </div>
-                        </div>
+                            <div class="col-lg-2">
+                                @Html.TextBox("otherType", "", new { @hidden = "true" })
+                            </div>
+                            <div class="col-lg-2">
+                                <input type="button" id="addDesctTech" value="Add destruction tech" class="btn btn-success" onclick="addDestrTech();" />
+                                </div>
+
+
+                            </div>
                     </fieldset>
-                </div>
-            </div>
-            <div id="myModal" class="modal fade" role="dialog">
-                <div class="modal-dialog commentpopUp">
-                    <!-- Modal content-->
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title" id="modelTitle">Add comment</h4>
-                        </div>
-                        <div class="modal-body">
-                            <textarea id="comments" style="width:100%"></textarea>
-                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">OK</button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

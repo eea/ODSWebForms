@@ -39,50 +39,48 @@
 
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px">Ozone-Depleting Substances Reporting</h1>
+        <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
         <!-- Company info -->
         <div style="float:right; margin-right:15px">
             <ul style="border:solid; border-width: 1px; list-style:none">
-                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.Company.code)</li>
-                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.Company.name)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.Company.code)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.Company.name)</li>
             </ul>
         </div>
     </div>
     <div title="info">
         <h2>Introduction</h2>
         <p>
-            This form is to be used by:
+            @ODSForms.Resources.Resource.p17_introtext_1
             <ul style="margin-left:3em;">
                 <li>
-                    <b>Producers</b> of controlled substances;
+                    <b>@ODSForms.Resources.Resource.p17_producers</b> @ODSForms.Resources.Resource.p17_producers_text;
                 </li>
                 <li>
-                    <b>Importers</b> of controlled and new substances, including imports for destruction;
+                    <b>@ODSForms.Resources.Resource.p17_importers</b> @ODSForms.Resources.Resource.p17_importers_text;
                 </li>
                 <li>
-                    <b>Exporters</b> of controlled and new substances;
+                    <b>@ODSForms.Resources.Resource.p17_exporters</b> @ODSForms.Resources.Resource.p17_exporters_text;
                 </li>
                 <li>
-                    <b>Destruction facilities</b> destroying controlled substances;
+                    <b>@ODSForms.Resources.Resource.p17_dest</b> @ODSForms.Resources.Resource.p17_dest_text;
                 </li>
                 <li>
-                    <b>Feedstock and/or process agent users</b> of controlled substances;
+                    <b>@ODSForms.Resources.Resource.p17_fdstpau</b> @ODSForms.Resources.Resource.p17_fdstpau_text;
                 </li>
             </ul>
         </p>
         <p>
-            Depending on the selected activity or activities, this form is to be used to report
-            production, sales, imports, stocks, exports, use and destruction per individual substance.
-            You only need to complete the tables that are accessible.
+            @ODSForms.Resources.Resource.p17_introtext_2
         </p>
         <p>
-            For abbreviations and definition of terms used, see the regulation available on <a href="http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2009:286:0001:0030:EN:PDF" target="_blank">http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2009:286:0001:0030:EN:PDF</a>
+            @ODSForms.Resources.Resource.p17_introtext_3 <a href="http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2009:286:0001:0030:EN:PDF" target="_blank">http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2009:286:0001:0030:EN:PDF</a>
         </p>
         <p>
-            This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg. It is not necessary to provide decimals. Always round up to the next kg. Use of commas, points or spaces to indicate decimals or thousand dividers is not possible.
+            @ODSForms.Resources.Resource.p17_introtext_4
         </p>
         <p>
-            Before completing this form please read the reporting manual available on our website:<a href="https://bdr.eionet.europa.eu/help" target="_blank">https://bdr.eionet.europa.eu/help</a>
+            @ODSForms.Resources.Resource.p17_introtext_5 <a href="https://bdr.eionet.europa.eu/help" target="_blank">https://bdr.eionet.europa.eu/help</a>
         </p>
     </div>
     <div id="currentReports" style="display:none">

@@ -80,7 +80,7 @@ namespace ODSForms.Objects
 
         public string getDesctruction()
         {
-            return Desc.Replace("(specify in comments field)", ": " + _comment) + ((_otherDescription != "") ? ":" + _otherDescription : ""); 
+            return Desc.Replace("(specify in comments field)", "") + ((_otherDescription != "") ? ":" + _otherDescription : ""); 
         }
 
     }

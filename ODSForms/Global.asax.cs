@@ -18,7 +18,7 @@ namespace ODSForms
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
 
-        /*
+        
         protected void Application_BeginRequest(object sender, EventArgs e)
         {
             HttpCookie cookie = HttpContext.Current.Request.Cookies["Language"];
@@ -33,7 +33,7 @@ namespace ODSForms
                 System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("en");
             }
         }
-        */
+        
     }
 
 

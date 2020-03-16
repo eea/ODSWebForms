@@ -64,7 +64,7 @@
     @using (Html.BeginForm("navigate", "CertifyCorrectness", FormMethod.Post, new { id = "reportForm" }))
     {
     <div>
-        <h2><span>Certify correctness</span></h2>
+        <h2><span>@ODSForms.Resources.Resource.p16_h2</span></h2>
         <div class="row">
             <div class="col-lg-12">
                 <strong>
@@ -78,7 +78,7 @@
         <br>
         <div class="row">
             <div class="col-lg-12">
-                Provide here any further comments or explanations you wish to provide in relation to the reported data.*
+                @ODSForms.Resources.Resource.p16_comment*
             </div>
         </div>
         <form>
@@ -88,16 +88,16 @@
 
         <hr style="border-color:transparent;">
         <div>
-            <b>I certify that I am the authorised representative for this company and have personally examined and am familiar with the information submitted in this and all attached documents. To the best of my knowledge, all information submitted is true, accurate, and complete.</b>
+            <b>@ODSForms.Resources.Resource.p1_certify</b>
         </div>
         <br>
         <div>
             @Html.HiddenFor(x => x.Status)
-            <input type="button" id="saveBtn" name="save" value="Certify Correctness"  class="btn btn-success"   onclick="fncGoToFinishAndMakAsSubmitted()">
+            <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.p16_h2"  class="btn btn-success"   onclick="fncGoToFinishAndMakAsSubmitted()">
         </div>
         <br>
         <div>
-            <em>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button</em>
+            <em>@ODSForms.Resources.Resource.p_info_text</em>
         </div>
 
     </div>

@@ -195,9 +195,9 @@
                 <!-- Company info -->
                 <div style="float:right; margin-right: 15px">
                     <ul style="border:solid; border-width: 1px; list-style:none">
-                        <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.Company.code)</li>
-                        <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.Company.name)</li>
-                        <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+                        <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.Company.code)</li>
+                        <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.Company.name)</li>
+                        <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
                     </ul>
                 </div>
             </div>
@@ -205,7 +205,7 @@
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
             {
                 <fieldset>
-                    <h2><span>Company information</span></h2>
+                    <h2><span>@ODSForms.Resources.Resource.company_information</span></h2>
                     @Html.Partial("_CompanyInfo")
                 </fieldset>
                 <hr style="border-color:transparent;">
@@ -256,21 +256,21 @@
                         <div class="row">
                             <div class="col-lg-1"></div>
                             <div class="col-lg-11">
-                                *No activity this year or only activities related to imports and/or exports of products and equipment containing or relying on ODS."
+                                @ODSForms.Resources.Resource.noreporting_text
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-lg-1"></div>
                             <div class="col-lg-5">
                                 <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
-                                <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Confirm the information on transactions (Year, Activities)" class="btn btn-primary" />
+                                <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="@ODSForms.Resources.Resource.p_complete_company_info_btn" class="btn btn-primary" />
                             </div>
                             <div class="col-lg-6"></div>
                         </div>
                         <div class="row">
                             <div class="col-lg-1"></div>
                             <div class="col-lg-11">
-                                "To 'Confirm the information on transactions' you need to confirm your company information first."
+                                "@ODSForms.Resources.Resource.p_complete_company_info_text"
                             </div>
                         </div>
                     </div>

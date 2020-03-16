@@ -69,9 +69,9 @@
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
-                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
-                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
-                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
             </ul>
         </div>
     </div>
@@ -79,10 +79,10 @@
     @using (Html.BeginForm("navigate", "Table9", FormMethod.Post, new { id = "reportForm" }))
     {
         <div>
-            <h2><span>9. Stocks resulting from stocks excess production during the reporting year</span></h2>
+            <h2><span>@ODSForms.Resources.Resource.p9_h2</span></h2>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
+                    @ODSForms.Resources.Resource.p9_formHelpText
                 </div>
             </div>
 
@@ -135,7 +135,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>Total</b></td>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
                                 @if (@Model.TotalRow != null)
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)

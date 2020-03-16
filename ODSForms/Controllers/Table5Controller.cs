@@ -101,8 +101,11 @@ namespace ODSForms.Controllers
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
-                    if (pForm[key].ToString() == "")
+                    if (pForm[key].ToString() == "") { 
+
                         ViewBag.EmptyQty = true;
+                        mySubstance.quantity = -1;
+                    }
                     else
                     {
                         mySubstance.quantity = decimal.Parse(pForm[key].ToString());

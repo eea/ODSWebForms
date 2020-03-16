@@ -1,0 +1,934 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Nie można zapisać informacji o spółce. Rok transakcji musi być liczbą całkowitą zawartą w przedziale między 2007 r., a obecnym rokiem sprawozdawczym.</value>
+  </data>   
+    
+        <data name="h1" xml:space="preserve">
+    <value>Sprawozdanie dotyczące substancji zubożających warstwę ozonową</value>
+  </data>
+        <data name="h_language" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+        <data name="total" xml:space="preserve">
+    <value>Razem</value>
+  </data>
+        <data name="usetype" xml:space="preserve">
+    <value>Rodzaj zastosowania</value>
+  </data>
+        <data name="comments" xml:space="preserve">
+    <value>Uwagi</value>
+  </data>
+        <data name="comments_heding" xml:space="preserve">
+    <value>Jeśli wystąpił błąd, proszę podać wyjaśnienie tutaj</value>
+  </data>
+        <data name="p_nostocks" xml:space="preserve">
+    <value>brak zapasów</value>
+  </data>
+        <data name="explanation" xml:space="preserve">
+    <value>Jeśli wystąpił błąd, proszę podać wyjaśnienie tutaj</value>
+  </data>
+        <data name="p1_h2" xml:space="preserve">
+    <value>Informacje o spółce</value>
+  </data>
+        <data name="companyId" xml:space="preserve">
+    <value>Numer identyfikacyjny spółki</value>
+  </data>
+        <data name="selectCompany" xml:space="preserve">
+    <value>Wybierz spółkę</value>
+  </data>
+        <data name="companyName" xml:space="preserve">
+    <value>Nazwa spółki</value>
+  </data>
+        <data name="companyAddress" xml:space="preserve">
+    <value>Adres spółki</value>
+  </data>
+        <data name="postalCode" xml:space="preserve">
+    <value>Kod pocztowy</value>
+  </data>
+        <data name="country" xml:space="preserve">
+    <value>Państwo</value>
+  </data>
+        <data name="city" xml:space="preserve">
+    <value>Miasto / miejscowość</value>
+  </data>
+        <data name="p_EoriCode" xml:space="preserve">
+    <value>Numer EORI:</value>
+  </data>
+        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+    <value>Numer rejestracyjny i identyfikacyjny przedsiębiorców (EORI)</value>
+  </data>
+        <data name="p_EoriCode_helpText" xml:space="preserve">
+    <value>Każdy podmiot gospodarczy prowadzący działalność w UE musi mieć numer EORI. Jeśli nie znają Państwo numeru EORI swojej firmy, proszę skontaktować się z działem logistyki (wysyłka i odbiór towarów), który zajmuje się kwestiami celnymi.</value>
+  </data>
+        <data name="p_EoriCode_message" xml:space="preserve">
+    <value>Muszą Państwo podać numer EORI, jeśli Państwa sprawozdanie dotyczy przywozu lub wywozu.</value>
+  </data>
+        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+    <value>W razie dalszych pytań proszę skontaktować się z</value>
+  </data>
+        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+    <value> pomocą techniczną BDR.</value>
+  </data>
+        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+    <value>Podanie kodu EORI jest obowiązkowe w przypadku firm, które w roku sprawozdawczym zajmowały się przywozem / wywozem. Proszę jeszcze raz sprawdzić informacje o spółce.</value>
+  </data>
+        <data name="p_more_details" xml:space="preserve">
+    <value>Więcej informacji</value>
+  </data>
+        <data name="p_VatCode" xml:space="preserve">
+    <value>Numer identyfikacyjny VAT:</value>
+  </data>
+        <data name="p_Close_btn" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+        <data name="p_complete_company_info_btn" xml:space="preserve">
+    <value>Potwierdź informacje dotyczące transakcji (rok, rodzaj działalności)</value>
+  </data>
+        <data name="p_complete_company_info_text" xml:space="preserve">
+    <value>Aby „potwierdzić informacje dotyczące transakcji”, najpierw należy potwierdzić informacje o spółce.</value>
+  </data>
+        <data name="contactPerson" xml:space="preserve">
+    <value>Osoba wyznaczona do kontaktów</value>
+  </data>
+        <data name="phoneNumber" xml:space="preserve">
+    <value>Numer telefonu</value>
+  </data>
+        <data name="faxNumber" xml:space="preserve">
+    <value>Numer faksu</value>
+  </data>
+        <data name="emailAddress" xml:space="preserve">
+    <value>Adres e_mail</value>
+  </data>
+        <data name="transactionYear" xml:space="preserve">
+    <value>Rok transakcji</value>
+  </data>
+        <data name="transactionYear_hint" xml:space="preserve">
+    <value>(rok, którego dotyczy to sprawozdanie)</value>
+  </data>
+        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+    <value>2007 &lt;= ROK&lt;= </value>
+  </data>
+        <data name="dateOfSubmission" xml:space="preserve">
+    <value>Data przedłożenia</value>
+  </data>
+        <data name="sub_transactions" xml:space="preserve">
+    <value>Transakcje dotyczące substancji zubożających warstwę ozonową</value>
+  </data>
+        <data name="producion" xml:space="preserve">
+    <value>Produkcja</value>
+  </data>
+        <data name="import" xml:space="preserve">
+    <value>Przywóz</value>
+  </data>
+        <data name="export" xml:space="preserve">
+    <value>Wywóz</value>
+  </data>
+        <data name="noreporting" xml:space="preserve">
+    <value>Brak obowiązku sprawozdawczego (oświadczenie o braku obowiązku sprawozdawczego)*</value>
+  </data>
+        <data name="noreporting_text" xml:space="preserve">
+    <value>*Brak działalności w tym roku lub tylko działalność związana z przywozem i/lub wywozem produktów i urządzeń zawierających substancje zubożające warstwę ozonową.lub produkty i urządzenia od nich uzależnione</value>
+  </data>
+        <data name="destruction" xml:space="preserve">
+    <value>Niszczenie</value>
+  </data>
+        <data name="Feedstock" xml:space="preserve">
+    <value>Zastosowania w charakterze substratów</value>
+  </data>
+        <data name="ProcessAgent" xml:space="preserve">
+    <value>Zastosowania w charakterze czynników ułatwiających procesy chemiczne</value>
+  </data>
+        <data name="p1_modify" xml:space="preserve">
+    <value>Nastąpi przekierowanie z formularza sprawozdania na inną stronę internetową, na której będą mogli Państwo zmienić informacje o spółce. Czy na pewno chcą Państwo zmienić informacje o spółce?</value>
+  </data>
+        <data name="p1_usertext1" xml:space="preserve">
+    <value>1. Informacje o spółce zgłaszającej</value>
+  </data>
+        <data name="p1_usertext2" xml:space="preserve">
+    <value>Proszę nie podawać informacji o podmiotach prawnych innych niż te wymienione poniżej (np. spółki siostrzane lub spółki zależne). Każdy podmiot prawny powinien wypełnić oddzielny formularz.</value>
+  </data>
+        <data name="p1_certify" xml:space="preserve">
+    <value>Poświadczam, że jestem upoważnionym przedstawicielem wymienionej spółki i osobiście sprawdziłem, a także znam informacje przedstawione w tym dokumencie i wszystkich załącznikach do niego. Według mojej najlepszej wiedzy wszystkie dostarczone informacje są prawdziwe, dokładne i kompletne.</value>
+  </data>
+        <data name="p_certified_h2" xml:space="preserve">
+    <value>Sprawozdanie potwierdzono.</value>
+  </data>
+        <data name="p_certified_text" xml:space="preserve">
+    <value>Sprawozdanie potwierdzono i zapisano w folderze BDR. Przed wysłaniem folderu BDR przeprowadź automatyczną kontrolę jakości. Kliknij na „Otwórz ponownie”, aby wprowadzić zmiany do sprawozdania.</value>
+  </data>
+        <data name="p_note1" xml:space="preserve">
+    <value>Uwaga:</value>
+  </data>
+        <data name="p_note2" xml:space="preserve">
+    <value>Zanim klikną Państwo na przycisk „Potwierdź”, proszę upewnić się, że wszelkie informacje podane na tej stronie są poprawne. Po kliknięciu na ten przycisk nie będzie możliwości zmiany podanych informacji.</value>
+  </data>
+        <data name="p_note3" xml:space="preserve">
+    <value>Jeśli chcą Państwo wprowadzić zmiany, proszę kliknąć na przycisk „Zmień” i po skorygowaniu informacji o spółce, można kontynuować wypełnianie kwestionariusza.</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value> Po potwierdzeniu poprawności sprawozdanie będzie przechowywane w folderze BDR. Aby zakończyć proces składania sprawozdania, proszę wybrać „Kontynuuj – folder BDR” i kliknąć na przycisk „Prześlij do DG CLIMA/EEA”.</value>
+  </data>
+        <data name="btn_save" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+        <data name="btn_saveAndClose" xml:space="preserve">
+    <value>Zapisz i zamknij</value>
+  </data>
+        <data name="btn_getXml" xml:space="preserve">
+    <value>Pobierz XML</value>
+  </data>
+        <data name="btn_backToEnvelope1" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Kontynuuj – folder BDR</value>
+  </data>
+        <data name="btn_page1" xml:space="preserve">
+    <value>Informacje o spółce</value>
+  </data>
+        <data name="btn_page2" xml:space="preserve">
+    <value>Substancje</value>
+  </data>
+        <data name="btn_page3" xml:space="preserve">
+    <value>Tabela 3</value>
+  </data>
+        <data name="btn_page4" xml:space="preserve">
+    <value>Tabela 4</value>
+  </data>
+        <data name="btn_page5" xml:space="preserve">
+    <value>Tabela 5</value>
+  </data>
+        <data name="btn_page6" xml:space="preserve">
+    <value>Tabela 6</value>
+  </data>
+        <data name="btn_page7" xml:space="preserve">
+    <value>Tabela 7</value>
+  </data>
+        <data name="btn_page8" xml:space="preserve">
+    <value>Tabela 8</value>
+  </data>
+        <data name="btn_page9" xml:space="preserve">
+    <value>Tabela 9</value>
+  </data>
+        <data name="btn_page10" xml:space="preserve">
+    <value>Tabela 10</value>
+  </data>
+        <data name="btn_page11" xml:space="preserve">
+    <value>Tabela 11</value>
+  </data>
+        <data name="btn_page12a" xml:space="preserve">
+    <value>Tabela 12</value>
+  </data>
+        <data name="btn_page12" xml:space="preserve">
+    <value>Tabela 13</value>
+  </data>
+        <data name="btn_page13" xml:space="preserve">
+    <value>Tabela 14</value>
+  </data>
+        <data name="btn_page14" xml:space="preserve">
+    <value>Wynik</value>
+  </data>
+        <data name="btn_page15" xml:space="preserve">
+    <value>Uwagi</value>
+  </data>
+        <data name="btn_page16" xml:space="preserve">
+    <value>Zakończ</value>
+  </data>
+        <data name="btn_page17" xml:space="preserve">
+    <value>Wprowadzenie</value>
+  </data>
+        <data name="btn_confirm" xml:space="preserve">
+    <value>Potwierdź</value>
+  </data>
+        <data name="btn_modify" xml:space="preserve">
+    <value>Zmień</value>
+  </data>
+        <data name="btn_yes" xml:space="preserve">
+    <value>Tak</value>
+  </data>
+        <data name="btn_no" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Kontynuuj – folder BDR</value>
+  </data>
+        <data name="p2_h2" xml:space="preserve">
+    <value>2. Definicja substancji</value>
+  </data>
+        <data name="p2_formHelpText" xml:space="preserve">
+    <value>Dodaj / usuń zgłaszane substancje</value>
+  </data>
+        <data name="p2_substances_list" xml:space="preserve">
+    <value>Wybierz substancję</value>
+  </data>
+        <data name="p2_other_substance" xml:space="preserve">
+    <value>Inna substancja</value>
+  </data>
+        <data name="p3_h2" xml:space="preserve">
+    <value>3. Produkcja ogółem</value>
+  </data>
+        <data name="p3_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać przecinków, kropek i spacji.)</value>
+  </data>
+        <data name="p4_h2" xml:space="preserve">
+    <value>4. Produkcja w ramach racjonalizacji przemysłowej</value>
+  </data>
+        <data name="p4_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać przecinków, kropek i spacji.)</value>
+  </data>
+        <data name="p4_undertaking" xml:space="preserve">
+    <value>Firma, która dokonała transferu</value>
+  </data>
+        <data name="p4_use" xml:space="preserve">
+    <value>Zastosowanie</value>
+  </data>
+        <data name="p5_h2" xml:space="preserve">
+    <value>5. Recykling i odzysk – producenci</value>
+  </data>
+        <data name="p5_th1" xml:space="preserve">
+    <value>Recykling i odzysk (w przypadku wykorzystania w obrębie lub poza UE)</value>
+  </data>
+        <data name="p5_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać przecinków, kropek i spacji.)</value>
+  </data>
+        <data name="p5_recycled" xml:space="preserve">
+    <value>Całkowita ilość poddana recyklingowi</value>
+  </data>
+        <data name="p5_reclaimed" xml:space="preserve">
+    <value>Całkowita ilość poddana odzyskowi</value>
+  </data>
+        <data name="p6_h2" xml:space="preserve">
+    <value>6. Ilości otrzymane od przedsiębiorstw w UE (np. zakupy)</value>
+  </data>
+        <data name="p6_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie.)</value>
+  </data>
+        <data name="p6_supplier" xml:space="preserve">
+    <value>Dostawca</value>
+  </data>
+        <data name="p7_h2" xml:space="preserve">
+    <value>7. Całkowity przywóz z krajów lub terytoriów znajdujących się poza UE</value>
+  </data>
+        <data name="p7_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji.)</value>
+  </data>
+        <data name="p7_title1" xml:space="preserve">
+    <value>Procedura celna</value>
+  </data>
+        <data name="p7_title2" xml:space="preserve">
+    <value>Kraj wywozu</value>
+  </data>
+        <data name="p8_h2" xml:space="preserve">
+    <value>8. Zapasy ogółem</value>
+  </data>
+        <data name="p8_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie.)</value>
+  </data>
+        <data name="p8_label_CommentText" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
+  </data>
+        <data name="p8_Total_stocks" xml:space="preserve">
+    <value>Zapasy ogółem na początku / końcu roku sprawozdawczego</value>
+  </data>
+        <data name="p8_total_january" xml:space="preserve">
+    <value>Ogółem 1 stycznia</value>
+  </data>
+        <data name="p8_total_december" xml:space="preserve">
+    <value>Ogółem 31 grudnia</value>
+  </data>
+        <data name="p8_Stocks_consumed" xml:space="preserve">
+    <value>Zapasy wykorzystane</value>
+  </data>
+        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+    <value> musi być równa</value>
+  </data>
+        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+    <value> z poprzedniego roku. Jeśli nie są równe, proszę poprawić ilość zapasów na dzień 1 stycznia 1 lub podać wyjaśnienia.</value>
+  </data>
+        <data name="p8_1January" xml:space="preserve">
+    <value>„Ilość zapasów na dzień 1 stycznia”</value>
+  </data>
+        <data name="p8_31December" xml:space="preserve">
+    <value>„ilości zapasów na dzień 31 grudnia”</value>
+  </data>
+        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+    <value>„ilość zapasów na dzień 31 grudnia” (w poprzednim roku) =</value>
+  </data>
+        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+    <value>„ilość (zgłoszonych) zapasów na dzień 1 stycznia” =</value>
+  </data>
+        <data name="p8_description_hint" xml:space="preserve">
+    <value>Kliknij na pole, aby edytować opis.</value>
+  </data>
+        <data name="p9_h2" xml:space="preserve">
+    <value>9. Zapasy do wybranych zastosowań znajdujące się w posiadaniu producentów</value>
+  </data>
+        <data name="p9_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie.)</value>
+  </data>
+        <data name="p9_Stocks_reported" xml:space="preserve">
+    <value>Zapasy podane w tabeli 8 wynikające z produkcji w roku sprawozdawczym:</value>
+  </data>
+        <data name="p9_total_december" xml:space="preserve">
+    <value>Ogółem na dzień 31 grudnia</value>
+  </data>
+        <data name="p10_h2" xml:space="preserve">
+    <value>10. Wprowadzanie do obrotu w UE w ciągu roku sprawozdawczego (sprzedaż itp.)</value>
+  </data>
+        <data name="p10_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie.)</value>
+  </data>
+        <data name="p10_recipient" xml:space="preserve">
+    <value>Beneficjent</value>
+  </data>
+        <data name="p10_total_sales" xml:space="preserve">
+    <value>Sprzedaż ogółem (w UE)</value>
+  </data>
+        <data name="p11_h2" xml:space="preserve">
+    <value>11. Wywóz do krajów lub terytoriów poza UE</value>
+  </data>
+        <data name="p11_destination_country" xml:space="preserve">
+    <value>Kraj przywozu</value>
+  </data>
+        <data name="p11_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie) (Jeden kraj przywozu powinien się znajdować w jednej linijce. W razie potrzeby można dodać dodatkowe wiersze.)</value>
+  </data>
+        <data name="p12_h2" xml:space="preserve">
+    <value>12. Zastosowanie jako substraty i czynniki ułatwiające procesy chemiczne w spółce zgłaszającej</value>
+  </data>
+        <data name="p12_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji.)</value>
+  </data>
+        <data name="p12_protcesses" xml:space="preserve">
+    <value>Procesy</value>
+  </data>
+        <data name="p12_description_hint" xml:space="preserve">
+    <value>Kliknij na pole, aby edytować opis.</value>
+  </data>
+        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+    <value>Szacunki na kolejny rok sprawozdawczy</value>
+  </data>
+        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+    <value>Szacunki na kolejny rok sprawozdawczy</value>
+  </data>
+        <data name="p12_emissions_description" xml:space="preserve">
+    <value>Komentarz na temat wielkości emisji</value>
+  </data>
+        <data name="p12_makeup_description" xml:space="preserve">
+    <value>Uwagi na temat całkowitej ilości substancji kontrolowanej, która nie była wcześniej wykorzystywana (uzupełnianie instalacji)</value>
+  </data>
+        <data name="p12_restrictions_of_EC" xml:space="preserve">
+    <value>Ograniczenia KE</value>
+  </data>
+        <data name="p12_makeup" xml:space="preserve">
+    <value>Całkowita ilość substancji kontrolowanej, która nie była wcześniej wykorzystywana (uzupełnianie instalacji)</value>
+  </data>
+        <data name="p12_emission" xml:space="preserve">
+    <value>Emisje</value>
+  </data>
+        <data name="p12_containment" xml:space="preserve">
+    <value>Containment technologies used to minimise emissions(if applicable)</value>
+  </data>
+        <data name="p13_h2" xml:space="preserve">
+    <value>14. Ilości zniszczone w Państwa zakładzie</value>
+  </data>
+        <data name="p13_formHelpText" xml:space="preserve">
+    <value>Proszę podać wyłącznie ilości zniszczone w Państwa zakładzie. Ilości przeznaczone do zniszczenia gdzie indziej należy podać w tabeli 10.</value>
+  </data>
+        <data name="p13_formHelpText2" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać przecinków, kropek i spacji.)</value>
+  </data>
+        <data name="p13_destruction" xml:space="preserve">
+    <value>Technologia niszczenia</value>
+  </data>
+        <data name="p13_destruction_technology" xml:space="preserve">
+    <value>Technologia niszczenia</value>
+  </data>
+        <data name="p13_label_textarea_comment" xml:space="preserve">
+    <value>Tutaj proszę podać dodatkowe informacje i uwagi na temat zastosowania jako substraty i czynniki ułatwiające procesy chemiczne.</value>
+  </data>
+        <data name="p12a_warning" xml:space="preserve">
+    <value>Table 13 is no longer applicable</value>
+  </data>
+        <data name="p12a_h2" xml:space="preserve">
+    <value>13. Zastosowanie inne niż jako substraty lub czynniki ułatwiające procesy chemiczne w zgłaszającej firmie</value>
+  </data>
+        <data name="p12a_formHelpText" xml:space="preserve">
+    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie.)</value>
+  </data>
+        <data name="p16_h2" xml:space="preserve">
+    <value>Potwierdzam, że podane informacje są poprawne</value>
+  </data>
+        <data name="p16_success" xml:space="preserve">
+    <value>Wysłano</value>
+  </data>
+        <data name="p16_submitted_text" xml:space="preserve">
+    <value>Wprowadzone dane zapisano w folderze BDR. Przejdź do folderu. Pamiętaj, aby przed wysłaniem folderu przeprowadzić automatyczną kontrolę jakości.</value>
+  </data>
+        <data name="p16_comment" xml:space="preserve">
+    <value>Tutaj można przedstawić uwagi lub wyjaśnienia w odniesieniu do przekazywanych danych.</value>
+  </data>
+        <data name="p17_h2" xml:space="preserve">
+    <value>Wprowadzenie</value>
+  </data>
+        <data name="p17_introtext_1" xml:space="preserve">
+    <value>Formularz ten jest przeznaczony dla:</value>
+  </data>
+        <data name="p17_producers" xml:space="preserve">
+    <value>producentów</value>
+  </data>
+        <data name="p17_producers_text" xml:space="preserve">
+    <value>substancji kontrolowanych;</value>
+  </data>
+        <data name="p17_importers" xml:space="preserve">
+    <value>importerów</value>
+  </data>
+        <data name="p17_importers_text" xml:space="preserve">
+    <value>kontrolowanych i nowych substancji, w tym tych przeznaczonych do zniszczenia;</value>
+  </data>
+        <data name="p17_exporters" xml:space="preserve">
+    <value>eksporterów</value>
+  </data>
+        <data name="p17_exporters_text" xml:space="preserve">
+    <value>kontrolowanych i nowych substancji;</value>
+  </data>
+        <data name="p17_dest" xml:space="preserve">
+    <value>podmiotów zajmujących się niszczeniem</value>
+  </data>
+        <data name="p17_dest_text" xml:space="preserve">
+    <value>substancji kontrolowanych;</value>
+  </data>
+        <data name="p17_fdstpau" xml:space="preserve">
+    <value>podmiotów stosujących substancje kontrolowane</value>
+  </data>
+        <data name="p17_fdstpau_text" xml:space="preserve">
+    <value>jako substraty lub czynniki ułatwiające procesy chemiczne.</value>
+  </data>
+        <data name="p17_introtext_2" xml:space="preserve">
+    <value>W zależności od rodzaju wybranej działalności, formularz ten służy do przekazania informacji na temat produkcji, sprzedaży, zapasów, wywozu, przywozu, zastosowania i niszczenia poszczególnych substancji. W tym celu proszę wypełnić odpowiednie tabele.</value>
+  </data>
+        <data name="p17_introtext_3" xml:space="preserve">
+    <value>Więcej informacji na temat użytych skrótów i definicji można znaleźć w rozporządzeniu dostępnym tutaj:</value>
+  </data>
+        <data name="p17_introtext_4" xml:space="preserve">
+    <value>W sprawozdaniu nie należy umieszczać danych na temat zakładów w innych państwach członkowskich Unii Europejskiej, nawet jeśli są one własnością spółki zgłaszającej. Wszystkie dane liczbowe należy podać w kilogramach z dokładnością do ±1 kg. Nie ma potrzeby podawania wartości po przecinku. Dane należy zawsze zaokrąglić w górę do następnego kilograma. Nie należy stosować przecinków, kropek ani spacji w celu wskazania miejsc dziesiętnych lub jako separatorów do oddzielenia tysięcy.</value>
+  </data>
+        <data name="p17_introtext_5" xml:space="preserve">
+    <value>Zanim zaczną Państwo wypełniać ten formularz, proszę zapoznać się z podręcznikiem dotyczącym składania sprawozdań dostępnym na naszej stronie internetowej:</value>
+  </data>
+        <data name="p_first_select_use" xml:space="preserve">
+    <value>Aby zacząć, wybierz rodzaj zastosowania, klikając na przycisk „Dodaj” poniżej.</value>
+  </data>
+        <data name="p_first_select_process" xml:space="preserve">
+    <value>Aby zacząć, wybierz rodzaj procesu, klikając na przycisk „Dodaj” poniżej.</value>
+  </data>
+        <data name="p_first_select_destruction" xml:space="preserve">
+    <value>Aby zacząć, wybierz rodzaj niszczenia, klikając na przycisk „Dodaj” poniżej.</value>
+  </data>
+        <data name="no_err" xml:space="preserve">
+    <value>Nie znaleziono błędów</value>
+  </data>
+        <data name="err_numberField" xml:space="preserve">
+    <value>Należy podać nieujemną liczbę całkowitą.</value>
+  </data>
+        <data name="err_numberFieldNonNeg" xml:space="preserve">
+    <value>Nieujemna liczba całkowita</value>
+  </data>
+        <data name="err_removeRow" xml:space="preserve">
+    <value>Przed usunięciem wiersza należy usunąć już wprowadzone wartości.</value>
+  </data>
+        <data name="alert_without_decimal_digits" xml:space="preserve">
+    <value>Uwaga! Należy podać liczbę bez miejsc po przecinku. Proszę nie używać przecinków, kropek i spacji.</value>
+  </data>
+        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+    <value>Uwaga! Należy podać liczbę nieujemną bez miejsc po przecinku. Proszę nie używać przecinków, kropek i spacji. W polu dotyczącym emisji 0 nie jest akceptowane.</value>
+  </data>
+        <data name="alert_non_negative_figure" xml:space="preserve">
+    <value>Uwaga! Należy podać liczbę nieujemną.</value>
+  </data>
+        <data name="alert_should_be_figure" xml:space="preserve">
+    <value>Uwaga! Należy podać liczbę.</value>
+  </data>
+        <data name="alert_contains_more_digits" xml:space="preserve">
+    <value>Uwagą! Wprowadzona liczba ma więcej miejsc po przecinku niż dozwolono. Należy podać liczbę z nie więcej niż trzema miejscami po przecinku.</value>
+  </data>
+        <data name="context_lable_confirmed" xml:space="preserve">
+    <value>Potwierdzono</value>
+  </data>
+        <data name="context_lable_modified" xml:space="preserve">
+    <value>Zmieniono</value>
+  </data>
+        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+    <value>Potwierdź lub zmień</value>
+  </data>
+        <data name="vat_missing" xml:space="preserve">
+    <value>VAT Code is missing. Please update the company info.</value>
+  </data>
+        <data name="customprocedure_free_circulation" xml:space="preserve">
+    <value>Swobodny obrót</value>
+  </data>
+        <data name="customprocedure_re_export" xml:space="preserve">
+    <value>Ponowny wywóz</value>
+  </data>
+        <data name="customprocedure_re_import" xml:space="preserve">
+    <value>Ponowny przywóz</value>
+  </data>
+        <data name="customprocedure_transit" xml:space="preserve">
+    <value>Tranzyt</value>
+  </data>
+        <data name="label_content_saved" xml:space="preserve">
+    <value>Zapisano:</value>
+  </data>
+        <data name="labe_save_failed" xml:space="preserve">
+    <value>Zapisanie nie powiodło się:</value>
+  </data>
+        <data name="span_language" xml:space="preserve">
+    <value>Język:</value>
+  </data>
+        <data name="label_validation_errors" xml:space="preserve">
+    <value>Błędy przy zatwierdzaniu formularza</value>
+  </data>
+        <data name="label_hide" xml:space="preserve">
+    <value>Ukryj</value>
+  </data>
+        <data name="label_complete_info" xml:space="preserve">
+    <value>Uzupełnij informacje o spółce</value>
+  </data>
+        <data name="label_edit_info" xml:space="preserve">
+    <value>Edytuj informacje o spółce</value>
+  </data>
+        <data name="label_substances" xml:space="preserve">
+    <value>Substancje</value>
+  </data>
+        <data name="label_substance" xml:space="preserve">
+    <value>Substancja</value>
+  </data>
+        <data name="hint_delete_substance" xml:space="preserve">
+    <value>Usuń wybraną substancję</value>
+  </data>
+        <data name="label_add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+        <data name="alert_already_added" xml:space="preserve">
+    <value>Substancję już dodano do listy.</value>
+  </data>
+        <data name="hint_insert_other" xml:space="preserve">
+    <value>Wstaw inną substancję</value>
+  </data>
+        <data name="label_add_other" xml:space="preserve">
+    <value>Dodaj inną</value>
+  </data>
+        <data name="label_delete_subs" xml:space="preserve">
+    <value>Usuń substancję</value>
+  </data>
+        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+    <value>Substancja została usunięta</value>
+  </data>
+        <data name="label_ok" xml:space="preserve">
+    <value> OK</value>
+  </data>
+        <data name="div_deleting_in_progress" xml:space="preserve">
+    <value>Usuwanie w toku...</value>
+  </data>
+        <data name="span_selected_subs_is" xml:space="preserve">
+    <value>Czy na pewno chcesz usunąć wybraną substancję ze wszystkich formularzy? Wybrana substancja to:</value>
+  </data>
+        <data name="label_delete" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+        <data name="label_cancle" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+        <data name="label_inportant" xml:space="preserve">
+    <value>Uwagą!</value>
+  </data>
+        <data name="span_remove_subs" xml:space="preserve">
+    <value>Aby usunąć daną substancję</value>
+  </data>
+        <data name="span_delete_values" xml:space="preserve">
+    <value>, najpierw należy usunąć wartości już wprowadzone do formularzy:</value>
+  </data>
+        <data name="hint_delete_selected" xml:space="preserve">
+    <value>Usuń zaznaczone</value>
+  </data>
+        <data name="label_add_row" xml:space="preserve">
+    <value>Dodaj nowy wiersz</value>
+  </data>
+        <data name="label_other" xml:space="preserve">
+    <value>Inne</value>
+  </data>
+        <data name="td_strong_make_up" xml:space="preserve">
+    <value>Całkowita ilość substancji kontrolowanej, która nie była wcześniej wykorzystywana (uzupełnianie instalacji)</value>
+  </data>
+        <data name="td_estimation_next_year" xml:space="preserve">
+    <value>Szacunki na przyszły rok</value>
+  </data>
+        <data name="td_strong_emission" xml:space="preserve">
+    <value>Emisje</value>
+  </data>
+        <data name="label_certify_correctness" xml:space="preserve">
+    <value>Potwierdzam, że podane informacje są poprawne</value>
+  </data>
+        <data name="hint_save_envelope" xml:space="preserve">
+    <value>Dane zostaną zatwierdzone i będą przechowywane w folderze BDR.</value>
+  </data>
+        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+    <value>Po potwierdzeniu poprawności sprawozdanie zostanie zatwierdzone i będzie przechowywane w folderze BDR.</value>
+  </data>
+        <data name="hint_continue_envelope" xml:space="preserve">
+    <value>Kontynuuj – folder BDR</value>
+  </data>
+        <data name="span_or" xml:space="preserve">
+    <value> lub</value>
+  </data>
+        <data name="label_reopen_form" xml:space="preserve">
+    <value>Ponownie otwórz formularz</value>
+  </data>
+        <data name="label_previous_form" xml:space="preserve">
+    <value>Poprzedni formularz</value>
+  </data>
+        <data name="label_next_form" xml:space="preserve">
+    <value>Następny formularz</value>
+  </data>
+        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+    <value>Zapisz wprowadzone dane w folderze BDR bez zamykania formularza online.</value>
+  </data>
+        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+    <value>Zapisz dane w folderze BDR i otwórz stronę folderu.</value>
+  </data>
+        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+    <value>Powrót na stronę folderu BDR bez zapisywania</value>
+  </data>
+        <data name="label_print_preview" xml:space="preserve">
+    <value>Podgląd wydruku</value>
+  </data>
+        <data name="label_run_qa" xml:space="preserve">
+    <value>Przeprowadź automatyczną kontrolę jakości.</value>
+  </data>
+        <data name="value_table_3" xml:space="preserve">
+    <value>Tabela 3: Produkcja ogółem – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_4" xml:space="preserve">
+    <value>Tabela 4: Produkcja w ramach racjonalizacji przemysłowej – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_5" xml:space="preserve">
+    <value>Tabela 5: Recykling i odzysk – producenci. Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_6" xml:space="preserve">
+    <value>Tabela 6: Ilości otrzymane od przedsiębiorstw w UE (np. zakupy) – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="usetype_value_table_6" xml:space="preserve">
+    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_7" xml:space="preserve">
+    <value>Tabela 7: Całkowity przywóz z krajów lub terytoriów znajdujących się poza UE – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_8_non_negative" xml:space="preserve">
+    <value>Tabela 8: Zapasy ogółem – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+    <value>Tabela 8: Zapasy ogółem – Ilość zapasów na dzień 1 stycznia nie jest równa ilości zapasów na dzień 31 grudnia w poprzednim roku. Proszę wyjaśnić dlaczego.</value>
+  </data>
+        <data name="value_table_9" xml:space="preserve">
+    <value>Tabela 9: Zapasy do wybranych zastosowań znajdujące się w posiadaniu producentów – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_10" xml:space="preserve">
+    <value>Tabela 10: Wprowadzanie do obrotu w UE w ciągu roku sprawozdawczego (sprzedaż itp.) – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="usetype_value_table_10" xml:space="preserve">
+    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_11" xml:space="preserve">
+    <value>Tabela 11: Wywóz do krajów lub terytoriów poza UE – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_12_makeup" xml:space="preserve">
+    <value>Tabela 12: Zastosowanie w spółce zgłaszającej – Całkowita ilość substancji kontrolowanej, która nie była wcześniej wykorzystywana (uzupełnianie instalacji) – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_12_emission" xml:space="preserve">
+    <value>Tabela 12: Zastosowanie w spółce zgłaszającej – Emisje – Należy podać liczbę nieujemną bez miejsc po przecinku. 0 nie jest akceptowane.</value>
+  </data>
+        <data name="value_table_13" xml:space="preserve">
+    <value>Tabela 13: Zastosowanie w spółce zgłaszającej – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="value_table_14" xml:space="preserve">
+    <value>Tabela 14: Niszczenie – Należy podać liczbę nieujemną bez miejsc po przecinku.</value>
+  </data>
+        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
+        <data name="company_information" xml:space="preserve">
+    <value>Informacje o spółce</value>
+  </data>
+        <data name="transaction_info" xml:space="preserve">
+    <value>Informacje o zgłaszanych transakcjach (rok, rodzaj działalności)</value>
+  </data>
+        <data name="msg_fix_validation_errors" xml:space="preserve">
+    <value>Przed zamknięciem formularza proszę poprawić błędy wykryte przy zatwierdzaniu wyświetlane w górnej części formularza</value>
+  </data>
+        <data name="msg_fix_cert_errors" xml:space="preserve">
+    <value>Przed potwierdzeniem danych proszę poprawić błędy wykryte przy zatwierdzaniu</value>
+  </data>
+        <data name="msg_save_error" xml:space="preserve">
+    <value>Błąd przy zapisywaniu danych</value>
+  </data>
+        <data name="msg_loading_error" xml:space="preserve">
+    <value>Błąd przy ładowaniu danych</value>
+  </data>
+        <data name="msg_missing_value" xml:space="preserve">
+    <value>Nie podano obowiązkowej wartości</value>
+  </data>
+        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+  </data>
+        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
+        <data name="msg_table12_factor" xml:space="preserve">
+    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+  </data>
+        <data name="form_validation" xml:space="preserve">
+    <value>Zatwierdź formularz</value>
+  </data>
+        <data name="hint_help" xml:space="preserve">
+    <value>Pomoc</value>
+  </data>
+        <data name="msg_substance_alrady_added" xml:space="preserve">
+    <value>Substancję już dodano do listy.</value>
+  </data>
+        <data name="delete_in_progress" xml:space="preserve">
+    <value>Usuwanie substancji w toku...</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
+  </data>
+        <data name="msg_cannot_select_nil" xml:space="preserve">
+    <value>Cannot select NIL report if any activity is already selected.</value>
+  </data>
+        <data name="msg_activity_or_nil" xml:space="preserve">
+    <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
+  </data>
+        <data name="msg_sub_cannot_empty" xml:space="preserve">
+    <value>The substance code cannot be empty.</value>
+  </data>
+        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
+  </data>
+</root>

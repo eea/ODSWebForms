@@ -282,10 +282,10 @@
     @using (Html.BeginForm("navigate", "Table8", FormMethod.Post, new { id = "reportForm" }))
     {
     <div>
-        <h2><span>8. Total stocks.</span></h2>
+        <h2><span>@ODSForms.Resources.Resource.p8_h2</span></h2>
         <div class="row">
             <div class="col-lg-12">
-                (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
+                @ODSForms.Resources.Resource.p8_formHelpText
             </div>
         </div>
 
@@ -296,7 +296,7 @@
                 <table id="dataTable" class="table" border="1" style="width:100%;">
                     <thead>
                         <tr>
-                            <th style="width:20%;">Total stocks at the beginning/end of reporting year</th><!--Create the header-->
+                            <th style="width:20%;">@ODSForms.Resources.Resource.p8_Total_stocks</th><!--Create the header-->
                             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                             {
                                 <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
@@ -360,7 +360,7 @@
 
                         }
                         <tr>
-                            <td><b>Total on 1 January</b></td>
+                            <td><b>@ODSForms.Resources.Resource.p8_total_january</b></td>
                             @if (@Model.TotalJanuaryRow != null)
                             {
 
@@ -404,7 +404,7 @@
                             </tr>
                         }
                         <tr>
-                            <td><b>Total on 31 December</b></td>
+                            <td><b>@ODSForms.Resources.Resource.p8_total_december</b></td>
                             @if (@Model.TotalDecemberRow != null)
                             {
 
@@ -421,7 +421,7 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td><b>Stocks consumed</b></td>
+                            <td><b>@ODSForms.Resources.Resource.p8_Stocks_consumed</b></td>
                             @if (@Model.TotalRow != null)
                             {
 
@@ -457,13 +457,13 @@
                     <div class="modal-body">
                         
                         <br />
-                        <span><b>"1 January stocks"</b> should be equal to <b>"31 December stocks"</b> from previous year. If they are not equal, then revise 1 January stock data or provide an explanation here.</span>
+                        <span><b>@ODSForms.Resources.Resource.p8_1January </b> @ODSForms.Resources.Resource.p8_prevyear_stocks_description1<b> @ODSForms.Resources.Resource.p8_31December </b> @ODSForms.Resources.Resource.p8_prevyear_stocks_description2</span>
                         <br />
                         <br />
-                        <span><b>"1 January stocks" value (reported) = <span id="newValue"></span><br /> "31 December stocks" value (previous year) = <span id="oldValue"></span>"</b></span>
+                        <span><b>@ODSForms.Resources.Resource.p8_1January <span id="newValue"></span><br /> @ODSForms.Resources.Resource.p8_31December <span id="oldValue"></span>"</b></span>
                     </div>
                     <div class="modal-footer">
-                        <span>Please provide an explanation here in case of error</span>
+                        <span>@ODSForms.Resources.Resource.comments_heding</span>
                         <br />
                         <textarea id="comments"></textarea>
                         <button type="button" class="btn btn-default" data-dismiss="modal" id="okBtn">OK</button>

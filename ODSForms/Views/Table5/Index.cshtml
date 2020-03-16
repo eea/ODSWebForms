@@ -109,9 +109,9 @@
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
-                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
-                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
-                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
             </ul>
         </div>
     </div>
@@ -119,10 +119,10 @@
     @using (Html.BeginForm("navigate", "Table5", FormMethod.Post, new { id = "reportForm" }))
     {
         <div>
-            <h2><span>5. Recycling and reclamation by producers</span></h2>
+            <h2><span>@ODSForms.Resources.Resource.p5_h2</span></h2>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces)
+                    @ODSForms.Resources.Resource.p5_formHelpText
                 </div>
             </div>
             <hr style="border-color:transparent;">
@@ -132,7 +132,7 @@
                     <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="width:20%;">Recycling and reclamation (for any uses inside or outside EU)</th><!--Create the header-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p5_th1</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
                                     <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
@@ -150,14 +150,20 @@
                                     <td>@row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+                                        var value = ((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "");
+                                        if(value == "-1")
+                                        {
+                                            value = "";
+                                        }
+
+                                        <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
                                 </tr>
                             }
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>Total</b></td>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
                                 @if (@Model.TotalRow != null)
                                 {
                                     foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)

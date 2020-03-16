@@ -151,3 +151,9 @@ input[type=number] {
     *display: inline !important;
     display: inline-block !important;
 }
+
+.btn-footer {
+    width:auto;
+    min-width :131px;
+
+}
