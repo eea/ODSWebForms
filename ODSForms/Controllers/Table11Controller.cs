@@ -80,8 +80,13 @@ namespace ODSForms.Controllers
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
 
+                //Add to the total of the susbtance
+                if (record.quantity != null && record.quantity != -1)
+                {
+                    myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
+                }
+                
                 if (myModel.TotalRow[record.idSubstance] < 0)
                 {
                     myModel.TotalRow[record.idSubstance] = 0;

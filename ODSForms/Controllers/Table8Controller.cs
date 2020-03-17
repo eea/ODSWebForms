@@ -62,8 +62,13 @@ namespace ODSForms.Controllers
                 if (!myModel.TotalJanuaryRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalJanuaryRow.Add(record.idSubstance, 0);
                 }
+                //Add to the total of the susbtance
+                if (record.quantity != null && record.quantity != -1)
+                {
+                    myModel.TotalJanuaryRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+
                 
-                myModel.TotalJanuaryRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
                 if(myModel.TotalJanuaryRow[record.idSubstance] < 0)
                 {
                     myModel.TotalJanuaryRow[record.idSubstance] = 0;
@@ -94,7 +99,13 @@ namespace ODSForms.Controllers
                 {
                     myModel.TotalDecemberRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalDecemberRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+
+                //Add to the total of the susbtance
+                if (record.quantity != null && record.quantity != -1)
+                {
+                    myModel.TotalDecemberRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+                
                 if (myModel.TotalDecemberRow[record.idSubstance] < 0)
                 {
                     myModel.TotalDecemberRow[record.idSubstance] = 0;
