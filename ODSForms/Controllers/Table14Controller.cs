@@ -73,7 +73,7 @@ namespace ODSForms.Controllers
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 //Add to the total of the susbtance
-                if(record.quantity != null || record.quantity != -1) { 
+                if(record.quantity != null && record.quantity != -1) { 
                     myModel.TotalRow[record.idSubstance] +=  (int)record.quantity.GetValueOrDefault();
                 }
                 if (myModel.TotalRow[record.idSubstance] < 0)

@@ -45,6 +45,8 @@
     function fncIsValid() {
         var response = true;
         if ($("#selUseTypes option:selected").val() == null) {
+            $("#selUseTypes").css("border", "1px solid red")
+            alert("Missing mandatory values");
             response = false;
         } else if ($("#selUseTypes option:selected").val() == @ODSForms.Objects.Constants.cteProcessOther && $("#txtComments").val() == "") {
             alert("The type other requires a description");

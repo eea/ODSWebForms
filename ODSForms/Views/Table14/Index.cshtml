@@ -29,7 +29,8 @@
     }
 
     function checkCompleteness() {
-        if ($("#selDesctTech option:selected").val() == "0") {
+        if ($("#selDesctTech option:selected").length == 0 || $("#selDesctTech option:selected").val() == 0) {
+            $("#selDesctTech").css("border", "1px solid red");
             alert("The destruction technology is mandatory.");
             return false;
         }
@@ -37,6 +38,8 @@
             alert("The type other requires a description.");
             return false;
 
+        } else {
+            $("#selDesctTech").css("border", "");
         }
         return true;
     }
@@ -109,7 +112,8 @@
     function removeTR(pThis, pCode) {
         $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
         //alert("");
-        $(document.getElementById( pThis)).remove();
+        $(document.getElementById(pThis)).remove();
+        $(document.getElementById("row_" + pThis)).remove();
         updateQuantitiesTable("dataTable");
 
     }
@@ -214,18 +218,23 @@
 
                             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                             {
+                                //<td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@(Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+
                                 var value = "";
 
-                                value = Model.DataTable.ContainsKey(row.RowCode.ToString() + "." + row.Code + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
-
-                                if(value == "-1")
+                                if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()))
                                 {
-                                    value = "";
+                                    value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
+
+                                    if (value == "-1")
+                                    {
+                                        value = "";
+                                    }
                                 }
 
-                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.@substance.Id.ToString()" value="@value" /></td>
+                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" /></td>
                             }
-                            <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode)" /></td>
+                            <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id)" /></td>
                             </tr>
                             }
                         </tbody>
