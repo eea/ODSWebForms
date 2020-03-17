@@ -1,0 +1,935 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Ni mogoče potrditi podatkov podjetja. Leto transakcije mora biti celotno leto med 2007 in sedanjim letom poročanja.</value>
+  </data>
+    
+        <data name="h1" xml:space="preserve">
+    <value>Poročilo o ozonu škodljivih snoveh</value>
+  </data>
+        <data name="h_language" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+        <data name="total" xml:space="preserve">
+    <value>Skupaj</value>
+  </data>
+        <data name="usetype" xml:space="preserve">
+    <value>Vrsta uporabe</value>
+  </data>
+        <data name="comments" xml:space="preserve">
+    <value>Opombe</value>
+  </data>
+        <data name="comments_heding" xml:space="preserve">
+    <value>V primeru napake vpišite obrazložitev.</value>
+  </data>
+        <data name="p_nostocks" xml:space="preserve">
+    <value>ni zalog</value>
+  </data>
+        <data name="explanation" xml:space="preserve">
+    <value>V primeru napake vpišite obrazložitev.</value>
+  </data>
+        <data name="p1_h2" xml:space="preserve">
+    <value>Podatki podjetja</value>
+  </data>
+        <data name="companyId" xml:space="preserve">
+    <value>Ident. podjetja</value>
+  </data>
+        <data name="selectCompany" xml:space="preserve">
+    <value>Izberite podjetje</value>
+  </data>
+        <data name="companyName" xml:space="preserve">
+    <value>Ime podjetja</value>
+  </data>
+        <data name="companyAddress" xml:space="preserve">
+    <value>Naslov podjetja</value>
+  </data>
+        <data name="postalCode" xml:space="preserve">
+    <value>Poštna številka</value>
+  </data>
+        <data name="country" xml:space="preserve">
+    <value>Država</value>
+  </data>
+        <data name="city" xml:space="preserve">
+    <value>Kraj</value>
+  </data>
+        <data name="p_EoriCode" xml:space="preserve">
+    <value>Številka EORI:</value>
+  </data>
+        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+    <value>Številka registracije in identifikacije gospodarskih subjektov (EORI)</value>
+  </data>
+        <data name="p_EoriCode_helpText" xml:space="preserve">
+    <value>Vsi gospodarski subjekti s sedežem v EU morajo imeti številko EORI. Če ne poznate številke EORI svojega podjetja, se o njej pozanimajte v svoji službi za logistiko (prevzem in pošiljanje blaga), kjer se ukvarjajo s carinskimi zadevami.</value>
+  </data>
+        <data name="p_EoriCode_message" xml:space="preserve">
+    <value>Če boste poročali o dejavnostih v zvezi z uvozom/izvozom, morate vpisati številko EORI!!</value>
+  </data>
+        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+    <value>Če potrebujete pomoč, se obrnite na</value>
+  </data>
+        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+    <value> službo za pomoč uporabnikom BDR.</value>
+  </data>
+        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+    <value>Podjetja, ki so v letu poročanja opravljala dejavnosti, povezane z uvozom/izvozom, morajo obvezno navesti številko EORI. Preden nadaljujete, preverite podatke podjetja.</value>
+  </data>
+        <data name="p_more_details" xml:space="preserve">
+    <value>Drugi podatki</value>
+  </data>
+        <data name="p_VatCode" xml:space="preserve">
+    <value>Številka DDV:</value>
+  </data>
+        <data name="p_Close_btn" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+        <data name="p_complete_company_info_btn" xml:space="preserve">
+    <value>Potrdi podatke o transakcijah (leto, dejavnosti)</value>
+  </data>
+        <data name="p_complete_company_info_text" xml:space="preserve">
+    <value>Da boste lahko „potrdili podatke o transakcijah‟, morate najprej potrditi podatke svojega podjetja.</value>
+  </data>
+        <data name="contactPerson" xml:space="preserve">
+    <value>Kontaktna oseba</value>
+  </data>
+        <data name="phoneNumber" xml:space="preserve">
+    <value>Telefonska številka</value>
+  </data>
+        <data name="faxNumber" xml:space="preserve">
+    <value>Številka telefaksa</value>
+  </data>
+        <data name="emailAddress" xml:space="preserve">
+    <value>Elektronski naslov</value>
+  </data>
+        <data name="transactionYear" xml:space="preserve">
+    <value>Leto transakcije</value>
+  </data>
+        <data name="transactionYear_hint" xml:space="preserve">
+    <value>(Leto, na katero se poročilo nanaša)</value>
+  </data>
+        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+    <value>2007 &lt;= LETO &lt;= </value>
+  </data>
+        <data name="dateOfSubmission" xml:space="preserve">
+    <value>Datum oddaje</value>
+  </data>
+        <data name="sub_transactions" xml:space="preserve">
+    <value>Transakcije s snovmi, ki škodijo ozonu</value>
+  </data>
+        <data name="producion" xml:space="preserve">
+    <value>Proizvodnja</value>
+  </data>
+        <data name="import" xml:space="preserve">
+    <value>Uvoz</value>
+  </data>
+        <data name="export" xml:space="preserve">
+    <value>Izvoz</value>
+  </data>
+        <data name="noreporting" xml:space="preserve">
+    <value>Ni obveznosti poročanja (prazno poročilo)</value>
+  </data>
+        <data name="noreporting_text" xml:space="preserve">
+    <value>*V tem letu ni dejavnosti ali so samo dejavnosti v zvezi z uvozom in/ali izvozom izdelkov in opreme, ki vsebujejo ozonu škodljive snovi ali jih potrebujejo za svoje delovanje</value>
+  </data>
+        <data name="destruction" xml:space="preserve">
+    <value>Uničenje</value>
+  </data>
+        <data name="Feedstock" xml:space="preserve">
+    <value>Uporaba kot surovina</value>
+  </data>
+        <data name="ProcessAgent" xml:space="preserve">
+    <value>Uporaba kot predelovalno sredstvo</value>
+  </data>
+        <data name="p1_modify" xml:space="preserve">
+    <value>Poročanje se bo na tej stopnji ustavilo in preusmerjeni boste na drugo spletno stran, kjer boste lahko spremenili podatke podjetja. Ali res želite spremeniti podatke podjetja?</value>
+  </data>
+        <data name="p1_usertext1" xml:space="preserve">
+    <value>1. Poročevalno podjetje</value>
+  </data>
+        <data name="p1_usertext2" xml:space="preserve">
+    <value>Ne vpisujte podatkov drugih pravnih subjektov (npr. hčerinskih podjetij ali sestrskih družb), ampak samo podatke spodaj navedenega podjetja. Vsak pravni subjekt mora izpolniti svoj obrazec.</value>
+  </data>
+        <data name="p1_certify" xml:space="preserve">
+    <value>Potrjujem, da sem pooblaščeni zastopnik tega podjetja ter da sem osebno preveril in poznam podatke, navedene v tem in vseh priloženih dokumentih. Kolikor vem, so vsi navedeni podatki resnični, točni in popolni.</value>
+  </data>
+        <data name="p_certified_h2" xml:space="preserve">
+    <value>Poročilo je potrjeno</value>
+  </data>
+        <data name="p_certified_text" xml:space="preserve">
+    <value>Poročilo je potrjeno in uspešno shranjeno v ovojnici BDR. Če ga želite oddati, kliknite gumb za samodejno preverjanje kakovosti, nato gumb Nadaljuj v ovojnici BDR in oddajte ovojnico. Če želite vnesti spremembe v poročilo, kliknite gumb Znova odpri obrazec.</value>
+  </data>
+        <data name="p_note1" xml:space="preserve">
+    <value>Pomembno opozorilo:</value>
+  </data>
+        <data name="p_note2" xml:space="preserve">
+    <value>Preden kliknete gumb Potrdi, preverite, ali so vsi navedeni podatki na tej strani pravilni. Podatkov podjetja potem namreč ne boste več mogli spreminjati.</value>
+  </data>
+        <data name="p_note3" xml:space="preserve">
+    <value>Če morate spremeniti vpisane podatke, kliknite gumb Spremeni in popravite podatke podjetja. Nato nadaljujte izpolnjevanje vprašalnika v ovojnici BDR.</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value> Ko boste potrdili pravilnost podatkov, bo sistem poročilo shranil v ovojnico BDR. Kliknite gumb Nadaljuj v ovojnici BDR in poročilo oddajte s klikom gumba Pošlji GD CLIMA/EEA.</value>
+  </data>
+        <data name="btn_save" xml:space="preserve">
+    <value>Shrani</value>
+  </data>
+        <data name="btn_saveAndClose" xml:space="preserve">
+    <value>Shrani in zapri</value>
+  </data>
+        <data name="btn_getXml" xml:space="preserve">
+    <value>Pripravi XML</value>
+  </data>
+        <data name="btn_backToEnvelope1" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Nadaljuj v ovojnici BDR</value>
+  </data>
+        <data name="btn_page1" xml:space="preserve">
+    <value>Podatki podjetja</value>
+  </data>
+        <data name="btn_page2" xml:space="preserve">
+    <value>Snovi</value>
+  </data>
+        <data name="btn_page3" xml:space="preserve">
+    <value>Razpredelnica 3</value>
+  </data>
+        <data name="btn_page4" xml:space="preserve">
+    <value>Razpredelnica 4</value>
+  </data>
+        <data name="btn_page5" xml:space="preserve">
+    <value>Razpredelnica 5</value>
+  </data>
+        <data name="btn_page6" xml:space="preserve">
+    <value>Razpredelnica 6</value>
+  </data>
+        <data name="btn_page7" xml:space="preserve">
+    <value>Razpredelnica 7</value>
+  </data>
+        <data name="btn_page8" xml:space="preserve">
+    <value>Razpredelnica 8</value>
+  </data>
+        <data name="btn_page9" xml:space="preserve">
+    <value>Razpredelnica 9</value>
+  </data>
+        <data name="btn_page10" xml:space="preserve">
+    <value>Razpredelnica 10</value>
+  </data>
+        <data name="btn_page11" xml:space="preserve">
+    <value>Razpredelnica 11</value>
+  </data>
+        <data name="btn_page12a" xml:space="preserve">
+    <value>Razpredelnica 12</value>
+  </data>
+        <data name="btn_page12" xml:space="preserve">
+    <value>Razpredelnica 13</value>
+  </data>
+        <data name="btn_page13" xml:space="preserve">
+    <value>Razpredelnica 14</value>
+  </data>
+        <data name="btn_page14" xml:space="preserve">
+    <value>Obračun</value>
+  </data>
+        <data name="btn_page15" xml:space="preserve">
+    <value>Opombe</value>
+  </data>
+        <data name="btn_page16" xml:space="preserve">
+    <value>Končaj</value>
+  </data>
+        <data name="btn_page17" xml:space="preserve">
+    <value>Uvod</value>
+  </data>
+        <data name="btn_confirm" xml:space="preserve">
+    <value>Potrdi</value>
+  </data>
+        <data name="btn_modify" xml:space="preserve">
+    <value>Spremeni</value>
+  </data>
+        <data name="btn_yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+        <data name="btn_no" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Nadaljuj v ovojnici BDR</value>
+  </data>
+        <data name="p2_h2" xml:space="preserve">
+    <value>2. Opredelitev snovi</value>
+  </data>
+        <data name="p2_formHelpText" xml:space="preserve">
+    <value>Dodajte/odstranite snovi za poročanje</value>
+  </data>
+        
+        <data name="p2_substances_list" xml:space="preserve">
+    <value>Izberite/Označite snov</value>
+  </data>
+        <data name="p2_other_substance" xml:space="preserve">
+    <value>Druga snov</value>
+  </data>
+        <data name="p3_h2" xml:space="preserve">
+    <value>3. Celotna proizvodnja</value>
+  </data>
+        <data name="p3_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov.)</value>
+  </data>
+        <data name="p4_h2" xml:space="preserve">
+    <value>4. Proizvodnja v okviru industrijske racionalizacije</value>
+  </data>
+        <data name="p4_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov.)</value>
+  </data>
+        <data name="p4_undertaking" xml:space="preserve">
+    <value>Podjetje, ki prenaša</value>
+  </data>
+        <data name="p4_use" xml:space="preserve">
+    <value>Uporaba</value>
+  </data>
+        <data name="p5_h2" xml:space="preserve">
+    <value>5. Recikliranje in predelava pri proizvajalcih</value>
+  </data>
+        <data name="p5_th1" xml:space="preserve">
+    <value>Recikliranje in predelava (za uporabo v EU ali zunaj nje)</value>
+  </data>
+        <data name="p5_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov.)</value>
+  </data>
+        <data name="p5_recycled" xml:space="preserve">
+    <value>Celotna količina recikliranja</value>
+  </data>
+        <data name="p5_reclaimed" xml:space="preserve">
+    <value>Celotna količina predelave</value>
+  </data>
+        <data name="p6_h2" xml:space="preserve">
+    <value>6. Količine, prejete od podjetij v EU (npr. nakupi)</value>
+  </data>
+        <data name="p6_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov, količine nečistih materialov navedite posebej.)</value>
+  </data>
+        <data name="p6_supplier" xml:space="preserve">
+    <value>Dobavitelj</value>
+  </data>
+        <data name="p7_h2" xml:space="preserve">
+    <value>7. Celotni uvoz iz držav in ozemelj zunaj EU.</value>
+  </data>
+        <data name="p7_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+  </data>
+        <data name="p7_title1" xml:space="preserve">
+    <value>Carinski postopek</value>
+  </data>
+        <data name="p7_title2" xml:space="preserve">
+    <value>Država izvoza</value>
+  </data>
+        <data name="p8_h2" xml:space="preserve">
+    <value>8. Celotne zaloge</value>
+  </data>
+        <data name="p8_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+  </data>
+        <data name="p8_label_CommentText" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
+  </data>
+        <data name="p8_Total_stocks" xml:space="preserve">
+    <value>Celotne zaloge na začetku/koncu leta poročanja</value>
+  </data>
+        <data name="p8_total_january" xml:space="preserve">
+    <value>Skupaj 1. januarja</value>
+  </data>
+        <data name="p8_total_december" xml:space="preserve">
+    <value>Skupaj 31. decembra</value>
+  </data>
+        <data name="p8_Stocks_consumed" xml:space="preserve">
+    <value>Porabljene zaloge</value>
+  </data>
+        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+    <value> bi morale biti enake</value>
+  </data>
+        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+    <value> iz predhodnega leta. Če niso enake, ponovno preverite podatke o zalogah na dan 1. januarja oziroma vpišite obrazložitev.</value>
+  </data>
+        <data name="p8_1January" xml:space="preserve">
+    <value>„Zaloge 1. januarja“</value>
+  </data>
+        <data name="p8_31December" xml:space="preserve">
+    <value>„Zaloge 31. decembra“</value>
+  </data>
+        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+    <value>Vrednost „zaloge 31. decembra" (preteklo leto) =</value>
+  </data>
+        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+    <value>Vrednost "zaloge 1. januarja" (poročane) =</value>
+  </data>
+        <data name="p8_description_hint" xml:space="preserve">
+    <value>Kliknite besedilno polje, da boste lahko uredili opis.</value>
+  </data>
+        <data name="p9_h2" xml:space="preserve">
+    <value>9. Zaloge za izbrane uporabe, ki jih imajo proizvajalci</value>
+  </data>
+        <data name="p9_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+  </data>
+        <data name="p9_Stocks_reported" xml:space="preserve">
+    <value>Zaloge iz razpredelnice 8, ki izhajajo iz proizvodnje v letu poročanja:</value>
+  </data>
+        <data name="p9_total_december" xml:space="preserve">
+    <value>Skupaj na dan 31. decembra</value>
+  </data>
+        <data name="p10_h2" xml:space="preserve">
+    <value>10. Dajanje na trg EU v letu poročanja (prodaja itd.)</value>
+  </data>
+        <data name="p10_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+  </data>
+        <data name="p10_recipient" xml:space="preserve">
+    <value>Prejemnik</value>
+  </data>
+        <data name="p10_total_sales" xml:space="preserve">
+    <value>Celotna prodaja (EU)</value>
+  </data>
+        <data name="p11_h2" xml:space="preserve">
+    <value>11. Izvoz v države in ozemlja zunaj EU</value>
+  </data>
+        <data name="p11_destination_country" xml:space="preserve">
+    <value>Namembna država</value>
+  </data>
+        <data name="p11_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov, posebej navedite količine nečistih materialov) (Ena vrstica za vsako namembno državo. Po potrebi dodajte vrstico, če je namembnih držav več)</value>
+  </data>
+        <data name="p12_h2" xml:space="preserve">
+    <value>12. Uporaba surovin in predelovalnih sredstev v poročevalnem podjetju</value>
+  </data>
+        <data name="p12_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+  </data>
+        <data name="p12_protcesses" xml:space="preserve">
+    <value>Postopki</value>
+  </data>
+        <data name="p12_description_hint" xml:space="preserve">
+    <value>Kliknite besedilno polje, da boste lahko uredili opis.</value>
+  </data>
+        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+    <value>Ocena za naslednje leto poročanja</value>
+  </data>
+        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+    <value>Ocena za naslednje leto poročanja</value>
+  </data>
+        <data name="p12_emissions_description" xml:space="preserve">
+    <value>Opomba o vrednosti emisij</value>
+  </data>
+        <data name="p12_makeup_description" xml:space="preserve">
+    <value>Opomba o vrednosti dopolnila kvote</value>
+  </data>
+        <data name="p12_restrictions_of_EC" xml:space="preserve">
+    <value>Omejitve Evropske komisije</value>
+  </data>
+        <data name="p12_makeup" xml:space="preserve">
+    <value>Dopolnilo kvote</value>
+  </data>
+        <data name="p12_emission" xml:space="preserve">
+    <value>Emisija</value>
+  </data>
+        <data name="p12_containment" xml:space="preserve">
+    <value>Containment technologies used to minimise emissions(if applicable)</value>
+  </data>
+        <data name="p13_h2" xml:space="preserve">
+    <value>14. Količine, uničene v vašem obratu</value>
+  </data>
+        <data name="p13_formHelpText" xml:space="preserve">
+    <value>Poročajte samo o količinah, uničenih v vašem obratu. Količine, poslane v uničenje drugam, je treba navesti v razpredelnici 10.</value>
+  </data>
+        <data name="p13_formHelpText2" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov.)</value>
+  </data>
+        <data name="p13_destruction" xml:space="preserve">
+    <value>Tehnologija uničenja</value>
+  </data>
+        <data name="p13_destruction_technology" xml:space="preserve">
+    <value>Tehnologija uničenja</value>
+  </data>
+        <data name="p13_label_textarea_comment" xml:space="preserve">
+    <value>Tukaj navedite vse dodatne opombe ali pojasnila o uporabi surovin in predelovalnih sredstev.</value>
+  </data>
+        <data name="p12a_warning" xml:space="preserve">
+    <value>Table 13 is no longer applicable</value>
+  </data>
+        <data name="p12a_h2" xml:space="preserve">
+    <value>13. Druga uporaba znotraj podjetja, razen uporabe kot predelovalno sredstvo ali surovina</value>
+  </data>
+        <data name="p12a_formHelpText" xml:space="preserve">
+    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+  </data>
+        <data name="p16_h2" xml:space="preserve">
+    <value>Potrditev pravilnosti podatkov</value>
+  </data>
+        <data name="p16_success" xml:space="preserve">
+    <value>Uspešna oddaja</value>
+  </data>
+        <data name="p16_submitted_text" xml:space="preserve">
+    <value>Sporočeni podatki so uspešno shranjeni v ovojnici BDR. Poročilo oddajte tako, da v ovojnici kliknete gumb za samodejno preverjanje kakovosti in oddate ovojnico.</value>
+  </data>
+        <data name="p16_comment" xml:space="preserve">
+    <value>Tukaj navedite vse dodatne opombe ali pojasnila glede sporočenih podatkov.</value>
+  </data>
+        <data name="p17_h2" xml:space="preserve">
+    <value>Uvod</value>
+  </data>
+        <data name="p17_introtext_1" xml:space="preserve">
+    <value>Ta obrazec morajo uporabiti:</value>
+  </data>
+        <data name="p17_producers" xml:space="preserve">
+    <value>Proizvajalci</value>
+  </data>
+        <data name="p17_producers_text" xml:space="preserve">
+    <value>nadzorovanih snovi;</value>
+  </data>
+        <data name="p17_importers" xml:space="preserve">
+    <value>Uvozniki</value>
+  </data>
+        <data name="p17_importers_text" xml:space="preserve">
+    <value>nadzorovanih in novih snovi, vključno z uvozom za uničenje;</value>
+  </data>
+        <data name="p17_exporters" xml:space="preserve">
+    <value>Izvozniki</value>
+  </data>
+        <data name="p17_exporters_text" xml:space="preserve">
+    <value>nadzorovanih in novih snovi;</value>
+  </data>
+        <data name="p17_dest" xml:space="preserve">
+    <value>Obrati za uničenje</value>
+  </data>
+        <data name="p17_dest_text" xml:space="preserve">
+    <value>nadzorovanih snovi;</value>
+  </data>
+        <data name="p17_fdstpau" xml:space="preserve">
+    <value>Uporabniki surovin in/ali predelovalnih sredstev, ki uporabljajo</value>
+  </data>
+        <data name="p17_fdstpau_text" xml:space="preserve">
+    <value>nadzorovane snovi.</value>
+  </data>
+        <data name="p17_introtext_2" xml:space="preserve">
+    <value>Glede na izbrano dejavnost ali dejavnosti je treba ta obrazec uporabiti za poročanje o proizvodnji, prodaji, uvozu, zalogah, izvozu, uporabi in uničenju posameznih snovi. Izpolniti morate le razpredelnice, ki so dostopne.</value>
+  </data>
+        <data name="p17_introtext_3" xml:space="preserve">
+    <value>Opredelitev in okrajšave uporabljenih izrazov preverite v uredbi na</value>
+  </data>
+        <data name="p17_introtext_4" xml:space="preserve">
+    <value>To poročilo ne vsebuje podatkov katerega koli drugega obrata v drugi državi članici Evropske unije, tudi če je v lasti poročevalnega podjetja. Vsa števila so v kilogramih s točnostjo ±1 kg. Ni treba navesti decimalnih mest. Število vedno zaokrožite navzgor na naslednji kg. Ni mogoče uporabiti vejic, pik in presledkov med decimalnimi mesti oziroma tisočicami.</value>
+  </data>
+        <data name="p17_introtext_5" xml:space="preserve">
+    <value>Pred izpolnjevanjem obrazca preberite priročnik za poročanje na naši spletni strani:</value>
+  </data>
+        <data name="p_first_select_use" xml:space="preserve">
+    <value>Začnite tako, da kliknete gumb Dodaj spodaj in izberete uporabo.</value>
+  </data>
+        <data name="p_first_select_process" xml:space="preserve">
+    <value>Začnite tako, da kliknete gumb Dodaj spodaj in izberete postopek.</value>
+  </data>
+        <data name="p_first_select_destruction" xml:space="preserve">
+    <value>Začnite tako, da kliknete gumb Dodaj spodaj in izberete uničenje.</value>
+  </data>
+        <data name="no_err" xml:space="preserve">
+    <value>Ni najdenih napak.</value>
+  </data>
+        <data name="err_numberField" xml:space="preserve">
+    <value>Navesti morate nenegativno celo število.</value>
+  </data>
+        <data name="err_numberFieldNonNeg" xml:space="preserve">
+    <value>Nenegativno celo število</value>
+  </data>
+        <data name="err_removeRow" xml:space="preserve">
+    <value>Preden izbrišete vrstico, morate izbrisati vpisane vrednosti.</value>
+  </data>
+        <data name="alert_without_decimal_digits" xml:space="preserve">
+    <value>Pozor! Navesti morate število brez decimalnih mest — ne uporabljajte vejic, pik in presledkov.</value>
+  </data>
+        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+    <value>Pozor! Navesti morate nenegativno število brez decimalnih mest — ne uporabljajte vejic, pik in presledkov. Polje za emisije: 0 ni dovoljeno.</value>
+  </data>
+        <data name="alert_non_negative_figure" xml:space="preserve">
+    <value>Pozor! Navesti morate nenegativno število.</value>
+  </data>
+        <data name="alert_should_be_figure" xml:space="preserve">
+    <value>Pozor! Navesti morate število.</value>
+  </data>
+        <data name="alert_contains_more_digits" xml:space="preserve">
+    <value>Pozor! Vpisana vrednost vsebuje več decimalnih mest, kot je dovoljeno. Največje število dovoljenih decimalnih mest je 3.</value>
+  </data>
+        <data name="context_lable_confirmed" xml:space="preserve">
+    <value>Potrjeno</value>
+  </data>
+        <data name="context_lable_modified" xml:space="preserve">
+    <value>Spremenjeno</value>
+  </data>
+        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+    <value>Potrdi ali spremeni</value>
+  </data>
+        <data name="vat_missing" xml:space="preserve">
+    <value>VAT Code is missing. Please update the company info.</value>
+  </data>
+        <data name="customprocedure_free_circulation" xml:space="preserve">
+    <value>Prosti pretok</value>
+  </data>
+        <data name="customprocedure_re_export" xml:space="preserve">
+    <value>Ponovni izvoz</value>
+  </data>
+        <data name="customprocedure_re_import" xml:space="preserve">
+    <value>Ponovni uvoz</value>
+  </data>
+        <data name="customprocedure_transit" xml:space="preserve">
+    <value>Tranzit</value>
+  </data>
+        <data name="label_content_saved" xml:space="preserve">
+    <value>Podatki shranjeni:</value>
+  </data>
+        <data name="labe_save_failed" xml:space="preserve">
+    <value>Shranjevanje neuspešno:</value>
+  </data>
+        <data name="span_language" xml:space="preserve">
+    <value>Jezik:</value>
+  </data>
+        <data name="label_validation_errors" xml:space="preserve">
+    <value>Napaka pri potrjevanju obrazca</value>
+  </data>
+        <data name="label_hide" xml:space="preserve">
+    <value>Skrij</value>
+  </data>
+        <data name="label_complete_info" xml:space="preserve">
+    <value>Vpišite podatke podjetja</value>
+  </data>
+        <data name="label_edit_info" xml:space="preserve">
+    <value>Uredite podatke podjetja</value>
+  </data>
+        <data name="label_substances" xml:space="preserve">
+    <value>Snovi</value>
+  </data>
+        <data name="label_substance" xml:space="preserve">
+    <value>Snov</value>
+  </data>
+        <data name="hint_delete_substance" xml:space="preserve">
+    <value>Izbrišite označeno snov</value>
+  </data>
+        <data name="label_add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+        <data name="alert_already_added" xml:space="preserve">
+    <value>Snov ste že dodali na seznam.</value>
+  </data>
+        <data name="hint_insert_other" xml:space="preserve">
+    <value>Vpišite drugo snov</value>
+  </data>
+        <data name="label_add_other" xml:space="preserve">
+    <value>Dodaj druge</value>
+  </data>
+        <data name="label_delete_subs" xml:space="preserve">
+    <value>Izbriši snov</value>
+  </data>
+        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+    <value>Snov je uspešno izbrisana.</value>
+  </data>
+        <data name="label_ok" xml:space="preserve">
+    <value> V redu</value>
+  </data>
+        <data name="div_deleting_in_progress" xml:space="preserve">
+    <value>Brišem ...</value>
+  </data>
+        <data name="span_selected_subs_is" xml:space="preserve">
+    <value>Ali res želite izbrisati označeno snov iz vseh obrazcev? Označena snov je:</value>
+  </data>
+        <data name="label_delete" xml:space="preserve">
+    <value>Izbriši</value>
+  </data>
+        <data name="label_cancle" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+        <data name="label_inportant" xml:space="preserve">
+    <value>Pomembno!</value>
+  </data>
+        <data name="span_remove_subs" xml:space="preserve">
+    <value>Odstraniti želite snov</value>
+  </data>
+        <data name="span_delete_values" xml:space="preserve">
+    <value>. Pred tem morate izbrisati vrednosti, ki so že vpisane v obrazce:</value>
+  </data>
+        <data name="hint_delete_selected" xml:space="preserve">
+    <value>Izbrišite označeno</value>
+  </data>
+        <data name="label_add_row" xml:space="preserve">
+    <value>Dodaj novo vrstico</value>
+  </data>
+        <data name="label_other" xml:space="preserve">
+    <value>Drugo</value>
+  </data>
+        <data name="td_strong_make_up" xml:space="preserve">
+    <value>Dopolnilo kvote</value>
+  </data>
+        <data name="td_estimation_next_year" xml:space="preserve">
+    <value>Ocena za naslednje leto</value>
+  </data>
+        <data name="td_strong_emission" xml:space="preserve">
+    <value>Emisija</value>
+  </data>
+        <data name="label_certify_correctness" xml:space="preserve">
+    <value>Potrditev pravilnosti podatkov</value>
+  </data>
+        <data name="hint_save_envelope" xml:space="preserve">
+    <value>Podatki bodo potrjeni in shranjeni v ovojnici BDR.</value>
+  </data>
+        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+    <value>Ko boste potrdili pravilnost podatkov, bo sistem poročilo potrdil in ga shranil v ovojnico BDR.</value>
+  </data>
+        <data name="hint_continue_envelope" xml:space="preserve">
+    <value>Nadaljuj v ovojnici BDR</value>
+  </data>
+        <data name="span_or" xml:space="preserve">
+    <value> ali</value>
+  </data>
+        <data name="label_reopen_form" xml:space="preserve">
+    <value>Znova odpri obrazec</value>
+  </data>
+        <data name="label_previous_form" xml:space="preserve">
+    <value>Prejšnji obrazec</value>
+  </data>
+        <data name="label_next_form" xml:space="preserve">
+    <value>Naslednji obrazec</value>
+  </data>
+        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+    <value>Sistem shrani datoteko s trenutnim statusom v ovojnico BDR, ne da bi zaprl spletni obrazec</value>
+  </data>
+        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+    <value>Sistem shrani datoteko v ovojnico BDR in odpre stran z ovojnico</value>
+  </data>
+        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+    <value>Vrnite se na stran z ovojnico BDR brez shranjevanja</value>
+  </data>
+        <data name="label_print_preview" xml:space="preserve">
+    <value>Predogled tiskanja</value>
+  </data>
+        <data name="label_run_qa" xml:space="preserve">
+    <value>Kakovost</value>
+  </data>
+        <data name="value_table_3" xml:space="preserve">
+    <value>Razpredelnica 3: Celotna proizvodnja – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_4" xml:space="preserve">
+    <value>Razpredelnica 4: Proizvodnja v okviru industrijske racionalizacije – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_5" xml:space="preserve">
+    <value>Razpredelnica 5: Recikliranje in predelava pri proizvajalcih – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_6" xml:space="preserve">
+    <value>Razpredelnica 6: Količine, prejete od podjetij v EU (npr. nakupi) – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="usetype_value_table_6" xml:space="preserve">
+    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_7" xml:space="preserve">
+    <value>Razpredelnica 7: Celotni uvoz iz držav ali ozemelj zunaj EU. – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_8_non_negative" xml:space="preserve">
+    <value>Razpredelnica 8: Celotne zaloge – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+    <value>Razpredelnica 8: Celotne zaloge – Zaloge z dne 1. januarja niso enake zalogam z dne 31. decembra predhodnega leta, obrazložite zakaj.</value>
+  </data>
+        <data name="value_table_9" xml:space="preserve">
+    <value>Razpredelnica 9: Zaloge za izbrane uporabe, ki jih imajo proizvajalci– Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_10" xml:space="preserve">
+    <value>Razpredelnica 10: Dajanje na trg EU v letu poročanja (prodaja itd.) — Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="usetype_value_table_10" xml:space="preserve">
+    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_11" xml:space="preserve">
+    <value>Razpredelnica 11: Izvoz v države in ozemlja zunaj EU – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_12_makeup" xml:space="preserve">
+    <value>Razpredelnica 12: Uporaba v poročevalnem podjetju: Dopolnilo kvote – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_12_emission" xml:space="preserve">
+    <value>Razpredelnica 12: Uporaba v poročevalnem podjetju: Emisije – Vpišite nenegativno število brez decimalnih mest. 0 ni dovoljeno</value>
+  </data>
+        <data name="value_table_13" xml:space="preserve">
+    <value>Razpredelnica 13: Uporaba v poročevalnem podjetju – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="value_table_14" xml:space="preserve">
+    <value>Razpredelnica 14: Uničenje – Vpišite nenegativno število brez decimalnih mest.</value>
+  </data>
+        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
+        <data name="company_information" xml:space="preserve">
+    <value>Podatki podjetja</value>
+  </data>
+        <data name="transaction_info" xml:space="preserve">
+    <value>Podatki o transakcijah, o katerih je treba poročati (leto, dejavnost):</value>
+  </data>
+        <data name="msg_fix_validation_errors" xml:space="preserve">
+    <value>Preden boste zaprli obrazec, popravite napake, prikazane na vrhu obrazca.</value>
+  </data>
+        <data name="msg_fix_cert_errors" xml:space="preserve">
+    <value>Preden boste potrdili podatke, popravite napake.</value>
+  </data>
+        <data name="msg_save_error" xml:space="preserve">
+    <value>Napaka pri shranjevanju podatkov.</value>
+  </data>
+        <data name="msg_loading_error" xml:space="preserve">
+    <value>Pri nalaganju podatkov o ovojnici je prišlo do napake.</value>
+  </data>
+        <data name="msg_missing_value" xml:space="preserve">
+    <value>Polje je obvezno.</value>
+  </data>
+        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+  </data>
+        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
+        <data name="msg_table12_factor" xml:space="preserve">
+    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+  </data>
+        <data name="form_validation" xml:space="preserve">
+    <value>Potrditev obrazca</value>
+  </data>
+        <data name="hint_help" xml:space="preserve">
+    <value>Pomoč</value>
+  </data>
+        <data name="msg_substance_alrady_added" xml:space="preserve">
+    <value>Snov ste že dodali na seznam.</value>
+  </data>
+        <data name="delete_in_progress" xml:space="preserve">
+    <value>Brišem ...</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
+  </data>
+        <data name="msg_cannot_select_nil" xml:space="preserve">
+    <value>Cannot select NIL report if any activity is already selected.</value>
+  </data>
+        <data name="msg_activity_or_nil" xml:space="preserve">
+    <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
+  </data>
+        <data name="msg_sub_cannot_empty" xml:space="preserve">
+    <value>The substance code cannot be empty.</value>
+  </data>
+        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
+  </data>
+</root>

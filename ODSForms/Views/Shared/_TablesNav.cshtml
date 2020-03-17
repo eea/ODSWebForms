@@ -1,14 +1,14 @@
 ﻿<div class="row">
     <div class="col-lg-14">
         <div class="nav">
-            <ul style="background-color: #00446a; list-style-image:none; list-style-type:none" >
+            <ul style="background-color: #00446a; list-style-image:none; list-style-type:none; margin-left:10px" >
                 <li class="@(ViewBag.CurrentPage == 1 ? "active" : "")" style="cursor:pointer">
-                    <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "ReportInfo")" id="tabSaveBtn">Company Details</a>
+                    <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "ReportInfo")" id="tabSaveBtn">@ODSForms.Resources.Resource.btn_page1</a>
                 </li>
                 @{ if (ViewBag.CurrentPage > 1)
                     {
                         <li class="@(ViewBag.CurrentPage == 2 ? "active" : "")" style="cursor:pointer">
-                            <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "SubstanceList")" id="tabSaveBtn">Substances</a>
+                            <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "SubstanceList")" id="tabSaveBtn">@ODSForms.Resources.Resource.btn_page2</a>
                         </li>
 
                         for (var i = 3; i < 15; i++)
@@ -18,18 +18,18 @@
                                 if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
                                 {
                                     <li class="@(ViewBag.CurrentPage == i ? "active" : "")" style="cursor:pointer">
-                                        <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@("Table " + i.ToString())</a>
+                                        <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@(ODSForms.Resources.Resource.btn_page3.Substring(0, ODSForms.Resources.Resource.btn_page3.Length -1) + "" + i.ToString())</a>
                                     </li>
                                 }
                             }
                         }
                         if (ViewBag.CurrentPage > 1 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
                         {
-                                    <li class="@(ViewBag.CurrentPage == 15 ? "active" : "")">@Html.ActionLink("Finish", "Index", "CertifyCorrectness")</li>
+                                    <li class="@(ViewBag.CurrentPage == 15 ? "active" : "")">@Html.ActionLink(ODSForms.Resources.Resource.btn_page16, "Index", "CertifyCorrectness")</li>
                         }
                         if (ViewBag.CurrentPage > 2 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
                         {
-                            <li class="@(ViewBag.CurrentPage == 20 ? "active" : "")">@Html.ActionLink("RunQA", "Index", "RunQA")</li>
+                            <li class="@(ViewBag.CurrentPage == 20 ? "active" : "")">@Html.ActionLink(ODSForms.Resources.Resource.label_run_qa, "Index", "RunQA")</li>
                         }
                     }
                 }

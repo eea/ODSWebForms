@@ -15,20 +15,15 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
-
-
-        
-
+             
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
 
-            PageId = Constants.cteScreen8;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen8).First().id;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table8Model();
@@ -67,8 +62,13 @@ namespace ODSForms.Controllers
                 if (!myModel.TotalJanuaryRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalJanuaryRow.Add(record.idSubstance, 0);
                 }
+                //Add to the total of the susbtance
+                if (record.quantity != null && record.quantity != -1)
+                {
+                    myModel.TotalJanuaryRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+
                 
-                myModel.TotalJanuaryRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
                 if(myModel.TotalJanuaryRow[record.idSubstance] < 0)
                 {
                     myModel.TotalJanuaryRow[record.idSubstance] = 0;
@@ -99,7 +99,13 @@ namespace ODSForms.Controllers
                 {
                     myModel.TotalDecemberRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalDecemberRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+
+                //Add to the total of the susbtance
+                if (record.quantity != null && record.quantity != -1)
+                {
+                    myModel.TotalDecemberRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+                
                 if (myModel.TotalDecemberRow[record.idSubstance] < 0)
                 {
                     myModel.TotalDecemberRow[record.idSubstance] = 0;
@@ -128,7 +134,7 @@ namespace ODSForms.Controllers
 
         public void StoreForm(FormCollection pForm)
         {
-            PageId = Constants.cteScreen8;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen8).First().id;
             //Get the previous usetype for this secction
             long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();

@@ -39,7 +39,7 @@ namespace ODSForms.Objects
         public static Rol getProducerRol() {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteProducer;
-            myRol.Name = "Production";
+            myRol.Name = Resources.Resource.producion;
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 3, 4, 5, 6, 8, 9, 10, 15 };
             return myRol;
@@ -48,7 +48,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteImporter;
-            myRol.Name = "Import";
+            myRol.Name = Resources.Resource.import;
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 7, 8, 10, 15 };
             return myRol;
@@ -57,7 +57,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteExporter;
-            myRol.Name = "Export";
+            myRol.Name = Resources.Resource.export;
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 8, 10, 11, 15 };
             return myRol;
@@ -66,7 +66,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteDestroyer;
-            myRol.Name = "Destruction";
+            myRol.Name = Resources.Resource.destruction;
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 8, 10, 14, 15 };
             return myRol;
@@ -75,7 +75,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteProcessUserAgent;
-            myRol.Name = "Process agent use";
+            myRol.Name = Resources.Resource.ProcessAgent;
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 8, 10, 12, 15 };
             return myRol;
@@ -84,7 +84,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteFeedstocker;
-            myRol.Name = "Feedstock use";
+            myRol.Name = Resources.Resource.Feedstock;
             myRol.Selected = false;
             myRol.Tables = new List<int>() { 6, 8, 10, 12, 15 };
             return myRol;
@@ -93,7 +93,7 @@ namespace ODSForms.Objects
         {
             Rol myRol = new Rol();
             myRol.Id = Constants.cteNILer;
-            myRol.Name = "Not obliged to report (NIL)";
+            myRol.Name = Resources.Resource.noreporting;
             myRol.Selected = false;
             myRol.Tables = new List<int>();
             return myRol;

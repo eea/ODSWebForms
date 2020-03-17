@@ -18,22 +18,23 @@
     });
 
 </script>
-<h2>User @ViewBag.RoleTitle</h2>
-<hr style="border-color:transparent;">
-<div class="container-fluid">
-    <!-- Company info -->
+<div class="container-fluid" id="workarea">
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.CompanyCode)</div>
-        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
-        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <!-- Company info -->
+        <div style="float:right;">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>CompanyID: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>Company: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>Transaction year: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
+        </div>
     </div>
     @Html.Partial("_TablesNav")
-    <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Run QA", FormMethod.Post))
     {
     <fieldset>
-        <legend>QA result</legend>
+        <h2><span>QA result</span></h2>
         <div class="row">
             <div class="col-lg-12">
                 Results from the QA/QC validations
@@ -373,6 +374,5 @@
     </fieldset>
 }
     </div>
-    <hr style="border-color:transparent;">
     @Html.Partial("_FooterButtons")
 

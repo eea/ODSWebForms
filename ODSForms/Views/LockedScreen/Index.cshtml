@@ -55,35 +55,38 @@
    
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
-<h2>User @ViewBag.RoleTitle</h2>
-<hr style="border-color:transparent;">
-<div class="container-fluid">
+<div class="container-fluid" id="workarea">
     <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2">CompanyID: @Html.DisplayFor(model => model.CompanyCode)</div>
-        <div class="col-lg-2">Company: @Html.DisplayFor(model => model.CompanyName)</div>
-        <div class="col-lg-2">Transaction year: @Html.DisplayFor(model => model.Year)</div>
+        <h1 style="float:left; margin-left:25px">New report: Company, actions and year data</h1>
+        <!-- Company info -->
+        <div style="float:right; margin-right:15px">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
+        </div>
     </div>
     @Html.Partial("_TablesNavLocked")
     <hr style="border-color:transparent;">
     @using (Html.BeginForm("navigate", "Table11", FormMethod.Post, new { id = "reportForm" }))
     {
-    <fieldset>
-        <legend><em>The report is certified</em></legend>
-        <div class="row">
-            <div class="col-lg-12">
-                <b>The report is certified and successfully stored in BDR's envelope. Continue with BDR envelope to finalise the submission by running automatic QA and submitting the envelope. Click "Reopen form" button to re-edit the report.<b/>
+        <fieldset>
+            <h2><em><span>@ODSForms.Resources.Resource.p_certified_h2</span></em></h2>
+            <div class="row">
+                <div class="col-lg-12">
+                    <b>@ODSForms.Resources.Resource.p_certified_text</b>
+                </div>
             </div>
-        </div>
-        <hr style="border-color:transparent;">
-        <div>
-            @Html.HiddenFor(x => x.Status)
-            <input type="button" id="continueWithBDR" value="Continue with BDR envelope" class="btn btn-default" onclick="location.href='@Url.Action("Index","CompanyReports")'" /> or
-            <input type="button" id="saveBtn" name="save" value="Reopen form" data-url="@Url.Action("Save")" class="btn btn-default" onclick="fncGoToFinishAndMakAsNoSubmited()"  >
+            <hr style="border-color:transparent;">
+            <div>
+                @Html.HiddenFor(x => x.Status)
+                <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Url.Action("Index","CompanyReports")'" /> @ODSForms.Resources.Resource.span_or
+                <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
 
-        </div>
-    </fieldset>
+            </div>
+        </fieldset>
         <hr style="border-color:transparent;">
         @Html.Partial("_FooterButtonsLocked")
     }

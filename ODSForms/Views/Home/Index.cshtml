@@ -2,14 +2,19 @@
     ViewBag.Title = "Home Page";
 }
 <div id="workarea">
-    <h1>This is a secure zone</h1>
-    <p class="container-fluid">
-        Please, identify yourself:
+    
+    <p class="container-fluid" id="container">
+        <div class="row">
+            <div class="col-lg-3" style="margin-left: 675px">
+                <h1>This is a secure zone</h1>
+                <h5>Please, identify yourself:</h5>
+            </div>
+        </div>
         @using (Html.BeginForm("Save", "Home", FormMethod.Post))
         {
             <div class="row">
                 <div class="col-lg-3"></div>
-                <div class="col-lg-6">
+                <div class="col-lg-3" style="border:solid; padding: 10px; border-width: 1px; margin-left: 200px">
                     <div class="row">
                         <div class="col-lg-4"> User: </div>
                         <div class="col-lg-8"> <input type="text" name="user" placeholder="user" /></div>
@@ -19,7 +24,7 @@
                         <div class="col-lg-8"> <input type="password" name="pass" placeholder="password" /></div>
                     </div>
                     <div class="row">
-                        <div class="col-lg-12"> <input type="submit" value="Login" />  <input type="button" value="Cancel" /></div>
+                        <div class="col-lg-12"> <input type="submit" value="Login" class="btn btn-success"/>  <input type="button" value="Cancel" class="btn btn-primary"/></div>
                     </div>
                 </div>
                 <div class="col-lg-3"></div>

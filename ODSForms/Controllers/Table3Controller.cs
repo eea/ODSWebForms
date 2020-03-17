@@ -15,14 +15,14 @@ namespace ODSForms.Controllers
         {
             long id = ((Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
             else
             {
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
-                PageId = Constants.cteScreen3;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen3).First().id; //PageId = Constants.cteScreen3;
 
                 var myModel = new Models.Table3Model
                 {
@@ -75,7 +75,16 @@ namespace ODSForms.Controllers
                         myModel.TotalRow.Add(record.idSubstance.ToString(), 0);
                     }
 
-                    myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
+                    //Add to the total of the susbtance
+                    if (record.quantity != null && record.quantity != -1)
+                    {
+                        myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
+                    }
+
+                    if (myModel.TotalRow[record.idSubstance.ToString()] < 0)
+                    {
+                        myModel.TotalRow[record.idSubstance.ToString()] = 0;
+                    }
                 }
 
                 return View(myModel);
@@ -86,7 +95,7 @@ namespace ODSForms.Controllers
         {
             try
             {
-                PageId = Constants.cteScreen3;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen3).First().id;
 
                 //Get the previous usetype for this secction
                 long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
@@ -102,7 +111,7 @@ namespace ODSForms.Controllers
                 }
 
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
-                PageId = Constants.cteScreen3;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen3).First().id;
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
                 var myModel = new Models.Table3Model
@@ -140,7 +149,7 @@ namespace ODSForms.Controllers
 
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     { 

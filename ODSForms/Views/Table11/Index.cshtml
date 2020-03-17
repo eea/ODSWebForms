@@ -8,13 +8,13 @@
 <script>
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-        //    $("#addUseType").attr("enabled", "enabled");
+            $("#otherType").removeAttr("hidden")
+            $("#otherTypeLa").removeAttr("hidden")
         }
         else {
-            $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
+            $("#otherTypeLa").attr("hidden", "true");
             $("#otherType").val("");
-    //        $("#addUseType").attr("enabled", "enabled");
         }
     }
 
@@ -59,7 +59,8 @@
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes").val(1);
             $("#otherType").val("");
-            $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
+            $("#otherTypeLa").attr("hidden", "true");
             $("#CompanyCountry").val("");
 
         }
@@ -107,7 +108,7 @@
             if (useTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
                 useTypeInTable = useTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
             }
-            alert(useType +" / "+ useTypeInTable)
+   
             if (
                 $(document.getElementById("hdn_" + code)).length > 0
                 && useType == useTypeInTable
@@ -160,34 +161,36 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
-    <h1>User @ViewBag.RoleTitle</h1>
-    <hr style="border-color:transparent;">
-    <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
-        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
-        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <!-- Company info -->
+        <div style="float:right;">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.country: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
+        </div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("navigate", "Table11", FormMethod.Post, new { id = "reportForm" }))
     {
     <div>
-        <h2><span>11. Exports to countries and territoties outside EU</span></h2>
+        <h2><span>@ODSForms.Resources.Resource.p11_h2</span></h2>
         <div class="row">
             <div class="col-lg-12">
-                (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)
+                @ODSForms.Resources.Resource.p11_formHelpText
             </div>
         </div>
         <div class="row">
             <div class="col-lg-12">
-                To start select a use by clicking on the Add button below
+                @ODSForms.Resources.Resource.p_first_select_use
             </div>
         </div>
         <br />
         <div class="row">
             <div class="col-lg-12">
-                For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU."
+                @ODSForms.Resources.Resource.p11_note
             </div>
             </div>
             <hr style="border-color:transparent;">
@@ -197,8 +200,8 @@
                     <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="width:20%;">USE</th><!--Create the header-->
-                                <th style="width:20%;">Destination country</th><!--Create the header-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p4_use</th><!--Create the header-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p11_destination_country</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
 
@@ -217,12 +220,13 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
-                                      
 
+                                        value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "";
 
-                                        
-                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "";
-
+                                        if(value == "-1")
+                                        {
+                                            value = "";
+                                        }
 
                                         <td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
@@ -232,7 +236,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>Total</b></td>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
                                 <td>&nbsp;</td>
                                 @if (@Model.TotalRow != null)
                                 {
@@ -257,22 +261,38 @@
             <div class="row">
                 <div class="col-lg-12">
                     <fieldset>
-                        <h2>Add new</h2>
+                        <h2>@ODSForms.Resources.Resource.label_add_row</h2>
+
                         <div class="row">
                             <div class="col-lg-12">
-                                <select id="selUseTypes" onchange="openOther();">
-                                    @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                    {
-                                        <option id="optUT_@usetype.id" value="@usetype.id" >@usetype.usetype</option>
-                                    }
-                                </select>
-                                @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" />
+                                <div class="col-lg-3">@ODSForms.Resources.Resource.usetype</div>
+                                <div id="otherTypeLa" hidden="hidden" class="col-lg-2">@ODSForms.Resources.Resource.label_other</div>
+                            </div>
+                            <div class="col-lg-12">
+                                    <div class="row">
+
+                                        <div class="col-lg-3">
+                                            <select id="selUseTypes" onchange="openOther();">
+                                                @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                                {
+                                                    <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id">@usetype.usetype</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            @Html.TextBox("otherType", "", new { @hidden = "true" })
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <input type="button" id="addUseType" value="Add use type" class="btn btn-success" />
+                                        </div>
+                                        <div class="col-lg-5"></div>
+                                    </div>
                             </div>
                         </div>
+
                         <div class="row">
                             <div class="col-lg-4">
-                                Country
+                                @ODSForms.Resources.Resource.country
                             </div>
                         </div>
 
@@ -284,7 +304,21 @@
                     </fieldset>
                 </div>
             </div>
-
+            <div id="myModal" class="modal fade" role="dialog">
+                <div class="modal-dialog commentpopUp">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title" id="modelTitle">@ODSForms.Resources.Resource.label_add_other</h4>
+                        </div>
+                        <div class="modal-body">
+                            <textarea id="comments" style="width:100%"></textarea>
+                            <button type="button" class="btn btn-success" data-dismiss="modal" id="okBtn">@ODSForms.Resources.Resource.label_ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
     </div>
         @Html.Partial("_FooterButtons")
     }

@@ -17,12 +17,12 @@ namespace ODSForms.Controllers
         {
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
 
-            PageId = Constants.cteScreen10;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen10).First().id;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table10Model();
@@ -86,7 +86,17 @@ namespace ODSForms.Controllers
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+
+                //Add to the total of the susbtance
+                if (record.quantity != null && record.quantity != -1)
+                {
+                    myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+
+                if (myModel.TotalRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalRow[record.idSubstance] += 0;
+                }
             }
 
             return View(myModel);
@@ -96,7 +106,7 @@ namespace ODSForms.Controllers
         {
             try
             {
-                PageId = Constants.cteScreen10;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen10).First().id;
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
@@ -125,7 +135,7 @@ namespace ODSForms.Controllers
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     {

@@ -16,12 +16,13 @@ namespace ODSForms.Controllers
   
             long reportId = ((Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == reportId).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == reportId).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
 
-            PageId = Constants.cteScreen12;
+            //PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen12).First().id;
+            PageId = db.ReportSections.Where(rs => rs.num/10 == Constants.cteScreen12).First().id;
             ViewBag.RoleTitle = GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table12Model
@@ -63,7 +64,11 @@ namespace ODSForms.Controllers
                         myModel.TotalRow.Add(record.idSection.ToString() + "." + record.idSubstance, 0);
                     }
 
-                    myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] += (int)record.quantity.GetValueOrDefault();
+                    //Add to the total of the susbtance
+                    if (record.quantity != null && record.quantity != -1)
+                    {
+                        myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] += (int)record.quantity.GetValueOrDefault();
+                    }
 
                 }
             }
@@ -75,7 +80,7 @@ namespace ODSForms.Controllers
         {
             try
             {
-                PageId = Constants.cteScreen12;
+                PageId = db.ReportSections.Where(rs => rs.num/10 == Constants.cteScreen12).First().id;
 
                 //Get the previous usetype for this secction
                 long reportId = ((Traveler)Session["TRAVELER"]).ReportId;

@@ -15,17 +15,15 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
 
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
 
-            PageId = Constants.cteScreen7;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen7).First().id;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table7Model();
@@ -86,14 +84,22 @@ namespace ODSForms.Controllers
                     row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.CPCountryId.ToString() + row.CustomProcess];
 
                 }
-
+                
                 //Store the value under the proper combination (line, UseType, Country and Process )
                 myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(),((int)record.quantity.GetValueOrDefault()));
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 //Add to the total of the susbtance
-                myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                if (record.quantity != null && record.quantity != -1){ 
+                    myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+
+                if (myModel.TotalRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalRow[record.idSubstance] = 0;
+                }
+
             }
 
             return View(myModel);
@@ -103,7 +109,7 @@ namespace ODSForms.Controllers
         {
             try
             {
-                PageId = Constants.cteScreen7;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen7).First().id;
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
@@ -133,7 +139,7 @@ namespace ODSForms.Controllers
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;
-                        mySubstance.quantity = null;
+                        mySubstance.quantity = -1;
                     }
                     else
                     {

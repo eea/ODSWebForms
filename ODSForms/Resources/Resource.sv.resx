@@ -1,0 +1,934 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Fel i företagsuppgifterna. Transaktionsår måste vara ett heltal mellan 2007 och det aktuella rapporteringsåret.</value>
+  </data>
+    
+        <data name="h1" xml:space="preserve">
+    <value>Rapport om ozonnedbrytande ämnen</value>
+  </data>
+        <data name="h_language" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+        <data name="total" xml:space="preserve">
+    <value>Totalt</value>
+  </data>
+        <data name="usetype" xml:space="preserve">
+    <value>Typ av användning</value>
+  </data>
+        <data name="comments" xml:space="preserve">
+    <value>Kommentarer</value>
+  </data>
+        <data name="comments_heding" xml:space="preserve">
+    <value>Vid fel, lämna en förklaring här</value>
+  </data>
+        <data name="p_nostocks" xml:space="preserve">
+    <value>inga lager</value>
+  </data>
+        <data name="explanation" xml:space="preserve">
+    <value>Om det uppstår ett fel, lämna en förklaring här</value>
+  </data>
+        <data name="p1_h2" xml:space="preserve">
+    <value>Företagsuppgifter</value>
+  </data>
+        <data name="companyId" xml:space="preserve">
+    <value>Företagets användarnamn</value>
+  </data>
+        <data name="selectCompany" xml:space="preserve">
+    <value>Välj företag</value>
+  </data>
+        <data name="companyName" xml:space="preserve">
+    <value>Företagets namn</value>
+  </data>
+        <data name="companyAddress" xml:space="preserve">
+    <value>Företagets adress</value>
+  </data>
+        <data name="postalCode" xml:space="preserve">
+    <value>Postnummer</value>
+  </data>
+        <data name="country" xml:space="preserve">
+    <value>Land</value>
+  </data>
+        <data name="city" xml:space="preserve">
+    <value>Ort</value>
+  </data>
+        <data name="p_EoriCode" xml:space="preserve">
+    <value>EORI_nummer:</value>
+  </data>
+        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+    <value>Registrerings_ och identitetsnummer för ekonomiska aktörer (EORI)</value>
+  </data>
+        <data name="p_EoriCode_helpText" xml:space="preserve">
+    <value>Alla ekonomiska aktörer som är etablerade i EU måste ha ett EORI_nummer. Om du inte känner till ditt företags EORI_nummer, kontakta er logistikavdelning (mottagande och avsändande av varor) som hanterar tullfrågor.</value>
+  </data>
+        <data name="p_EoriCode_message" xml:space="preserve">
+    <value>Du måste ange ett EORI_nummer för att kunna rapportera import och export!</value>
+  </data>
+        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+    <value>Behöver du mer hjälp?</value>
+  </data>
+        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+    <value> Kontakta BDR_helpdesken.</value>
+  </data>
+        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+    <value>EORI_numret är obligatoriskt för företag med import_/exportverksamhet under rapporteringsåret. Ändra ditt företags uppgifter innan du fortsätter.</value>
+  </data>
+        <data name="p_more_details" xml:space="preserve">
+    <value>Läs mer</value>
+  </data>
+        <data name="p_VatCode" xml:space="preserve">
+    <value>Momsregistreringsnr:</value>
+  </data>
+        <data name="p_Close_btn" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+        <data name="p_complete_company_info_btn" xml:space="preserve">
+    <value>Bekräfta uppgifter om transaktioner (år, verksamhet)</value>
+  </data>
+        <data name="p_complete_company_info_text" xml:space="preserve">
+    <value>För att bekräfta transaktionsuppgifterna måste du först bekräfta uppgifterna om ditt företag.</value>
+  </data>
+        <data name="contactPerson" xml:space="preserve">
+    <value>Kontaktperson</value>
+  </data>
+        <data name="phoneNumber" xml:space="preserve">
+    <value>Telefonnummer</value>
+  </data>
+        <data name="faxNumber" xml:space="preserve">
+    <value>Faxnummer</value>
+  </data>
+        <data name="emailAddress" xml:space="preserve">
+    <value>E_postadress</value>
+  </data>
+        <data name="transactionYear" xml:space="preserve">
+    <value>Transaktionsår</value>
+  </data>
+        <data name="transactionYear_hint" xml:space="preserve">
+    <value>(det år som rapporten avser)</value>
+  </data>
+        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+    <value>2007 &lt;= ÅR &lt;= </value>
+  </data>
+        <data name="dateOfSubmission" xml:space="preserve">
+    <value>Inlämningsdag</value>
+  </data>
+        <data name="sub_transactions" xml:space="preserve">
+    <value>Transaktioner med ozonnedbrytande ämnen</value>
+  </data>
+        <data name="producion" xml:space="preserve">
+    <value>Produktion</value>
+  </data>
+        <data name="import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+        <data name="export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+        <data name="noreporting" xml:space="preserve">
+    <value>Inte skyldig att rapportera (tom rapport)*</value>
+  </data>
+        <data name="noreporting_text" xml:space="preserve">
+    <value>*Ingen verksamhet i år eller endast import och/eller export av produkter och utrustning som innehåller eller är beroende av ozonnedbrytande ämnen</value>
+  </data>
+        <data name="destruction" xml:space="preserve">
+    <value>Destruktion</value>
+  </data>
+        <data name="Feedstock" xml:space="preserve">
+    <value>Användning som råmaterial</value>
+  </data>
+        <data name="ProcessAgent" xml:space="preserve">
+    <value>Användning som agens i tillverkningsprocessen</value>
+  </data>
+        <data name="p1_modify" xml:space="preserve">
+    <value>Rapporteringen är nu avslutad och du kommer till en annan webbsida där du kan ändra uppgifterna om ditt företag. Är du säker på att du vill ändra företagsuppgifterna?</value>
+  </data>
+        <data name="p1_usertext1" xml:space="preserve">
+    <value>1. Uppgifter om företaget</value>
+  </data>
+        <data name="p1_usertext2" xml:space="preserve">
+    <value>Lämna inga uppgifter från andra juridiska personer än de som anges nedan (t.ex. dotter_ eller systerbolag). Varje juridisk person måste fylla i ett eget formulär.</value>
+  </data>
+        <data name="p1_certify" xml:space="preserve">
+    <value>Jag intygar att jag är bemyndigad representant för detta företag och personligen har gått igenom och känner till de uppgifter som lämnas här och i alla bifogade dokument. Såvitt jag vet är alla uppgifter sanna, korrekta och fullständiga.</value>
+  </data>
+        <data name="p_certified_h2" xml:space="preserve">
+    <value>Rapporten är intygad</value>
+  </data>
+        <data name="p_certified_text" xml:space="preserve">
+    <value>Rapporten är intygad och har sparats i BDR_filen. Gör en automatisk kvalitetskontroll innan du skickar in filen. Klicka på ”Öppna” för att ändra i rapporten.</value>
+  </data>
+        <data name="p_note1" xml:space="preserve">
+    <value>Viktigt:</value>
+  </data>
+        <data name="p_note2" xml:space="preserve">
+    <value>Se till att all information du lämnat på den här sidan är korrekt innan du klickar på ”Bekräfta”. Sedan kan du inte längre ändra uppgifterna om ditt företag.</value>
+  </data>
+        <data name="p_note3" xml:space="preserve">
+    <value>Om du behöver ändra uppgifterna, klicka på ”Ändra”. Efter ändringen kan du fortsätta att fylla i frågeformuläret.</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value> När du intygat att rapporten är korrekt sparas den i BDR_filen. När du är klar, klicka på ”Skicka till GD CLIMA/EEA”.</value>
+  </data>
+        <data name="btn_save" xml:space="preserve">
+    <value>Spara</value>
+  </data>
+        <data name="btn_saveAndClose" xml:space="preserve">
+    <value>Spara och stäng</value>
+  </data>
+        <data name="btn_getXml" xml:space="preserve">
+    <value>Hämta xml</value>
+  </data>
+        <data name="btn_backToEnvelope1" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Fortsätt med BDR_filen</value>
+  </data>
+        <data name="btn_page1" xml:space="preserve">
+    <value>Företagsuppgifter</value>
+  </data>
+        <data name="btn_page2" xml:space="preserve">
+    <value>Ämnen</value>
+  </data>
+        <data name="btn_page3" xml:space="preserve">
+    <value>Tabell 3</value>
+  </data>
+        <data name="btn_page4" xml:space="preserve">
+    <value>Tabell 4</value>
+  </data>
+        <data name="btn_page5" xml:space="preserve">
+    <value>Tabell 5</value>
+  </data>
+        <data name="btn_page6" xml:space="preserve">
+    <value>Tabell 6</value>
+  </data>
+        <data name="btn_page7" xml:space="preserve">
+    <value>Tabell 7</value>
+  </data>
+        <data name="btn_page8" xml:space="preserve">
+    <value>Tabell 8</value>
+  </data>
+        <data name="btn_page9" xml:space="preserve">
+    <value>Tabell 9</value>
+  </data>
+        <data name="btn_page10" xml:space="preserve">
+    <value>Tabell 10</value>
+  </data>
+        <data name="btn_page11" xml:space="preserve">
+    <value>Tabell 11</value>
+  </data>
+        <data name="btn_page12a" xml:space="preserve">
+    <value>Tabell 12</value>
+  </data>
+        <data name="btn_page12" xml:space="preserve">
+    <value>Tabell 13</value>
+  </data>
+        <data name="btn_page13" xml:space="preserve">
+    <value>Tabell 14</value>
+  </data>
+        <data name="btn_page14" xml:space="preserve">
+    <value>Bokslut</value>
+  </data>
+        <data name="btn_page15" xml:space="preserve">
+    <value>Kommentarer</value>
+  </data>
+        <data name="btn_page16" xml:space="preserve">
+    <value>Avsluta</value>
+  </data>
+        <data name="btn_page17" xml:space="preserve">
+    <value>Inledning</value>
+  </data>
+        <data name="btn_confirm" xml:space="preserve">
+    <value>Bekräfta</value>
+  </data>
+        <data name="btn_modify" xml:space="preserve">
+    <value>Ändra</value>
+  </data>
+        <data name="btn_yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+        <data name="btn_no" xml:space="preserve">
+    <value>Nej</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Fortsätt med BDR_filen</value>
+  </data>
+        <data name="p2_h2" xml:space="preserve">
+    <value>2. Ange ämnen</value>
+  </data>
+        <data name="p2_formHelpText" xml:space="preserve">
+    <value>Lägg till eller ta bort ämnen för rapportering</value>
+  </data>
+        <data name="p2_substances_list" xml:space="preserve">
+    <value>Välj ämne</value>
+  </data>
+        <data name="p2_other_substance" xml:space="preserve">
+    <value>Annat ämne</value>
+  </data>
+        <data name="p3_h2" xml:space="preserve">
+    <value>3. Total produktion</value>
+  </data>
+        <data name="p3_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag)</value>
+  </data>
+        <data name="p4_h2" xml:space="preserve">
+    <value>4. Produktion under industriell rationalisering</value>
+  </data>
+        <data name="p4_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag)</value>
+  </data>
+        <data name="p4_undertaking" xml:space="preserve">
+    <value>Överlåtande företag</value>
+  </data>
+        <data name="p4_use" xml:space="preserve">
+    <value>Användning</value>
+  </data>
+        <data name="p5_h2" xml:space="preserve">
+    <value>5. Producenters återanvändning och regenerering</value>
+  </data>
+        <data name="p5_th1" xml:space="preserve">
+    <value>Återanvändning och regenerering (för all användning i eller utanför EU)</value>
+  </data>
+        <data name="p5_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag)</value>
+  </data>
+        <data name="p5_recycled" xml:space="preserve">
+    <value>Total återanvänd mängd</value>
+  </data>
+        <data name="p5_reclaimed" xml:space="preserve">
+    <value>Total regenererad mängd</value>
+  </data>
+        <data name="p6_h2" xml:space="preserve">
+    <value>6. Mängder som mottagits från företag i EU (t.ex. inköp)</value>
+  </data>
+        <data name="p6_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+  </data>
+        <data name="p6_supplier" xml:space="preserve">
+    <value>Leverantör</value>
+  </data>
+        <data name="p7_h2" xml:space="preserve">
+    <value>7. Total import från länder eller territorier utanför EU</value>
+  </data>
+        <data name="p7_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+  </data>
+        <data name="p7_title1" xml:space="preserve">
+    <value>Tullförfarande</value>
+  </data>
+        <data name="p7_title2" xml:space="preserve">
+    <value>Exportland</value>
+  </data>
+        <data name="p8_h2" xml:space="preserve">
+    <value>8. Totalt lager</value>
+  </data>
+        <data name="p8_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+  </data>
+        <data name="p8_label_CommentText" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
+  </data>
+        <data name="p8_Total_stocks" xml:space="preserve">
+    <value>Totalt lager i början och slutet av rapporteringsåret</value>
+  </data>
+        <data name="p8_total_january" xml:space="preserve">
+    <value>Totalt per den 1 januari</value>
+  </data>
+        <data name="p8_total_december" xml:space="preserve">
+    <value>Totalt per den 31 december</value>
+  </data>
+        <data name="p8_Stocks_consumed" xml:space="preserve">
+    <value>Förbrukade lager</value>
+  </data>
+        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+    <value> ska överensstämma med</value>
+  </data>
+        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+    <value> från föregående år. Om de inte stämmer, ändra lageruppgifterna för den 1 januari eller lämna en förklaring här.</value>
+  </data>
+        <data name="p8_1January" xml:space="preserve">
+    <value>”Lager per den 1 januari”</value>
+  </data>
+        <data name="p8_31December" xml:space="preserve">
+    <value>”lager per den 31 december”</value>
+  </data>
+        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+    <value>”Lagervärde den 31 december” (föregående år) =</value>
+  </data>
+        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+    <value>”Lagervärde den 1 januari” (rapporterat) =</value>
+  </data>
+        <data name="p8_description_hint" xml:space="preserve">
+    <value>Klicka på textrutan för att kunna skriva.</value>
+  </data>
+        <data name="p9_h2" xml:space="preserve">
+    <value>9. Producenters lager för angivna användningsområden</value>
+  </data>
+        <data name="p9_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+  </data>
+        <data name="p9_Stocks_reported" xml:space="preserve">
+    <value>Lager som rapporteras i tabell 8 till följd av produktion under rapporteringsåret:</value>
+  </data>
+        <data name="p9_total_december" xml:space="preserve">
+    <value>Totalt per den 31 december</value>
+  </data>
+        <data name="p10_h2" xml:space="preserve">
+    <value>10. Utsläppande på EU_marknaden under rapporteringsåret (försäljning osv.)</value>
+  </data>
+        <data name="p10_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+  </data>
+        <data name="p10_recipient" xml:space="preserve">
+    <value>Mottagare</value>
+  </data>
+        <data name="p10_total_sales" xml:space="preserve">
+    <value>Total försäljning (till EU)</value>
+  </data>
+        <data name="p11_h2" xml:space="preserve">
+    <value>11. Export till länder och territorier utanför EU</value>
+  </data>
+        <data name="p11_destination_country" xml:space="preserve">
+    <value>Importland</value>
+  </data>
+        <data name="p11_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat) (En rad per importland. Lägg till rader om du har fler än ett importland)</value>
+  </data>
+        <data name="p12_h2" xml:space="preserve">
+    <value>12. Användning som råmaterial och agens i tillverkningsprocessen i ditt företag</value>
+  </data>
+        <data name="p12_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+  </data>
+        <data name="p12_protcesses" xml:space="preserve">
+    <value>Processer</value>
+  </data>
+        <data name="p12_description_hint" xml:space="preserve">
+    <value>Klicka på textrutan för att kunna skriva.</value>
+  </data>
+        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+    <value>Uppskattning för följande rapporteringsår</value>
+  </data>
+        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+    <value>Uppskattning för följande rapporteringsår</value>
+  </data>
+        <data name="p12_emissions_description" xml:space="preserve">
+    <value>Kommentar om utsläppsvärde</value>
+  </data>
+        <data name="p12_makeup_description" xml:space="preserve">
+    <value>Kommentar om påfyllnadsvärde</value>
+  </data>
+        <data name="p12_restrictions_of_EC" xml:space="preserve">
+    <value>EU_restriktioner</value>
+  </data>
+        <data name="p12_makeup" xml:space="preserve">
+    <value>Påfyllnad</value>
+  </data>
+        <data name="p12_emission" xml:space="preserve">
+    <value>Utsläpp</value>
+  </data>
+        <data name="p12_containment" xml:space="preserve">
+    <value>Containment technologies used to minimise emissions(if applicable)</value>
+  </data>
+        <data name="p13_h2" xml:space="preserve">
+    <value>14. Mängder som destruerats i din anläggning</value>
+  </data>
+        <data name="p13_formHelpText" xml:space="preserve">
+    <value>Rapportera endast mängder som destruerats vid din anläggning. Mängder som skickats till destruktion någon annanstans ska rapporteras i tabell 10</value>
+  </data>
+        <data name="p13_formHelpText2" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag)</value>
+  </data>
+        <data name="p13_destruction" xml:space="preserve">
+    <value>Destruktionsteknik</value>
+  </data>
+        <data name="p13_destruction_technology" xml:space="preserve">
+    <value>Destruktionsteknik</value>
+  </data>
+        <data name="p13_label_textarea_comment" xml:space="preserve">
+    <value>Här kan du lämna ytterligare kommentarer eller förklaringar om användning som råmaterial och agens i tillverkningsprocessen.</value>
+  </data>
+        <data name="p12a_warning" xml:space="preserve">
+    <value>Table 13 is no longer applicable</value>
+  </data>
+        <data name="p12a_h2" xml:space="preserve">
+    <value>13. Annan användning i ditt företag än som råmaterial eller agens i tillverkningsprocessen</value>
+  </data>
+        <data name="p12a_formHelpText" xml:space="preserve">
+    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+  </data>
+        <data name="p16_h2" xml:space="preserve">
+    <value>Intyga korrekthet</value>
+  </data>
+        <data name="p16_success" xml:space="preserve">
+    <value>Skickad</value>
+  </data>
+        <data name="p16_submitted_text" xml:space="preserve">
+    <value>De rapporterade uppgifterna har sparats i BDR_filen. Gå tillbaka till filen och gör en automatisk kvalitetskontroll innan du skickar in filen.</value>
+  </data>
+        <data name="p16_comment" xml:space="preserve">
+    <value>Här kan du lämna ytterligare kommentarer eller förklaringar om de rapporterade uppgifterna.</value>
+  </data>
+        <data name="p17_h2" xml:space="preserve">
+    <value>Inledning</value>
+  </data>
+        <data name="p17_introtext_1" xml:space="preserve">
+    <value>Detta formulär ska användas av:</value>
+  </data>
+        <data name="p17_producers" xml:space="preserve">
+    <value>Producenter</value>
+  </data>
+        <data name="p17_producers_text" xml:space="preserve">
+    <value>av kontrollerade ämnen.</value>
+  </data>
+        <data name="p17_importers" xml:space="preserve">
+    <value>Importörer</value>
+  </data>
+        <data name="p17_importers_text" xml:space="preserve">
+    <value>av kontrollerade och nya ämnen, inklusive import för destruktion.</value>
+  </data>
+        <data name="p17_exporters" xml:space="preserve">
+    <value>Exportörer</value>
+  </data>
+        <data name="p17_exporters_text" xml:space="preserve">
+    <value>av kontrollerade och nya ämnen.</value>
+  </data>
+        <data name="p17_dest" xml:space="preserve">
+    <value>Destruktionsanläggningar</value>
+  </data>
+        <data name="p17_dest_text" xml:space="preserve">
+    <value>som destruerar kontrollerade ämnen.</value>
+  </data>
+        <data name="p17_fdstpau" xml:space="preserve">
+    <value>Användare av kontrollerade ämnen som</value>
+  </data>
+        <data name="p17_fdstpau_text" xml:space="preserve">
+    <value>råmaterial eller agens i tillverkningsprocessen.</value>
+  </data>
+        <data name="p17_introtext_2" xml:space="preserve">
+    <value>Beroende på verksamhet ska det här formuläret användas för att rapportera produktion, försäljning, import, lager, export, användning och destruktion per enskilt ämne. Du behöver bara fylla i de tabeller du kommer åt.</value>
+  </data>
+        <data name="p17_introtext_3" xml:space="preserve">
+    <value>För förkortningar och definitioner av begrepp, se förordningen på:</value>
+  </data>
+        <data name="p17_introtext_4" xml:space="preserve">
+    <value>Du ska inte rapportera uppgifter från anläggningar i andra EU_länder även om de ägs av ditt företag. Alla siffror ska anges i kilo med en noggrannhet på ± 1 kg. Du behöver inte ange decimaler. Avrunda alltid uppåt till närmsta kilo. Du kan inte använda kommatecken, punkter eller mellanrum (t.ex. för att dela upp tusental).</value>
+  </data>
+        <data name="p17_introtext_5" xml:space="preserve">
+    <value>Innan du fyller i formuläret bör du läsa manualen på vår webbplats:</value>
+  </data>
+        <data name="p_first_select_use" xml:space="preserve">
+    <value>Välj först ett användningsområde genom att klicka på ”Lägg till” nedan.</value>
+  </data>
+        <data name="p_first_select_process" xml:space="preserve">
+    <value>Välj först en process genom att klicka på ”Lägg till” nedan.</value>
+  </data>
+        <data name="p_first_select_destruction" xml:space="preserve">
+    <value>Välj först en destruktion genom att klicka på ”Lägg till” nedan.</value>
+  </data>
+        <data name="no_err" xml:space="preserve">
+    <value>Inga felmeddelanden.</value>
+  </data>
+        <data name="err_numberField" xml:space="preserve">
+    <value>Ange ett icke negativt heltal.</value>
+  </data>
+        <data name="err_numberFieldNonNeg" xml:space="preserve">
+    <value>Icke negativt heltal</value>
+  </data>
+        <data name="err_removeRow" xml:space="preserve">
+    <value>Innan du tar bort raden måste du ta bort redan angivna värden.</value>
+  </data>
+        <data name="alert_without_decimal_digits" xml:space="preserve">
+    <value>Obs! Värdet ska vara ett tal utan decimaler – använd inte punkt, kommatecken eller mellanslag.</value>
+  </data>
+        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+    <value>Obs! Värdet ska vara ett icke negativt tal utan decimaler – använd inte punkt, kommatecken eller mellanslag. Utsläppsområde: Värdet får inte vara 0.</value>
+  </data>
+        <data name="alert_non_negative_figure" xml:space="preserve">
+    <value>Obs! Värdet ska vara ett icke negativt tal.</value>
+  </data>
+        <data name="alert_should_be_figure" xml:space="preserve">
+    <value>Obs! Värdet ska vara ett tal.</value>
+  </data>
+        <data name="alert_contains_more_digits" xml:space="preserve">
+    <value>Varning! Det angivna värdet har för många decimaler. Du kan bara ange tre decimaler.</value>
+  </data>
+        <data name="context_lable_confirmed" xml:space="preserve">
+    <value>Bekräftad</value>
+  </data>
+        <data name="context_lable_modified" xml:space="preserve">
+    <value>Ändrad</value>
+  </data>
+        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+    <value>Bekräfta eller ändra</value>
+  </data>
+        <data name="vat_missing" xml:space="preserve">
+    <value>VAT Code is missing. Please update the company info.</value>
+  </data>
+        <data name="customprocedure_free_circulation" xml:space="preserve">
+    <value>Fri omsättning</value>
+  </data>
+        <data name="customprocedure_re_export" xml:space="preserve">
+    <value>Återexport</value>
+  </data>
+        <data name="customprocedure_re_import" xml:space="preserve">
+    <value>Återimport</value>
+  </data>
+        <data name="customprocedure_transit" xml:space="preserve">
+    <value>Transit</value>
+  </data>
+        <data name="label_content_saved" xml:space="preserve">
+    <value>Innehållet sparat:</value>
+  </data>
+        <data name="labe_save_failed" xml:space="preserve">
+    <value>Kunde inte spara:</value>
+  </data>
+        <data name="span_language" xml:space="preserve">
+    <value>Språk:</value>
+  </data>
+        <data name="label_validation_errors" xml:space="preserve">
+    <value>Formuläret kan inte valideras</value>
+  </data>
+        <data name="label_hide" xml:space="preserve">
+    <value>Dölj</value>
+  </data>
+        <data name="label_complete_info" xml:space="preserve">
+    <value>Avsluta företagsuppgifter</value>
+  </data>
+        <data name="label_edit_info" xml:space="preserve">
+    <value>Ange företagsuppgifter</value>
+  </data>
+        <data name="label_substances" xml:space="preserve">
+    <value>Ämnen</value>
+  </data>
+        <data name="label_substance" xml:space="preserve">
+    <value>Ämne</value>
+  </data>
+        <data name="hint_delete_substance" xml:space="preserve">
+    <value>Ta bort valt ämne</value>
+  </data>
+        <data name="label_add" xml:space="preserve">
+    <value>Lägg till</value>
+  </data>
+        <data name="alert_already_added" xml:space="preserve">
+    <value>Ämnet har redan lagts till listan.</value>
+  </data>
+        <data name="hint_insert_other" xml:space="preserve">
+    <value>Ange annat ämne</value>
+  </data>
+        <data name="label_add_other" xml:space="preserve">
+    <value>Lägg till fler</value>
+  </data>
+        <data name="label_delete_subs" xml:space="preserve">
+    <value>Ta bort ämne</value>
+  </data>
+        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+    <value>Ämne borttaget.</value>
+  </data>
+        <data name="label_ok" xml:space="preserve">
+    <value> OK</value>
+  </data>
+        <data name="div_deleting_in_progress" xml:space="preserve">
+    <value>Håller på att ta bort ämne...</value>
+  </data>
+        <data name="span_selected_subs_is" xml:space="preserve">
+    <value>Är du säker på att du vill ta bort det valda ämnet från alla formulär? Valt ämne:</value>
+  </data>
+        <data name="label_delete" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+        <data name="label_cancle" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+        <data name="label_inportant" xml:space="preserve">
+    <value>Viktigt!</value>
+  </data>
+        <data name="span_remove_subs" xml:space="preserve">
+    <value>Du vill ta bort ett ämne</value>
+  </data>
+        <data name="span_delete_values" xml:space="preserve">
+    <value>. Då måste du först ta bort de värden som redan angetts i formulären:</value>
+  </data>
+        <data name="hint_delete_selected" xml:space="preserve">
+    <value>Ta bort valt</value>
+  </data>
+        <data name="label_add_row" xml:space="preserve">
+    <value>Lägg till ny rad</value>
+  </data>
+        <data name="label_other" xml:space="preserve">
+    <value>Annan</value>
+  </data>
+        <data name="td_strong_make_up" xml:space="preserve">
+    <value>Påfyllnad</value>
+  </data>
+        <data name="td_estimation_next_year" xml:space="preserve">
+    <value>Uppskattning för nästa år</value>
+  </data>
+        <data name="td_strong_emission" xml:space="preserve">
+    <value>Utsläpp</value>
+  </data>
+        <data name="label_certify_correctness" xml:space="preserve">
+    <value>Intyga korrekthet</value>
+  </data>
+        <data name="hint_save_envelope" xml:space="preserve">
+    <value>Uppgifterna kommer att valideras och sparas i BDR_filen.</value>
+  </data>
+        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+    <value>När du intygat att rapporten är korrekt kommer den att valideras och sparas i BDR_filen.</value>
+  </data>
+        <data name="hint_continue_envelope" xml:space="preserve">
+    <value>Fortsätt med BDR_filen</value>
+  </data>
+        <data name="span_or" xml:space="preserve">
+    <value> eller</value>
+  </data>
+        <data name="label_reopen_form" xml:space="preserve">
+    <value>Öppna formuläret igen</value>
+  </data>
+        <data name="label_previous_form" xml:space="preserve">
+    <value>Föregående formulär</value>
+  </data>
+        <data name="label_next_form" xml:space="preserve">
+    <value>Nästa formulär</value>
+  </data>
+        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+    <value>Sparar i BDR_filen utan att lämna webbformuläret</value>
+  </data>
+        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+    <value>Sparar i BDR_filen och öppnar sidan med filer</value>
+  </data>
+        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+    <value>Gå tillbaka till sidan med filer utan att spara</value>
+  </data>
+        <data name="label_print_preview" xml:space="preserve">
+    <value>Förhandsgranska</value>
+  </data>
+        <data name="label_run_qa" xml:space="preserve">
+    <value>Gör kvalitetskontroll</value>
+  </data>
+        <data name="value_table_3" xml:space="preserve">
+    <value>Tabell 3: Total produktion – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_4" xml:space="preserve">
+    <value>Tabell 4: Produktion under industriell rationalisering – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_5" xml:space="preserve">
+    <value>Tabell 5: Producenters återanvändning och regenerering – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_6" xml:space="preserve">
+    <value>Tabell 6: Mängder som mottagits från företag i EU (t.ex. inköp) – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="usetype_value_table_6" xml:space="preserve">
+    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_7" xml:space="preserve">
+    <value>Tabell 7: Total import från länder eller territorier utanför EU – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_8_non_negative" xml:space="preserve">
+    <value>Tabell 8: Totalt lager – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+    <value>Tabell 8: Totalt lager – Lagret per den 1 januari överensstämmer inte med lagret per den 31 december föregående år, förklara varför.</value>
+  </data>
+        <data name="value_table_9" xml:space="preserve">
+    <value>Tabell 9: Producenters lager för angivna användningsområden – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_10" xml:space="preserve">
+    <value>Tabell 10: Utsläppande på EU_marknaden under rapporteringsåret (försäljning osv.) – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="usetype_value_table_10" xml:space="preserve">
+    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_11" xml:space="preserve">
+    <value>Tabell 11: Export till länder och territorier utanför EU – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_12_makeup" xml:space="preserve">
+    <value>Tabell 12: Användning i ditt företag Påfyllnad – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_12_emission" xml:space="preserve">
+    <value>Tabell 12: Användning i ditt företag Utsläpp – värdet ska vara ett icke negativt tal utan decimaler. Värdet får inte vara 0.</value>
+  </data>
+        <data name="value_table_13" xml:space="preserve">
+    <value>Tabell 13: Användning i ditt företag – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="value_table_14" xml:space="preserve">
+    <value>Tabell 14: Destruktion – värdet ska vara ett icke negativt tal utan decimaler.</value>
+  </data>
+        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
+        <data name="company_information" xml:space="preserve">
+    <value>Företagsuppgifter</value>
+  </data>
+        <data name="transaction_info" xml:space="preserve">
+    <value>Uppgifter om transaktioner som ska rapporteras (år, verksamhet)</value>
+  </data>
+        <data name="msg_fix_validation_errors" xml:space="preserve">
+    <value>Rätta de valideringsfel som anges längst upp i formuläret innan du lämnar formuläret.</value>
+  </data>
+        <data name="msg_fix_cert_errors" xml:space="preserve">
+    <value>Rätta valideringsfel innan du intygar uppgifterna.</value>
+  </data>
+        <data name="msg_save_error" xml:space="preserve">
+    <value>Kunde inte spara uppgifterna.</value>
+  </data>
+        <data name="msg_loading_error" xml:space="preserve">
+    <value>Ett fel uppstod vid uppladdningen.</value>
+  </data>
+        <data name="msg_missing_value" xml:space="preserve">
+    <value>Obligatorisk uppgift saknas.</value>
+  </data>
+        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+  </data>
+        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
+        <data name="msg_table12_factor" xml:space="preserve">
+    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+  </data>
+        <data name="form_validation" xml:space="preserve">
+    <value>Validering av formuläret</value>
+  </data>
+        <data name="hint_help" xml:space="preserve">
+    <value>Hjälp</value>
+  </data>
+        <data name="msg_substance_alrady_added" xml:space="preserve">
+    <value>Ämnet har redan lagts till listan</value>
+  </data>
+        <data name="delete_in_progress" xml:space="preserve">
+    <value>Håller på att ta bort ämne...</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
+  </data>
+        <data name="msg_cannot_select_nil" xml:space="preserve">
+    <value>Cannot select NIL report if any activity is already selected.</value>
+  </data>
+        <data name="msg_activity_or_nil" xml:space="preserve">
+    <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
+  </data>
+        <data name="msg_sub_cannot_empty" xml:space="preserve">
+    <value>The substance code cannot be empty.</value>
+  </data>
+        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
+  </data>
+</root>

@@ -190,35 +190,40 @@
         <style>
         </style>
         <div class="container-fluid" id="workarea">
-            <h1>New report: Company, actions and year data</h1>
-            <hr style="border-color:transparent;">
-            <!-- Company info -->
             <div class="row">
-                <div class="col-lg-6"></div>
-                <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.Company.code)</h1></div>
-                <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.Company.name)</h1></div>
-                <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+                <h1 style="float:left; margin-left: 15px">New report: Company, actions and year data</h1>
+                <!-- Company info -->
+                <div style="float:right; margin-right: 15px">
+                    <ul style="border:solid; border-width: 1px; list-style:none">
+                        <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.Company.code)</li>
+                        <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.Company.name)</li>
+                        <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
+                    </ul>
+                </div>
             </div>
-            @Html.Partial("_TablesNav")
+            @*@Html.Partial("_TablesNav")*@
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))
             {
                 <fieldset>
-                    <h2><span>Company information</span></h2>
+                    <h2><span>@ODSForms.Resources.Resource.company_information</span></h2>
                     @Html.Partial("_CompanyInfo")
                 </fieldset>
                 <hr style="border-color:transparent;">
                 <fieldset>
                     <h2><span>Year to be reported</span></h2>
                     <div class="row">
-                        <div class="col-lg-1"></div>
-                        <div class="col-lg-4">Year to report</div>
                         <div class="col-lg-6">
-                            @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
+                            <div class="row">
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-4">Year to report</div>
+                                <div class="col-lg-6">
+                                    @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
+                                </div>
+                                <div class="col-lg-1"></div>
+                            </div>
                         </div>
-                        <div class="col-lg-1"></div>
                     </div>
                 </fieldset>
-                <hr style="border-color:transparent;">
                 <fieldset>
                     <h2><span>Transactions to be reported</span></h2>
                     <div class="actions_container">
@@ -244,33 +249,32 @@
                                     }
 
                                 }
-                                <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
+                                <li><input class="chk_action" type="checkbox" name="chk_@action.Value.Id.ToString()" @disabled id="chk_@action.Value.Id.ToString()" value="@action.Key.ToString()" @((Model.Roles.Contains(action.Key)) ? " checked=checked" : "") /> <label style="display:inline; padding:0px" for="chk_@action.Value.Id.ToString()">@action.Value.Name</label></li>
 
                             }
                         </ul>
                         <div class="row">
                             <div class="col-lg-1"></div>
                             <div class="col-lg-11">
-                                *No activity this year or only activities related to imports and/or exports of products and equipment containing or relying on ODS."
+                                @ODSForms.Resources.Resource.noreporting_text
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-lg-1"></div>
                             <div class="col-lg-5">
                                 <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
-                                <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="Confirm the information on transactions (Year, Activities)" class="btn btn-default" />
+                                <input type="button" id="btnYearTransactions" onclick="validateYearTransactions();" value="@ODSForms.Resources.Resource.p_complete_company_info_btn" class="btn btn-primary" />
                             </div>
                             <div class="col-lg-6"></div>
                         </div>
                         <div class="row">
                             <div class="col-lg-1"></div>
                             <div class="col-lg-11">
-                                "To 'Confirm the information on transactions' you need to confirm your company information first."
+                                "@ODSForms.Resources.Resource.p_complete_company_info_text"
                             </div>
                         </div>
                     </div>
                 </fieldset>
-                <hr style="border-color:transparent;">
                 @Html.Partial("_FooterButtons")
 
             }

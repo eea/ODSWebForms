@@ -1,0 +1,934 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>De bedrijfsgegevens kunnen niet worden opgeslagen, omdat het transactiejaar geen geldig jaartal tussen 2007 en nu is.</value>
+  </data>
+    
+        <data name="h1" xml:space="preserve">
+    <value>Rapportage over stoffen die de ozonlaag aantasten</value>
+  </data>
+        <data name="h_language" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+        <data name="total" xml:space="preserve">
+    <value>Totaal</value>
+  </data>
+        <data name="usetype" xml:space="preserve">
+    <value>Soort gebruik</value>
+  </data>
+        <data name="comments" xml:space="preserve">
+    <value>Opmerkingen</value>
+  </data>
+        <data name="comments_heding" xml:space="preserve">
+    <value>Gelieve hier bij fouten een toelichting te geven.</value>
+  </data>
+        <data name="p_nostocks" xml:space="preserve">
+    <value>geen voorraden</value>
+  </data>
+        <data name="explanation" xml:space="preserve">
+    <value>Gelieve hier bij fouten een toelichting te geven.</value>
+  </data>
+        <data name="p1_h2" xml:space="preserve">
+    <value>Contactgegevens onderneming</value>
+  </data>
+        <data name="companyId" xml:space="preserve">
+    <value>ID bedrijf</value>
+  </data>
+        <data name="selectCompany" xml:space="preserve">
+    <value>Bedrijf kiezen</value>
+  </data>
+        <data name="companyName" xml:space="preserve">
+    <value>Naam onderneming</value>
+  </data>
+        <data name="companyAddress" xml:space="preserve">
+    <value>Adres onderneming</value>
+  </data>
+        <data name="postalCode" xml:space="preserve">
+    <value>Postcode</value>
+  </data>
+        <data name="country" xml:space="preserve">
+    <value>Land</value>
+  </data>
+        <data name="city" xml:space="preserve">
+    <value>Gemeente</value>
+  </data>
+        <data name="p_EoriCode" xml:space="preserve">
+    <value>EORI_nummer:</value>
+  </data>
+        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+    <value>Registratie_ en identificatienummer van marktdeelnemers (EORI)</value>
+  </data>
+        <data name="p_EoriCode_helpText" xml:space="preserve">
+    <value>Elke in de EU gevestigde marktdeelnemer hoort een EORI_nummer te hebben. Als u het EORI_nummer van uw bedrijf niet kent, vraag dit dan op bij de logistieke afdeling (ontvangst en verscheping van goederen) van uw bedrijf die zich met douanezaken bezighoudt.</value>
+  </data>
+        <data name="p_EoriCode_message" xml:space="preserve">
+    <value>U moet het EORI_nummer opgeven als u aangifte doet van in_ of uitvoeractiviteiten.</value>
+  </data>
+        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+    <value>Als u meer hulp nodig heeft, neem dan contact op met de</value>
+  </data>
+        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+    <value> BDR_helpdesk</value>
+  </data>
+        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+    <value>U moet het EORI_nummer opgeven als u aangifte doet van in_ of uitvoeractiviteiten in het rapportagejaar. Controleer de contactgegevens van uw onderneming voordat u doorgaat.</value>
+  </data>
+        <data name="p_more_details" xml:space="preserve">
+    <value>Aanvullende gegevens</value>
+  </data>
+        <data name="p_VatCode" xml:space="preserve">
+    <value>BTW_nummer:</value>
+  </data>
+        <data name="p_Close_btn" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+        <data name="p_complete_company_info_btn" xml:space="preserve">
+    <value>Transactiejaar en _types bevestigen</value>
+  </data>
+        <data name="p_complete_company_info_text" xml:space="preserve">
+    <value>Om transactiegegevens te bevestigen, moet u eerst de bedrijfsgegevens bevestigen.</value>
+  </data>
+        <data name="contactPerson" xml:space="preserve">
+    <value>Contactpersoon</value>
+  </data>
+        <data name="phoneNumber" xml:space="preserve">
+    <value>Telefoonnummer</value>
+  </data>
+        <data name="faxNumber" xml:space="preserve">
+    <value>Faxnummer</value>
+  </data>
+        <data name="emailAddress" xml:space="preserve">
+    <value>E_mailadres</value>
+  </data>
+        <data name="transactionYear" xml:space="preserve">
+    <value>Transactiejaar</value>
+  </data>
+        <data name="transactionYear_hint" xml:space="preserve">
+    <value>(Jaar waarop dit verslag betrekking heeft)</value>
+  </data>
+        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+    <value>2007 &lt;= JAAR &lt;= </value>
+  </data>
+        <data name="dateOfSubmission" xml:space="preserve">
+    <value>Datum van indiening</value>
+  </data>
+        <data name="sub_transactions" xml:space="preserve">
+    <value>Transacties met stoffen die de ozonlaag aantasten</value>
+  </data>
+        <data name="producion" xml:space="preserve">
+    <value>Productie</value>
+  </data>
+        <data name="import" xml:space="preserve">
+    <value>Invoer</value>
+  </data>
+        <data name="export" xml:space="preserve">
+    <value>Uitvoer</value>
+  </data>
+        <data name="noreporting" xml:space="preserve">
+    <value>Niet verplicht tot rapportage (nulrapport)*</value>
+  </data>
+        <data name="noreporting_text" xml:space="preserve">
+    <value>* Geen activiteiten dit jaar of alleen activiteiten in verband met de in_ en/of uitvoer van producten en apparaten die ODS bevatten of nodig hebben</value>
+  </data>
+        <data name="destruction" xml:space="preserve">
+    <value>Vernietiging</value>
+  </data>
+        <data name="Feedstock" xml:space="preserve">
+    <value>Gebruik als grondstof</value>
+  </data>
+        <data name="ProcessAgent" xml:space="preserve">
+    <value>Gebruik als technische hulpstof</value>
+  </data>
+        <data name="p1_modify" xml:space="preserve">
+    <value>De rapportage stopt nu en u wordt doorgelinkt naar een andere webpagina waar u de contactgegevens van uw bedrijf kunt wijzigen. Weet u zeker dat u de contactgegevens wilt wijzigen?</value>
+  </data>
+        <data name="p1_usertext1" xml:space="preserve">
+    <value>1. Rapporterende onderneming</value>
+  </data>
+        <data name="p1_usertext2" xml:space="preserve">
+    <value>Gelieve alleen gegevens van de hieronder vermelde ondernemingen te vermelden (en dus bijv. niet van dochterondernemingen of zusterbedrijven). Elke juridische entiteit moet een afzonderlijk formulier invullen.</value>
+  </data>
+        <data name="p1_certify" xml:space="preserve">
+    <value>Ik verklaar dat ik de gemachtigde vertegenwoordiger van deze onderneming ben en de in dit document en alle bijgevoegde documenten overgelegde informatie persoonlijk heb gecontroleerd en ken. Bij mijn weten is alle overgelegde informatie juist, nauwkeurig en volledig.</value>
+  </data>
+        <data name="p_certified_h2" xml:space="preserve">
+    <value>U heeft uw rapportage nu gecertificeerd.</value>
+  </data>
+        <data name="p_certified_text" xml:space="preserve">
+    <value>U heeft uw rapportage nu gecertificeerd en opgeslagen in de BDR_envelop. U kunt nu doorgaan met de BDR_envelop om de indiening af te ronden. Daarvoor moet u een automatische controle uitvoeren en daarna de BDR_envelop versturen. Klik op "Formulier opnieuw openen" om de rapportage eventueel aan te passen.</value>
+  </data>
+        <data name="p_note1" xml:space="preserve">
+    <value>Let op:</value>
+  </data>
+        <data name="p_note2" xml:space="preserve">
+    <value>Zorg dat alle gegevens op deze pagina juist zijn voordat u op "Bevestigen" klikt. U kunt de contactgegevens daarna niet meer wijzigen.</value>
+  </data>
+        <data name="p_note3" xml:space="preserve">
+    <value>Als de verstrekte gegevens niet kloppen, klik dan op "Wijzigen". Zodra u klaar bent met corrigeren, kunt u doorgaan met de BDR_envelop.</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value> Nadat u bevestigd heeft dat alle gegevens juist zijn, wordt de rapportage opgeslagen in de BDR_envelop. Om de BDR_envelop met de rapportage in te dienen, klikt u op "Indienen bij DG CLIMA en EMA"</value>
+  </data>
+        <data name="btn_save" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+        <data name="btn_saveAndClose" xml:space="preserve">
+    <value>Opslaan en sluiten</value>
+  </data>
+        <data name="btn_getXml" xml:space="preserve">
+    <value>Als XML openen</value>
+  </data>
+        <data name="btn_backToEnvelope1" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Doorgaan met BDR_envelop</value>
+  </data>
+        <data name="btn_page1" xml:space="preserve">
+    <value>Contactgegevens bedrijf</value>
+  </data>
+        <data name="btn_page2" xml:space="preserve">
+    <value>Stoffen</value>
+  </data>
+        <data name="btn_page3" xml:space="preserve">
+    <value>Tabel 3</value>
+  </data>
+        <data name="btn_page4" xml:space="preserve">
+    <value>Tabel 4</value>
+  </data>
+        <data name="btn_page5" xml:space="preserve">
+    <value>Tabel 5</value>
+  </data>
+        <data name="btn_page6" xml:space="preserve">
+    <value>Tabel 6</value>
+  </data>
+        <data name="btn_page7" xml:space="preserve">
+    <value>Tabel 7</value>
+  </data>
+        <data name="btn_page8" xml:space="preserve">
+    <value>Tabel 8</value>
+  </data>
+        <data name="btn_page9" xml:space="preserve">
+    <value>Tabel 9</value>
+  </data>
+        <data name="btn_page10" xml:space="preserve">
+    <value>Tabel 10</value>
+  </data>
+        <data name="btn_page11" xml:space="preserve">
+    <value>Tabel 11</value>
+  </data>
+        <data name="btn_page12a" xml:space="preserve">
+    <value>Tabel 12</value>
+  </data>
+        <data name="btn_page12" xml:space="preserve">
+    <value>Tabel 13</value>
+  </data>
+        <data name="btn_page13" xml:space="preserve">
+    <value>Tabel 14</value>
+  </data>
+        <data name="btn_page14" xml:space="preserve">
+    <value>Berekening</value>
+  </data>
+        <data name="btn_page15" xml:space="preserve">
+    <value>Opmerkingen</value>
+  </data>
+        <data name="btn_page16" xml:space="preserve">
+    <value>Voltooien</value>
+  </data>
+        <data name="btn_page17" xml:space="preserve">
+    <value>Inleiding</value>
+  </data>
+        <data name="btn_confirm" xml:space="preserve">
+    <value>Bevestigen</value>
+  </data>
+        <data name="btn_modify" xml:space="preserve">
+    <value>Wijzigen</value>
+  </data>
+        <data name="btn_yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+        <data name="btn_no" xml:space="preserve">
+    <value>Nee</value>
+  </data>
+        <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Doorgaan met BDR_envelop</value>
+  </data>
+        <data name="p2_h2" xml:space="preserve">
+    <value>2. Definitie van stoffen</value>
+  </data>
+        <data name="p2_formHelpText" xml:space="preserve">
+    <value>Stoffen toevoegen/verwijderen voor rapportage</value>
+  </data>
+        <data name="p2_substances_list" xml:space="preserve">
+    <value>Kies stof</value>
+  </data>
+        <data name="p2_other_substance" xml:space="preserve">
+    <value>Andere stof</value>
+  </data>
+        <data name="p3_h2" xml:space="preserve">
+    <value>3. Totale productie</value>
+  </data>
+        <data name="p3_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties)</value>
+  </data>
+        <data name="p4_h2" xml:space="preserve">
+    <value>4. Productie in verband met industriële rationalisering</value>
+  </data>
+        <data name="p4_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties)</value>
+  </data>
+        <data name="p4_undertaking" xml:space="preserve">
+    <value>Overdragende onderneming</value>
+  </data>
+        <data name="p4_use" xml:space="preserve">
+    <value>Gebruik</value>
+  </data>
+        <data name="p5_h2" xml:space="preserve">
+    <value>5. Recycling en regeneratie door producenten</value>
+  </data>
+        <data name="p5_th1" xml:space="preserve">
+    <value>Recycling en regeneratie (voor gebruik binnen of buiten de EU)</value>
+  </data>
+        <data name="p5_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties)</value>
+  </data>
+        <data name="p5_recycled" xml:space="preserve">
+    <value>Totale gerecycleerde hoeveelheid</value>
+  </data>
+        <data name="p5_reclaimed" xml:space="preserve">
+    <value>Totale geregenereerde hoeveelheid</value>
+  </data>
+        <data name="p6_h2" xml:space="preserve">
+    <value>6. Hoeveelheden ontvangen van ondernemingen in de EU (bijv. aankopen)</value>
+  </data>
+        <data name="p6_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+  </data>
+        <data name="p6_supplier" xml:space="preserve">
+    <value>Leverancier</value>
+  </data>
+        <data name="p7_h2" xml:space="preserve">
+    <value>7. Totale invoer uit landen of gebieden buiten de EU</value>
+  </data>
+        <data name="p7_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+  </data>
+        <data name="p7_title1" xml:space="preserve">
+    <value>Douaneprocedure</value>
+  </data>
+        <data name="p7_title2" xml:space="preserve">
+    <value>Land van herkomst</value>
+  </data>
+        <data name="p8_h2" xml:space="preserve">
+    <value>8. Totale voorraad</value>
+  </data>
+        <data name="p8_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+  </data>
+        <data name="p8_label_CommentText" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
+  </data>
+        <data name="p8_Total_stocks" xml:space="preserve">
+    <value>Totale voorraad aan het begin / einde van het rapportagejaar</value>
+  </data>
+        <data name="p8_total_january" xml:space="preserve">
+    <value>Totaal op 1 januari</value>
+  </data>
+        <data name="p8_total_december" xml:space="preserve">
+    <value>Totaal op 31 december</value>
+  </data>
+        <data name="p8_Stocks_consumed" xml:space="preserve">
+    <value>Verbruikte voorraad</value>
+  </data>
+        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+    <value> dient gelijkt te zijn aan</value>
+  </data>
+        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+    <value> van het jaar daarvoor. Als beide hoeveelheden niet overeenstemmen, pas dan de voorraadgegevens voor 1 januari aan of geef hier een toelichting.</value>
+  </data>
+        <data name="p8_1January" xml:space="preserve">
+    <value>"Voorraad op 1 januari"</value>
+  </data>
+        <data name="p8_31December" xml:space="preserve">
+    <value>"Voorraad op 31 december"</value>
+  </data>
+        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+    <value>"Voorraad op 31 december" (vorige rapportage) =</value>
+  </data>
+        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+    <value>"Voorraad op 1 januari" (huidige rapportage) =</value>
+  </data>
+        <data name="p8_description_hint" xml:space="preserve">
+    <value>Klik op het tekstvak om de omschrijving te bewerken.</value>
+  </data>
+        <data name="p9_h2" xml:space="preserve">
+    <value>9. Voorraad van producenten voor geselecteerde toepassingen</value>
+  </data>
+        <data name="p9_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+  </data>
+        <data name="p9_Stocks_reported" xml:space="preserve">
+    <value>In tabel 8 opgegeven voorraad die in het rapportagejaar is geproduceerd</value>
+  </data>
+        <data name="p9_total_december" xml:space="preserve">
+    <value>Totaal op 31 december</value>
+  </data>
+        <data name="p10_h2" xml:space="preserve">
+    <value>10. In het rapportagejaar op de EU_markt gebrachte hoeveelheid (verkoop enz.)</value>
+  </data>
+        <data name="p10_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+  </data>
+        <data name="p10_recipient" xml:space="preserve">
+    <value>Ontvanger</value>
+  </data>
+        <data name="p10_total_sales" xml:space="preserve">
+    <value>Totale verkoop (in de EU)</value>
+  </data>
+        <data name="p11_h2" xml:space="preserve">
+    <value>11. Export naar landen en gebieden buiten de EU</value>
+  </data>
+        <data name="p11_destination_country" xml:space="preserve">
+    <value>Land van bestemming</value>
+  </data>
+        <data name="p11_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden) (Eén regel per land van bestemming. Voeg nieuwe regels toe als er meer dan één land van bestemming is)</value>
+  </data>
+        <data name="p12_h2" xml:space="preserve">
+    <value>12. Gebruik als grondstof of als technische hulpstof binnen de rapporterende onderneming</value>
+  </data>
+        <data name="p12_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+  </data>
+        <data name="p12_protcesses" xml:space="preserve">
+    <value>Processen</value>
+  </data>
+        <data name="p12_description_hint" xml:space="preserve">
+    <value>Klik op het tekstvak om de omschrijving te bewerken.</value>
+  </data>
+        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+    <value>Schatting voor het volgende rapportagejaar</value>
+  </data>
+        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+    <value>Schatting voor het volgende rapportagejaar</value>
+  </data>
+        <data name="p12_emissions_description" xml:space="preserve">
+    <value>Opmerking over de waarde voor "emissie"</value>
+  </data>
+        <data name="p12_makeup_description" xml:space="preserve">
+    <value>Opmerking over de waarde voor "aanvulling"</value>
+  </data>
+        <data name="p12_restrictions_of_EC" xml:space="preserve">
+    <value>EU_beperkingen</value>
+  </data>
+        <data name="p12_makeup" xml:space="preserve">
+    <value>Aanvulling</value>
+  </data>
+        <data name="p12_emission" xml:space="preserve">
+    <value>Emissie</value>
+  </data>
+        <data name="p12_containment" xml:space="preserve">
+    <value>Containment technologies used to minimise emissions(if applicable)</value>
+  </data>
+        <data name="p13_h2" xml:space="preserve">
+    <value>14. In uw installatie vernietigde hoeveelheden</value>
+  </data>
+        <data name="p13_formHelpText" xml:space="preserve">
+    <value>Vermeld alleen hoeveelheden die in uw installatie zijn vernietigd. Stoffen die ter vernietiging naar andere installaties zijn gestuurd, dient u in tabel 10 op te nemen.</value>
+  </data>
+        <data name="p13_formHelpText2" xml:space="preserve">
+    <value>(alle hoeveelheden in kilogram, zonder komma’s, punten of spaties).</value>
+  </data>
+        <data name="p13_destruction" xml:space="preserve">
+    <value>Vernietigingsmethode</value>
+  </data>
+        <data name="p13_destruction_technology" xml:space="preserve">
+    <value>Vernietigingsmethode</value>
+  </data>
+        <data name="p13_label_textarea_comment" xml:space="preserve">
+    <value>Gelieve hier eventuele nadere opmerkingen of verklaringen te geven over het gebruik als grondstof of technische hulpstof</value>
+  </data>
+        <data name="p12a_warning" xml:space="preserve">
+    <value>Table 13 is no longer applicable</value>
+  </data>
+        <data name="p12a_h2" xml:space="preserve">
+    <value>13. Verbruik binnen de rapporterende onderneming anders dan als grondstof of technische hulpstof</value>
+  </data>
+        <data name="p12a_formHelpText" xml:space="preserve">
+    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+  </data>
+        <data name="p16_h2" xml:space="preserve">
+    <value>Bevestiging rapportagegegevens</value>
+  </data>
+        <data name="p16_success" xml:space="preserve">
+    <value>Indiening geslaagd</value>
+  </data>
+        <data name="p16_submitted_text" xml:space="preserve">
+    <value>De gegevens zijn opgeslagen in de BDR_envelop. Ga terug naar de BDR_envelop om de indiening af te ronden. Daarvoor moet u een automatische controle uitvoeren en daarna de BDR_envelop versturen.</value>
+  </data>
+        <data name="p16_comment" xml:space="preserve">
+    <value>U kunt hier eventueel nadere opmerkingen of uitleg geven over de rapportagegegevens.</value>
+  </data>
+        <data name="p17_h2" xml:space="preserve">
+    <value>Inleiding</value>
+  </data>
+        <data name="p17_introtext_1" xml:space="preserve">
+    <value>Dit formulier is bestemd voor:</value>
+  </data>
+        <data name="p17_producers" xml:space="preserve">
+    <value>Producenten</value>
+  </data>
+        <data name="p17_producers_text" xml:space="preserve">
+    <value>van gereguleerde stoffen</value>
+  </data>
+        <data name="p17_importers" xml:space="preserve">
+    <value>Importeurs</value>
+  </data>
+        <data name="p17_importers_text" xml:space="preserve">
+    <value>van gereguleerde en nieuwe stoffen, ook bij invoer met het oog op vernietiging</value>
+  </data>
+        <data name="p17_exporters" xml:space="preserve">
+    <value>Exporteurs</value>
+  </data>
+        <data name="p17_exporters_text" xml:space="preserve">
+    <value>van gereguleerde en nieuwe stoffen</value>
+  </data>
+        <data name="p17_dest" xml:space="preserve">
+    <value>Installaties voor vernietiging</value>
+  </data>
+        <data name="p17_dest_text" xml:space="preserve">
+    <value>van gereguleerde stoffen</value>
+  </data>
+        <data name="p17_fdstpau" xml:space="preserve">
+    <value>Gebruikers van gereguleerde stoffen</value>
+  </data>
+        <data name="p17_fdstpau_text" xml:space="preserve">
+    <value>bij gebruik als grondstof of als technische hulpstof</value>
+  </data>
+        <data name="p17_introtext_2" xml:space="preserve">
+    <value>Dit formulier is, afhankelijk van de gekozen activiteit(en), bestemd voor de rapportage van productie, verkoop, invoer, uitvoer, gebruik en vernietiging per afzonderlijke stof. U hoeft alleen de tabellen in te vullen die voor u toegankelijk zijn.</value>
+  </data>
+        <data name="p17_introtext_3" xml:space="preserve">
+    <value>De gebruikte afkortingen en definities vindt u in de verordening:</value>
+  </data>
+        <data name="p17_introtext_4" xml:space="preserve">
+    <value>Deze rapportage mag geen gegevens bevatten van andere installaties in andere lidstaten van de Europese Unie, zelfs als die eigendom zijn van de rapporterende onderneming. Alle hoeveelheden dienen te worden uitgedrukt in kilogram met een precisie van ±1 kg. U hoeft geen decimalen te vermelden. U dient naar boven af te ronden. U kunt geen komma's, punten of spaties gebruiken als scheidingsteken voor duizendtallen of decimalen.</value>
+  </data>
+        <data name="p17_introtext_5" xml:space="preserve">
+    <value>Lees, voordat u het formulier invult, de rapportagehandleiding op onze website:</value>
+  </data>
+        <data name="p_first_select_use" xml:space="preserve">
+    <value>Om een toepassing te kiezen, klikt u hieronder op de knop "Toevoegen".</value>
+  </data>
+        <data name="p_first_select_process" xml:space="preserve">
+    <value>Om een proces te kiezen, klikt u hieronder op de knop "Toevoegen".</value>
+  </data>
+        <data name="p_first_select_destruction" xml:space="preserve">
+    <value>Om een vernietiging te kiezen, klikt u hieronder op de knop "Toevoegen".</value>
+  </data>
+        <data name="no_err" xml:space="preserve">
+    <value>Geen fouten.</value>
+  </data>
+        <data name="err_numberField" xml:space="preserve">
+    <value>Moet een niet_negatief geheel getal zijn.</value>
+  </data>
+        <data name="err_numberFieldNonNeg" xml:space="preserve">
+    <value>Niet_negatief geheel getal</value>
+  </data>
+        <data name="err_removeRow" xml:space="preserve">
+    <value>U kunt de rij pas wissen nadat u de al ingevoerde waarden heeft gewist.</value>
+  </data>
+        <data name="alert_without_decimal_digits" xml:space="preserve">
+    <value>Let op! De hoeveelheid moet worden uitgedrukt als een geheel getal zonder decimalen. Gebruik geen komma's, punten of spaties.</value>
+  </data>
+        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+    <value>Let op! De hoeveelheid moet worden uitgedrukt als een niet_negatief geheel getal zonder decimalen. Gebruik geen komma's, punten of spaties. Emissieveld: 0 is niet toegestaan.</value>
+  </data>
+        <data name="alert_non_negative_figure" xml:space="preserve">
+    <value>Let op! De waarde mag geen negatief getal zijn.</value>
+  </data>
+        <data name="alert_should_be_figure" xml:space="preserve">
+    <value>Let op! De waarde mag alleen cijfers bevatten.</value>
+  </data>
+        <data name="alert_contains_more_digits" xml:space="preserve">
+    <value>Let op! De ingevoerde waarde bevat meer decimalen dan verwacht. Het maximumaantal is drie.</value>
+  </data>
+        <data name="context_lable_confirmed" xml:space="preserve">
+    <value>Bevestigd</value>
+  </data>
+        <data name="context_lable_modified" xml:space="preserve">
+    <value>Gewijzigd</value>
+  </data>
+        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+    <value>Bevestigen of wijzigen</value>
+  </data>
+        <data name="vat_missing" xml:space="preserve">
+    <value>VAT Code is missing. Please update the company info.</value>
+  </data>
+        <data name="customprocedure_free_circulation" xml:space="preserve">
+    <value>Vrij verkeer</value>
+  </data>
+        <data name="customprocedure_re_export" xml:space="preserve">
+    <value>Wederuitvoer</value>
+  </data>
+        <data name="customprocedure_re_import" xml:space="preserve">
+    <value>Wederinvoer</value>
+  </data>
+        <data name="customprocedure_transit" xml:space="preserve">
+    <value>Doorvoer</value>
+  </data>
+        <data name="label_content_saved" xml:space="preserve">
+    <value>Inhoud opgeslagen:</value>
+  </data>
+        <data name="labe_save_failed" xml:space="preserve">
+    <value>Opslag mislukt:</value>
+  </data>
+        <data name="span_language" xml:space="preserve">
+    <value>Taal:</value>
+  </data>
+        <data name="label_validation_errors" xml:space="preserve">
+    <value>Valideringsfouten</value>
+  </data>
+        <data name="label_hide" xml:space="preserve">
+    <value>Verbergen</value>
+  </data>
+        <data name="label_complete_info" xml:space="preserve">
+    <value>Contactgegevens onderneming aanvullen</value>
+  </data>
+        <data name="label_edit_info" xml:space="preserve">
+    <value>Contactgegevens onderneming aanpassen</value>
+  </data>
+        <data name="label_substances" xml:space="preserve">
+    <value>Stoffen</value>
+  </data>
+        <data name="label_substance" xml:space="preserve">
+    <value>Stof</value>
+  </data>
+        <data name="hint_delete_substance" xml:space="preserve">
+    <value>Geselecteerde stof wissen</value>
+  </data>
+        <data name="label_add" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+        <data name="alert_already_added" xml:space="preserve">
+    <value>De stof is al toegevoegd aan de lijst.</value>
+  </data>
+        <data name="hint_insert_other" xml:space="preserve">
+    <value>Andere stof toevoegen</value>
+  </data>
+        <data name="label_add_other" xml:space="preserve">
+    <value>Andere toevoegen</value>
+  </data>
+        <data name="label_delete_subs" xml:space="preserve">
+    <value>Stof wissen</value>
+  </data>
+        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+    <value>Stof gewist.</value>
+  </data>
+        <data name="label_ok" xml:space="preserve">
+    <value> OK</value>
+  </data>
+        <data name="div_deleting_in_progress" xml:space="preserve">
+    <value>Even geduld a.u.b. De stof wordt gewist...</value>
+  </data>
+        <data name="span_selected_subs_is" xml:space="preserve">
+    <value>Weet u zeker dat u de geselecteerde stof op alle formulieren wilt wissen? Geselecteerde stof:</value>
+  </data>
+        <data name="label_delete" xml:space="preserve">
+    <value>Wissen</value>
+  </data>
+        <data name="label_cancle" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+        <data name="label_inportant" xml:space="preserve">
+    <value>Belangrijk!</value>
+  </data>
+        <data name="span_remove_subs" xml:space="preserve">
+    <value>U verwijdert de stof</value>
+  </data>
+        <data name="span_delete_values" xml:space="preserve">
+    <value>. U kunt een stof pas wissen nadat u op de formulieren de ervoor ingevoerde gegevens heeft gewist.</value>
+  </data>
+        <data name="hint_delete_selected" xml:space="preserve">
+    <value>Selectie verwijderen</value>
+  </data>
+        <data name="label_add_row" xml:space="preserve">
+    <value>Nieuwe rij toevoegen</value>
+  </data>
+        <data name="label_other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+        <data name="td_strong_make_up" xml:space="preserve">
+    <value>Aanvulling</value>
+  </data>
+        <data name="td_estimation_next_year" xml:space="preserve">
+    <value>Schatting volgend rapportagejaar</value>
+  </data>
+        <data name="td_strong_emission" xml:space="preserve">
+    <value>Emissie</value>
+  </data>
+        <data name="label_certify_correctness" xml:space="preserve">
+    <value>Bevestiging rapportagegegevens</value>
+  </data>
+        <data name="hint_save_envelope" xml:space="preserve">
+    <value>De gegevens worden gevalideerd en in de BDR_envelop opgeslagen.</value>
+  </data>
+        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+    <value>Nadat u bevestigd heeft dat alle gegevens juist zijn, wordt de rapportage gevalideerd en opgeslagen in de BDR_envelop.</value>
+  </data>
+        <data name="hint_continue_envelope" xml:space="preserve">
+    <value>Doorgaan met BDR_envelop</value>
+  </data>
+        <data name="span_or" xml:space="preserve">
+    <value> of</value>
+  </data>
+        <data name="label_reopen_form" xml:space="preserve">
+    <value>Formulier opnieuw openen</value>
+  </data>
+        <data name="label_previous_form" xml:space="preserve">
+    <value>Vorig formulier</value>
+  </data>
+        <data name="label_next_form" xml:space="preserve">
+    <value>Volgend formulier</value>
+  </data>
+        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+    <value>Slaat de gegevens op in de BDR_envelop, zonder het webformulier te verlaten</value>
+  </data>
+        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+    <value>Slaat de gegevens op in de BDR_envelop en keert terug naar de BDR_envelop</value>
+  </data>
+        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+    <value>Terug naar de BDR_envelop zonder de gegevens op te slaan</value>
+  </data>
+        <data name="label_print_preview" xml:space="preserve">
+    <value>Afdrukvoorbeeld</value>
+  </data>
+        <data name="label_run_qa" xml:space="preserve">
+    <value>Gegevenscontrole</value>
+  </data>
+        <data name="value_table_3" xml:space="preserve">
+    <value>Tabel 3: Totale productie – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_4" xml:space="preserve">
+    <value>Tabel 4: Productie in verband met industriële rationalisering – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_5" xml:space="preserve">
+    <value>Tabel 5: Recycling en regeneratie door producenten – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_6" xml:space="preserve">
+    <value>Tabel 6: Van ondernemingen in de EU ontvangen hoeveelheden (bijv. aankopen) – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="usetype_value_table_6" xml:space="preserve">
+    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_7" xml:space="preserve">
+    <value>Tabel 7: Totale invoer uit landen of gebieden buiten de EU – Dit dient een niet_negatief getal te zijn, zonder decimalen.</value>
+  </data>
+        <data name="value_table_8_non_negative" xml:space="preserve">
+    <value>Tabel 8: Totale voorraad – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+    <value>Tabel 8: Totale voorraad – De voorraad op 1 januari is niet gelijk aan die op 31 december van het voorafgaande jaar. Verklaar waarom.</value>
+  </data>
+        <data name="value_table_9" xml:space="preserve">
+    <value>Tabel 9: Voorraad van producenten voor geselecteerde toepassingen – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_10" xml:space="preserve">
+    <value>Tabel 10: In het rapportagejaar op de EU_markt gebrachte hoeveelheid (verkoop enz.) – Dit dient een negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="usetype_value_table_10" xml:space="preserve">
+    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_11" xml:space="preserve">
+    <value>Tabel 11: Uitvoer naar landen of gebieden buiten de EU – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_12_makeup" xml:space="preserve">
+    <value>Tabel 12: Verbruik binnen de rapporterende onderneming: Aanvulling – Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_12_emission" xml:space="preserve">
+    <value>Tabel 12: Verbruik binnen de rapporterende onderneming: Emissie – Dit dient een niet_negatief getal te zijn zonder decimalen. 0 is niet toegestaan.</value>
+  </data>
+        <data name="value_table_13" xml:space="preserve">
+    <value>Tabel 13: Verbruik binnen de rapporterende onderneming: Dit dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="value_table_14" xml:space="preserve">
+    <value>Tabel 14: Vernietiging – De hoeveelheid dient een niet_negatief getal te zijn zonder decimalen.</value>
+  </data>
+        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
+        <data name="company_information" xml:space="preserve">
+    <value>Contactgegevens onderneming</value>
+  </data>
+        <data name="transaction_info" xml:space="preserve">
+    <value>Gegevens over de te rapporteren transacties (jaar, activiteit):</value>
+  </data>
+        <data name="msg_fix_validation_errors" xml:space="preserve">
+    <value>Gelieve de valideringsfouten bovenaan het formulier te corrigeren voordat u het formulier sluit.</value>
+  </data>
+        <data name="msg_fix_cert_errors" xml:space="preserve">
+    <value>Gelieve valideringsfouten te corrigeren voordat u de gegevens bevestigt.</value>
+  </data>
+        <data name="msg_save_error" xml:space="preserve">
+    <value>Er is iets misgegaan bij het opslaan van de gegevens.</value>
+  </data>
+        <data name="msg_loading_error" xml:space="preserve">
+    <value>Er is iets misgegaan bij het laden van de gegevens.</value>
+  </data>
+        <data name="msg_missing_value" xml:space="preserve">
+    <value>Er ontbreken verplichte gegevens.</value>
+  </data>
+        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+  </data>
+        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
+        <data name="msg_table12_factor" xml:space="preserve">
+    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+  </data>
+        <data name="form_validation" xml:space="preserve">
+    <value>Validering van het formulier</value>
+  </data>
+        <data name="hint_help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+        <data name="msg_substance_alrady_added" xml:space="preserve">
+    <value>De stof is al toegevoegd aan de lijst.</value>
+  </data>
+        <data name="delete_in_progress" xml:space="preserve">
+    <value>Even geduld a.u.b. De stof wordt gewist...</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
+  </data>
+        <data name="msg_cannot_select_nil" xml:space="preserve">
+    <value>Cannot select NIL report if any activity is already selected.</value>
+  </data>
+        <data name="msg_activity_or_nil" xml:space="preserve">
+    <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
+  </data>
+        <data name="msg_sub_cannot_empty" xml:space="preserve">
+    <value>The substance code cannot be empty.</value>
+  </data>
+        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
+  </data>
+</root>

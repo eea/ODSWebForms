@@ -15,17 +15,15 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
-
+            
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
 
-            PageId = Constants.cteScreen9;
+            PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen9).First().id;
             ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
 
             var myModel = new Models.Table9Model();
@@ -50,7 +48,12 @@ namespace ODSForms.Controllers
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
-                myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                //Add to the total of the susbtance
+                if (record.quantity != null && record.quantity != -1)
+                {
+                    myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                }
+                
                 if (myModel.TotalRow[record.idSubstance] < 0)
                 {
                     myModel.TotalRow[record.idSubstance] = 0;
@@ -70,7 +73,7 @@ namespace ODSForms.Controllers
         {
             try
             {
-                PageId = Constants.cteScreen9;
+                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen9).First().id;
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();

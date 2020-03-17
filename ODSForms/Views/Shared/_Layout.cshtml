@@ -15,37 +15,118 @@
     @Scripts.Render("~/bundles/modernizr")
 
 </head>
-<body class="fullscreen">
-    <div class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-            </div>
-            <div class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">
-                    <li>@Html.ActionLink("Start", "Index", "CompanyReports")</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
-                    <!--
-                        <li>@Html.ActionLink("ES", "ChangeLanguage", new { language = "es" }, null)</li>
-                        <li>@Html.ActionLink("EN", "ChangeLanguage", new { language = "en" }, null)</li>
-        -->
-                </ul>
-            </div>
+<body class="fullscreen" style="padding-top: 5px">
+    <div id="toolribbon">
+        <div id="lefttools">
+            <a id="eealink" style="background: url(https://www.eionet.europa.eu/styles/eionet2007/eealogo-1.gif)" href="https://www.eea.europa.eu/">EEA</a>
         </div>
     </div>
+    <div id="pagehead">
+        <a href="/"><img src="https://www.eionet.europa.eu/styles/eionet2007/top_graphic.gif" alt="Logo" id="logo"></a>
+        <div id="networktitle">Eionet</div>
+        <div id="sitetitle">Web Questionnaires</div>
+        <div id="sitetagline">This service is part of Reportnet</div>
+    </div>
+    <div id="menuribbon" style="margin-bottom: 5px"></div>
+
     <div class="container body-content" id="container">
+        <div class="right_buttons">
+            <div class="language-buttons">
+                <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid langue_label label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><span id="lan_div-value" class="xfValue">Lengua:</span></div>
+                <div id="lan_div_bg" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_bg-value" name="t_lan_div_bg" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("BG", "ChangeLanguage", new { language = "bg" }, null)</button></div>
+                <div id="lan_div_cs" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_cs-value" name="t_lan_div_cs" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("CS", "ChangeLanguage", new { language = "cs" }, null)</button></div>
+                <div id="lan_div_da" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_da-value" name="t_lan_div_da" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("DA", "ChangeLanguage", new { language = "da" }, null)</button></div>
+                <div id="lan_div_de" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_de-value" name="t_lan_div_de" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("DE", "ChangeLanguage", new { language = "de" }, null)</button></div>
+                <div id="lan_div_el" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_el-value" name="t_lan_div_el" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("EL", "ChangeLanguage", new { language = "el" }, null)</button></div>
+                <div id="lan_div_en" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_en-value" name="t_lan_div_en" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("EN", "ChangeLanguage", new { language = "en" }, null)</button></div>
+                <div id="lan_div_es" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_es-value" name="t_lan_div_es" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("ES", "ChangeLanguage", new { language = "es" }, null)</button></div>
+                <div id="lan_div_et" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_et-value" name="t_lan_div_et" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("ET", "ChangeLanguage", new { language = "et" }, null)</button></div>
+                <div id="lan_div_fi" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_fi-value" name="t_lan_div_fi" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("FI", "ChangeLanguage", new { language = "fi" }, null)</button></div>
+                <div id="lan_div_fr" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_fr-value" name="t_lan_div_fr" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("FR", "ChangeLanguage", new { language = "fr" }, null)</button></div>
+                <div id="lan_div_ga" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_ga-value" name="t_lan_div_ga" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("GA", "ChangeLanguage", new { language = "ga" }, null)</button></div>
+                <div id="lan_div_hr" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_hr-value" name="t_lan_div_hr" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("HR", "ChangeLanguage", new { language = "hr" }, null)</button></div>
+                <div id="lan_div_hu" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_hu-value" name="t_lan_div_hu" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("HU", "ChangeLanguage", new { language = "hu" }, null)</button></div>
+                <div id="lan_div_it" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_it-value" name="t_lan_div_it" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("IT", "ChangeLanguage", new { language = "it" }, null)</button></div>
+                <div id="lan_div_lt" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_lt-value" name="t_lan_div_lt" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("LT", "ChangeLanguage", new { language = "lt" }, null)</button></div>
+                <div id="lan_div_lv" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_lv-value" name="t_lan_div_lv" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("LV", "ChangeLanguage", new { language = "lv" }, null)</button></div>
+                <div id="lan_div_mt" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_mt-value" name="t_lan_div_mt" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("MT", "ChangeLanguage", new { language = "mt" }, null)</button></div>
+                <div id="lan_div_nl" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_nl-value" name="t_lan_div_nl" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("NL", "ChangeLanguage", new { language = "nl" }, null)</button></div>
+                <div id="lan_div_pl" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_pl-value" name="t_lan_div_pl" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("PL", "ChangeLanguage", new { language = "pl" }, null)</button></div>
+                <div id="lan_div_pt" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_pt-value" name="t_lan_div_pt" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("PT", "ChangeLanguage", new { language = "pt" }, null)</button></div>
+                <div id="lan_div_ro" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_ro-value" name="t_lan_div_ro" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("RO", "ChangeLanguage", new { language = "ro" }, null)</button></div>
+                <div id="lan_div_sk" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sk-value" name="t_lan_div_sk" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("SK", "ChangeLanguage", new { language = "sk" }, null)</button></div>
+                <div id="lan_div_sl" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sl-value" name="t_lan_div_sl" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("SL", "ChangeLanguage", new { language = "sl" }, null)</button></div>
+                <div id="lan_div_sv" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sv-value" name="t_lan_div_sv" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("SV", "ChangeLanguage", new { language = "sv" }, null)</button></div>
+            </div>
+        </div>
+
         @RenderBody()
         <hr />
-        <footer>
-        </footer>
+        <footer></footer>
     </div>
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+
+    <script>
+        var languageArray = ["BG", "CS", "DA", "DE", "EL", "EN", "ES", "ET", "FI", "FR", "GA", "HR", "HU", "IT", "LT", "LV", "MT", "NL", "PL", "PT", "RO", "SK", "SL", "SV"];
+
+        function selectLanguageXfReadOnly(id) {
+            document.getElementById(id).classList.add("xfReadOnly");
+        }
+
+        function selectLanguageBtnDisabled(id) {
+            var selected = document.getElementById(id);
+            document.getElementById(id).disabled = false;
+            for (i = 0; i < languageArray.length; i++) {
+                var compare = languageArray[i].toLowerCase();
+                if (selected.name.includes(compare)) {
+                    document.getElementById(id).disabled = true;
+                } else {
+                    var idOtherBtn = "lan_div_" + compare + "-value";
+                    document.getElementById(idOtherBtn).disabled = false;
+                    var idOtherBtn2 = "lan_div_" + compare;
+                    document.getElementById(idOtherBtn2).classList.remove("xfReadOnly");
+                    document.getElementById(idOtherBtn2).classList.add("xfReadWrite");
+                }
+            }
+        }
+
+        function readCookie(name) {
+
+            var nameEQ = name + "=";
+            var cookieArray = document.cookie.split(';');
+
+            for (var i = 0; i < cookieArray.length; i++) {
+                var selectedCookie = cookieArray[i];
+                while (selectedCookie.charAt(0) == ' ') {
+                    selectedCookie = selectedCookie.substring(1, selectedCookie.length);
+                }
+                if (selectedCookie.indexOf(nameEQ) == 0) {
+                    return decodeURIComponent(selectedCookie.substring(nameEQ.length, selectedCookie.length));
+                }
+            }
+
+            return null;
+
+        }
+
+        var languageCookie = readCookie("Language");
+
+        var idDiv = "lan_div_" + languageCookie;
+        selectLanguageXfReadOnly(idDiv);
+        var idBtn = "lan_div_" + languageCookie + "-value";
+        selectLanguageBtnDisabled(idBtn);
+
+    </script>
+
+    <div id="pagefoot" style="max-width: none;">
+        <p><a href="mailto:helpdesk@eionet.europa.eu">E-mail</a> | <a href="mailto:helpdesk@eionet.europa.eu?subject=Feedback%20from%20the%20WebQ2%20website">Feedback</a></p>
+        <p>
+            <a href="https://www.eea.europa.eu/"><b>European Environment Agency</b></a>
+            <br>Kgs. Nytorv 6, DK-1050 Copenhagen K, Denmark
+        </p>
+    </div>
 </body>
 </html>

@@ -58,7 +58,7 @@ namespace ODSForms.Controllers
         }
 
 
-        /*
+        
         public ActionResult ChangeLanguage(string language)
         {
             if (!string.IsNullOrEmpty(language))
@@ -71,7 +71,7 @@ namespace ODSForms.Controllers
             Response.Cookies.Add(cookie);
             return RedirectToAction("Index");
         }
-        */    
+          
         /// <summary>
         /// Sets and returns the page id
         /// </summary>

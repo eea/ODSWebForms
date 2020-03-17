@@ -7,24 +7,20 @@
 
 
 <script>
-
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-
+            $("#otherType").removeAttr("hidden")
+            $("#otherTypeLa").removeAttr("hidden")
         }
         else {
-            $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
+            $("#otherTypeLa").attr("hidden", "true");
             $("#otherType").val("");
-
         }
     }
 
-
-
-
     function checkCompleteness() {
-        if ($("#customsProcedure option:selected").val() == "") {
+        if ($("#customsProcedure option:selected").val() == "" || $("#customsProcedure option:selected").val() == "-1") {
             $("#customsProcedure").css("border", "1px solid red")
             alert("Missing mandatory values");
             return false;
@@ -44,6 +40,12 @@
         }
         if ($("#selUseTypes option:selected").val() == 1) {
             $("#selUseTypes").css("border", "1px solid red")
+            alert("Missing mandatory values");
+            return false;
+        
+        }else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {
+           //alert("The type other requires a description");
+            $("#otherType").css("border", "1px solid red")
             alert("Missing mandatory values");
             return false;
         }
@@ -67,7 +69,7 @@
                 useTypeinTable = useTypeinTable + $(document.getElementById("hdnOD_" + code)).val()
             }
 
-            alert(useTypeinTable +" / "+ useType)
+          
             if (
                 $(document.getElementById("hdn_" + code)).length > 0
                 && useTypeinTable == useType
@@ -109,11 +111,11 @@
             //$("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
             $("#selUseTypes").val(1);
             $("#otherType").val("");
-            $("#otherType").attr("readonly", "readonly");
+            $("#otherType").attr("hidden", "true");
+            $("#otherTypeLa").attr("hidden", "true");
             $("#customsProcedure").val(-1);
-            $("#CompanyCountry").val(-1);
+            $("#CompanyCountry").val(0);
             refreshPattern();
-
         }
     }
    
@@ -171,28 +173,30 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
-    <h1>User @ViewBag.RoleTitle</h1>
-    <hr style="border-color:transparent;">
-    <!-- Company info -->
     <div class="row">
-        <div class="col-lg-6"></div>
-        <div class="col-lg-2"><h1>CompanyID: @Html.DisplayFor(model => model.CompanyCode)</h1></div>
-        <div class="col-lg-2"><h1>Company: @Html.DisplayFor(model => model.CompanyName)</h1></div>
-        <div class="col-lg-2"><h1>Transaction year: @Html.DisplayFor(model => model.Year)</h1></div>
+        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <!-- Company info -->
+        <div style="float:right;">
+            <ul style="border:solid; border-width: 1px; list-style:none">
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyId: </b>@Html.DisplayFor(model => model.CompanyCode)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.companyName: </b>@Html.DisplayFor(model => model.CompanyName)</li>
+                <li style="padding: 3px"><b>@ODSForms.Resources.Resource.transactionYear: </b>@Html.DisplayFor(model => model.Year)</li>
+            </ul>
+        </div>
     </div>
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("navigate", "Table7", FormMethod.Post, new { id = "reportForm" }))
     {
         <div>
-            <h2><span>7. Total imports from countries or territories outside EU.</span></h2>
+            <h2><span>@ODSForms.Resources.Resource.p7_h2</span></h2>
             <div class="row">
                 <div class="col-lg-12">
-                    (All quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)
+                    @ODSForms.Resources.Resource.p7_formHelpText
                 </div>
             </div>
             <div class="row">
                 <div class="col-lg-12">
-                    To start select a use by clicking on the Add button below
+                    @ODSForms.Resources.Resource.p_first_select_use
                 </div>
             </div>
             <hr style="border-color:transparent;">
@@ -204,9 +208,9 @@
                             <tr>
                                 <!--// CAUTION locate company name
     // Here there is a column additional (Companies' names) (before USE column)-->
-                                <th style="width:20%;">USE</th><!--Company name-->
-                                <th style="width:20%;">Customs procedure</th>   <!--Substance-->
-                                <th style="width:20%;">Source country</th>   <!--Substance-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p4_use</th><!--Company name-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p7_title1</th>   <!--Substance-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p7_title2</th>   <!--Substance-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
 
@@ -240,6 +244,11 @@
                                         if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                         {
                                             value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString(): "";
+
+                                            if(value == "-1")
+                                            {
+                                                value = "";
+                                            }
                                         }
                                     }
                                     <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
@@ -251,7 +260,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>Total</b></td>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
                                 <td>&nbsp;</td>
                                 <td>&nbsp;</td>
                                 @if (@Model.TotalRow != null)
@@ -276,29 +285,45 @@
             <div class="row">
                 <div class="col-lg-12">
                     <fieldset>
-                        <h2>Add new</h2>
-                        <div class="row">
-                            <div class="col-lg-4">
-                                Customs procedure:
-                                @Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures,"Key","Value"))
-                            </div>
-                            <div class="col-lg-4">
-                                Country:
-                                @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <select id="selUseTypes" onchange="openOther();">
-                                    @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                    {
-                                        <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
-                                    }
-                                </select>
-                                @Html.TextBox("otherType", "", new { @readonly = "readonly" })
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-default" onclick="fncAddNeW();"/>
-                            </div>
-                        </div>
+                        <h2>@ODSForms.Resources.Resource.label_add_row</h2>
+                        <ul style="float:left; margin:0px; list-style:none">
+                            <li style="padding: 5px">
+                                <span>@ODSForms.Resources.Resource.p7_title1:</span>
+                                <span style="margin-left:5px">@Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures, "Key", "Value"))</span>
+                            </li>
+                            <li style="padding: 5px">
+                                <span>@ODSForms.Resources.Resource.country:</span>
+                                <span style="margin-left:77px">@Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))</span>
+                            </li>
+                        </ul>
+                        
+                        <ul style="float: left; margin:0px; margin-left: 50px; list-style:none">
+                            <li class="row">
+
+                                <div class="col-lg-6">@ODSForms.Resources.Resource.usetype</div>
+                                <div id="otherTypeLa" hidden="hidden" class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
+
+
+                            </li>
+                            <li class="row">
+
+                                <div class="col-lg-6">
+                                    <select id="selUseTypes" onchange="openOther();">
+                                        @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                        {
+                                            <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-lg-4">
+                                    @Html.TextBox("otherType", "", new { @hidden = "true" })
+                                </div>
+                                <div class="col-lg-2">
+                                    <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
+                                </div>
+
+                            </li>
+                        </ul>
                     </fieldset>
                 </div>
             </div>
