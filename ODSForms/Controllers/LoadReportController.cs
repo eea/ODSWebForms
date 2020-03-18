@@ -135,6 +135,9 @@ namespace ODSForms.Controllers
             return response;
         }
 
+        private int getSectionId(int pNum) {
+            return db.ReportSections.Where(rs => rs.num == pNum).First().id;
+        }
 
         private void removeData(long pReportId) {
 
@@ -752,9 +755,9 @@ namespace ODSForms.Controllers
                             if (isInSubstanceList(pIdODSReporting,substance)) {
                                 ReportSubstances myElement = new ReportSubstances();
                                 myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = Constants.cteScreen3;
+                                myElement.idSection = getSectionId(Constants.cteScreen3);
                                 myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                 myElement.idSubstance = substance;
                                 myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                 db.ReportSubstances.Add(myElement);
@@ -826,9 +829,9 @@ namespace ODSForms.Controllers
                                 {
                                     ReportSubstances myElement = new ReportSubstances();
                                     myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = Constants.cteScreen4;
+                                    myElement.idSection = getSectionId(Constants.cteScreen4);
                                     myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     myElement.company = company;
@@ -887,9 +890,9 @@ namespace ODSForms.Controllers
                             if (isInSubstanceList(pIdODSReporting,substance)) {
                                 ReportSubstances myElement = new ReportSubstances();
                                 myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = Constants.cteScreen5;
+                                myElement.idSection = getSectionId(Constants.cteScreen5);
                                 myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                 myElement.idSubstance = substance;
                                 myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                 db.ReportSubstances.Add(myElement);
@@ -961,9 +964,9 @@ namespace ODSForms.Controllers
                                 {
                                     ReportSubstances myElement = new ReportSubstances();
                                     myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = Constants.cteScreen6;
+                                    myElement.idSection = getSectionId(Constants.cteScreen6);
                                     myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     myElement.company = company;
@@ -1026,9 +1029,9 @@ namespace ODSForms.Controllers
                                 {
                                     ReportSubstances myElement = new ReportSubstances();
                                     myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = Constants.cteScreen7;
+                                    myElement.idSection = getSectionId(Constants.cteScreen7);
                                     myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.country = country;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
@@ -1085,9 +1088,9 @@ namespace ODSForms.Controllers
                             if (isInSubstanceList(pIdODSReporting,substance)) {
                                 ReportSubstances myElement = new ReportSubstances();
                                 myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = Constants.cteScreen8;
+                                myElement.idSection = getSectionId(Constants.cteScreen8);
                                 myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                 myElement.idSubstance = substance;
                                 //myElement.estimatedQuantity = (quantity.Attributes["stocksPrevYear"].Value == "")? (int?)(null) : int.Parse(quantity.Attributes["stocksPrevYear"].Value);
                                 myElement.stocksDate= element.Attributes["date"].Value;
@@ -1140,9 +1143,9 @@ namespace ODSForms.Controllers
                             if (isInSubstanceList(pIdODSReporting,substance)) {
                                 ReportSubstances myElement = new ReportSubstances();
                                 myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = Constants.cteScreen9;
+                                myElement.idSection = getSectionId(Constants.cteScreen9);
                                 myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                 myElement.idSubstance = substance;
                                 //myElement.estimatedQuantity = int.Parse(quantity.Attributes["stocksPrevYear"].Value);
                                 myElement.stocksDate= element.Attributes["date"].Value;
@@ -1216,9 +1219,9 @@ namespace ODSForms.Controllers
                                 {
                                     ReportSubstances myElement = new ReportSubstances();
                                     myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = Constants.cteScreen10;
+                                    myElement.idSection = getSectionId(Constants.cteScreen10);
                                     myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     myElement.company = company;
@@ -1280,9 +1283,9 @@ namespace ODSForms.Controllers
                                 {
                                     ReportSubstances myElement = new ReportSubstances();
                                     myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = Constants.cteScreen11;
+                                    myElement.idSection = getSectionId(Constants.cteScreen11);
                                     myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").Attributes["usetype"].InnerText;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.country = country;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
@@ -1445,7 +1448,7 @@ namespace ODSForms.Controllers
                             {
                                 ReportSubstances myElement = new ReportSubstances();
                                 myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = Constants.cteScreen14;
+                                myElement.idSection = getSectionId(Constants.cteScreen14);
                                 myElement.useType = 3; //destruction type
                                 myElement.destructionCode = destruction;
                                 myElement.subject = element.SelectSingleNode("DestructionTechnology").Value;
