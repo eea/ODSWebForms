@@ -39,7 +39,7 @@
     };
 
     function fncAddNeW() {
-        if (fncIsValid() && integrity() ) {
+        if (checkCompleteness() && integrity() ) {
             // if ($("#selUseTypes option:selected").val() != "" && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
             //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
             var text = $("#selUseTypes option:selected").text().replace('(specify)', '').trim();
@@ -88,9 +88,9 @@
         }
     }
 
-    function fncIsValid() {
+    function checkCompleteness() {
         //check if the mandatory fields are filled
-        allFilled = true;
+        var allFilled = true;
 
         if ($("#CompanyName").val() == "") {
             $("#CompanyName").css("border", "1px solid red")

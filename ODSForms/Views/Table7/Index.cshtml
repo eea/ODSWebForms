@@ -20,40 +20,40 @@
     }
 
     function checkCompleteness() {
-        if ($("#customsProcedure option:selected").val() == "" || $("#customsProcedure option:selected").val() == "-1") {
+        var allFilled = true;
+
+        if ($("#customsProcedure").val() == "" || $("#customsProcedure").val() == "-1") {
             $("#customsProcedure").css("border", "1px solid red")
-            alert("Missing mandatory values");
-            return false;
+            allFilled = false;
         }
         else {
             $("#customsProcedure").css("border", "");
         }
 
-
-        if ($("#CompanyCountry option:selected").val() == "0") {
+        if ($("#CompanyCountry").val() == "0") {
             $("#CompanyCountry").css("border", "1px solid red")
-            alert("Missing mandatory values");
-            return false;
+            allFilled = false;
         }
         else {
             $("#CompanyCountry").css("border", "");
         }
-        if ($("#selUseTypes option:selected").val() == 1) {
+
+        if ($("#selUseTypes").val() == 1) {
             $("#selUseTypes").css("border", "1px solid red")
-            alert("Missing mandatory values");
-            return false;
-        
+            allFilled = false;
         }else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {
            //alert("The type other requires a description");
             $("#otherType").css("border", "1px solid red")
-            alert("Missing mandatory values");
-            return false;
+            allFilled = false;
         }
         else {
             $("#selUseTypes").css("border", "");
+            $("#otherType").css("border", "");
         }
-
-        return true;
+        if (!allFilled) {
+            alert("Missing mandatory values");
+        }
+        return allFilled;
     }
 
     function integrity() {
@@ -69,13 +69,13 @@
                 useTypeinTable = useTypeinTable + $(document.getElementById("hdnOD_" + code)).val()
             }
 
-          
+
             if (
                 $(document.getElementById("hdn_" + code)).length > 0
                 && useTypeinTable == useType
                 && $(document.getElementById("hdnCP_" + code)).val() == $("#customsProcedure option:selected").text()
                 && $(document.getElementById("hdnC_" + code)).val() ==  $("#CompanyCountry option:selected").val()
-                
+
             ) {
                 alert("The combination of the selected values already exits in the data table");
                 toReturn = false;
@@ -118,7 +118,7 @@
             refreshPattern();
         }
     }
-   
+
 
     function formIsValid() {
 

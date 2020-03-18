@@ -29,19 +29,25 @@
     }
 
     function checkCompleteness() {
-        if ($("#selDesctTech option:selected").length == 0 || $("#selDesctTech option:selected").val() == 0) {
+        var allFilled = true;
+
+        if ($("#selDesctTech").length == 0 || $("#selDesctTech").val() == 0) {
             $("#selDesctTech").css("border", "1px solid red");
-            alert("The destruction technology is mandatory.");
-            return false;
+            allFilled = false;
         }
         else if ($("#selDesctTech option:selected").val() == @ODSForms.Objects.Constants.cteDestructionOther && $("#otherType").val() == "") {
-            alert("The type other requires a description.");
-            return false;
-
+            $("#otherType").css("border", "1px solid red")
+            allFilled = false;
         } else {
             $("#selDesctTech").css("border", "");
+            $("#otherType").css("border", "");
         }
-        return true;
+
+        if (!allFilled) {
+            alert("Missing mandatory values");
+        }
+
+        return allFilled;
     }
 
     function integrity() {

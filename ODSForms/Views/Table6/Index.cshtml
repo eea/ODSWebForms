@@ -22,8 +22,8 @@
 
     var substances = JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
-    function validateData() {
-        allFilled = true;
+    function checkCompleteness(){
+        var allFilled = true;
         if ($("#CompanyName").val() == "") {
             $("#CompanyName").css("border", "1px solid red")
             allFilled = false;
@@ -70,7 +70,7 @@
 
     function fncAddNeW() {
         //check if the mandatory fields are filledç
-        if (validateData() && integrity()) {
+        if (checkCompleteness() && integrity()) {
             var pattern = "<tr id=\"row_[ROWCOD]\"><td>[COMPANYDESC]<input type=\"hidden\" id=\"hdnC_[ROWCOD].[USETYPE]\" name=\"hdnC_[ROWCOD].[USETYPE]\" value=\"[COMPANYINFO]\" /></td><td>[USETYPEDESC]<input type=\"hidden\" id=\"hdn_[ROWCOD].[USETYPE]\" name=\"hdn_[ROWCOD].[USETYPE]\" value=\"[USETYPE]\" /><input type=\"hidden\" id=\"hdnOD_[ROWCOD].[USETYPE]\" name=\"hdnOD_[ROWCOD].[USETYPE]\" value=\"[OTHERDESC]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCOD]\" /></td></tr>";
             var rowId = Date.now();
             var newRow = pattern.replace(/\[ROWCOD\]/g, rowId);
