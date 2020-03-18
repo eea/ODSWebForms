@@ -49,15 +49,16 @@
             $("#selUseTypes").css("border", "1px solid red")
             allFilled = false;
         }else if ($("#selUseTypes option:selected").val() == @ODSForms.Objects.Constants.cteProcessOther && $("#txtComments").val() == "") {
-            $("#otherType").css("border", "1px solid red")
+            $("#txtComments").css("border", "1px solid red")
             allFilled = false;
         } else if ($("#selUseTypes option:selected").text().includes("CAS") && $("#txtContainment").val() == "") {
-            alert("Containment is required");
+            $("#txtContainment").css("border", "1px solid red");
             allFilled = false;
         }
         else {
             $("#selUseTypes").css("border", "");
-            $("#otherType").css("border", "");
+            $("#txtComments").css("border", "");
+            $("#txtContainment").css("border", "");
         }
 
         if (!allFilled) {
