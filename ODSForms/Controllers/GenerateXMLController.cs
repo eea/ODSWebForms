@@ -590,7 +590,7 @@ namespace ODSForms.Controllers
 
             //SaleEUMarquet
 
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.company }).Distinct().ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.company, rs.subject }).Distinct().ToList())
             {
                 ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity oDSQuantitiesSalesEUMarketSaleEUQuantity = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity();
 
@@ -611,7 +611,7 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesSalesEUMarketSaleEUQuantity.Quantity = new List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8 && rs.company == company.company && rs.useType == company.useType ).ToList())
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject ).ToList())
                 {
 
                     //Company

@@ -61,10 +61,10 @@ namespace ODSForms.Controllers
                 if (!myModel.SelectedDestruction.Any(sut => sut.Code == row.Code && sut.OtherDescription == row.OtherDescription))
                 {
                     myModel.SelectedDestruction.Add(row);
-                    rowsByDestructionTech.Add(row.Code.ToString() + row.OtherDescription.GetHashCode(), row.RowCode);
+                    rowsByDestructionTech.Add(row.Code.ToString() + row.OtherDescription, row.RowCode);
                 }
                 else {
-                    row.RowCode = rowsByDestructionTech[row.Code.ToString() + row.OtherDescription.GetHashCode()];
+                    row.RowCode = rowsByDestructionTech[row.Code.ToString() + row.OtherDescription];
                 }
                 myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
                 //myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (record.comment != null)?record.comment:"");
