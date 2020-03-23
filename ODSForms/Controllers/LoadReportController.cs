@@ -361,6 +361,7 @@ namespace ODSForms.Controllers
                 myQuantity.Country.Desc = element.SelectSingleNode("Country").Attributes["desc"].Value;
                 myQuantity.Code = element.SelectSingleNode("Subject").Attributes["usetype"].Value;
                 myQuantity.OtherDesc = element.SelectSingleNode("Subject").InnerText;
+                myQuantity.Customsprocedure = element.SelectSingleNode("CustomsProcedure").Value;
                 foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                 {
                     if (report.Substances.Select(s => s.Code).ToList().Contains(quantity.SelectSingleNode("SubstanceCode").InnerText))
@@ -1035,6 +1036,7 @@ namespace ODSForms.Controllers
                                     myElement.idSubstance = substance;
                                     myElement.country = country;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
                                     db.ReportSubstances.Add(myElement);
                                 }
                                 else
