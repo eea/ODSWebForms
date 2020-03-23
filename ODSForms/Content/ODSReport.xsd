@@ -607,7 +607,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                             <xs:enumeration value="laboratory uses"/>
                             <xs:enumeration value="process agent uses"/>
                             <xs:enumeration value="refrigeration (for re-export)"/>
-                            <xs:enumeration value="solvent (for re-export"/>
+                            <xs:enumeration value="solvent (for-re-export)"/>
                             <xs:enumeration value="other"/>
                             <xs:enumeration value=""/>
                         </xs:restriction>
