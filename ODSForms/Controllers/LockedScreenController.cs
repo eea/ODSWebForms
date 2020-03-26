@@ -65,6 +65,7 @@ namespace ODSForms.Controllers
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 db.ODSReporting.First(x => x.idODSReporting == reportId).status = Int32.Parse(pForm["Status"]);
+                db.ODSReporting.First(x => x.idODSReporting == reportId).submissionDate = null;
                 storeInDB();
             }
             catch (Exception ex)

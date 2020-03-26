@@ -33,8 +33,20 @@ namespace ODSForms.Controllers
             catch (Exception ex) {
                 //ERROR!
             }
-
-            myModel.Reports = db.ODSReporting.Where(r=> r.company == myModel.Company.id).ToList();
+            List<ODSReporting> reports = db.ODSReporting.Where(r => r.company == myModel.Company.id).ToList();
+            myModel.Reports = new List<CompanyReportRow>();
+            CompanyReportRow reportRow = null;
+            foreach (ODSReporting report in reports)
+            {
+                reportRow = new CompanyReportRow();
+                reportRow.Report = report;
+                if (db.Validation.Where(v => v.idODSReporting == report.idODSReporting).Count() != 0) {
+                    var validation = db.Validation.Where(v => v.idODSReporting == report.idODSReporting).ToList().Last();
+                    reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
+                    reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
+                }
+                myModel.Reports.Add(reportRow);
+            }
 
             return View(myModel);
         }
@@ -87,7 +99,19 @@ namespace ODSForms.Controllers
             //return RedirectToAction("Index");
             Models.CompanyReports myModel = new Models.CompanyReports();
             myModel.Company = db.Companies.Find(Int32.Parse(ConfigurationManager.AppSettings["COMPANY"]));
-            myModel.Reports = db.ODSReporting.Where(r => r.company == idCompany).ToList();
+
+            List<ODSReporting> reports = db.ODSReporting.Where(r => r.company == idCompany).ToList();
+            myModel.Reports = new List<CompanyReportRow>();
+            CompanyReportRow reportRow = null;
+            foreach (ODSReporting report in reports)
+            {
+                reportRow = new CompanyReportRow();
+                reportRow.Report = report;
+                var validation = db.Validation.Where(v => v.idODSReporting == report.idODSReporting).ToList().Last();
+                reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
+                reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
+                myModel.Reports.Add(reportRow);
+            }
 
 
             return PartialView("PartialAjaxReportsView",myModel);

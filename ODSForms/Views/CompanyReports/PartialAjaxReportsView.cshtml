@@ -2,39 +2,44 @@
 <h3>Ongoing Reports</h3>
 <table class="table">
     <tr style="background-color: #00446a; color: #fff;">
-        <th>Year</th>
-        <th>Status</th>
-        <th>@ODSForms.Resources.Resource.dateOfSubmission</th>
-        <th>Report</th> 
-        <th>No Reporting</th>
-        <th>Producer</th>
-        <th>Importer</th>
-        <th>Exporter</th>
-        <th>Process</th>
-        <th>Feedstock</th>
-        <th>Destruction</th>
-        <th>Actions</th>
+        <th style="text-align:center">Reporting Year</th>
+        <th style="text-align:center">Status</th>
+        <th style="text-align:center">Creation Date</th>
+        <th style="text-align:center">@ODSForms.Resources.Resource.dateOfSubmission</th>
+        <th style="text-align:center">Report</th>
+        <th style="text-align:center">No Reporting</th>
+        <th style="text-align:center">Producer</th>
+        <th style="text-align:center">Importer</th>
+        <th style="text-align:center">Exporter</th>
+        <th style="text-align:center">Process</th>
+        <th style="text-align:center">Feedstock</th>
+        <th style="text-align:center">Destruction</th>
+        <th style="text-align:center">Warning</th>
+        <th style="text-align:center">Blocker</th>
+        <th style="text-align:center">Actions</th>
     </tr>
     @foreach (var item in Model.Reports)
     {
-        <tr class="tr_@item.status">
-            <td style="text-align:center">@item.transactionYear</td>
-            <td style="text-align:center">@item.M_Status.status</td>
-            <td style="text-align:center">@((@item.submissionDate.HasValue) ? @item.submissionDate.Value.ToShortDateString() : "")</td>
-            <td style="text-align:center">@item.idODSReporting</td>
-            <td style="text-align:center"><span class=" @(((bool)@item.actor_NoReporting) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-            <td style="text-align:center"><span class=" @(((bool)@item.actor_Producer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-            <td style="text-align:center"><span class=" @(((bool)@item.actor_Importer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-            <td style="text-align:center"><span class=" @(((bool)@item.actor_Exporter) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-            <td style="text-align:center"><span class=" @(((bool)@item.actor_ProcessAgent) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-            <td style="text-align:center"><span class=" @(((bool)@item.actorFeedstock) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-            <td style="text-align:center"><span class=" @(((bool)@item.actor_Destruction) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
-            <td>
-                @Html.ActionLink(" ", "Edit", new { id = item.idODSReporting }, new { @class = "glyphicon glyphicon-edit", @title = "Edit" }) |
-                @Html.ActionLink(" ", "Index", "GenerateXML", new { pid = item.idODSReporting }, new { @class = "glyphicon glyphicon-download", @title = "Download" }) |
-                @Ajax.ActionLink(" ", "Delete", new { id = item.idODSReporting }, new AjaxOptions {  UpdateTargetId = "currentReports", InsertionMode = InsertionMode.Replace, HttpMethod = "POST" }, new { @class = "glyphicon glyphicon-trash", @title = "Delete" })
+        <tr class="tr_@item.Report.status">
+            <td style="text-align:center">@item.Report.transactionYear</td>
+            <td style="text-align:center">@item.Report.M_Status.status</td>
+            <td style="text-align:center">@((@item.Report.creationDate.HasValue) ? @item.Report.creationDate.Value.ToShortDateString() : "")</td>
+            <td style="text-align:center">@((@item.Report.submissionDate.HasValue) ? @item.Report.submissionDate.Value.ToShortDateString() : "")</td>
+            <td style="text-align:center">@item.Report.idODSReporting</td>
+            <td style="text-align:center"><span class=" @(((bool)@item.Report.actor_NoReporting) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+            <td style="text-align:center"><span class=" @(((bool)@item.Report.actor_Producer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+            <td style="text-align:center"><span class=" @(((bool)@item.Report.actor_Importer) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+            <td style="text-align:center"><span class=" @(((bool)@item.Report.actor_Exporter) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+            <td style="text-align:center"><span class=" @(((bool)@item.Report.actor_ProcessAgent) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+            <td style="text-align:center"><span class=" @(((bool)@item.Report.actorFeedstock) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+            <td style="text-align:center"><span class=" @(((bool)@item.Report.actor_Destruction) ? "glyphicon glyphicon-ok" : "glyphicon glyphicon-remove") "></span></td>
+            <td style="text-align:center">@item.WarningCount</td>
+            <td style="text-align:center">@item.BlockerCount</td>
+            <td style="text-align:center">
+                @Html.ActionLink(" ", "Edit", new { id = item.Report.idODSReporting }, new { @class = "glyphicon glyphicon-edit", @title = "Edit" }) |
+                @Html.ActionLink(" ", "Index", "GenerateXML", new { pid = item.Report.idODSReporting }, new { @class = "glyphicon glyphicon-download", @title = "Download" }) |
+                @Ajax.ActionLink(" ", "Delete", new { id = item.Report.idODSReporting }, new AjaxOptions { UpdateTargetId = "currentReports", InsertionMode = InsertionMode.Replace, HttpMethod = "POST" }, new { @class = "glyphicon glyphicon-trash", @title = "Delete" })
             </td>
         </tr>
     }
 </table>
-

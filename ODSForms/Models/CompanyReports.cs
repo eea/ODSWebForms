@@ -7,7 +7,7 @@ namespace ODSForms.Models
     {
 
         private ODSEntities.Companies _company;
-        private List<ODSEntities.ODSReporting> _reports = new List<ODSEntities.ODSReporting>();
+        private List<Objects.CompanyReportRow> _reports = new List<Objects.CompanyReportRow>();
 
         public Companies Company
         {
@@ -22,7 +22,7 @@ namespace ODSForms.Models
             }
         }
 
-        public List<ODSEntities.ODSReporting> Reports
+        public List<Objects.CompanyReportRow> Reports
         {
             get
             {

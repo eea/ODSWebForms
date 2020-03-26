@@ -249,6 +249,7 @@
     <Compile Include="Models\Table5Model.cs" />
     <Compile Include="Models\TablesModelBase.cs" />
     <Compile Include="Objects\AuxData.cs" />
+    <Compile Include="Objects\CompanyReportRow.cs" />
     <Compile Include="Objects\Constants.cs" />
     <Compile Include="Objects\HTTPCaller.cs" />
     <Compile Include="Objects\Log.cs" />

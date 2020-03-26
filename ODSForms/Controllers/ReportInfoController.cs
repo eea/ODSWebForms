@@ -445,9 +445,12 @@ namespace ODSForms.Controllers
             company.EoriCode = pForm["Company.EoriCode"];
             company.VatCode = pForm["Company.VatCode"];
 
+
             pReport.useWithinReporting = "";
             pReport.xml_lang = "EN";
             pReport.status = 3; //At this point the report is no complete
+            pReport.creationDate = DateTime.Now;
+
 
             if (idNewRecord) { this.db.ODSReporting.Add(pReport); }
             
