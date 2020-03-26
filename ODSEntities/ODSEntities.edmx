@@ -212,6 +212,7 @@
           <Property Name="virgin" Type="bit" Nullable="false" />
           <Property Name="common" Type="bit" Nullable="false" />
           <Property Name="mixture" Type="bit" />
+          <Property Name="tabOrder" Type="bigint" />
         </EntityType>
         <EntityType Name="SubstancesInReport">
           <Key>
@@ -876,6 +877,7 @@
           <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_Substances" FromRole="Substances" ToRole="ReportSubstances" />
           <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_Substances" FromRole="Substances" ToRole="ReportSubstancesProcess" />
           <NavigationProperty Name="SubstancesInReport" Relationship="ODSModel.FK_SubstancesInReport_Substances" FromRole="Substances" ToRole="SubstancesInReport" />
+          <Property Name="tabOrder" Type="Int32" />
         </EntityType>
         <EntityType Name="SystemLog">
           <Key>
@@ -1585,6 +1587,7 @@
           <EntitySetMapping Name="Substances">
             <EntityTypeMapping TypeName="ODSModel.Substances">
               <MappingFragment StoreEntitySet="Substances">
+                <ScalarProperty Name="tabOrder" ColumnName="tabOrder" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="code" ColumnName="code" />
                 <ScalarProperty Name="virgin" ColumnName="virgin" />

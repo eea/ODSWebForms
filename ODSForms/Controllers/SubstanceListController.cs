@@ -30,7 +30,7 @@ namespace ODSForms.Controllers
             myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             //Get substances list
-            myModel.Substances = db.Substances.ToList();
+            myModel.Substances = db.Substances.OrderBy(rs => rs.tabOrder).ThenBy(rs => rs.id).ToList();
             //If the selected substances are in the Session
             if (((Objects.Traveler)Session["TRAVELER"]).Substances.Count() <1) {
                 //If not in the session we should load on it
