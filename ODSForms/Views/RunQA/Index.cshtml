@@ -151,7 +151,7 @@
                             </tr>
                             <tr>
                                 <td>Date of submision</td>
-                                <td><b>@Model.DateOfSubmission.Value.ToShortDateString()</b></td>
+                                <td><b>@((@Model.DateOfSubmission.HasValue) ? @Model.DateOfSubmission.Value.ToShortDateString(): "")</b></td>
                             </tr>
                         </tbody>
                     </table>
