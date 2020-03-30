@@ -53,7 +53,7 @@ namespace ODSForms.Controllers
                 var comment = db.ODSReporting.Where(or => or.idODSReporting == myModel.ReportId).FirstOrDefault().comments;
                 var blockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
                 var warningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
-
+                var dateSubmission = db.ODSReporting.Where(r => r.idODSReporting == myModel.ReportId).Select(r => r.submissionDate).ToList().Last();
 
                 if (comment == null)
                 {
@@ -63,7 +63,7 @@ namespace ODSForms.Controllers
                 myModel.BlockerCount = blockerCount;
                 myModel.WarningCount = warningCount;
                 myModel.Comment = comment;
-
+                myModel.DateOfSubmission = dateSubmission;
 
 
                 if (records.Count > 0)

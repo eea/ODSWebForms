@@ -20,6 +20,7 @@ namespace ODSForms.Models
         private string comment = "";
         private int blockerCount = 0;
         private int warningCount = 0;
+        private DateTime? _dateOfSubmission;
 
 
 
@@ -98,6 +99,11 @@ namespace ODSForms.Models
         {
             get { return warningCount; }
             set { warningCount = value; }
+        }
+        public DateTime? DateOfSubmission
+        {
+            get { return _dateOfSubmission; }
+            set { _dateOfSubmission = value; }
         }
     }
 }
