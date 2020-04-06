@@ -34,35 +34,39 @@ namespace ODSForms
             }
         }
 
-        protected void Session_Start(object sender, EventArgs e) {
+        protected void Session_Start(object sender, EventArgs e)
+        {
 
-            if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"]=="Y") {
+            if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
+            {
 
-                Uri url = new Uri("https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=/&__ac_name=asensjos&__ac_password=disidencia");
+                Uri url = new Uri("https://bdr-test.eionet.europa.eu/acl_users/cookie_auth/login?came_from=/&__ac_name=asensjos&__ac_password=disidencia");
 
                 System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
                    | System.Net.SecurityProtocolType.Tls
                    | System.Net.SecurityProtocolType.Tls11
                    | System.Net.SecurityProtocolType.Tls12;
 
-                System.Net.Http.HttpClient client = new System.Net.Http.HttpClient();
-                client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
 
-                var resp = client.GetAsync(url).Result;
-                //resp.Headers
+                System.Net.CookieContainer cookies = new System.Net.CookieContainer();
+                System.Net.Http.HttpClientHandler handler = new System.Net.Http.HttpClientHandler();
+                handler.CookieContainer = cookies;
 
-                HttpCookie myCookie = new HttpCookie("__ginger_snap","");
-                myCookie.Domain = "bdr.eionet.europa.eu";
-                Response.SetCookie(null);
-
+                System.Net.Http.HttpClient client = new System.Net.Http.HttpClient(handler);
+                System.Net.Http.HttpResponseMessage response = client.GetAsync(url).Result;
+                IEnumerable<System.Net.Cookie> responseCookies = cookies.GetCookies(url).Cast<System.Net.Cookie>();
+                var allcookies = responseCookies.Where(c => c.Name == "__ginger_snap");
+                if (allcookies.Count() == 0)
+                {
+                    Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+                }
+                HttpCookie myCookie = new HttpCookie(allcookies.First().Name, allcookies.First().Value);
+                Response.SetCookie(myCookie);
             }
-
-            if (Request.Cookies.Get("")==null && Request.Cookies.Get("")==null) {
-
+            else if (Request.Cookies.Get("__ginger_snap") == null && Request.Cookies.Get("baker.session") == null)
+            {
+                Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
             }
-
-
-
         }
     }
 
