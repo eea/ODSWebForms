@@ -1,0 +1,134 @@
+﻿<body><h2>
+  <span>QA result</span>
+</h2>
+<div class="row">
+  <div class="col-lg-12">
+    Results from the QA/QC validations
+  </div>
+</div>
+<hr style="border-color:transparent;"/>
+  <div class="row">
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">
+      {blockerdesc}
+      <ul>
+        <li>
+          <span>
+            {blockercount}
+          </span>
+        </li>
+        <li>
+          <span>
+            {warningcount}
+          </span>
+        </li>
+      </ul>
+    </div>
+    <div class="col-lg-2"></div>
+  </div>
+  <div class="row">
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">
+      <table id="dataTable" border="1" style="width:100%;">
+        <thead class="thead-light">
+          <tr>
+            <th colspan="2" style="text-align:center;">1. Reporting undertaking</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td> ODS Number</td>
+            <td>{reportID}</td>
+          </tr>
+          <tr>
+            <td>Company Name</td>
+            <td>{CompanyName}</td>
+          </tr>
+          <tr>
+            <td>Company Address</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+          </tr>
+          {contactInfo}
+          <tr>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td> Report Status</td>
+            <td id="status">
+              <b>{status}</b>
+            </td>
+          </tr>
+          <tr>
+            <td>Report Activities</td>
+            <td>
+              <b>{selectedRole}</b>
+            </td>
+          </tr>
+          <tr>
+            <td>Transaction Year</td>
+            <td>
+              <b>{year}</b>
+            </td>
+          </tr>
+          <tr>
+            <td>Date of submision</td>
+            <td>
+              <b>{submissionDate}</b>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col-lg-2"></div>
+  </div>
+  <div class="col-lg-2"></div>
+
+  <div class="row" id="explanation" hidden="">
+    <br />
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">
+      <table id="dataTable" border="1" style="width:100%;">
+        <tbody>
+          <tr>
+            <td style="font-size: 75%;color:blue">
+              <sup style="color:black">1</sup> Please make sure that you press the 'certify correctness' button in the finish page of the webform, before submitting the report.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-lg-2"></div>
+  </div>
+  <br />
+  <div class="row">
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">
+      <table id="dataTable" border="1" style="width:100%;">
+        <thead class="thead-light">
+          <tr>
+            <th style="text-align:center;">2. Definition of substances</th>
+          </tr>
+        </thead>
+        <tbody>
+          {substances}
+        </tbody>
+      </table>
+    </div>
+    <div class="col-lg-2"></div>
+  </div>
+  <br />
+  <div class="row">
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">
+      {errorTableBody}
+    </div>
+    <div class="col-lg-2"></div>
+  </div>
+  <hr style="border-color:transparent;"/>
+    </body>

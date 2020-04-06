@@ -38,7 +38,10 @@
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("navigate", "Run QA", FormMethod.Post))
     {
-        <fieldset>
+        <div>
+            <input type="button" id="exportBtn" name="export" value="printPDF" onclick="location.href='@Url.Action("Export","RunQA")'" class="btn btn-success" />
+        </div>
+        <fieldset id="QA">
             <h2><span>QA result</span></h2>
             <div class="row">
                 <div class="col-lg-12">
