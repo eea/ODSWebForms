@@ -13,7 +13,6 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
 
-
             string companyCode = "";
             string countryCode = "";
             string language = "";
@@ -23,17 +22,18 @@ namespace ODSForms.Controllers
 
             string originalRequest = "";
 
+            //Session doesn't exists and there is no company in the request
+            //Not logged
             if (Session["TRAVELER"] == null && !Request.Params.AllKeys.Contains("companyId"))
             {
-
                 //FATAL
                 //NO COMPANY TO SEARCH - Kill them all and run
+                //TODO
                 Response.Clear();
                 Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["DBRURL"]);
                 Response.Close();
             }
             else if (Request.Params.AllKeys.Contains("companyId")) {
-
                 companyCode = Request.Params["companyId"];
                 countryCode = ((Request.Params.AllKeys.Contains("country")) ? Request.Params["country"] : "it");
                 language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN");
@@ -41,8 +41,8 @@ namespace ODSForms.Controllers
                 envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
                 schema = ((Request.Params.AllKeys.Contains("schema")) ? Request.Params["schema"] : "");
                 originalRequest = Request.ServerVariables["URL"] + "?" + Request.ServerVariables["QUERY_STRING"];
-
-            } else if (Session["TRAVELER"] != null) {
+            }
+            else if (Session["TRAVELER"] != null) {
                 int companyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
                 companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
                 countryCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCountryCode; 
@@ -54,7 +54,6 @@ namespace ODSForms.Controllers
             }
             //Eliminate previous session to regenerate it
             if (Session["TRAVELER"] != null) Session.Remove("TRAVELER");
-
             Objects.Traveler _traveldata = new Objects.Traveler();
             _traveldata.OriginalRequest = originalRequest;
             _traveldata.CompanyCode = companyCode;
@@ -63,11 +62,7 @@ namespace ODSForms.Controllers
             _traveldata.ObligationUrl = obligation;
             _traveldata.Envelope = envelope;
             _traveldata.SchemaUrl = schema;
-
-            
             //Show the page, in order to get the user and password needed for get the data from BDR
-
-           
             Session.Add("TRAVELER", _traveldata);
 
             return View();
