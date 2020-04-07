@@ -62,10 +62,74 @@ namespace ODSForms.Controllers
             _traveldata.ObligationUrl = obligation;
             _traveldata.Envelope = envelope;
             _traveldata.SchemaUrl = schema;
+
+
+            List<ODSEntities.Companies> companies = null;
+            companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
+            ODSEntities.Companies myCompany = null;
+            JObject jObject = null;
+            string url = "https://bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short";
+
+            jObject = Objects.HTTPCaller.callToSecureGet(url,(Session["GINGERSNAP"]!=null)?Session["GINGERSNAP"].ToString():"", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString():"");
+
+            if (companies == null || companies.Count == 0)
+            {
+                //Is not in our DB
+                myCompany = new ODSEntities.Companies();
+                myCompany.id = db.Companies.Max(c => c.id) + 1;
+                myCompany.companyId = companyCode;
+                myCompany.code = companyCode; // To remove
+                myCompany.address = (string)jObject["address"];
+                myCompany.city = (string)jObject["city"];
+                myCompany.code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+                countryCode = (string)jObject["country"];
+                myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                myCompany.EoriCode = (string)jObject["eori_code"];
+                myCompany.name = (string)jObject["company_name"];
+                myCompany.postalCode = (string)jObject["postal_code"];
+                myCompany.region = "";
+                myCompany.status = Objects.Constants.cteIncomplete;
+                myCompany.VatCode = "";
+
+                db.Companies.Add(myCompany);
+
+            }
+            else if (companies.Count > 0)
+            {
+                myCompany = companies[0];
+                myCompany.companyId = companyCode;
+                myCompany.address = (string)jObject["address"];
+                myCompany.city = (string)jObject["city"];
+                myCompany.code = companyCode;
+                countryCode = (string)jObject["country"];
+                myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                myCompany.EoriCode = (string)jObject["eori_code"];
+                myCompany.name = (string)jObject["company_name"];
+                myCompany.postalCode = (string)jObject["postal_code"];
+                myCompany.region = myCompany.region;
+                myCompany.VatCode = myCompany.VatCode;
+            }
+            else
+            {
+                //FATAL
+                //More than one company
+
+            }
+
+            storeInDB();
+            //Session["TRAVELER"] = new Objects.Traveler();
+            _traveldata.CompanyId = myCompany.id;
+            _traveldata.CompanyName = myCompany.name;
+            _traveldata.CompanyCode = myCompany.code;
+            _traveldata.User = "";
+            _traveldata.Pass = "";
+
+
             //Show the page, in order to get the user and password needed for get the data from BDR
             Session.Add("TRAVELER", _traveldata);
+            return RedirectToAction("Index", "CompanyReports");
 
-            return View();
+            //return View();
         }
 
         [HttpPost]

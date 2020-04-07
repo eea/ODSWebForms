@@ -78,10 +78,11 @@ namespace ODSForms.Controllers
 
                 //TODO REMOVE MOC
                 url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
+                url = "https://bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short";
                 user = ConfigurationManager.AppSettings["DESA_USER"];
                 pass = ConfigurationManager.AppSettings["DESA_PASS"];
 
-                jObject = Objects.HTTPCaller.callToGet(url);
+                jObject = Objects.HTTPCaller.callToSecureGet(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "");
                 string companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
 
                 string code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
@@ -194,8 +195,8 @@ namespace ODSForms.Controllers
 
             //TODO REMOVE MOC
             url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
-
-            jObject = Objects.HTTPCaller.callToGet(url);
+            url = "https://bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short";
+            jObject = Objects.HTTPCaller.callToSecureGet(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "");
             List<ODSEntities.ContactInfo> contactList = new List<ODSEntities.ContactInfo>();
             ODSEntities.ContactInfo contact = null;
            

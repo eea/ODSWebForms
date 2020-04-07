@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Web;
 
@@ -105,6 +106,46 @@ namespace ODSForms.Objects
 
 
 
+        public static Newtonsoft.Json.Linq.JObject callToSecureGet(string pAction, string pGingerSnap, string pBakerSession)
+        {
+            //Open the Secutity protocols
+            System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
+                    | System.Net.SecurityProtocolType.Tls
+                    | System.Net.SecurityProtocolType.Tls11
+                    | System.Net.SecurityProtocolType.Tls12;
+
+            var baseAddress = new Uri(pAction);
+            var cookieContainer = new CookieContainer();
+            var handler = new HttpClientHandler() { CookieContainer = cookieContainer };
+           
+            var client = new HttpClient(handler) { BaseAddress = baseAddress };
+            if (pGingerSnap != "")
+            {
+                cookieContainer.Add(baseAddress, new Cookie("__ginger_snap", pGingerSnap));
+            }
+            if (pBakerSession != "")
+            {
+                cookieContainer.Add(baseAddress, new Cookie("baker.session", pBakerSession));
+            }
+
+            Newtonsoft.Json.Linq.JObject jObject = null;
+            //MOC looks like the caller is a navigator
+            client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
+            var resp = client.GetAsync(pAction).Result;
+
+            if (resp.IsSuccessStatusCode)
+            {
+                // by calling .Result you are synchronously reading the result
+                string json = resp.Content.ReadAsStringAsync().Result;
+                //json = "{\"blas\":" + json + "}";
+                jObject = Newtonsoft.Json.Linq.JObject.Parse(json);
+            }
+            else
+            {
+
+            }
+            return jObject;
+        }
 
 
 

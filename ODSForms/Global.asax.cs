@@ -60,12 +60,25 @@ namespace ODSForms
                 {
                     Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                 }
-                HttpCookie myCookie = new HttpCookie(allcookies.First().Name, allcookies.First().Value);
-                Response.SetCookie(myCookie);
+                Session.Add("GINGERSNAP", allcookies.First().Value);
+                Session.Add("BAKERSESSION", "");
+                
             }
             else if (Request.Cookies.Get("__ginger_snap") == null && Request.Cookies.Get("baker.session") == null)
             {
                 Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+            }
+            else
+            {
+                if (Request.Cookies.Get("__ginger_snap") != null)
+                {
+                    Session.Add("GINGERSNAP", Request.Cookies.Get("__ginger_snap").Value);
+                }
+                if (Request.Cookies.Get("baker.session") != null)
+                {
+                    Session.Add("BAKERSESSION", Request.Cookies.Get("baker.session").Value);
+                    
+                }
             }
         }
     }
