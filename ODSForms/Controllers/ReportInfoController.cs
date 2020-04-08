@@ -332,7 +332,7 @@ namespace ODSForms.Controllers
             //TODO REMOVE MOC
             url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/aggregated_licences&__ac_name=asensjos&__ac_password=disidencia";
 
-            return Objects.HTTPCaller.callToSecureGet(url);
+            return Objects.HTTPCaller.callToSecureGet(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "");
 
 
         }

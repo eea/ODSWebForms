@@ -159,7 +159,7 @@ namespace ODSForms.Controllers
                     user = ConfigurationManager.AppSettings["DESA_USER"];
                     pass = ConfigurationManager.AppSettings["DESA_PASS"];
 
-                    jObject = Objects.HTTPCaller.callToSecureGet(url);
+                    jObject = Objects.HTTPCaller.callToSecureGet(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "");
                    
 
                     string companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
