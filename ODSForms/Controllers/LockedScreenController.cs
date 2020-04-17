@@ -8,6 +8,7 @@ using System.Web;
 using System.Web.Mvc;
 using ODSEntities;
 using ODSForms.Objects;
+using System.Xml;
 
 namespace ODSForms.Controllers
 {
@@ -123,5 +124,18 @@ namespace ODSForms.Controllers
                 return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        public JsonResult sendToBDR()
+        {
+            long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
+            JsonResult response = new JsonResult();
+            OutputXML getReport = new OutputXML();
+            System.IO.MemoryStream myReport = getReport.generateXML(reportId);
+            string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];  //"https://bdr-test.eionet.europa.eu/ods/be/ods13/envxmiwfg/saveXML";
+            Newtonsoft.Json.Linq.JObject resp = HTTPCaller.callToSaveXML(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "", myReport);
+            response = Json("OK", JsonRequestBehavior.AllowGet);
+            return response;
+        }
+
     }
 }

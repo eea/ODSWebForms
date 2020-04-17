@@ -59,8 +59,6 @@ namespace ODSForms.Controllers
             pModel.Status = db.M_Status.First(x => x.id == statusID).status;
 
             pModel.SelectedRole = this.GetRoleNames(pModel.ReportId);
-
-
             var validation = db.Validation.Where(v => v.idODSReporting == pModel.ReportId).ToList().Last();
             //List<ValidationMessages> records = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).First().ValidationMessages.ToList();
             List<ValidationMessages> records = db.ValidationMessages.Where(vm => vm.idValidation == validation.id).ToList();
@@ -69,7 +67,6 @@ namespace ODSForms.Controllers
             var blockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
             var warningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
             var dateSubmission = db.ODSReporting.Where(r => r.idODSReporting == pModel.ReportId).Select(r => r.submissionDate).ToList().Last();
-
             if (comment == null)
             {
                 comment = "no comment";
@@ -301,16 +298,8 @@ namespace ODSForms.Controllers
 
         private Newtonsoft.Json.Linq.JObject callJson(string pAction)
         {
-            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + pAction);
-            url = url.Replace("{1}", ConfigurationManager.AppSettings["ODSUSER"]);
-            url = url.Replace("{2}", HttpUtility.UrlEncode(ConfigurationManager.AppSettings["ODSPASS"]));
-
-            //TODO REMOVE MOC
-            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/aggregated_licences&__ac_name=asensjos&__ac_password=disidencia";
-
+            string url = ((Traveler)Session["TRAVELER"]).Envelope + pAction;
             return Objects.HTTPCaller.callToGet(url);
-
-
         }
 
         public ActionResult Export()
@@ -325,38 +314,21 @@ namespace ODSForms.Controllers
                 Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances,
             };
             myModel = loadData(myModel);
-
             string htmlpathern = System.IO.File.ReadAllText(Server.MapPath("~/Content/pathernQA.txt"));
-           
-            
             if (myModel.BlockerCount == 0)
             {
                htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.countOk);
             }
             else
             {
-
                 htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.blockerCount.Replace("{count}", myModel.BlockerCount.ToString()));
             }
-                                
-          //
-
             PdfDocument pdfDocument = new PdfDocument();
             PdfDocument pdf = PdfGenerator.GeneratePdf(htmlpathern, PageSize.A4, 60);
-
-
-
             MemoryStream stream = new MemoryStream();
-
             pdf.Save(stream, false);
-
             stream.Position = 0;
             return File(stream, "application/pdf", "Ozone_Depleting_SubstancesQAResult.pdf");
-
         }
-
-
-
-
     }
 }

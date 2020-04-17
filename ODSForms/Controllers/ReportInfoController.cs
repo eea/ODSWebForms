@@ -76,15 +76,10 @@ namespace ODSForms.Controllers
             {
 
 
-                //TODO REMOVE MOC
-                url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
-                url = "https://bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short";
-                user = ConfigurationManager.AppSettings["DESA_USER"];
-                pass = ConfigurationManager.AppSettings["DESA_PASS"];
+                url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
+                jObject = Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(), getBakerSesion());
 
-                jObject = Objects.HTTPCaller.callToSecureGet(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "");
                 string companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
-
                 string code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
 
                 List<ODSEntities.Companies> companies = null;
@@ -189,14 +184,8 @@ namespace ODSForms.Controllers
         {
 
             Newtonsoft.Json.Linq.JObject jObject = null;
-            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + ConfigurationManager.AppSettings["COMPANYDATA"]);
-            url = url.Replace("{1}", ((Objects.Traveler)Session["TRAVELER"]).User);
-            url = url.Replace("{2}", ((Objects.Traveler)Session["TRAVELER"]).Pass);
-
-            //TODO REMOVE MOC
-            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
-            url = "https://bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short";
-            jObject = Objects.HTTPCaller.callToSecureGet(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "");
+            string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
+            jObject = Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(),getBakerSesion());
             List<ODSEntities.ContactInfo> contactList = new List<ODSEntities.ContactInfo>();
             ODSEntities.ContactInfo contact = null;
            
@@ -323,24 +312,10 @@ namespace ODSForms.Controllers
             }
         }
 
-        private Newtonsoft.Json.Linq.JObject callJson(string pAction)
-        {
-            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + pAction);
-            url = url.Replace("{1}", ConfigurationManager.AppSettings["ODSUSER"]);
-            url = url.Replace("{2}", HttpUtility.UrlEncode(ConfigurationManager.AppSettings["ODSPASS"]));
-
-            //TODO REMOVE MOC
-            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/aggregated_licences&__ac_name=asensjos&__ac_password=disidencia";
-
-            return Objects.HTTPCaller.callToGet(url);
-
-
-        }
-
         private void loadStores()
         {
-
-            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["STOCKDATA"]);
+            string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"];
+            Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToGet(url);
 
             StocksData newStock = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;

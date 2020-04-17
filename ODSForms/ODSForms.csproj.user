@@ -27,7 +27,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <StartPageUrl>?language=En&amp;amp;envelope=https://bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja&amp;amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;amp;companyId=ods23922</StartPageUrl>
+          <StartPageUrl>?language=En&amp;envelope=https://bdr.eionet.europa.eu/ods/be/23/envxmlvg&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=23</StartPageUrl>
           <StartAction>SpecificPage</StartAction>
           <AspNetDebugging>True</AspNetDebugging>
           <SilverlightDebugging>False</SilverlightDebugging>

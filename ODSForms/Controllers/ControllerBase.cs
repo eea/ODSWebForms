@@ -57,8 +57,7 @@ namespace ODSForms.Controllers
             }
         }
 
-
-        
+       
         public ActionResult ChangeLanguage(string language)
         {
             if (!string.IsNullOrEmpty(language))
@@ -188,5 +187,14 @@ namespace ODSForms.Controllers
             }
             base.Dispose(disposing);
         }
+
+        protected string getGingerSnap() {
+            return (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "";
+        }
+        protected string getBakerSesion()
+        {
+            return (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "";
+        }
+
     }
 }

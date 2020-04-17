@@ -6,9 +6,31 @@
 }
 
 <script>
+   
     $(document).ready(function () {
-        
+        $(document).on("click", "#btnLoadXMLInBDR", function (e) {
+            var form = new FormData($('#uploader')[0])
+            var fileInput = document.getElementById('xmlFile');
+            form.append(fileInput.files[0].name, fileInput.files[0]);
+            $("#reportResult").hide();
+            $("#lblResult").text("");
+            $("#tblResults > tbody").html("");
+            $('#overlay').css("display", "block");
+            $.ajax({
+                url: '@Url.Action("sendToBDR", "LockedScreen")/',
+                type: 'GET',
+                success: function (data) {
+                    onSuccessResponse(data);
+                },
+                error: function (data) {
+                    onErrorResponse(data);
+
+                }
+            });
+        });
     });
+
+
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("readonly")
@@ -30,16 +52,16 @@
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
-   
+
 
     async function fncGoToFinishAndMakAsNoSubmited() {
-       
+
            document.getElementById('Status').value = 3
         let myForm = document.getElementById("reportForm");
           // the following screen needs the state changed when the index of the following screen is loaded
         this.SaveAjaxFormAndRedirection("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
 
-       
+
     }
 
     function getDate() {
@@ -52,7 +74,7 @@
         document.w
     }
 
-   
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -82,6 +104,7 @@
             <hr style="border-color:transparent;">
             <div>
                 @Html.HiddenFor(x => x.Status)
+                <input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" data-url="@Url.Action("sendToDBR")" class="btn btn-primary" onclick="">
                 <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Url.Action("Index","CompanyReports")'" /> @ODSForms.Resources.Resource.span_or
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
 

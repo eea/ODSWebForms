@@ -26,11 +26,12 @@ namespace ODSForms.Controllers
             //Not logged
             if (Session["TRAVELER"] == null && !Request.Params.AllKeys.Contains("companyId"))
             {
-                //FATAL
-                //NO COMPANY TO SEARCH - Kill them all and run
                 //TODO
                 Response.Clear();
-                Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["DBRURL"]);
+                if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
+                    Response.Redirect("~/?language=En&amp;envelope=https://bdr.eionet.europa.eu/ods/be/23/envxmlvg&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=23");
+                else
+                    Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                 Response.Close();
             }
             else if (Request.Params.AllKeys.Contains("companyId")) {
@@ -68,10 +69,9 @@ namespace ODSForms.Controllers
             companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
             ODSEntities.Companies myCompany = null;
             JObject jObject = null;
-            string url = "https://bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short";
-
-            jObject = Objects.HTTPCaller.callToSecureGet(url,(Session["GINGERSNAP"]!=null)?Session["GINGERSNAP"].ToString():"", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString():"");
-
+            string url = _traveldata.Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
+            
+            jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(), getBakerSesion());
             if (companies == null || companies.Count == 0)
             {
                 //Is not in our DB
@@ -132,6 +132,9 @@ namespace ODSForms.Controllers
             //return View();
         }
 
+        /// <summary>
+        /// Deprecated. This method is not neccesary
+        /// </summary>
         [HttpPost]
         public ActionResult Save(FormCollection pForm)
         {
