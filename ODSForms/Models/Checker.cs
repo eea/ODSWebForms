@@ -7,6 +7,13 @@ namespace ODSForms.Models
 {
     public class Checker : ModelBase
     {
+        private string _doomRequest = "";
+
+        public string DoomRequest {
+            get { return _doomRequest; }
+            set { _doomRequest = value; }
+        }
+
         private List<string> _properties = new List<string>();
         
         public List<string> Properties {

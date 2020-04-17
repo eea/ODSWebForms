@@ -31,6 +31,7 @@ namespace ODSForms.Controllers
                     Response.Redirect("~/?language=En&amp;envelope=https://bdr.eionet.europa.eu/ods/be/23/envxmlvg&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=23");
                 else
                 {
+                    Session.Add("DOOMREQUEST", Request.Url.ToString() + " (" + Request.QueryString + ")");
                     Response.Redirect("~/Checker");
                     //Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                 }

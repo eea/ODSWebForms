@@ -19,7 +19,10 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
             Models.Checker myModel = new Models.Checker();
-            
+            if (Session["DOOMREQUEST"] != null) {
+                myModel.DoomRequest = Session["DOOMREQUEST"].ToString();
+            }
+
             //foreach (string key in Request.ServerVariables.AllKeys) {
             //    myModel.Properties.Add(key + ": " +  Request.ServerVariables[key]);
             //}
