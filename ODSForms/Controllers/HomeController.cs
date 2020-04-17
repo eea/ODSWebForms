@@ -26,7 +26,6 @@ namespace ODSForms.Controllers
             //Not logged
             if (Session["TRAVELER"] == null && !Request.Params.AllKeys.Contains("companyId"))
             {
-                //TODO
                 Response.Clear();
                 if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
                     Response.Redirect("~/?language=En&amp;envelope=https://bdr.eionet.europa.eu/ods/be/23/envxmlvg&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=23");
