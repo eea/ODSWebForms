@@ -62,7 +62,10 @@ namespace ODSForms
             }
             else if (Request.Cookies.Get("__ginger_snap") == null && Request.Cookies.Get("beaker.session") == null)
             {
-                Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+                //Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+
+                Response.Redirect("~/Checker");
+
             }
             else
             {

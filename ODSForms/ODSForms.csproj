@@ -211,6 +211,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\CheckerController.cs" />
     <Compile Include="Controllers\CompanyReportsController.cs" />
     <Compile Include="Controllers\ControllerBase.cs" />
     <Compile Include="Controllers\GenerateXMLController.cs" />
@@ -237,6 +238,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\Checker.cs" />
     <Compile Include="Models\JSONResponseModel.cs" />
     <Compile Include="Models\LoadReportModel.cs" />
     <Compile Include="Models\GenerateXMLModel.cs" />
@@ -522,6 +524,7 @@
     <Content Include="Views\ReportInfo\_CompanyInfo.cshtml" />
     <Content Include="Views\LoadReport\Index.cshtml" />
     <Content Include="Views\LoadReport\PartialloadReportResult.cshtml" />
+    <Content Include="Views\Checker\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
