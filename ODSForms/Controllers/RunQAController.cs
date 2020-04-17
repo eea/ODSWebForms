@@ -299,7 +299,7 @@ namespace ODSForms.Controllers
         private Newtonsoft.Json.Linq.JObject callJson(string pAction)
         {
             string url = ((Traveler)Session["TRAVELER"]).Envelope + pAction;
-            return Objects.HTTPCaller.callToGet(url);
+            return Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
         }
 
         public ActionResult Export()
