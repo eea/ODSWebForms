@@ -32,7 +32,8 @@ namespace ODSForms.Controllers
                 }
                 else
                 {
-                    context.Result = Redirect(System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"]);
+                    context.Result = RedirectToAction("Index", "Checker");
+                   //context.Result = Redirect(System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"]);
                 }
             }
             base.OnActionExecuting(context);
