@@ -58,9 +58,9 @@ namespace ODSForms
                     Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                 }
                 Session.Add("GINGERSNAP", allcookies.First().Value);
-                Session.Add("BAKERSESSION", "");
+                Session.Add("BEAKERSESSION", "");
             }
-            else if (Request.Cookies.Get("__ginger_snap") == null && Request.Cookies.Get("baker.session") == null)
+            else if (Request.Cookies.Get("__ginger_snap") == null && Request.Cookies.Get("beaker.session") == null)
             {
                 Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
             }
@@ -70,9 +70,9 @@ namespace ODSForms
                 {
                     Session.Add("GINGERSNAP", Request.Cookies.Get("__ginger_snap").Value);
                 }
-                if (Request.Cookies.Get("baker.session") != null)
+                if (Request.Cookies.Get("beaker.session") != null)
                 {
-                    Session.Add("BAKERSESSION", Request.Cookies.Get("baker.session").Value);
+                    Session.Add("BEAKERSESSION", Request.Cookies.Get("beaker.session").Value);
                     
                 }
             }

@@ -104,7 +104,7 @@ namespace ODSForms.Objects
             return jObject;
         }
 
-        public static Newtonsoft.Json.Linq.JObject callToSecureGet(string pAction, string pGingerSnap, string pBakerSession)
+        public static Newtonsoft.Json.Linq.JObject callToSecureGet(string pAction, string pGingerSnap, string pBeakerSession)
         {
             //Open the Secutity protocols
             System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
@@ -121,9 +121,9 @@ namespace ODSForms.Objects
             {
                 cookieContainer.Add(baseAddress, new Cookie("__ginger_snap", pGingerSnap));
             }
-            if (pBakerSession != "")
+            if (pBeakerSession != "")
             {
-                cookieContainer.Add(baseAddress, new Cookie("baker.session", pBakerSession));
+                cookieContainer.Add(baseAddress, new Cookie("beaker.session", pBeakerSession));
             }
 
             Newtonsoft.Json.Linq.JObject jObject = null;
@@ -145,7 +145,7 @@ namespace ODSForms.Objects
             return jObject;
         }
 
-        public static Newtonsoft.Json.Linq.JObject callToSaveXML(string pAction, string pGingerSnap, string pBakerSession, MemoryStream pFile)
+        public static Newtonsoft.Json.Linq.JObject callToSaveXML(string pAction, string pGingerSnap, string pBeakerSession, MemoryStream pFile)
         {
             //Open the Secutity protocols
             System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
@@ -163,9 +163,9 @@ namespace ODSForms.Objects
             {
                 cookieContainer.Add(baseAddress, new Cookie("__ginger_snap", pGingerSnap));
             }
-            if (pBakerSession != "")
+            if (pBeakerSession != "")
             {
-                cookieContainer.Add(baseAddress, new Cookie("baker.session", pBakerSession));
+                cookieContainer.Add(baseAddress, new Cookie("baker.session", pBeakerSession));
             }
 
 

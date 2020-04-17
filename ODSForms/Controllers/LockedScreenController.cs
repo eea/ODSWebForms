@@ -132,7 +132,7 @@ namespace ODSForms.Controllers
             OutputXML getReport = new OutputXML();
             System.IO.MemoryStream myReport = getReport.generateXML(reportId);
             string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];  //"https://bdr-test.eionet.europa.eu/ods/be/ods13/envxmiwfg/saveXML";
-            Newtonsoft.Json.Linq.JObject resp = HTTPCaller.callToSaveXML(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "", myReport);
+            Newtonsoft.Json.Linq.JObject resp = HTTPCaller.callToSaveXML(url, (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "", (Session["BEAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "", myReport);
             response = Json("OK", JsonRequestBehavior.AllowGet);
             return response;
         }

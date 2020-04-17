@@ -193,7 +193,7 @@ namespace ODSForms.Controllers
         }
         protected string getBakerSesion()
         {
-            return (Session["BAKERSESSION"] != null) ? Session["BAKERSESSION"].ToString() : "";
+            return (Session["BEAKERSESSION"] != null) ? Session["BEAKERSESSION"].ToString() : "";
         }
 
     }
