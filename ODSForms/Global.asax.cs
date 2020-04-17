@@ -36,6 +36,7 @@ namespace ODSForms
 
         protected void Session_Start(object sender, EventArgs e)
         {
+            Session.Add("DOOMREQUEST", Request.Url.ToString() + " (" + Request.QueryString + ")");
 
             if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
             {
