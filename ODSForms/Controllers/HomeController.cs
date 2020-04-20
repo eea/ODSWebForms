@@ -32,9 +32,9 @@ namespace ODSForms.Controllers
                 else
                 {
                     if (Session["DOOMREQUEST"]!=null)
-                        Session["DOOMREQUEST"]= "Home: " + Request.Url.ToString() + " (" + Request.QueryString + ")";
+                        Session["DOOMREQUEST"]+= "/Home: " + Request.Url.ToString() + " (" + Request.QueryString + ")";
                     else
-                        Session.Add("DOOMREQUEST", Request.Url.ToString() + " (" + Request.QueryString + ")");
+                        Session.Add("DOOMREQUEST", "Home: " +Request.Url.ToString() + " (" + Request.QueryString + ")");
                     Response.Redirect("~/Checker");
                     //Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                 }
