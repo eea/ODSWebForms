@@ -120,21 +120,20 @@ namespace ODSForms.Controllers
             {
                 //Is not in our DB
                 try { 
-                myCompany = new ODSEntities.Companies();
-                myCompany.id = db.Companies.Max(c => c.id) + 1;
-                myCompany.companyId = companyCode;
-                myCompany.code = companyCode; // To remove
-                myCompany.address = (string)jObject["address"];
-                myCompany.city = (string)jObject["city"];
-                myCompany.code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
-                countryCode = (string)jObject["country"];
-                myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
-                myCompany.EoriCode = (string)jObject["eori_code"];
-                myCompany.name = (string)jObject["company_name"];
-                myCompany.postalCode = (string)jObject["postal_code"];
-                myCompany.region = "";
-                myCompany.status = Objects.Constants.cteIncomplete;
-                myCompany.VatCode = "";
+                    myCompany = new ODSEntities.Companies();
+                    myCompany.id = db.Companies.Max(c => c.id) + 1;
+                    myCompany.companyId = _traveldata.CompanyCode;
+                    myCompany.code = _traveldata.CompanyCode; // To remove
+                    myCompany.address = (string)jObject["address"];
+                    myCompany.city = (string)jObject["city"];
+                    countryCode = (string)jObject["country"];
+                    myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                    myCompany.EoriCode = (string)jObject["eori_code"];
+                    myCompany.name = (string)jObject["company_name"];
+                    myCompany.postalCode = (string)jObject["postal_code"];
+                    myCompany.region = "";
+                    myCompany.status = Objects.Constants.cteIncomplete;
+                    myCompany.VatCode = "";
 
                 db.Companies.Add(myCompany);
                 }
