@@ -36,7 +36,10 @@ namespace ODSForms
 
         protected void Session_Start(object sender, EventArgs e)
         {
-            Session.Add("DOOMREQUEST", "Session_Start: " + Request.Url.ToString() + " (" + Request.QueryString + ")");
+            if (Session["DOOMREQUEST"] != null)
+                Session["DOOMREQUEST"] += "/Session_Start: " + Request.Url.ToString();
+            else
+                Session.Add("DOOMREQUEST", "Session_Start: " + Request.Url.ToString());
 
             if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
             {
