@@ -315,7 +315,7 @@ namespace ODSForms.Controllers
         private void loadStores()
         {
             string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"];
-            Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToGet(url);
+            Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
 
             StocksData newStock = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
