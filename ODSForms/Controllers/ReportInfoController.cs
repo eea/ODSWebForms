@@ -26,7 +26,7 @@ namespace ODSForms.Controllers
             }
                 
 
-            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
 
             if (db.ODSReporting.Any(x => x.idODSReporting == id) && db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
             {
@@ -38,7 +38,7 @@ namespace ODSForms.Controllers
             var myModel = new Models.ReportInfo();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
             if(((Objects.Traveler)Session["TRAVELER"]).ReportYear != "") { 
-            myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
+                myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             }
             else
             {
@@ -47,14 +47,14 @@ namespace ODSForms.Controllers
 
 
             myModel.allContacts = getFullContactList();
-            long screenID = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+            //long screenID = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
 
             //If report exits, load the data
-            if (screenID != -1 && db.ODSReporting.Any(x => x.idODSReporting == screenID))
+            if (id != -1 && db.ODSReporting.Any(x => x.idODSReporting == id))
             {
-                ODSEntities.ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
-                myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == report.idODSReporting)).id;
-                myModel.Contacts = db.ContactInfo.Where(ci => ci.idODSReporting== report.idODSReporting).ToList<ContactInfo>();
+                ODSEntities.ODSReporting report = db.ODSReporting.Find(id);
+                myModel.Status = report.M_Status.id;
+                myModel.Contacts = report.ContactInfo.ToList();
                 myModel.Year = report.transactionYear.ToString();
                 myModel.Roles = getRoles(report, false);
 
