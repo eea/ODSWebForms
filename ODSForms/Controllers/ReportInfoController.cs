@@ -216,9 +216,9 @@ namespace ODSForms.Controllers
                     contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
                     contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] :"");
                     contact.idCompany = id;
-                    contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                    db.ContactInfo.Add(contact);
-                    storeInDB();
+                    //contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                    //db.ContactInfo.Add(contact);
+                    //storeInDB();
                 }
                 contactList.Add(contact);
                 i++;
