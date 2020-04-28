@@ -100,12 +100,12 @@ namespace ODSForms.Objects
                 comm = new SqlCommand();
                 comm.CommandType = System.Data.CommandType.Text;
                 comm.CommandText = "INSERT INTO SystemLog VALUES(@LEVEL,@DATE,@MESSAGE)";
-                comm.Parameters.Add(new SqlParameter("DATE", DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString()));
+                comm.Parameters.Add(new SqlParameter("DATE", DateTime.Now));
                 comm.Parameters.Add(new SqlParameter("LEVEL", pLevel));
                 comm.Parameters.Add(new SqlParameter("MESSAGE", pMessage));
 
                 comm.Connection = conn;
-                comm.ExecuteReader();
+                comm.ExecuteNonQuery();
 
             }
             catch (Exception ex)
