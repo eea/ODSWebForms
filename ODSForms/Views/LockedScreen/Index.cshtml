@@ -9,9 +9,9 @@
    
     $(document).ready(function () {
         $(document).on("click", "#btnLoadXMLInBDR", function (e) {
-            var form = new FormData($('#uploader')[0])
-            var fileInput = document.getElementById('xmlFile');
-            form.append(fileInput.files[0].name, fileInput.files[0]);
+            //var form = new FormData($('#uploader')[0])
+            //var fileInput = document.getElementById('xmlFile');
+            //form.append(fileInput.files[0].name, fileInput.files[0]);
             $("#reportResult").hide();
             $("#lblResult").text("");
             $("#tblResults > tbody").html("");
