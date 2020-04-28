@@ -153,18 +153,21 @@ namespace ODSForms.Objects
                     | System.Net.SecurityProtocolType.Tls11
                     | System.Net.SecurityProtocolType.Tls12;
 
-
+            Log.debug("Starting the upload proccess");
+            Log.debug("URL to upload: " + pAction);
             var baseAddress = new Uri(pAction);
             var cookieContainer = new CookieContainer();
             var handler = new HttpClientHandler() { CookieContainer = cookieContainer };
-
+            Log.debug("Cookies: ");
             var client = new HttpClient(handler) { BaseAddress = baseAddress };
             if (pGingerSnap != "")
             {
+                Log.debug("__ginger_snap ok " );
                 cookieContainer.Add(baseAddress, new Cookie("__ginger_snap", pGingerSnap));
             }
             if (pBeakerSession != "")
             {
+                Log.debug("baker.session ok ");
                 cookieContainer.Add(baseAddress, new Cookie("baker.session", pBeakerSession));
             }
 
@@ -180,12 +183,13 @@ namespace ODSForms.Objects
             {
                 // by calling .Result you are synchronously reading the result
                 string json = resp.Content.ReadAsStringAsync().Result;
+                Log.debug("Response: " + json);
                 //json = "{\"blas\":" + json + "}";
                 jObject = Newtonsoft.Json.Linq.JObject.Parse(json);
             }
             else
             {
-
+                Log.debug("Response error ");
             }
             return jObject;
         }
