@@ -23,17 +23,9 @@ namespace ODSForms.Controllers
         /// <param name="context">Context of the request</param>
         protected override void OnActionExecuting(ActionExecutingContext context)
         {
-            
             if (Session["TRAVELER"] == null && context.ActionDescriptor.ControllerDescriptor.ControllerName!="Home")
             {
-                if (System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"] == "")
-                {
-                    context.Result = RedirectToAction("Index", "Home");
-                }
-                else
-                {
-                    context.Result = Redirect(System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"]);
-                }
+                context.Result = Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
             }
             base.OnActionExecuting(context);
         }
@@ -57,8 +49,7 @@ namespace ODSForms.Controllers
             }
         }
 
-
-        
+       
         public ActionResult ChangeLanguage(string language)
         {
             if (!string.IsNullOrEmpty(language))
@@ -188,5 +179,14 @@ namespace ODSForms.Controllers
             }
             base.Dispose(disposing);
         }
+
+        protected string getGingerSnap() {
+            return (Session["GINGERSNAP"] != null) ? Session["GINGERSNAP"].ToString() : "";
+        }
+        protected string getBakerSesion()
+        {
+            return (Session["BEAKERSESSION"] != null) ? Session["BEAKERSESSION"].ToString() : "";
+        }
+
     }
 }

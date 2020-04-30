@@ -83,7 +83,7 @@
                 $("#reloadCompany").attr("disabled", "disabled");
                     $.ajax({
                         //base address/controller/Action
-                        url: '/ReportInfo/ReloadCompanyInfo',
+                        url: '@Url.Action("ReloadCompanyInfo", "ReportInfo")',
                         type: 'POST',
                         data: $("form").serialize()
                         ,
@@ -99,13 +99,13 @@
                             $("#reloadCompany").removeAttr("disabled");
                             $("#btnYearTransactions").attr("disabled", "disabled");
                             $("#validateCompany").val("Validate company data");
-                            enableActionButtons(false);
-                           
-                        },
+                                enableActionButtons(false);
+
+                            },
                         error: function () {
-                            alert("an error has ocurred");
-                        }
-                    });
+                                alert("an error has ocurred");
+                            }
+                        });
                    
               
            

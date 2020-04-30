@@ -33,7 +33,57 @@ namespace ODSForms
                 System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("en");
             }
         }
-        
+
+        protected void Session_Start(object sender, EventArgs e)
+        {
+            if (Session["DOOMREQUEST"] != null)
+                Session["DOOMREQUEST"] += "/Session_Start: " + Request.Url.ToString();
+            else
+                Session.Add("DOOMREQUEST", "Session_Start: " + Request.Url.ToString());
+
+            if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
+            {
+
+                Uri url = new Uri("https://bdr-test.eionet.europa.eu/acl_users/cookie_auth/login?came_from=/&__ac_name=carraand&__ac_password=Lekanda514");
+                System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
+                   | System.Net.SecurityProtocolType.Tls
+                   | System.Net.SecurityProtocolType.Tls11
+                   | System.Net.SecurityProtocolType.Tls12;
+                System.Net.CookieContainer cookies = new System.Net.CookieContainer();
+                System.Net.Http.HttpClientHandler handler = new System.Net.Http.HttpClientHandler();
+                handler.CookieContainer = cookies;
+
+                System.Net.Http.HttpClient client = new System.Net.Http.HttpClient(handler);
+                System.Net.Http.HttpResponseMessage response = client.GetAsync(url).Result;
+                IEnumerable<System.Net.Cookie> responseCookies = cookies.GetCookies(url).Cast<System.Net.Cookie>();
+                var allcookies = responseCookies.Where(c => c.Name == "__ginger_snap");
+                if (allcookies.Count() == 0)
+                {
+                    Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+                }
+                Session.Add("GINGERSNAP", allcookies.First().Value);
+                Session.Add("BEAKERSESSION", "");
+            }
+            else if (Request.Cookies.Get("__ginger_snap") == null && Request.Cookies.Get("beaker.session") == null)
+            {
+                //Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+
+                Response.Redirect("~/Checker");
+
+            }
+            else
+            {
+                if (Request.Cookies.Get("__ginger_snap") != null)
+                {
+                    Session.Add("GINGERSNAP", Request.Cookies.Get("__ginger_snap").Value);
+                }
+                if (Request.Cookies.Get("beaker.session") != null)
+                {
+                    Session.Add("BEAKERSESSION", Request.Cookies.Get("beaker.session").Value);
+                    
+                }
+            }
+        }
     }
 
 
