@@ -321,6 +321,9 @@ namespace ODSForms.Controllers
             {
                 htmlpathern = htmlpathern.Replace("{blockerdesc}", ConstantsQA.blockerdesc);
             }
+            else {
+                htmlpathern = htmlpathern.Replace("{blockerdesc}", "");
+            }
 
             if (myModel.BlockerCount == 0)
             {
