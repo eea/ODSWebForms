@@ -16,8 +16,7 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
+            
 
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
@@ -37,6 +36,7 @@ namespace ODSForms.Controllers
             myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == myModel.ReportId)).id;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
+            myModel.Envelope = ((Objects.Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];
 
             // Countries are in the model 
             myModel.Countries = new List<Countries>();

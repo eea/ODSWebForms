@@ -6,9 +6,9 @@
 }
 
 <script>
-   
+
     $(document).ready(function () {
-        $(document).on("click", "#btnLoadXMLInBDR", function (e) {
+        $(document).on("click", "#btnLoadXMLInBDR_old", function (e) {
             //var form = new FormData($('#uploader')[0])
             //var fileInput = document.getElementById('xmlFile');
             //form.append(fileInput.files[0].name, fileInput.files[0]);
@@ -43,7 +43,6 @@
         }
     }
 
-
     function formIsValid() {
 
             return true;
@@ -51,8 +50,6 @@
     }
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
-
-
 
     async function fncGoToFinishAndMakAsNoSubmited() {
 
@@ -65,14 +62,63 @@
     }
 
     function getDate() {
-    n = new Date();
-    y = n.getFullYear();
-    m = n.getMonth() + 1;
-    d = n.getDate();
+        n = new Date();
+        y = n.getFullYear();
+        m = n.getMonth() + 1;
+        d = n.getDate();
 
         var dateString = y + "/" + m + "/" + d;
         document.w
     }
+
+    function fncUploadXMLToBDR(pBlob, pName) {
+        var form_data = new FormData();
+        form_data.append('file', pBlob);
+        form_data.append('file_id', pName);
+        $.ajax({
+            url: "@Model.Envelope",
+            type: "POST",
+            data: form_data,
+            contentType: false,
+            cache: false,
+            processData: false,
+            xhrFields: {
+                withCredentials: true
+            },
+            success: function (data) {
+                //$("#message").html(data);
+                if (data.startsWith("1")) {
+                    alert("File updloaded succesfully");
+                }
+                else {
+                    alert("An error has occurred in BDR and the file is not uploaded");
+                }
+            },
+            error: function () {
+                alert("error in ajax form submission");
+            }
+        });
+
+    }
+
+    function fncGetXMLFile() {
+         $.ajax({
+            url: '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
+            type: "GET",
+            dataType:"text",
+            success: function(data) {
+                    var type = "application/xml";
+                    var filename="Ozone_Depleting_Substances.xml"
+
+                var blob = new File([data], filename, { type: type });
+                    fncUploadXMLToBDR(blob, filename);
+                },
+            error: function(){
+                    alert("Error getting the XML archive");
+                }
+            });
+    }
+
 
 
 </script>
@@ -104,7 +150,7 @@
             <hr style="border-color:transparent;">
             <div>
                 @Html.HiddenFor(x => x.Status)
-                <input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" data-url="@Url.Action("sendToDBR")" class="btn btn-primary" onclick="">
+                <input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" class="btn btn-primary" onclick="fncGetXMLFile();">
                 <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Url.Action("Index","CompanyReports")'" /> @ODSForms.Resources.Resource.span_or
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
 
