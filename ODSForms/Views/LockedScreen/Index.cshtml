@@ -86,23 +86,25 @@
                 withCredentials: true
             },
             success: function (data) {
-                //$("#message").html(data);
                 if (data.startsWith("1")) {
                     alert("File updloaded succesfully");
                 }
                 else {
                     alert("An error has occurred in BDR and the file is not uploaded");
                 }
+                $('#overlay').css("display", "none");
             },
             error: function () {
                 alert("error in ajax form submission");
+                $('#overlay').css("display", "none");
             }
         });
 
     }
 
     function fncGetXMLFile() {
-         $.ajax({
+        $('#overlay').css("display", "block");
+        $.ajax({
             url: '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
             type: "GET",
             dataType:"text",
@@ -114,14 +116,13 @@
                     fncUploadXMLToBDR(blob, filename);
                 },
             error: function(){
-                    alert("Error getting the XML archive");
-                }
-            });
+                alert("Error getting the XML archive");
+                $('#overlay').css("display", "none");
+            }
+        });
     }
-
-
-
 </script>
+
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <!-- Company info -->
@@ -160,4 +161,5 @@
         @Html.Partial("_FooterButtonsLocked")
     }
 </div>
+<div id="overlay"></div>
 
