@@ -59,10 +59,10 @@ namespace ODSForms.Objects
                                             </thead>
                                             <tbody>
                                                 <tr>
-                                                    <td style=""font-weight:bold;width: 12%"">Substance</td>
+                                                    <td style=""font-weight:bold;width: 13%"">Substance</td>
                                                     <td style=""font-weight:bold;width: 12%"">Use type</td>
                                                     <td style=""font-weight:bold;width: 12%"">Quantity</td>
-                                                    <td style=""font-weight:bold;width: 12%"">Error code</td>
+                                                    <td style=""font-weight:bold;width: 11%"">Error code</td>
                                                     <td style=""font-weight:bold;width: 50%"">Error message</td>
                                                 </tr>";
 
@@ -94,11 +94,11 @@ namespace ODSForms.Objects
                                                 </thead>
                                                 <tbody>
                                                     <tr>
-                                                        <td style=""font-weight:bold;width: 12%"">Substance</td>
+                                                        <td style=""font-weight:bold;width: 13%"">Substance</td>
                                                         <td style=""font-weight:bold;width: 28%"">Process</td>
                                                         <td style=""font-weight:bold;width: 12%"">Quantity</td>
                                                         <td style=""font-weight:bold;width: 12%"">Error code</td>
-                                                        <td style=""font-weight:bold;width: 36%"">Error message</td>
+                                                        <td style=""font-weight:bold;width: 35%"">Error message</td>
                                                     </tr>";
 
         //errorTable15:
