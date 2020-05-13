@@ -22,7 +22,7 @@ namespace ODSForms.Models
 
         private string _envelope = "";
 
-        public string Envelope {
+        public string EnvelopeSaveXML {
             get
             {
                 return _envelope;

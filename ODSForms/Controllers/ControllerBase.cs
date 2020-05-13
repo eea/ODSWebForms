@@ -188,5 +188,16 @@ namespace ODSForms.Controllers
             return (Session["BEAKERSESSION"] != null) ? Session["BEAKERSESSION"].ToString() : "";
         }
 
+
+        public string getEnvelope() {
+            if (((Traveler)Session["TRAVELER"]).Envelope == "")
+            {
+                return System.Configuration.ConfigurationManager.AppSettings["LOGIN"];
+            }
+            else {
+                return ((Traveler)Session["TRAVELER"]).Envelope;
+            }
+
+        }
     }
 }

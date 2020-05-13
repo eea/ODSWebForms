@@ -15,7 +15,7 @@ namespace ODSForms.Controllers
         public ActionResult Index() 
         {
             PageId = db.ReportSections.Where(rs => rs.num == Constants.cteReportList).First().id;//PageId = Objects.Constants.cteReportList;
-
+           
             //Check for parameters language, envelope, obligation, schema, companyId
             //For the screen
             Models.CompanyReports myModel = new Models.CompanyReports();

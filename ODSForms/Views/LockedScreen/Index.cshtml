@@ -76,7 +76,7 @@
         form_data.append('file', pBlob);
         form_data.append('file_id', pName);
         $.ajax({
-            url: "@Model.Envelope",
+            url: "@Model.EnvelopeSaveXML",
             type: "POST",
             data: form_data,
             contentType: false,
@@ -152,8 +152,9 @@
             <div>
                 @Html.HiddenFor(x => x.Status)
                 <input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" class="btn btn-primary" onclick="fncGetXMLFile();">
-                <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Url.Action("Index","CompanyReports")'" /> @ODSForms.Resources.Resource.span_or
+                <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Model.Envelope'" />
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
+                <input type="button" id="cancelBtn" name="cancelBtn" value="@ODSForms.Resources.Resource.label_cancle"  class="btn btn-primary"  onclick="location.href='@Url.Action("Index","CompanyReports")'">
 
             </div>
         </fieldset>
