@@ -107,9 +107,11 @@ namespace ODSForms.Controllers
             {
                 reportRow = new CompanyReportRow();
                 reportRow.Report = report;
-                var validation = db.Validation.Where(v => v.idODSReporting == report.idODSReporting).ToList().Last();
-                reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
-                reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
+                var validation = db.Validation.Where(v => v.idODSReporting == report.idODSReporting).ToList().LastOrDefault();
+                if (validation != null) { 
+                    reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
+                    reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
+                }
                 myModel.Reports.Add(reportRow);
             }
 
