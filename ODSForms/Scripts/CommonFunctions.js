@@ -50,7 +50,7 @@ $(document).on("keyup", "input[id^=val_]", function () {
 
 $(document).on("click", "#saveBtn", function (e) {
     var url = $(this).data("url");
-    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { alert("Report saved succesfully"); });
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { alert("Report saved successfully"); });
 });
 
 $(document).on("click", "#tabSaveBtn", function (e) {
