@@ -5,19 +5,6 @@
 <script>
     $(document).ready(function () {
         $(document).on("click", "#btnUpload", function (e) {
-            /*var formdata = new FormData(); //FormData object
-            var fileInput = document.getElementById('fileInput');
-            for (i = 0; i < fileInput.files.length; i++) {
-                formdata.append(fileInput.files[i].name, fileInput.files[i]);
-            }
-            var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/Home/Upload');
-            xhr.send(formdata);
-            xhr.onreadystatechange = function () {
-                if (xhr.readyState == 4 && xhr.status == 200) {
-                    alert(xhr.responseText);
-                }
-            }*/
             var form = new FormData($('#uploader')[0])
             var fileInput = document.getElementById('xmlFile');
             form.append(fileInput.files[0].name, fileInput.files[0]);

@@ -30,35 +30,15 @@
         });
     });
 
-
-    function openOther(pStatus) {
-        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-        //    $("#addUseType").attr("enabled", "enabled");
-        }
-        else {
-            $("#otherType").attr("readonly", "readonly");
-            $("#otherType").val("");
-    //        $("#addUseType").attr("enabled", "enabled");
-        }
+    function fncGoToFinishAndMakAsNoSubmited() {
+        document.getElementById('Status').value = 3
+        let myForm = document.getElementById("reportForm");
+        // the following screen needs the state changed when the index of the following screen is loaded
+        this.SaveAjaxFormAndRedirection("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
     }
 
     function formIsValid() {
-
-            return true;
-
-    }
-
-    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
-
-    async function fncGoToFinishAndMakAsNoSubmited() {
-
-           document.getElementById('Status').value = 3
-        let myForm = document.getElementById("reportForm");
-          // the following screen needs the state changed when the index of the following screen is loaded
-        this.SaveAjaxFormAndRedirection("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
-
-
+        return true;
     }
 
     function getDate() {
@@ -109,12 +89,11 @@
             type: "GET",
             dataType:"text",
             success: function(data) {
-                    var type = "application/xml";
-                    var filename="Ozone_Depleting_Substances.xml"
-
-                var blob = new File([data], filename, { type: type });
-                    fncUploadXMLToBDR(blob, filename);
-                },
+                var type = "application/xml";
+                var filename = "Ozone_Depleting_Substances.xml"
+                var blob = getFileFromBLOB([data], filename, type);
+                fncUploadXMLToBDR(blob, filename);
+            },
             error: function(){
                 alert("Error getting the XML archive");
                 $('#overlay').css("display", "none");

@@ -20,7 +20,7 @@
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
-   async function fncGoToFinishAndMakAsSubmitted() {
+   function fncGoToFinishAndMakAsSubmitted() {
         
        //if ($.trim($("#reason").val())) {
            document.getElementById('Status').value = 4
