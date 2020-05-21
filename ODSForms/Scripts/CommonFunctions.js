@@ -102,7 +102,7 @@ $(document).on("keyup", "input[id^=val_]", function () {
 
 $(document).on("click", "#saveBtn", function (e) {
     var url = $(this).data("url");
-    SaveAjaxFormAndAlert(url, 'POST', $("form").serialize(), "Report saved succesfully");
+    SaveAjaxFormAndAlert(url, 'POST', $("form").serialize(), "Report saved successfully");
 });
 
 $(document).on("click", "#tabSaveBtn", function (e) {
