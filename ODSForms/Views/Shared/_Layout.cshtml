@@ -84,7 +84,7 @@
             document.getElementById(id).disabled = false;
             for (i = 0; i < languageArray.length; i++) {
                 var compare = languageArray[i].toLowerCase();
-                if (selected.name.indexOf(compare)) {
+                if (selected.name.includes(compare)) {
                     document.getElementById(id).disabled = true;
                 } else {
                     var idOtherBtn = "lan_div_" + compare + "-value";
