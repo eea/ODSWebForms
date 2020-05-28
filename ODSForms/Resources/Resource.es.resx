@@ -283,7 +283,9 @@
         <data name="p_note3" xml:space="preserve">
     <value>Si tiene que cambiar los datos que ha facilitado, pulse el botón "Modificar" y, después de corregir los datos de la empresa, podrá seguir con el cuestionario en el sobre del BDR.</value>
   </data>
-
+        <data name="p_info_text" xml:space="preserve">
+    <value> Una vez certificada su exactitud, el informe se guardará en el sobre del BDR. Siga en el sobre del BDR para finalizar el envío pulsando "Enviar a DG CLIMA/AEMA".</value>
+  </data>
         <data name="btn_save" xml:space="preserve">
     <value>Guardar</value>
   </data>
@@ -914,7 +916,9 @@
         <data name="delete_in_progress" xml:space="preserve">
     <value>Retirando sustancia...</value>
   </data>
-     
+        <data name="p_info_text" xml:space="preserve">
+    <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
+  </data>
         <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>

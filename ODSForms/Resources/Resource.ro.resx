@@ -118,804 +118,818 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
+    <value>Secțiunea „Informații privind societatea comercială” nu poate fi finalizată. Anul tranzacției trebuie să fie un număr întreg cuprins între 2007 și prezentul an de raportare.</value>
   </data>
-  <data name="h1" xml:space="preserve">
+    
+        <data name="h1" xml:space="preserve">
     <value>Raport privind substanțele care diminuează stratul de ozon</value>
   </data>
-  <data name="h_language" xml:space="preserve">
+        <data name="h_language" xml:space="preserve">
     <value>Language:</value>
   </data>
-  <data name="total" xml:space="preserve">
+        <data name="total" xml:space="preserve">
     <value>Total</value>
   </data>
-  <data name="usetype" xml:space="preserve">
+        <data name="usetype" xml:space="preserve">
     <value>Tip de utilizare</value>
   </data>
-  <data name="comments" xml:space="preserve">
+        <data name="comments" xml:space="preserve">
     <value>Observații</value>
   </data>
-  <data name="comments_heding" xml:space="preserve">
+        <data name="comments_heding" xml:space="preserve">
     <value>Există neconcordanțe. Vă rugăm să furnizați o explicație.</value>
   </data>
-  <data name="p_nostocks" xml:space="preserve">
+        <data name="p_nostocks" xml:space="preserve">
     <value>fără stocuri</value>
   </data>
-  <data name="explanation" xml:space="preserve">
+        <data name="explanation" xml:space="preserve">
     <value>Există neconcordanțe. Vă rugăm să furnizați o explicație.</value>
   </data>
-  <data name="p1_h2" xml:space="preserve">
+        <data name="p1_h2" xml:space="preserve">
     <value>Informații privind societatea comercială</value>
   </data>
-  <data name="companyId" xml:space="preserve">
+        <data name="companyId" xml:space="preserve">
     <value>ID_ul societății</value>
   </data>
-  <data name="selectCompany" xml:space="preserve">
+        <data name="selectCompany" xml:space="preserve">
     <value>Alegeți o societate</value>
   </data>
-  <data name="companyName" xml:space="preserve">
+        <data name="companyName" xml:space="preserve">
     <value>Denumirea societății</value>
   </data>
-  <data name="companyAddress" xml:space="preserve">
+        <data name="companyAddress" xml:space="preserve">
     <value>Adresa societății:</value>
   </data>
-  <data name="postalCode" xml:space="preserve">
+        <data name="postalCode" xml:space="preserve">
     <value>Codul poștal:</value>
   </data>
-  <data name="country" xml:space="preserve">
+        <data name="country" xml:space="preserve">
     <value>Țara</value>
   </data>
-  <data name="city" xml:space="preserve">
+        <data name="city" xml:space="preserve">
     <value>Localitatea</value>
   </data>
-  <data name="p_EoriCode" xml:space="preserve">
+        <data name="p_EoriCode" xml:space="preserve">
     <value>Numărul EORI:</value>
   </data>
-  <data name="p_EoriCode_helpText_title" xml:space="preserve">
+        <data name="p_EoriCode_helpText_title" xml:space="preserve">
     <value>Numărul de identificare și înregistrare a operatorilor economici (EORI)</value>
   </data>
-  <data name="p_EoriCode_helpText" xml:space="preserve">
+        <data name="p_EoriCode_helpText" xml:space="preserve">
     <value>Orice operator economic stabilit pe teritoriul UE trebuie să aibă un număr EORI. Dacă nu cunoașteți numărul EORI al întreprinderii dvs., contactați departamentul de logistică (recepționarea și expedierea mărfurilor) care se ocupă de operațiunile vamale.</value>
   </data>
-  <data name="p_EoriCode_message" xml:space="preserve">
+        <data name="p_EoriCode_message" xml:space="preserve">
     <value>Nu puteți raporta activități de import/export dacă nu furnizați numărul EORI!</value>
   </data>
-  <data name="p_EoriCode_helpdesk" xml:space="preserve">
+        <data name="p_EoriCode_helpdesk" xml:space="preserve">
     <value>Dacă aveți nevoie de ajutor, contactați</value>
   </data>
-  <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
     <value> serviciul de asistență BDR</value>
   </data>
-  <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
     <value>Furnizarea numărului EORI este obligatorie pentru societățile care au desfășurat activități legate de importuri/exporturi în cursul anului de raportare. Înainte de a continua, vă rugăm să verificați informațiile privind întreprinderea dvs.</value>
   </data>
-  <data name="p_more_details" xml:space="preserve">
+        <data name="p_more_details" xml:space="preserve">
     <value>Detalii</value>
   </data>
-  <data name="p_VatCode" xml:space="preserve">
+        <data name="p_VatCode" xml:space="preserve">
     <value>Codul TVA:</value>
   </data>
-  <data name="p_Close_btn" xml:space="preserve">
+        <data name="p_Close_btn" xml:space="preserve">
     <value>Închide</value>
   </data>
-  <data name="p_complete_company_info_btn" xml:space="preserve">
+        <data name="p_complete_company_info_btn" xml:space="preserve">
     <value>Confirm datele privind tranzacțiile (an, activități)</value>
   </data>
-  <data name="p_complete_company_info_text" xml:space="preserve">
+        <data name="p_complete_company_info_text" xml:space="preserve">
     <value>Nu puteți confirma datele privind tranzacțiile dacă nu ați confirmat informațiile privind societatea comercială.</value>
   </data>
-  <data name="contactPerson" xml:space="preserve">
+        <data name="contactPerson" xml:space="preserve">
     <value>Persoana de contact</value>
   </data>
-  <data name="phoneNumber" xml:space="preserve">
+        <data name="phoneNumber" xml:space="preserve">
     <value>Număr de telefon</value>
   </data>
-  <data name="faxNumber" xml:space="preserve">
+        <data name="faxNumber" xml:space="preserve">
     <value>Număr de fax</value>
   </data>
-  <data name="emailAddress" xml:space="preserve">
+        <data name="emailAddress" xml:space="preserve">
     <value>Adresă de e_mail</value>
   </data>
-  <data name="transactionYear" xml:space="preserve">
+        <data name="transactionYear" xml:space="preserve">
     <value>Anul tranzacției</value>
   </data>
-  <data name="transactionYear_hint" xml:space="preserve">
+        <data name="transactionYear_hint" xml:space="preserve">
     <value>(Anul pentru care se întocmește prezentul raport)</value>
   </data>
-  <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
     <value>2007 &lt;= AN &lt;= </value>
   </data>
-  <data name="dateOfSubmission" xml:space="preserve">
+        <data name="dateOfSubmission" xml:space="preserve">
     <value>Data transmiterii</value>
   </data>
-  <data name="sub_transactions" xml:space="preserve">
+        <data name="sub_transactions" xml:space="preserve">
     <value>Tranzacții cu substanțe care diminuează stratul de ozon</value>
   </data>
-  <data name="producion" xml:space="preserve">
+        <data name="producion" xml:space="preserve">
     <value>Producție</value>
   </data>
-  <data name="import" xml:space="preserve">
+        <data name="import" xml:space="preserve">
     <value>Import</value>
   </data>
-  <data name="export" xml:space="preserve">
+        <data name="export" xml:space="preserve">
     <value>Export</value>
   </data>
-  <data name="noreporting" xml:space="preserve">
+        <data name="noreporting" xml:space="preserve">
     <value>Nicio obligație de raportare (declarație privind neîndeplinirea criteriilor de raportare)*</value>
   </data>
-  <data name="noreporting_text" xml:space="preserve">
+        <data name="noreporting_text" xml:space="preserve">
     <value>* Pentru că nu ați desfășurat nicio activitate în acest an sau ați desfășurat doar activități legate de importuri și/sau exporturi de produse și echipamente care conțin sau depind de substanțe care diminuează stratul de ozon</value>
   </data>
-  <data name="destruction" xml:space="preserve">
+        <data name="destruction" xml:space="preserve">
     <value>Distrugere</value>
   </data>
-  <data name="Feedstock" xml:space="preserve">
+        <data name="Feedstock" xml:space="preserve">
     <value>Utilizare ca intermediari de sinteză</value>
   </data>
-  <data name="ProcessAgent" xml:space="preserve">
+        <data name="ProcessAgent" xml:space="preserve">
     <value>Utilizare ca agenți de proces</value>
   </data>
-  <data name="p1_modify" xml:space="preserve">
+        <data name="p1_modify" xml:space="preserve">
     <value>Raportarea se va încheia în această etapă și veți fi redirecționat către o altă pagină pe care puteți modifica, dacă doriți, informațiile privind societatea comercială. Sunteți sigur că doriți să modificați informațiile privind societatea comercială?</value>
   </data>
-  <data name="p1_usertext1" xml:space="preserve">
+        <data name="p1_usertext1" xml:space="preserve">
     <value>1. Societatea care raportează</value>
   </data>
-  <data name="p1_usertext2" xml:space="preserve">
+        <data name="p1_usertext2" xml:space="preserve">
     <value>Nu includeți date privind entități juridice diferite de cea indicată mai jos (de exemplu, filiale). Fiecare entitate juridică trebuie să își completeze propriul raport.</value>
   </data>
-  <data name="p1_certify" xml:space="preserve">
+        <data name="p1_certify" xml:space="preserve">
     <value>Certific faptul că sunt reprezentantul autorizat al acestei societăți și am analizat personal informațiile comunicate în prezenta fișă de informații, precum și în toate documentele anexate. Din datele pe care le dețin, informațiile comunicate sunt adevărate, corecte și complete.</value>
   </data>
-  <data name="p_certified_h2" xml:space="preserve">
+        <data name="p_certified_h2" xml:space="preserve">
     <value>Raportul a fost certificat ca fiind corect.</value>
   </data>
-  <data name="p_certified_text" xml:space="preserve">
+        <data name="p_certified_text" xml:space="preserve">
     <value>Raportul a fost certificat ca fiind corect și a fost salvat în plicul BDR. Pentru a finaliza prezentarea raportului, accesați plicul BDR, rulați programul automat de verificare a calității și trimiteți plicul. Dacă doriți să modificați raportul, faceți clic pe „Redeschide raportul”.</value>
   </data>
-  <data name="p_note1" xml:space="preserve">
+        <data name="p_note1" xml:space="preserve">
     <value>Atenție!</value>
   </data>
-  <data name="p_note2" xml:space="preserve">
+        <data name="p_note2" xml:space="preserve">
     <value>Asigurați_vă că toate informațiile furnizate pe această pagină sunt corecte înainte de a face clic pe butonul „Confirm”. După această etapă nu veți mai putea modifica informațiile privind societatea comercială.</value>
   </data>
-  <data name="p_note3" xml:space="preserve">
+        <data name="p_note3" xml:space="preserve">
     <value>Dacă doriți să modificați informațiile furnizate, faceți clic pe butonul „Modifică”. După ce corectați informațiile privind societatea comercială, puteți continua să completați raportul din plicul BDR.</value>
   </data>
-  <data name="btn_save" xml:space="preserve">
+        <data name="p_info_text" xml:space="preserve">
+    <value> Din momentul în care certificați corectitudinea datelor, raportul va fi stocat în plicul BDR. Pentru a trimite plicul BDR, faceți clic pe butonul „Continuă completarea plicului BDR” și apoi pe „Trimite la DG CLIMA/AEM”.</value>
+  </data>
+        <data name="btn_save" xml:space="preserve">
     <value>Salvează</value>
   </data>
-  <data name="btn_saveAndClose" xml:space="preserve">
+        <data name="btn_saveAndClose" xml:space="preserve">
     <value>Salvează și închide</value>
   </data>
-  <data name="btn_getXml" xml:space="preserve">
+        <data name="btn_getXml" xml:space="preserve">
     <value>Generează XML</value>
   </data>
-  <data name="btn_backToEnvelope1" xml:space="preserve">
+        <data name="btn_backToEnvelope1" xml:space="preserve">
     <value>Anulează</value>
   </data>
-  <data name="btn_backToEnvelope2" xml:space="preserve">
+        <data name="btn_backToEnvelope2" xml:space="preserve">
     <value>Continuă completarea plicului BDR</value>
   </data>
-  <data name="btn_page1" xml:space="preserve">
+        <data name="btn_page1" xml:space="preserve">
     <value>Datele societății</value>
   </data>
-  <data name="btn_page2" xml:space="preserve">
+        <data name="btn_page2" xml:space="preserve">
     <value>Substanțe</value>
   </data>
-  <data name="btn_page3" xml:space="preserve">
+        <data name="btn_page3" xml:space="preserve">
     <value>Tabelul 3</value>
   </data>
-  <data name="btn_page4" xml:space="preserve">
+        <data name="btn_page4" xml:space="preserve">
     <value>Tabelul 4</value>
   </data>
-  <data name="btn_page5" xml:space="preserve">
+        <data name="btn_page5" xml:space="preserve">
     <value>Tabelul 5</value>
   </data>
-  <data name="btn_page6" xml:space="preserve">
+        <data name="btn_page6" xml:space="preserve">
     <value>Tabelul 6</value>
   </data>
-  <data name="btn_page7" xml:space="preserve">
+        <data name="btn_page7" xml:space="preserve">
     <value>Tabelul 7</value>
   </data>
-  <data name="btn_page8" xml:space="preserve">
+        <data name="btn_page8" xml:space="preserve">
     <value>Tabelul 8</value>
   </data>
-  <data name="btn_page9" xml:space="preserve">
+        <data name="btn_page9" xml:space="preserve">
     <value>Tabelul 9</value>
   </data>
-  <data name="btn_page10" xml:space="preserve">
+        <data name="btn_page10" xml:space="preserve">
     <value>Tabelul 10</value>
   </data>
-  <data name="btn_page11" xml:space="preserve">
+        <data name="btn_page11" xml:space="preserve">
     <value>Tabelul 11</value>
   </data>
-  <data name="btn_page12a" xml:space="preserve">
+        <data name="btn_page12a" xml:space="preserve">
     <value>Tabelul 12</value>
   </data>
-  <data name="btn_page12" xml:space="preserve">
+        <data name="btn_page12" xml:space="preserve">
     <value>Tabelul 13</value>
   </data>
-  <data name="btn_page13" xml:space="preserve">
+        <data name="btn_page13" xml:space="preserve">
     <value>Tabelul 14</value>
   </data>
-  <data name="btn_page14" xml:space="preserve">
+        <data name="btn_page14" xml:space="preserve">
     <value>Rezultat</value>
   </data>
-  <data name="btn_page15" xml:space="preserve">
+        <data name="btn_page15" xml:space="preserve">
     <value>Observații</value>
   </data>
-  <data name="btn_page16" xml:space="preserve">
+        <data name="btn_page16" xml:space="preserve">
     <value>Finalizare</value>
   </data>
-  <data name="btn_page17" xml:space="preserve">
+        <data name="btn_page17" xml:space="preserve">
     <value>Introducere</value>
   </data>
-  <data name="btn_confirm" xml:space="preserve">
+        <data name="btn_confirm" xml:space="preserve">
     <value>Confirm</value>
   </data>
-  <data name="btn_modify" xml:space="preserve">
+        <data name="btn_modify" xml:space="preserve">
     <value>Modifică</value>
   </data>
-  <data name="btn_yes" xml:space="preserve">
+        <data name="btn_yes" xml:space="preserve">
     <value>Da</value>
   </data>
-  <data name="btn_no" xml:space="preserve">
+        <data name="btn_no" xml:space="preserve">
     <value>Nu</value>
   </data>
-  <data name="p2_h2" xml:space="preserve">
-    <value>2. Definiția substanțelor</value>
-  </data>
-  <data name="p2_formHelpText" xml:space="preserve">
-    <value>Adăugați sau eliminați substanțe pentru raportare</value>
-  </data>
-  <data name="p2_substances_list" xml:space="preserve">
-    <value>Selectați substanța</value>
-  </data>
-  <data name="p2_other_substance" xml:space="preserve">
-    <value>Altă substanță</value>
-  </data>
-  <data name="p3_h2" xml:space="preserve">
-    <value>3. Producția totală</value>
-  </data>
-  <data name="p3_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
-  </data>
-  <data name="p4_h2" xml:space="preserve">
-    <value>4. Producție din motive de raționalizare industrială</value>
-  </data>
-  <data name="p4_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
-  </data>
-  <data name="p4_undertaking" xml:space="preserve">
-    <value>Întreprinderea care transferă drepturile</value>
-  </data>
-  <data name="p4_use" xml:space="preserve">
-    <value>Utilizare</value>
-  </data>
-  <data name="p5_h2" xml:space="preserve">
-    <value>5. Reciclarea și regenerarea de către producători</value>
-  </data>
-  <data name="p5_th1" xml:space="preserve">
-    <value>Reciclarea și regenerarea (pentru orice utilizare în interiorul sau în afara UE)</value>
-  </data>
-  <data name="p5_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
-  </data>
-  <data name="p5_recycled" xml:space="preserve">
-    <value>Cantitate totală reciclată</value>
-  </data>
-  <data name="p5_reclaimed" xml:space="preserve">
-    <value>Cantitate totală regenerată</value>
-  </data>
-  <data name="p6_h2" xml:space="preserve">
-    <value>6. Cantități primite de la întreprinderi din UE (ex. achiziții)</value>
-  </data>
-  <data name="p6_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
-  </data>
-  <data name="p6_supplier" xml:space="preserve">
-    <value>Furnizor</value>
-  </data>
-  <data name="p7_h2" xml:space="preserve">
-    <value>7. Importuri totale din țări sau teritorii situate în afara UE</value>
-  </data>
-  <data name="p7_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
-  </data>
-  <data name="p7_title1" xml:space="preserve">
-    <value>Regimul vamal</value>
-  </data>
-  <data name="p7_title2" xml:space="preserve">
-    <value>Țara exportatoare</value>
-  </data>
-  <data name="p8_h2" xml:space="preserve">
-    <value>8. Stocuri totale</value>
-  </data>
-  <data name="p8_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
-  </data>
-  <data name="p8_label_CommentText" xml:space="preserve">
-    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
-  </data>
-  <data name="p8_Total_stocks" xml:space="preserve">
-    <value>Stocuri totale la începutul/încheierea anului de raportare</value>
-  </data>
-  <data name="p8_total_january" xml:space="preserve">
-    <value>Stocurile totale la 1 ianuarie</value>
-  </data>
-  <data name="p8_total_december" xml:space="preserve">
-    <value>Stocurile totale la 31 decembrie</value>
-  </data>
-  <data name="p8_Stocks_consumed" xml:space="preserve">
-    <value>Stocuri consumate</value>
-  </data>
-  <data name="p8_prevyear_stocks_description1" xml:space="preserve">
-    <value> ar trebui să fie egale cu</value>
-  </data>
-  <data name="p8_prevyear_stocks_description2" xml:space="preserve">
-    <value> din anul precedent. Stocurile nu sunt egale. Corectați datele referitoare la stocul deținut la 1 ianuarie sau furnizați o explicație.</value>
-  </data>
-  <data name="p8_1January" xml:space="preserve">
-    <value>„Stocuri deținute la 1 ianuarie”</value>
-  </data>
-  <data name="p8_31December" xml:space="preserve">
-    <value>„Stocuri deținute la 31 decembrie”</value>
-  </data>
-  <data name="p8_prevyear_stocks_value" xml:space="preserve">
-    <value>Valoarea „Stocuri deținute la 31 decembrie” (pe anul precedent) =</value>
-  </data>
-  <data name="p8_thisyear_stocks_value" xml:space="preserve">
-    <value>Valoarea „Stocuri deținute la 1 ianuarie” (reportată) =</value>
-  </data>
-  <data name="p8_description_hint" xml:space="preserve">
-    <value>Faceți clic în interiorul casetei pentru a edita descrierea.</value>
-  </data>
-  <data name="p9_h2" xml:space="preserve">
-    <value>9. Stocuri deținute de producători pentru anumite utilizări</value>
-  </data>
-  <data name="p9_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
-  </data>
-  <data name="p9_Stocks_reported" xml:space="preserve">
-    <value>Stocuri raportate în tabelul 8, care rezultă din producția din anul de raportare:</value>
-  </data>
-  <data name="p9_total_december" xml:space="preserve">
-    <value>Total la 31 decembrie</value>
-  </data>
-  <data name="p10_h2" xml:space="preserve">
-    <value>10. Introducere pe piața UE în cursul anului de raportare (vânzări etc.)</value>
-  </data>
-  <data name="p10_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
-  </data>
-  <data name="p10_recipient" xml:space="preserve">
-    <value>Beneficiar</value>
-  </data>
-  <data name="p10_total_sales" xml:space="preserve">
-    <value>Total vânzări (în UE)</value>
-  </data>
-  <data name="p11_h2" xml:space="preserve">
-    <value>11. Exporturi către țări și teritorii din afara UE</value>
-  </data>
-  <data name="p11_destination_country" xml:space="preserve">
-    <value>Țara de destinație</value>
-  </data>
-  <data name="p11_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate) (completați un rând pentru fiecare țară de destinație. Dacă aveți mai multe țări de destinație, adăugați rânduri)</value>
-  </data>
-  <data name="p12_h2" xml:space="preserve">
-    <value>12. Utilizare ca intermediari de sinteză și agenți de proces în cadrul întreprinderii care raportează</value>
-  </data>
-  <data name="p12_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
-  </data>
-  <data name="p12_protcesses" xml:space="preserve">
-    <value>Procese</value>
-  </data>
-  <data name="p12_description_hint" xml:space="preserve">
-    <value>Faceți clic în interiorul casetei pentru a edita descrierea.</value>
-  </data>
-  <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
-    <value>Estimare pentru anul următor de raportare</value>
-  </data>
-  <data name="p12_estimated_value_emission_hint" xml:space="preserve">
-    <value>Estimare pentru anul următor de raportare</value>
-  </data>
-  <data name="p12_emissions_description" xml:space="preserve">
-    <value>Comentariu privind valoarea emisiilor</value>
-  </data>
-  <data name="p12_makeup_description" xml:space="preserve">
-    <value>Comentariu privind valoarea cantității de produs utilizate pentru a forma agenți de proces</value>
-  </data>
-  <data name="p12_restrictions_of_EC" xml:space="preserve">
-    <value>Restricții ale CE</value>
-  </data>
-  <data name="p12_makeup" xml:space="preserve">
-    <value>Cantitatea de produs utilizată pentru a forma agenți de proces</value>
-  </data>
-  <data name="p12_emission" xml:space="preserve">
-    <value>Emisii</value>
-  </data>
-  <data name="p12_containment" xml:space="preserve">
-    <value>Containment technologies used to minimise emissions(if applicable)</value>
-  </data>
-  <data name="p13_h2" xml:space="preserve">
-    <value>14. Cantități distruse în cadrul instalației dvs.</value>
-  </data>
-  <data name="p13_formHelpText" xml:space="preserve">
-    <value>Raportați numai cantitățile distruse de instalația dvs. Cantitățile trimise pentru distrugere în altă parte trebuie raportate în tabelul 10.</value>
-  </data>
-  <data name="p13_formHelpText2" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
-  </data>
-  <data name="p13_destruction" xml:space="preserve">
-    <value>Tehnologie de distrugere</value>
-  </data>
-  <data name="p13_destruction_technology" xml:space="preserve">
-    <value>Tehnologie de distrugere</value>
-  </data>
-  <data name="p13_label_textarea_comment" xml:space="preserve">
-    <value>Introduceți aici orice alte comentarii sau explicații privind utilizarea ca intermediari de sinteză și agenți de proces.</value>
-  </data>
-  <data name="p12a_warning" xml:space="preserve">
-    <value>Table 13 is no longer applicable</value>
-  </data>
-  <data name="p12a_h2" xml:space="preserve">
-    <value>13. Utilizare în cadrul întreprinderii care raportează, alta decât utilizarea ca agenți de proces sau intermediari de sinteză</value>
-  </data>
-  <data name="p12a_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
-  </data>
-  <data name="p16_h2" xml:space="preserve">
-    <value>Certific corectitudinea datelor</value>
-  </data>
-  <data name="p16_success" xml:space="preserve">
-    <value>Transmis cu succes</value>
-  </data>
-  <data name="p16_submitted_text" xml:space="preserve">
-    <value>Datele raportate au fost salvate în plicul BDR. Pentru a finaliza prezentarea raportului, accesați plicul BDR, rulați programul automat de verificare a calității și trimiteți plicul.</value>
-  </data>
-  <data name="p16_comment" xml:space="preserve">
-    <value>Introduceți aici orice alte eventuale observații sau explicații cu privire la datele raportate.</value>
-  </data>
-  <data name="p17_h2" xml:space="preserve">
-    <value>Introducere</value>
-  </data>
-  <data name="p17_introtext_1" xml:space="preserve">
-    <value>Acest formular de raportare trebuie utilizat de către:</value>
-  </data>
-  <data name="p17_producers" xml:space="preserve">
-    <value>Producătorii</value>
-  </data>
-  <data name="p17_producers_text" xml:space="preserve">
-    <value>de substanțe reglementate;</value>
-  </data>
-  <data name="p17_importers" xml:space="preserve">
-    <value>Importatorii</value>
-  </data>
-  <data name="p17_importers_text" xml:space="preserve">
-    <value>de substanțe noi și reglementate, inclusiv cei care au făcut importuri destinate distrugerii;</value>
-  </data>
-  <data name="p17_exporters" xml:space="preserve">
-    <value>Exportatorii</value>
-  </data>
-  <data name="p17_exporters_text" xml:space="preserve">
-    <value>de substanțe reglementate și noi;</value>
-  </data>
-  <data name="p17_dest" xml:space="preserve">
-    <value>Instalațiile de distrugere</value>
-  </data>
-  <data name="p17_dest_text" xml:space="preserve">
-    <value>care distrug substanțe reglementate;</value>
-  </data>
-  <data name="p17_fdstpau" xml:space="preserve">
-    <value>Utilizatorii de substanțe reglementate</value>
-  </data>
-  <data name="p17_fdstpau_text" xml:space="preserve">
-    <value>ca intermediari și/sau agenți de proces.</value>
-  </data>
-  <data name="p17_introtext_2" xml:space="preserve">
-    <value>În funcție de activitatea sau activitățile selectate, acest formular trebuie utilizat pentru a raporta producția, vânzările, importurile, stocurile, exporturile, utilizarea și distrugerea pentru fiecare substanță în parte. Trebuie să completați doar tabelele care sunt accesibile.</value>
-  </data>
-  <data name="p17_introtext_3" xml:space="preserve">
-    <value>Pentru abrevieri și definiția termenilor folosiți, consultați Regulamentul disponibil la</value>
-  </data>
-  <data name="p17_introtext_4" xml:space="preserve">
-    <value>Acest raport nu trebuie să conțină date de la vreo instalație dintr_un alt stat membru al Uniunii Europene, chiar dacă aceasta se află în proprietatea întreprinderii care raportează. Toate cifrele trebuie raportate în kilograme, cu o precizie de ± 1 kg. Nu este necesar să folosiți zecimale. Rotunjiți întotdeauna la următorul kg. Nu puteți folosi virgule, puncte sau spații pentru a indica zecimale sau pentru a delimita cifra miilor de cea a sutelor.</value>
-  </data>
-  <data name="p17_introtext_5" xml:space="preserve">
-    <value>Înainte de a completa acest formular, vă rugăm să citiți manualul disponibil pe site_ul nostru:</value>
-  </data>
-  <data name="p_first_select_use" xml:space="preserve">
-    <value>Pentru a începe completarea tabelului, faceți clic pe „Adaugă” pentru a selecta o utilizare.</value>
-  </data>
-  <data name="p_first_select_process" xml:space="preserve">
-    <value>Pentru a începe completarea tabelului, faceți clic pe „Adaugă” pentru a selecta un proces.</value>
-  </data>
-  <data name="p_first_select_destruction" xml:space="preserve">
-    <value>Pentru a începe completarea tabelului, faceți clic pe „Adaugă” pentru a selecta o tehnologie de distrugere.</value>
-  </data>
-  <data name="no_err" xml:space="preserve">
-    <value>Nu s_au constatat erori.</value>
-  </data>
-  <data name="err_numberField" xml:space="preserve">
-    <value>Valoarea trebuie să fie un număr întreg nenegativ.</value>
-  </data>
-  <data name="err_numberFieldNonNeg" xml:space="preserve">
-    <value>Număr întreg nenegativ</value>
-  </data>
-  <data name="err_removeRow" xml:space="preserve">
-    <value>Înainte de a șterge rândul trebuie să ștergeți valorile deja raportate.</value>
-  </data>
-  <data name="alert_without_decimal_digits" xml:space="preserve">
-    <value>Atenție! Valoarea trebuie să fie un număr fără zecimale. Nu utilizați virgule, puncte sau spații.</value>
-  </data>
-  <data name="alert_non_negative_without_decimal" xml:space="preserve">
-    <value>Atenție! Valoarea trebuie să fie un număr nenegativ fără zecimale. Nu utilizați virgule, puncte sau spații. Câmpul „Emisii”: valoarea 0 nu este acceptată.</value>
-  </data>
-  <data name="alert_non_negative_figure" xml:space="preserve">
-    <value>Atenție! Valoarea trebuie să fie un număr nenegativ.</value>
-  </data>
-  <data name="alert_should_be_figure" xml:space="preserve">
-    <value>Atenție! Valoarea trebuie să fie un număr.</value>
-  </data>
-  <data name="alert_contains_more_digits" xml:space="preserve">
-    <value>Atenție! Valoarea introdusă conține prea multe zecimale. Numărul maxim permis este de 3 zecimale.</value>
-  </data>
-  <data name="context_lable_confirmed" xml:space="preserve">
-    <value>Date confirmate</value>
-  </data>
-  <data name="context_lable_modified" xml:space="preserve">
-    <value>Date modificate</value>
-  </data>
-  <data name="context_lable_confirm_or_modify" xml:space="preserve">
-    <value>Confirmare sau modificare</value>
-  </data>
-  <data name="vat_missing" xml:space="preserve">
-    <value>VAT Code is missing. Please update the company info.</value>
-  </data>
-  <data name="customprocedure_free_circulation" xml:space="preserve">
-    <value>Libera circulație</value>
-  </data>
-  <data name="customprocedure_re_export" xml:space="preserve">
-    <value>Reexport</value>
-  </data>
-  <data name="customprocedure_re_import" xml:space="preserve">
-    <value>Reimport</value>
-  </data>
-  <data name="customprocedure_transit" xml:space="preserve">
-    <value>Tranzit</value>
-  </data>
-  <data name="label_content_saved" xml:space="preserve">
-    <value>Conținut salvat:</value>
-  </data>
-  <data name="labe_save_failed" xml:space="preserve">
-    <value>Operațiunea de salvare a eșuat:</value>
-  </data>
-  <data name="span_language" xml:space="preserve">
-    <value>Limba:</value>
-  </data>
-  <data name="label_validation_errors" xml:space="preserve">
-    <value>Erori la validarea raportului</value>
-  </data>
-  <data name="label_hide" xml:space="preserve">
-    <value>Ascunde</value>
-  </data>
-  <data name="label_complete_info" xml:space="preserve">
-    <value>Completare „Informații privind societatea comercială”.</value>
-  </data>
-  <data name="label_edit_info" xml:space="preserve">
-    <value>Editare „Informații privind societatea comercială”.</value>
-  </data>
-  <data name="label_substances" xml:space="preserve">
-    <value>Substanțe</value>
-  </data>
-  <data name="label_substance" xml:space="preserve">
-    <value>Substanța</value>
-  </data>
-  <data name="hint_delete_substance" xml:space="preserve">
-    <value>Șterge această substanță</value>
-  </data>
-  <data name="label_add" xml:space="preserve">
-    <value>Adaugă</value>
-  </data>
-  <data name="alert_already_added" xml:space="preserve">
-    <value>Substanța a fost deja adăugată în raport.</value>
-  </data>
-  <data name="hint_insert_other" xml:space="preserve">
-    <value>Introduceți altă substanță</value>
-  </data>
-  <data name="label_add_other" xml:space="preserve">
-    <value>Adaugă altă substanță</value>
-  </data>
-  <data name="label_delete_subs" xml:space="preserve">
-    <value>Șterge substanța</value>
-  </data>
-  <data name="span_subs_deleted_succsessfully" xml:space="preserve">
-    <value>Substanța a fost ștearsă.</value>
-  </data>
-  <data name="label_ok" xml:space="preserve">
-    <value> OK</value>
-  </data>
-  <data name="div_deleting_in_progress" xml:space="preserve">
-    <value>Se șterge substanța...</value>
-  </data>
-  <data name="span_selected_subs_is" xml:space="preserve">
-    <value>Sunteți sigur că doriți să ștergeți această substanță din toate fișele? Substanța selectată este:</value>
-  </data>
-  <data name="label_delete" xml:space="preserve">
-    <value>Șterge</value>
-  </data>
-  <data name="label_cancle" xml:space="preserve">
-    <value>Anulează</value>
-  </data>
-  <data name="label_inportant" xml:space="preserve">
-    <value>Important!</value>
-  </data>
-  <data name="span_remove_subs" xml:space="preserve">
-    <value>Doriți să ștergeți substanța</value>
-  </data>
-  <data name="span_delete_values" xml:space="preserve">
-    <value>. Înainte de a face acest lucru, trebuie să ștergeți valorile raportate deja în fișele:</value>
-  </data>
-  <data name="hint_delete_selected" xml:space="preserve">
-    <value>Șterge elementele selectate</value>
-  </data>
-  <data name="label_add_row" xml:space="preserve">
-    <value>Adaugă un nou rând</value>
-  </data>
-  <data name="label_other" xml:space="preserve">
-    <value>Altele</value>
-  </data>
-  <data name="td_strong_make_up" xml:space="preserve">
-    <value>Cantitatea de produs utilizată pentru a forma agenți de proces</value>
-  </data>
-  <data name="td_estimation_next_year" xml:space="preserve">
-    <value>Estimare pentru anul următor</value>
-  </data>
-  <data name="td_strong_emission" xml:space="preserve">
-    <value>Emisii</value>
-  </data>
-  <data name="label_certify_correctness" xml:space="preserve">
-    <value>Certific corectitudinea datelor</value>
-  </data>
-  <data name="hint_save_envelope" xml:space="preserve">
-    <value>Datele vor fi validate și salvate în plicul BDR.</value>
-  </data>
-  <data name="div_certifyied_and_save_envelope" xml:space="preserve">
-    <value>Din momentul în care certificați corectitudinea datelor, raportul va fi validat și stocat în plicul BDR.</value>
-  </data>
-  <data name="hint_continue_envelope" xml:space="preserve">
+        <data name="btn_backToEnvelope2" xml:space="preserve">
     <value>Continuă completarea plicului BDR</value>
   </data>
-  <data name="span_or" xml:space="preserve">
-    <value> sau</value>
+        <data name="p2_h2" xml:space="preserve">
+    <value>2. Definiția substanțelor</value>
   </data>
-  <data name="label_reopen_form" xml:space="preserve">
-    <value>Redeschide raportul</value>
+        <data name="p2_formHelpText" xml:space="preserve">
+    <value>Adăugați sau eliminați substanțe pentru raportare</value>
   </data>
-  <data name="label_previous_form" xml:space="preserve">
-    <value>Înapoi</value>
+        
+        <data name="p2_substances_list" xml:space="preserve">
+    <value>Selectați substanța</value>
   </data>
-  <data name="label_next_form" xml:space="preserve">
-    <value>Înainte</value>
+        <data name="p2_other_substance" xml:space="preserve">
+    <value>Altă substanță</value>
   </data>
-  <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
-    <value>Salvează fișierul în acest stadiu în plicul BDR, fără a ieși din raport.</value>
+        <data name="p3_h2" xml:space="preserve">
+    <value>3. Producția totală</value>
   </data>
-  <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
-    <value>Salvează fișierul în plicul BDR și deschide pagina plicului.</value>
+        <data name="p3_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
   </data>
-  <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
-    <value>Înapoi la plicul BDR, fără salvare</value>
+        <data name="p4_h2" xml:space="preserve">
+    <value>4. Producție din motive de raționalizare industrială</value>
   </data>
-  <data name="label_print_preview" xml:space="preserve">
-    <value>Examinare înaintea imprimării</value>
+        <data name="p4_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
   </data>
-  <data name="label_run_qa" xml:space="preserve">
-    <value>Rulează verificarea</value>
+        <data name="p4_undertaking" xml:space="preserve">
+    <value>Întreprinderea care transferă drepturile</value>
   </data>
-  <data name="value_table_3" xml:space="preserve">
-    <value>Tabelul 3: Producția totală — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p4_use" xml:space="preserve">
+    <value>Utilizare</value>
   </data>
-  <data name="value_table_4" xml:space="preserve">
-    <value>Tabelul 4: Producția din motive de raționalizare industrială — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p5_h2" xml:space="preserve">
+    <value>5. Reciclarea și regenerarea de către producători</value>
   </data>
-  <data name="value_table_5" xml:space="preserve">
-    <value>Tabelul 5: Reciclarea și regenerarea de către producători — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p5_th1" xml:space="preserve">
+    <value>Reciclarea și regenerarea (pentru orice utilizare în interiorul sau în afara UE)</value>
   </data>
-  <data name="value_table_6" xml:space="preserve">
-    <value>Tabelul 6: Cantități primite de la întreprinderi din UE (ex. achiziții) — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p5_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
   </data>
-  <data name="usetype_value_table_6" xml:space="preserve">
-    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+        <data name="p5_recycled" xml:space="preserve">
+    <value>Cantitate totală reciclată</value>
   </data>
-  <data name="value_table_7" xml:space="preserve">
-    <value>Tabelul 7: Importuri totale din țări sau teritorii situate în afara UE — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p5_reclaimed" xml:space="preserve">
+    <value>Cantitate totală regenerată</value>
   </data>
-  <data name="value_table_8_non_negative" xml:space="preserve">
-    <value>Tabelul 8: Stocuri totale — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p6_h2" xml:space="preserve">
+    <value>6. Cantități primite de la întreprinderi din UE (ex. achiziții)</value>
   </data>
-  <data name="value_table_8_january_not_equal_december" xml:space="preserve">
-    <value>Tabelul 8: Stocuri totale — Stocurile deținute la 1 ianuarie nu sunt egale cu cele deținute la 31 decembrie în anul precedent. De ce?</value>
+        <data name="p6_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
   </data>
-  <data name="value_table_9" xml:space="preserve">
-    <value>Tabelul 9: Stocuri deținute de producători pentru anumite utilizări — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p6_supplier" xml:space="preserve">
+    <value>Furnizor</value>
   </data>
-  <data name="value_table_10" xml:space="preserve">
-    <value>Tabelul 10: Introducerea pe piața UE în cursul anului de raportare (vânzări etc.) — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p7_h2" xml:space="preserve">
+    <value>7. Importuri totale din țări sau teritorii situate în afara UE</value>
   </data>
-  <data name="usetype_value_table_10" xml:space="preserve">
-    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+        <data name="p7_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
   </data>
-  <data name="value_table_11" xml:space="preserve">
-    <value>Tabelul 11: Exporturi către țări și teritorii din afara UE — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p7_title1" xml:space="preserve">
+    <value>Regimul vamal</value>
   </data>
-  <data name="value_table_12_makeup" xml:space="preserve">
-    <value>Tabelul 12: Utilizare în cadrul întreprinderii care raportează — Cantitatea de produs utilizată pentru a forma agenți de proces — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p7_title2" xml:space="preserve">
+    <value>Țara exportatoare</value>
   </data>
-  <data name="value_table_12_emission" xml:space="preserve">
-    <value>Tabelul 12: Utilizare în cadrul întreprinderii care raportează — Emisii — Valoarea trebuie să fie un număr nenegativ fără zecimale. Valoarea 0 nu este acceptată.</value>
+        <data name="p8_h2" xml:space="preserve">
+    <value>8. Stocuri totale</value>
   </data>
-  <data name="value_table_13" xml:space="preserve">
-    <value>Tabelul 13: Utilizare în cadrul întreprinderii care raportează — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p8_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
   </data>
-  <data name="value_table_14" xml:space="preserve">
-    <value>Tabelul 14: Distrugere — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+        <data name="p8_label_CommentText" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
   </data>
-  <data name="table_16_comments_incomplete_error" xml:space="preserve">
-    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+        <data name="p8_Total_stocks" xml:space="preserve">
+    <value>Stocuri totale la începutul/încheierea anului de raportare</value>
   </data>
-  <data name="company_information" xml:space="preserve">
-    <value>Informații privind societatea comercială</value>
+        <data name="p8_total_january" xml:space="preserve">
+    <value>Stocurile totale la 1 ianuarie</value>
   </data>
-  <data name="transaction_info" xml:space="preserve">
-    <value>Date privind tranzacțiile (an, activități):</value>
+        <data name="p8_total_december" xml:space="preserve">
+    <value>Stocurile totale la 31 decembrie</value>
   </data>
-  <data name="msg_fix_validation_errors" xml:space="preserve">
-    <value>Corectați erorile de validare afișate deasupra raportului înainte de a_l părăsi.</value>
+        <data name="p8_Stocks_consumed" xml:space="preserve">
+    <value>Stocuri consumate</value>
   </data>
-  <data name="msg_fix_cert_errors" xml:space="preserve">
-    <value>Corectați erorile de validare înainte de a confirma corectitudinea datelor.</value>
+        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+    <value> ar trebui să fie egale cu</value>
   </data>
-  <data name="msg_save_error" xml:space="preserve">
-    <value>Eroare la salvarea datelor.</value>
+        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+    <value> din anul precedent. Stocurile nu sunt egale. Corectați datele referitoare la stocul deținut la 1 ianuarie sau furnizați o explicație.</value>
   </data>
-  <data name="msg_loading_error" xml:space="preserve">
-    <value>Eroare la încărcarea datelor instanței.</value>
+        <data name="p8_1January" xml:space="preserve">
+    <value>„Stocuri deținute la 1 ianuarie”</value>
   </data>
-  <data name="msg_missing_value" xml:space="preserve">
-    <value>Lipsește o valoare obligatorie.</value>
+        <data name="p8_31December" xml:space="preserve">
+    <value>„Stocuri deținute la 31 decembrie”</value>
   </data>
-  <data name="msg_solvent_usetype_warning" xml:space="preserve">
-    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+    <value>Valoarea „Stocuri deținute la 31 decembrie” (pe anul precedent) =</value>
   </data>
-  <data name="msg_imports_exports_halon_warning" xml:space="preserve">
-    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+    <value>Valoarea „Stocuri deținute la 1 ianuarie” (reportată) =</value>
   </data>
-  <data name="msg_table12_factor" xml:space="preserve">
-    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+        <data name="p8_description_hint" xml:space="preserve">
+    <value>Faceți clic în interiorul casetei pentru a edita descrierea.</value>
   </data>
-  <data name="form_validation" xml:space="preserve">
-    <value>Validarea raportului</value>
+        <data name="p9_h2" xml:space="preserve">
+    <value>9. Stocuri deținute de producători pentru anumite utilizări</value>
   </data>
-  <data name="hint_help" xml:space="preserve">
-    <value>Ajutor</value>
+        <data name="p9_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
   </data>
-  <data name="msg_substance_alrady_added" xml:space="preserve">
+        <data name="p9_Stocks_reported" xml:space="preserve">
+    <value>Stocuri raportate în tabelul 8, care rezultă din producția din anul de raportare:</value>
+  </data>
+        <data name="p9_total_december" xml:space="preserve">
+    <value>Total la 31 decembrie</value>
+  </data>
+        <data name="p10_h2" xml:space="preserve">
+    <value>10. Introducere pe piața UE în cursul anului de raportare (vânzări etc.)</value>
+  </data>
+        <data name="p10_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
+  </data>
+        <data name="p10_recipient" xml:space="preserve">
+    <value>Beneficiar</value>
+  </data>
+        <data name="p10_total_sales" xml:space="preserve">
+    <value>Total vânzări (în UE)</value>
+  </data>
+        <data name="p11_h2" xml:space="preserve">
+    <value>11. Exporturi către țări și teritorii din afara UE</value>
+  </data>
+        <data name="p11_destination_country" xml:space="preserve">
+    <value>Țara de destinație</value>
+  </data>
+        <data name="p11_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate) (completați un rând pentru fiecare țară de destinație. Dacă aveți mai multe țări de destinație, adăugați rânduri)</value>
+  </data>
+        <data name="p12_h2" xml:space="preserve">
+    <value>12. Utilizare ca intermediari de sinteză și agenți de proces în cadrul întreprinderii care raportează</value>
+  </data>
+        <data name="p12_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
+  </data>
+        <data name="p12_protcesses" xml:space="preserve">
+    <value>Procese</value>
+  </data>
+        <data name="p12_description_hint" xml:space="preserve">
+    <value>Faceți clic în interiorul casetei pentru a edita descrierea.</value>
+  </data>
+        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+    <value>Estimare pentru anul următor de raportare</value>
+  </data>
+        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+    <value>Estimare pentru anul următor de raportare</value>
+  </data>
+        <data name="p12_emissions_description" xml:space="preserve">
+    <value>Comentariu privind valoarea emisiilor</value>
+  </data>
+        <data name="p12_makeup_description" xml:space="preserve">
+    <value>Comentariu privind valoarea cantității de produs utilizate pentru a forma agenți de proces</value>
+  </data>
+        <data name="p12_restrictions_of_EC" xml:space="preserve">
+    <value>Restricții ale CE</value>
+  </data>
+        <data name="p12_makeup" xml:space="preserve">
+    <value>Cantitatea de produs utilizată pentru a forma agenți de proces</value>
+  </data>
+        <data name="p12_emission" xml:space="preserve">
+    <value>Emisii</value>
+  </data>
+        <data name="p12_containment" xml:space="preserve">
+    <value>Containment technologies used to minimise emissions(if applicable)</value>
+  </data>
+        <data name="p13_h2" xml:space="preserve">
+    <value>14. Cantități distruse în cadrul instalației dvs.</value>
+  </data>
+        <data name="p13_formHelpText" xml:space="preserve">
+    <value>Raportați numai cantitățile distruse de instalația dvs. Cantitățile trimise pentru distrugere în altă parte trebuie raportate în tabelul 10.</value>
+  </data>
+        <data name="p13_formHelpText2" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
+  </data>
+        <data name="p13_destruction" xml:space="preserve">
+    <value>Tehnologie de distrugere</value>
+  </data>
+        <data name="p13_destruction_technology" xml:space="preserve">
+    <value>Tehnologie de distrugere</value>
+  </data>
+        <data name="p13_label_textarea_comment" xml:space="preserve">
+    <value>Introduceți aici orice alte comentarii sau explicații privind utilizarea ca intermediari de sinteză și agenți de proces.</value>
+  </data>
+        <data name="p12a_warning" xml:space="preserve">
+    <value>Table 13 is no longer applicable</value>
+  </data>
+        <data name="p12a_h2" xml:space="preserve">
+    <value>13. Utilizare în cadrul întreprinderii care raportează, alta decât utilizarea ca agenți de proces sau intermediari de sinteză</value>
+  </data>
+        <data name="p12a_formHelpText" xml:space="preserve">
+    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
+  </data>
+        <data name="p16_h2" xml:space="preserve">
+    <value>Certific corectitudinea datelor</value>
+  </data>
+        <data name="p16_success" xml:space="preserve">
+    <value>Transmis cu succes</value>
+  </data>
+        <data name="p16_submitted_text" xml:space="preserve">
+    <value>Datele raportate au fost salvate în plicul BDR. Pentru a finaliza prezentarea raportului, accesați plicul BDR, rulați programul automat de verificare a calității și trimiteți plicul.</value>
+  </data>
+        <data name="p16_comment" xml:space="preserve">
+    <value>Introduceți aici orice alte eventuale observații sau explicații cu privire la datele raportate.</value>
+  </data>
+        <data name="p17_h2" xml:space="preserve">
+    <value>Introducere</value>
+  </data>
+        <data name="p17_introtext_1" xml:space="preserve">
+    <value>Acest formular de raportare trebuie utilizat de către:</value>
+  </data>
+        <data name="p17_producers" xml:space="preserve">
+    <value>Producătorii</value>
+  </data>
+        <data name="p17_producers_text" xml:space="preserve">
+    <value>de substanțe reglementate;</value>
+  </data>
+        <data name="p17_importers" xml:space="preserve">
+    <value>Importatorii</value>
+  </data>
+        <data name="p17_importers_text" xml:space="preserve">
+    <value>de substanțe noi și reglementate, inclusiv cei care au făcut importuri destinate distrugerii;</value>
+  </data>
+        <data name="p17_exporters" xml:space="preserve">
+    <value>Exportatorii</value>
+  </data>
+        <data name="p17_exporters_text" xml:space="preserve">
+    <value>de substanțe reglementate și noi;</value>
+  </data>
+        <data name="p17_dest" xml:space="preserve">
+    <value>Instalațiile de distrugere</value>
+  </data>
+        <data name="p17_dest_text" xml:space="preserve">
+    <value>care distrug substanțe reglementate;</value>
+  </data>
+        <data name="p17_fdstpau" xml:space="preserve">
+    <value>Utilizatorii de substanțe reglementate</value>
+  </data>
+        <data name="p17_fdstpau_text" xml:space="preserve">
+    <value>ca intermediari și/sau agenți de proces.</value>
+  </data>
+        <data name="p17_introtext_2" xml:space="preserve">
+    <value>În funcție de activitatea sau activitățile selectate, acest formular trebuie utilizat pentru a raporta producția, vânzările, importurile, stocurile, exporturile, utilizarea și distrugerea pentru fiecare substanță în parte. Trebuie să completați doar tabelele care sunt accesibile.</value>
+  </data>
+        <data name="p17_introtext_3" xml:space="preserve">
+    <value>Pentru abrevieri și definiția termenilor folosiți, consultați Regulamentul disponibil la</value>
+  </data>
+        <data name="p17_introtext_4" xml:space="preserve">
+    <value>Acest raport nu trebuie să conțină date de la vreo instalație dintr_un alt stat membru al Uniunii Europene, chiar dacă aceasta se află în proprietatea întreprinderii care raportează. Toate cifrele trebuie raportate în kilograme, cu o precizie de ± 1 kg. Nu este necesar să folosiți zecimale. Rotunjiți întotdeauna la următorul kg. Nu puteți folosi virgule, puncte sau spații pentru a indica zecimale sau pentru a delimita cifra miilor de cea a sutelor.</value>
+  </data>
+        <data name="p17_introtext_5" xml:space="preserve">
+    <value>Înainte de a completa acest formular, vă rugăm să citiți manualul disponibil pe site_ul nostru:</value>
+  </data>
+        <data name="p_first_select_use" xml:space="preserve">
+    <value>Pentru a începe completarea tabelului, faceți clic pe „Adaugă” pentru a selecta o utilizare.</value>
+  </data>
+        <data name="p_first_select_process" xml:space="preserve">
+    <value>Pentru a începe completarea tabelului, faceți clic pe „Adaugă” pentru a selecta un proces.</value>
+  </data>
+        <data name="p_first_select_destruction" xml:space="preserve">
+    <value>Pentru a începe completarea tabelului, faceți clic pe „Adaugă” pentru a selecta o tehnologie de distrugere.</value>
+  </data>
+        <data name="no_err" xml:space="preserve">
+    <value>Nu s_au constatat erori.</value>
+  </data>
+        <data name="err_numberField" xml:space="preserve">
+    <value>Valoarea trebuie să fie un număr întreg nenegativ.</value>
+  </data>
+        <data name="err_numberFieldNonNeg" xml:space="preserve">
+    <value>Număr întreg nenegativ</value>
+  </data>
+        <data name="err_removeRow" xml:space="preserve">
+    <value>Înainte de a șterge rândul trebuie să ștergeți valorile deja raportate.</value>
+  </data>
+        <data name="alert_without_decimal_digits" xml:space="preserve">
+    <value>Atenție! Valoarea trebuie să fie un număr fără zecimale. Nu utilizați virgule, puncte sau spații.</value>
+  </data>
+        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+    <value>Atenție! Valoarea trebuie să fie un număr nenegativ fără zecimale. Nu utilizați virgule, puncte sau spații. Câmpul „Emisii”: valoarea 0 nu este acceptată.</value>
+  </data>
+        <data name="alert_non_negative_figure" xml:space="preserve">
+    <value>Atenție! Valoarea trebuie să fie un număr nenegativ.</value>
+  </data>
+        <data name="alert_should_be_figure" xml:space="preserve">
+    <value>Atenție! Valoarea trebuie să fie un număr.</value>
+  </data>
+        <data name="alert_contains_more_digits" xml:space="preserve">
+    <value>Atenție! Valoarea introdusă conține prea multe zecimale. Numărul maxim permis este de 3 zecimale.</value>
+  </data>
+        <data name="context_lable_confirmed" xml:space="preserve">
+    <value>Date confirmate</value>
+  </data>
+        <data name="context_lable_modified" xml:space="preserve">
+    <value>Date modificate</value>
+  </data>
+        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+    <value>Confirmare sau modificare</value>
+  </data>
+        <data name="vat_missing" xml:space="preserve">
+    <value>VAT Code is missing. Please update the company info.</value>
+  </data>
+        <data name="customprocedure_free_circulation" xml:space="preserve">
+    <value>Libera circulație</value>
+  </data>
+        <data name="customprocedure_re_export" xml:space="preserve">
+    <value>Reexport</value>
+  </data>
+        <data name="customprocedure_re_import" xml:space="preserve">
+    <value>Reimport</value>
+  </data>
+        <data name="customprocedure_transit" xml:space="preserve">
+    <value>Tranzit</value>
+  </data>
+        <data name="label_content_saved" xml:space="preserve">
+    <value>Conținut salvat:</value>
+  </data>
+        <data name="labe_save_failed" xml:space="preserve">
+    <value>Operațiunea de salvare a eșuat:</value>
+  </data>
+        <data name="span_language" xml:space="preserve">
+    <value>Limba:</value>
+  </data>
+        <data name="label_validation_errors" xml:space="preserve">
+    <value>Erori la validarea raportului</value>
+  </data>
+        <data name="label_hide" xml:space="preserve">
+    <value>Ascunde</value>
+  </data>
+        <data name="label_complete_info" xml:space="preserve">
+    <value>Completare „Informații privind societatea comercială”.</value>
+  </data>
+        <data name="label_edit_info" xml:space="preserve">
+    <value>Editare „Informații privind societatea comercială”.</value>
+  </data>
+        <data name="label_substances" xml:space="preserve">
+    <value>Substanțe</value>
+  </data>
+        <data name="label_substance" xml:space="preserve">
+    <value>Substanța</value>
+  </data>
+        <data name="hint_delete_substance" xml:space="preserve">
+    <value>Șterge această substanță</value>
+  </data>
+        <data name="label_add" xml:space="preserve">
+    <value>Adaugă</value>
+  </data>
+        <data name="alert_already_added" xml:space="preserve">
     <value>Substanța a fost deja adăugată în raport.</value>
   </data>
-  <data name="delete_in_progress" xml:space="preserve">
+        <data name="hint_insert_other" xml:space="preserve">
+    <value>Introduceți altă substanță</value>
+  </data>
+        <data name="label_add_other" xml:space="preserve">
+    <value>Adaugă altă substanță</value>
+  </data>
+        <data name="label_delete_subs" xml:space="preserve">
+    <value>Șterge substanța</value>
+  </data>
+        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+    <value>Substanța a fost ștearsă.</value>
+  </data>
+        <data name="label_ok" xml:space="preserve">
+    <value> OK</value>
+  </data>
+        <data name="div_deleting_in_progress" xml:space="preserve">
     <value>Se șterge substanța...</value>
   </data>
-  <data name="msg_cannot_select_nil" xml:space="preserve">
+        <data name="span_selected_subs_is" xml:space="preserve">
+    <value>Sunteți sigur că doriți să ștergeți această substanță din toate fișele? Substanța selectată este:</value>
+  </data>
+        <data name="label_delete" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+        <data name="label_cancle" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+        <data name="label_inportant" xml:space="preserve">
+    <value>Important!</value>
+  </data>
+        <data name="span_remove_subs" xml:space="preserve">
+    <value>Doriți să ștergeți substanța</value>
+  </data>
+        <data name="span_delete_values" xml:space="preserve">
+    <value>. Înainte de a face acest lucru, trebuie să ștergeți valorile raportate deja în fișele:</value>
+  </data>
+        <data name="hint_delete_selected" xml:space="preserve">
+    <value>Șterge elementele selectate</value>
+  </data>
+        <data name="label_add_row" xml:space="preserve">
+    <value>Adaugă un nou rând</value>
+  </data>
+        <data name="label_other" xml:space="preserve">
+    <value>Altele</value>
+  </data>
+        <data name="td_strong_make_up" xml:space="preserve">
+    <value>Cantitatea de produs utilizată pentru a forma agenți de proces</value>
+  </data>
+        <data name="td_estimation_next_year" xml:space="preserve">
+    <value>Estimare pentru anul următor</value>
+  </data>
+        <data name="td_strong_emission" xml:space="preserve">
+    <value>Emisii</value>
+  </data>
+        <data name="label_certify_correctness" xml:space="preserve">
+    <value>Certific corectitudinea datelor</value>
+  </data>
+        <data name="hint_save_envelope" xml:space="preserve">
+    <value>Datele vor fi validate și salvate în plicul BDR.</value>
+  </data>
+        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+    <value>Din momentul în care certificați corectitudinea datelor, raportul va fi validat și stocat în plicul BDR.</value>
+  </data>
+        <data name="hint_continue_envelope" xml:space="preserve">
+    <value>Continuă completarea plicului BDR</value>
+  </data>
+        <data name="span_or" xml:space="preserve">
+    <value> sau</value>
+  </data>
+        <data name="label_reopen_form" xml:space="preserve">
+    <value>Redeschide raportul</value>
+  </data>
+        <data name="label_previous_form" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+        <data name="label_next_form" xml:space="preserve">
+    <value>Înainte</value>
+  </data>
+        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+    <value>Salvează fișierul în acest stadiu în plicul BDR, fără a ieși din raport.</value>
+  </data>
+        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+    <value>Salvează fișierul în plicul BDR și deschide pagina plicului.</value>
+  </data>
+        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+    <value>Înapoi la plicul BDR, fără salvare</value>
+  </data>
+        <data name="label_print_preview" xml:space="preserve">
+    <value>Examinare înaintea imprimării</value>
+  </data>
+        <data name="label_run_qa" xml:space="preserve">
+    <value>Rulează verificarea</value>
+  </data>
+        <data name="value_table_3" xml:space="preserve">
+    <value>Tabelul 3: Producția totală — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_4" xml:space="preserve">
+    <value>Tabelul 4: Producția din motive de raționalizare industrială — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_5" xml:space="preserve">
+    <value>Tabelul 5: Reciclarea și regenerarea de către producători — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_6" xml:space="preserve">
+    <value>Tabelul 6: Cantități primite de la întreprinderi din UE (ex. achiziții) — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="usetype_value_table_6" xml:space="preserve">
+    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_7" xml:space="preserve">
+    <value>Tabelul 7: Importuri totale din țări sau teritorii situate în afara UE — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_8_non_negative" xml:space="preserve">
+    <value>Tabelul 8: Stocuri totale — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+    <value>Tabelul 8: Stocuri totale — Stocurile deținute la 1 ianuarie nu sunt egale cu cele deținute la 31 decembrie în anul precedent. De ce?</value>
+  </data>
+        <data name="value_table_9" xml:space="preserve">
+    <value>Tabelul 9: Stocuri deținute de producători pentru anumite utilizări — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_10" xml:space="preserve">
+    <value>Tabelul 10: Introducerea pe piața UE în cursul anului de raportare (vânzări etc.) — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="usetype_value_table_10" xml:space="preserve">
+    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_11" xml:space="preserve">
+    <value>Tabelul 11: Exporturi către țări și teritorii din afara UE — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_12_makeup" xml:space="preserve">
+    <value>Tabelul 12: Utilizare în cadrul întreprinderii care raportează — Cantitatea de produs utilizată pentru a forma agenți de proces — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_12_emission" xml:space="preserve">
+    <value>Tabelul 12: Utilizare în cadrul întreprinderii care raportează — Emisii — Valoarea trebuie să fie un număr nenegativ fără zecimale. Valoarea 0 nu este acceptată.</value>
+  </data>
+        <data name="value_table_13" xml:space="preserve">
+    <value>Tabelul 13: Utilizare în cadrul întreprinderii care raportează — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="value_table_14" xml:space="preserve">
+    <value>Tabelul 14: Distrugere — Valoarea trebuie să fie un număr nenegativ fără zecimale.</value>
+  </data>
+        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
+        <data name="company_information" xml:space="preserve">
+    <value>Informații privind societatea comercială</value>
+  </data>
+        <data name="transaction_info" xml:space="preserve">
+    <value>Date privind tranzacțiile (an, activități):</value>
+  </data>
+        <data name="msg_fix_validation_errors" xml:space="preserve">
+    <value>Corectați erorile de validare afișate deasupra raportului înainte de a_l părăsi.</value>
+  </data>
+        <data name="msg_fix_cert_errors" xml:space="preserve">
+    <value>Corectați erorile de validare înainte de a confirma corectitudinea datelor.</value>
+  </data>
+        <data name="msg_save_error" xml:space="preserve">
+    <value>Eroare la salvarea datelor.</value>
+  </data>
+        <data name="msg_loading_error" xml:space="preserve">
+    <value>Eroare la încărcarea datelor instanței.</value>
+  </data>
+        <data name="msg_missing_value" xml:space="preserve">
+    <value>Lipsește o valoare obligatorie.</value>
+  </data>
+        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+  </data>
+        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
+        <data name="msg_table12_factor" xml:space="preserve">
+    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+  </data>
+        <data name="form_validation" xml:space="preserve">
+    <value>Validarea raportului</value>
+  </data>
+        <data name="hint_help" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+        <data name="msg_substance_alrady_added" xml:space="preserve">
+    <value>Substanța a fost deja adăugată în raport.</value>
+  </data>
+        <data name="delete_in_progress" xml:space="preserve">
+    <value>Se șterge substanța...</value>
+  </data>
+        <data name="p_info_text" xml:space="preserve">
+    <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
+  </data>
+        <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>
-  <data name="msg_activity_or_nil" xml:space="preserve">
+        <data name="msg_activity_or_nil" xml:space="preserve">
     <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
   </data>
-  <data name="msg_sub_cannot_empty" xml:space="preserve">
+        <data name="msg_sub_cannot_empty" xml:space="preserve">
     <value>The substance code cannot be empty.</value>
+  </data>
+        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
 </root>
