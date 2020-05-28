@@ -57,8 +57,8 @@ namespace ODSForms.Objects
 
         //For the ProducerStocks, the codes of the for feedstock use in EU, and feedstock use outside EU
         //Those literals came from the old app
-        public const int ctePSFeedstockEU = 32;
-        public const int ctePSFeedstockNotEU = 33;
+        public const int ctePSFeedstockEU = 33;
+        public const int ctePSFeedstockNotEU = 34;
         public const int ctePSDestruction = 3;
         public static List<int> arrPSSuseType = ConfigurationManager.AppSettings["PSUSETYPE"].ToString().Split(',').Select(Int32.Parse).ToList(); 
         //For the TolatStocks, the codes of the for feedstock use in EU, and feedstock use outside EU

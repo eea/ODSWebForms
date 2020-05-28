@@ -916,9 +916,7 @@
         <data name="delete_in_progress" xml:space="preserve">
     <value>Διαγραφή ουσίας σε εξέλιξη...</value>
   </data>
-        <data name="p_info_text" xml:space="preserve">
-    <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
-  </data>
+      
         <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>
