@@ -20,7 +20,19 @@ namespace ODSForms.Models
         List<Objects.Table11Row> _selectedUseTypes = new List<Objects.Table11Row>();
         Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
 
+        private string _envelope = "";
 
+        public string EnvelopeSaveXML {
+            get
+            {
+                return _envelope;
+            }
+
+            set
+            {
+                _envelope = value;
+            }
+        }
 
 
         public List<ReportSubstances> SelectedSubstances

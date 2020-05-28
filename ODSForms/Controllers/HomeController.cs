@@ -26,23 +26,48 @@ namespace ODSForms.Controllers
             //Not logged
             if (Session["TRAVELER"] == null && !Request.Params.AllKeys.Contains("companyId"))
             {
-                //FATAL
-                //NO COMPANY TO SEARCH - Kill them all and run
-                //TODO
-                Response.Clear();
-                Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["DBRURL"]);
-                Response.Close();
+                try
+                {
+                    Response.Clear();
+                    if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
+                        Response.Redirect("~/?language=En&amp;envelope=https://bdr.eionet.europa.eu/ods/be/23/envxmlvg&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=23");
+                    else
+                    {
+                        if (Session["DOOMREQUEST"] != null)
+                            Session["DOOMREQUEST"] += "/Home: " + Request.Url.ToString() + " (" + Request.QueryString + ")";
+                        else
+                            Session.Add("DOOMREQUEST", "Home: " + Request.Url.ToString() + " (" + Request.QueryString + ")");
+                        Response.Redirect("~/Checker");
+                        //Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+                    }
+
+                    Response.Close();
+
+                }
+                catch (Exception ex) {
+                    Session.Add("COMEFROM", "No sesion, no params");
+                    throw ex;
+                }
+                
             }
             else if (Request.Params.AllKeys.Contains("companyId")) {
-                companyCode = Request.Params["companyId"];
-                countryCode = ((Request.Params.AllKeys.Contains("country")) ? Request.Params["country"] : "it");
-                language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN");
-                obligation = ((Request.Params.AllKeys.Contains("obligation")) ? Request.Params["obligation"] : "");
-                envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
-                schema = ((Request.Params.AllKeys.Contains("schema")) ? Request.Params["schema"] : "");
-                originalRequest = Request.ServerVariables["URL"] + "?" + Request.ServerVariables["QUERY_STRING"];
+                try { 
+                    companyCode = Request.Params["companyId"];
+                    countryCode = ((Request.Params.AllKeys.Contains("country")) ? Request.Params["country"] : "it");
+                    language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN");
+                    obligation = ((Request.Params.AllKeys.Contains("obligation")) ? Request.Params["obligation"] : "");
+                    envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
+                    schema = ((Request.Params.AllKeys.Contains("schema")) ? Request.Params["schema"] : "");
+                    originalRequest = Request.ServerVariables["URL"] + "?" + Request.ServerVariables["QUERY_STRING"];
+                }
+                catch (Exception ex)
+                {
+                    Session.Add("COMEFROM", "load from param companyId");
+                    throw ex;
+                }
             }
             else if (Session["TRAVELER"] != null) {
+                try { 
                 int companyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
                 companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
                 countryCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCountryCode; 
@@ -51,7 +76,14 @@ namespace ODSForms.Controllers
                 envelope = ((Objects.Traveler)Session["TRAVELER"]).Envelope;
                 schema = ((Objects.Traveler)Session["TRAVELER"]).SchemaUrl;
                 originalRequest = ((Objects.Traveler)Session["TRAVELER"]).OriginalRequest;
+                }
+                catch (Exception ex)
+                {
+                    Session.Add("COMEFROM", "load from session");
+                    throw ex;
+                }
             }
+            
             //Eliminate previous session to regenerate it
             if (Session["TRAVELER"] != null) Session.Remove("TRAVELER");
             Objects.Traveler _traveldata = new Objects.Traveler();
@@ -62,119 +94,99 @@ namespace ODSForms.Controllers
             _traveldata.ObligationUrl = obligation;
             _traveldata.Envelope = envelope;
             _traveldata.SchemaUrl = schema;
-            //Show the page, in order to get the user and password needed for get the data from BDR
-            Session.Add("TRAVELER", _traveldata);
-
-            return View();
-        }
-
-        [HttpPost]
-        public ActionResult Save(FormCollection pForm)
-        {
-            JObject jObject = null;
-            string user = "";
-            string pass = "";
-            string url = "";
-            try
-            {
-
-                if (!pForm.AllKeys.Contains("user") || !pForm.AllKeys.Contains("pass")  || pForm["user"].Trim() =="" || pForm["pass"].Trim() == "") {
-                    //Fatal
-                    //Go back  or close or kill them all
-                }
-                else {
-                    user = pForm["user"].Trim();
-                    pass = pForm["pass"].Trim();
-
-                    url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + ConfigurationManager.AppSettings["COMPANYDATA"]);
-                    url = url.Replace("{1}", pForm["user"].Trim());
-                    url = url.Replace("{2}", pForm["pass"].Trim());
-
-                    //TODO REMOVE MOC
-                    url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
-                    user = ConfigurationManager.AppSettings["DESA_USER"];
-                    pass = ConfigurationManager.AppSettings["DESA_PASS"];
-
-                    jObject = Objects.HTTPCaller.callToGet(url);
-                   
-
-                    string companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
-
-                    List<ODSEntities.Companies> companies = null;
-                    companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
-                    ODSEntities.Companies myCompany = null;
 
 
-                    if (companies == null || companies.Count == 0) {
-                        //Is not in our DB
-
-                        myCompany = new ODSEntities.Companies();
-                        myCompany.id = db.Companies.Max(c => c.id) + 1;
-                        myCompany.companyId = companyCode; 
-                        myCompany.code = companyCode; // To remove
-                        myCompany.address = (string)jObject["address"];
-                        myCompany.city = (string)jObject["city"];
-                        myCompany.code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
-                        string countryCode = (string)jObject["country"];
-                        myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
-                        myCompany.EoriCode = (string)jObject["eori_code"];
-                        myCompany.name = (string)jObject["company_name"];
-                        myCompany.postalCode = (string)jObject["postal_code"];
-                        myCompany.region = "";
-                        myCompany.status = Objects.Constants.cteIncomplete;
-                        myCompany.VatCode = "";
-
-                        db.Companies.Add(myCompany);
-
-                    }
-                    else if (companies.Count > 0 )
-                    {
-                        myCompany = companies[0];
-                        myCompany.companyId = companyCode;
-                        myCompany.address = (string)jObject["address"];
-                        myCompany.city = (string)jObject["city"];
-                        myCompany.code = companyCode;
-                        string countryCode = (string)jObject["country"];
-                        myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
-                        myCompany.EoriCode = (string)jObject["eori_code"];
-                        myCompany.name = (string)jObject["company_name"];
-                        myCompany.postalCode = (string)jObject["postal_code"];
-                        myCompany.region = myCompany.region;
-                        myCompany.VatCode = myCompany.VatCode;
-
-                    }
-                    else
-                    {
-                        //FATAL
-                        //More than one company
-
-                    }
-
-
-
-
-                    storeInDB();
-                    ((Objects.Traveler)Session["TRAVELER"]).CompanyId = myCompany.id;
-                    ((Objects.Traveler)Session["TRAVELER"]).CompanyName = myCompany.name;
-                    ((Objects.Traveler)Session["TRAVELER"]).CompanyCode = myCompany.code;
-                    
-                    ((Objects.Traveler)Session["TRAVELER"]).User = user;
-                    ((Objects.Traveler)Session["TRAVELER"]).Pass = pass;
-
-
-                    return RedirectToAction("Index", "CompanyReports");
-
-
-                }
-
-
+            List<ODSEntities.Companies> companies = null;
+            try { 
+            companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
             }
             catch (Exception ex)
             {
+                Session.Add("COMEFROM", "Company Where fails");
                 throw ex;
             }
-            return View();
+            ODSEntities.Companies myCompany = null;
+            JObject jObject = null;
+            string url = _traveldata.Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
+            try { 
+            jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(), getBakerSesion());
+            }
+            catch (Exception ex)
+            {
+                Session.Add("COMEFROM", "HttpCaller fails");
+                throw ex;
+            }
+            if (companies == null || companies.Count == 0)
+            {
+                //Is not in our DB
+                try { 
+                    myCompany = new ODSEntities.Companies();
+                    myCompany.id = db.Companies.Max(c => c.id) + 1;
+                    myCompany.companyId = _traveldata.CompanyCode;
+                    myCompany.code = _traveldata.CompanyCode; // To remove
+                    myCompany.address = (string)jObject["address"];
+                    myCompany.city = (string)jObject["city"];
+                    countryCode = (string)jObject["country"];
+                    myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                    myCompany.EoriCode = (string)jObject["eori_code"];
+                    myCompany.name = (string)jObject["company_name"];
+                    myCompany.postalCode = (string)jObject["postal_code"];
+                    myCompany.region = "";
+                    myCompany.status = Objects.Constants.cteIncomplete;
+                    myCompany.VatCode = "";
 
+                db.Companies.Add(myCompany);
+                }
+                catch (Exception ex)
+                {
+                    Session.Add("COMEFROM", "Company doesn't exist in DB");
+                    throw ex;
+                }
+
+            }
+            else if (companies.Count > 0)
+            {
+                try { 
+                myCompany = companies[0];
+                myCompany.companyId = companyCode;
+                myCompany.address = (string)jObject["address"];
+                myCompany.city = (string)jObject["city"];
+                myCompany.code = companyCode;
+                countryCode = (string)jObject["country"];
+                myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                myCompany.EoriCode = (string)jObject["eori_code"];
+                myCompany.name = (string)jObject["company_name"];
+                myCompany.postalCode = (string)jObject["postal_code"];
+                myCompany.region = myCompany.region;
+                myCompany.VatCode = myCompany.VatCode;
+                }
+                catch (Exception ex)
+                {
+                    Session.Add("COMEFROM", "Company exists in DB");
+                    throw ex;
+                }
+            }
+            else
+            {
+                //FATAL
+                //More than one company
+
+            }
+
+            storeInDB();
+            //Session["TRAVELER"] = new Objects.Traveler();
+            _traveldata.CompanyId = myCompany.id;
+            _traveldata.CompanyName = myCompany.name;
+            _traveldata.CompanyCode = myCompany.code;
+            _traveldata.User = "";
+            _traveldata.Pass = "";
+
+
+            //Show the page, in order to get the user and password needed for get the data from BDR
+            Session.Add("TRAVELER", _traveldata);
+            return RedirectToAction("Index", "CompanyReports");
+
+            //return View();
         }
 
     }

@@ -1,0 +1,94 @@
+﻿@model ODSForms.Models.Checker
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Request</h2>
+<p>
+    @Html.DisplayFor(modelItem => Model.DoomRequest)
+</p>
+
+<h1>Request details</h1>
+<table>
+    <tr>
+        <td>Properties</td>
+    </tr>
+@foreach (var item in Model.Properties) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item)
+        </td>
+    </tr>
+}
+</table>
+<hr />
+<table>
+    <tr>
+        <td>Header</td>
+    </tr>
+    @foreach (var item in Model.Headers)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item)
+            </td>
+        </tr>
+    }
+</table>
+<hr />
+<table>
+    <tr>
+        <td>Cookies</td>
+    </tr>
+    @foreach (var item in Model.Cookies)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item)
+            </td>
+        </tr>
+    }
+</table>
+<hr />
+<table>
+    <tr>
+        <td>Parameters</td>
+    </tr>
+    @foreach (var item in Model.Parameters)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item)
+            </td>
+        </tr>
+    }
+</table>
+<hr />
+<table>
+    <tr>
+        <td>Form</td>
+    </tr>
+    @foreach (var item in Model.Form)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item)
+            </td>
+        </tr>
+    }
+</table>
+<hr/>
+<table>
+    <tr>
+        <td>ServerVariables</td>
+    </tr>
+    @foreach (var item in Model.ServerVariables)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item)
+            </td>
+        </tr>
+    }
+</table>

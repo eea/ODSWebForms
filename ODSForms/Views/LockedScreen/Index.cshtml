@@ -6,54 +6,102 @@
 }
 
 <script>
-    $(document).ready(function () {
-        
-    });
-    function openOther(pStatus) {
-        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-        //    $("#addUseType").attr("enabled", "enabled");
-        }
-        else {
-            $("#otherType").attr("readonly", "readonly");
-            $("#otherType").val("");
-    //        $("#addUseType").attr("enabled", "enabled");
-        }
-    }
 
+    $(document).ready(function () {
+        $(document).on("click", "#btnLoadXMLInBDR_old", function (e) {
+            //var form = new FormData($('#uploader')[0])
+            //var fileInput = document.getElementById('xmlFile');
+            //form.append(fileInput.files[0].name, fileInput.files[0]);
+            $("#reportResult").hide();
+            $("#lblResult").text("");
+            $("#tblResults > tbody").html("");
+            $('#overlay').css("display", "block");
+            $.ajax({
+                url: '@Url.Action("sendToBDR", "LockedScreen")/',
+                type: 'GET',
+                success: function (data) {
+                    onSuccessResponse(data);
+                },
+                error: function (data) {
+                    onErrorResponse(data);
+
+                }
+            });
+        });
+    });
+
+    function fncGoToFinishAndMakAsNoSubmited() {
+        document.getElementById('Status').value = 3
+        let myForm = document.getElementById("reportForm");
+        // the following screen needs the state changed when the index of the following screen is loaded
+        this.SaveAjaxFormAndRedirection("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
+    }
 
     function formIsValid() {
-
-            return true;
-
-    }
-
-    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
-
-   
-
-    async function fncGoToFinishAndMakAsNoSubmited() {
-       
-           document.getElementById('Status').value = 3
-        let myForm = document.getElementById("reportForm");
-          // the following screen needs the state changed when the index of the following screen is loaded
-        this.SaveAjaxFormAndRedirection("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
-
-       
+        return true;
     }
 
     function getDate() {
-    n = new Date();
-    y = n.getFullYear();
-    m = n.getMonth() + 1;
-    d = n.getDate();
+        n = new Date();
+        y = n.getFullYear();
+        m = n.getMonth() + 1;
+        d = n.getDate();
 
         var dateString = y + "/" + m + "/" + d;
         document.w
     }
 
-   
+    function fncUploadXMLToBDR(pBlob, pName) {
+        var form_data = new FormData();
+        form_data.append('file', pBlob);
+        form_data.append('file_id', pName);
+        $.ajax({
+            url: "@Model.EnvelopeSaveXML",
+            type: "POST",
+            data: form_data,
+            contentType: false,
+            cache: false,
+            processData: false,
+            xhrFields: {
+                withCredentials: true
+            },
+            success: function (data) {
+                if (data.startsWith("1")) {
+                    alert("File uploaded successfully");
+                }
+                else {
+                    alert("An error has occurred in BDR and the file is not uploaded");
+                }
+                $('#overlay').css("display", "none");
+            },
+            error: function () {
+                alert("error in ajax form submission");
+                $('#overlay').css("display", "none");
+            }
+        });
+
+    }
+
+    function fncGetXMLFile() {
+        $('#overlay').css("display", "block");
+        $.ajax({
+            url: '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
+            type: "GET",
+            dataType:"text",
+            success: function(data) {
+                var type = "application/xml";
+                var filename = "Ozone_Depleting_Substances.xml"
+                var blob = getFileFromBLOB([data], filename, type);
+                fncUploadXMLToBDR(blob, filename);
+            },
+            error: function(){
+                alert("Error getting the XML archive");
+                $('#overlay').css("display", "none");
+            }
+        });
+    }
 </script>
+
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <!-- Company info -->
@@ -82,8 +130,10 @@
             <hr style="border-color:transparent;">
             <div>
                 @Html.HiddenFor(x => x.Status)
-                <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Url.Action("Index","CompanyReports")'" /> @ODSForms.Resources.Resource.span_or
+                <input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" class="btn btn-primary" onclick="fncGetXMLFile();">
+                <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Model.Envelope'" />
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
+                <input type="button" id="cancelBtn" name="cancelBtn" value="@ODSForms.Resources.Resource.label_cancle"  class="btn btn-primary"  onclick="location.href='@Url.Action("Index","CompanyReports")'">
 
             </div>
         </fieldset>
@@ -91,4 +141,5 @@
         @Html.Partial("_FooterButtonsLocked")
     }
 </div>
+<div id="overlay"></div>
 
