@@ -59,6 +59,8 @@ namespace ODSForms.Controllers
             pModel.Status = db.M_Status.First(x => x.id == statusID).status;
 
             pModel.SelectedRole = this.GetRoleNames(pModel.ReportId);
+
+
             var validation = db.Validation.Where(v => v.idODSReporting == pModel.ReportId).ToList().Last();
             //List<ValidationMessages> records = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).First().ValidationMessages.ToList();
             List<ValidationMessages> records = db.ValidationMessages.Where(vm => vm.idValidation == validation.id).ToList();
@@ -67,6 +69,7 @@ namespace ODSForms.Controllers
             var blockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
             var warningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
             var dateSubmission = db.ODSReporting.Where(r => r.idODSReporting == pModel.ReportId).Select(r => r.submissionDate).ToList().Last();
+
             if (comment == null)
             {
                 comment = "no comment";
@@ -298,8 +301,16 @@ namespace ODSForms.Controllers
 
         private Newtonsoft.Json.Linq.JObject callJson(string pAction)
         {
-            string url = ((Traveler)Session["TRAVELER"]).Envelope + pAction;
-            return Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
+            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + pAction);
+            url = url.Replace("{1}", ConfigurationManager.AppSettings["ODSUSER"]);
+            url = url.Replace("{2}", HttpUtility.UrlEncode(ConfigurationManager.AppSettings["ODSPASS"]));
+
+            //TODO REMOVE MOC
+            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/aggregated_licences&__ac_name=asensjos&__ac_password=disidencia";
+
+            return Objects.HTTPCaller.callToGet(url);
+
+
         }
 
         public ActionResult Export()
@@ -316,237 +327,36 @@ namespace ODSForms.Controllers
             myModel = loadData(myModel);
 
             string htmlpathern = System.IO.File.ReadAllText(Server.MapPath("~/Content/pathernQA.txt"));
-
-            if (myModel.BlockerCount != 0)
-            {
-                htmlpathern = htmlpathern.Replace("{blockerdesc}", ConstantsQA.blockerdesc);
-            }
-            else {
-                htmlpathern = htmlpathern.Replace("{blockerdesc}", "");
-            }
-
+           
+            
             if (myModel.BlockerCount == 0)
             {
                htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.countOk);
             }
             else
             {
+
                 htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.blockerCount.Replace("{count}", myModel.BlockerCount.ToString()));
             }
-
-            if (myModel.WarningCount == 0)
-            {
-                htmlpathern = htmlpathern.Replace("{warningcount}", ConstantsQA.countOkWarning);
-            }
-            else
-            {
-                htmlpathern = htmlpathern.Replace("{warningcount}", ConstantsQA.warningcount.Replace("{count}", myModel.WarningCount.ToString()));
-            }
-
-            htmlpathern = htmlpathern.Replace("{reportID}", ConstantsQA.reportID.Replace("{reportid}", myModel.ReportId.ToString()));
-            htmlpathern = htmlpathern.Replace("{CompanyName}", ConstantsQA.companyName.Replace("{companyname}", myModel.CompanyName.ToString()));
-
-            var contactinfo = "";
-            foreach (var contact in myModel.ContanctInfo)
-            {
-                contactinfo += ConstantsQA.contactInfo.Replace("{person}", contact.ContactPerson.ToString()).Replace("{telephone}", contact.Telephone.ToString()).Replace("{faxNumber}", contact.FaxNumber.ToString()).Replace("{contactEmail}", contact.Email.ToString());
-            }
-            htmlpathern = htmlpathern.Replace("{contactInfo}", contactinfo);
-
-            htmlpathern = htmlpathern.Replace("{status}", myModel.Status.ToString());
-            htmlpathern = htmlpathern.Replace("{selectedRole}", myModel.SelectedRole.ToString());
-            htmlpathern = htmlpathern.Replace("{year}", myModel.Year.ToString());
-
-            if (myModel.DateOfSubmission.HasValue)
-            {
-                htmlpathern = htmlpathern.Replace("{submissionDate}", ConstantsQA.submissionDate.Replace("{dateofsubmission}", myModel.DateOfSubmission.Value.ToShortDateString()));
-            }
-            else
-            {
-                htmlpathern = htmlpathern.Replace("{submissionDate}", ConstantsQA.submissionDate.Replace("{dateofsubmission}", ""));
-            }
-
-            //substances:
-            var substancesAux = "";
-            foreach (var record in myModel.Substances)
-            {
-                substancesAux += ConstantsQA.substancesstart.ToString();
-                if (record.Virgin)
-                {
-                    substancesAux += ConstantsQA.substancescodevirgin.ToString().Replace("{recordCode}", record.Code.ToString());
-                }
-                else
-                {
-                    substancesAux += ConstantsQA.substancescodenonvirgin.ToString().Replace("{recordCode}", record.Code.ToString());
-                }
-                substancesAux += ConstantsQA.substancesfinish.ToString();
-            }
-            htmlpathern = htmlpathern.Replace("{substances}", substancesAux);
-
-
-            //errorTableBody:
-            var htmlpathernErrorTable11 = "";
-            var htmlpathernErrorTable12 = "";
-            var htmlpathernErrorTable15 = "";
-
-            if (myModel.Validation.Count() != 0)
-            {
-                foreach (var group in myModel.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
-                {
-                    if (group.Key != "15. Accounting Framework")
-                    {
-                        if (group.Key != "12. PauFdst_Emissions")
-                        {
-                            htmlpathernErrorTable11 += ConstantsQA.errorTableBody1.ToString().Replace("{groupKey}", group.Key.ToString());
-
-                            foreach (var row in group.GroupBy(g => g.ErrCode))
-                            {
-                                foreach (var row2 in row)
-                                {
-                                    /*
-                                    htmlpathernErrorTable11 += ConstantsQA.errorTableBody2.ToString().Replace("{row2Substance}", row2.Substance).Replace("{row2UseType}", row2.UseType);
-                                     
-                                    if (row2.ErrLevel == "BLOCKER")
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody3If.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString()).Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    } 
-                                    else
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody3Else.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString()).Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    }
-                                    */
-
-                                    //////////////new///////////////
-                                    htmlpathernErrorTable11 += ConstantsQA.errorTableBody2New.ToString().Replace("{row2Substance}", row2.Substance).Replace("{row2UseType}", row2.UseType);
-
-                                    if (row2.ErrLevel == "BLOCKER")
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody2NewBlocker.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString());
-                                    }
-                                    else
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody2NewWarning.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString());
-                                    }
-
-                                    if (row2.ErrLevel == "BLOCKER")
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody3IfNew.ToString().Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    }
-                                    else
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody3ElseNew.ToString().Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    }
-                                    //////////////new///////////////
-
-                                    htmlpathernErrorTable11 += ConstantsQA.errorTableBody3Message.ToString().Replace("{row2Message}", row2.Message.ToString());
-                                }
-                            }
-
-                            htmlpathernErrorTable11 += ConstantsQA.errorTableBody4.ToString();
-
-                        } //end if(group.Key != "12. PauFdst_Emissions")
-
-                        else /////table 12. Feedstock and process agent use within the reporting undertaking/////
-                        {
-                            htmlpathernErrorTable12 += ConstantsQA.errorTableBody5.ToString();
-
-                            foreach (var row in group.GroupBy(g => g.ErrCode))
-                            {
-                                foreach (var row2 in row)
-                                {
-                                    htmlpathernErrorTable12 += ConstantsQA.errorTableBody2.ToString().Replace("{row2Substance}", row2.Substance).Replace("{row2UseType}", row2.UseType);
-
-                                    if (row2.ErrLevel == "BLOCKER")
-                                    {
-                                        htmlpathernErrorTable12 += ConstantsQA.errorTableBody3If.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString()).Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    }
-                                    else
-                                    {
-                                        htmlpathernErrorTable12 += ConstantsQA.errorTableBody3Else.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString()).Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    }
-
-                                    htmlpathernErrorTable12 += ConstantsQA.errorTableBody3Message.ToString().Replace("{row2Message}", row2.Message.ToString());
-                                }
-                            }
-
-                            htmlpathernErrorTable12 += ConstantsQA.errorTableBody4.ToString();
-                        }
-                    }
-                    else //////////////////table 15. Accounting Framework//////////////////////
-                    {
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA1.ToString().Replace("{groupKey}", group.Key.ToString());
-
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA2.ToString().Replace("{row2Substance}", row2.Substance);
-                            }
-                        }
-
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA3.ToString();
-
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA4.ToString().Replace("{row2Quantity}", row2.Quantity);
-                            }
-                        }
-
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA5.ToString();
-
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA6.ToString().Replace("{row2CorrectQuantity}", row2.CorrectQuantity);
-                            }
-                        }
-
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA7.ToString();
-
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                if (row2.ErrLevel == "BLOCKER")
-                                {
-                                    htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA8If.ToString().Replace("{a}", a.ToString());
-                                }
-                                else
-                                {
-                                    htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA8Else.ToString().Replace("{a}", a.ToString());
-                                }
-                            }
-                        }
-
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA9.ToString().Replace("{modelComment}", myModel.Comment);
-
-                    } //end if (group.Key != "15. Accounting Framework")
-
-                } //end foreach
-
-            }
-            else
-            {
-                htmlpathernErrorTable11 += ConstantsQA.errorTableBody6TotalQA10.ToString();
-            }
-
-            var htmlpathernErrorTables = htmlpathernErrorTable11 + htmlpathernErrorTable12 + htmlpathernErrorTable15;
-            htmlpathern = htmlpathern.Replace("{errorTableBody}", htmlpathernErrorTables);
-
-
-            //
-
+                                
+          //
 
             PdfDocument pdfDocument = new PdfDocument();
             PdfDocument pdf = PdfGenerator.GeneratePdf(htmlpathern, PageSize.A4, 60);
+
+
+
             MemoryStream stream = new MemoryStream();
+
             pdf.Save(stream, false);
+
             stream.Position = 0;
             return File(stream, "application/pdf", "Ozone_Depleting_SubstancesQAResult.pdf");
+
         }
+
+
+
+
     }
 }

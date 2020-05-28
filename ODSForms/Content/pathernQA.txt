@@ -59,26 +59,26 @@
           </tr>
           <tr>
             <td> Report Status</td>
-            <td id="status" style="font-weight:bold;">
-              {status}
+            <td id="status">
+              <b>{status}</b>
             </td>
           </tr>
           <tr>
             <td>Report Activities</td>
-            <td style="font-weight:bold;">
-              {selectedRole}
+            <td>
+              <b>{selectedRole}</b>
             </td>
           </tr>
           <tr>
             <td>Transaction Year</td>
-            <td style="font-weight:bold;">
-              {year}
+            <td>
+              <b>{year}</b>
             </td>
           </tr>
           <tr>
             <td>Date of submision</td>
-            <td style="font-weight:bold;">
-              {submissionDate}
+            <td>
+              <b>{submissionDate}</b>
             </td>
           </tr>
         </tbody>

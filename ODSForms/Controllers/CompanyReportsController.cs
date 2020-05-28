@@ -15,7 +15,7 @@ namespace ODSForms.Controllers
         public ActionResult Index() 
         {
             PageId = db.ReportSections.Where(rs => rs.num == Constants.cteReportList).First().id;//PageId = Objects.Constants.cteReportList;
-           
+
             //Check for parameters language, envelope, obligation, schema, companyId
             //For the screen
             Models.CompanyReports myModel = new Models.CompanyReports();
@@ -107,11 +107,9 @@ namespace ODSForms.Controllers
             {
                 reportRow = new CompanyReportRow();
                 reportRow.Report = report;
-                var validation = db.Validation.Where(v => v.idODSReporting == report.idODSReporting).ToList().LastOrDefault();
-                if (validation != null) { 
-                    reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
-                    reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
-                }
+                var validation = db.Validation.Where(v => v.idODSReporting == report.idODSReporting).ToList().Last();
+                reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
+                reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
                 myModel.Reports.Add(reportRow);
             }
 

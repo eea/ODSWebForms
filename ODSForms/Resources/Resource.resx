@@ -924,7 +924,4 @@
   <data name="msg_sub_cannot_empty" xml:space="preserve">
     <value>The substance code cannot be empty.</value>
   </data>
-  <data name="LoadXMLinBDR" xml:space="preserve">
-    <value>Load report in BDR</value>
-  </data>
 </root>
