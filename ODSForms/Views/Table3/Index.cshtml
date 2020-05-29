@@ -58,7 +58,7 @@
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                     <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
                 }
-                    newRow += "<td><span class=\"glyphicon glyphicon-remove\" onclick=\"refreshOptions("+$("#selUseTypes option:selected").val()+")\" style=\"cursor:pointer;\"  data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  \"></span></td>";
+                    newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" ></span></td>";
 
                 if ($("#selUseTypes option:selected").val() != other) {
                     $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
@@ -69,7 +69,7 @@
                 $("#otherType").val("");
                 $("#otherType").attr("hidden", "true");
                 $("#otherTypeLa").attr("hidden", "true");
-                    
+
                 updateQuantitiesTable($("dataTable"));
                 refreshPattern();
                 }
@@ -91,9 +91,42 @@
             $("#selUseTypes option:selected").removeAttr("disabled")
         }
     }
+    
+    function refreshOptions(pThis) {
+        var useType_id = $(pThis).closest('tr')[0].id.replace("row_", "");
+        $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
+        $(this).closest('tr').remove();
+    }
 
-    function refreshOptions(usetype) {
-        $("#optUT_" + usetype).removeAttr("disabled");
+    function refreshOptions(pThis, pCode, pUseTypeCode) {
+        //check if there is any value in the current row
+        var currentRow;
+        if (pThis && pCode && pUseTypeCode) {
+            currentRow = $(document.getElementById("row_" + pThis)).closest("tr");
+        } else {
+            currentRow = $(document.getElementById("row_" + pCode)).closest("tr");
+        }
+
+        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var allZeros = true;
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+        if (allZeros) {
+            $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
+            $(document.getElementById("optUT_" + pUseTypeCode)).removeAttr('disabled');
+            $(document.getElementById(pThis)).remove();
+            $(document.getElementById("row_" + pThis)).remove();
+            $(document.getElementById("row_" + pCode)).remove();
+            updateQuantitiesTable("dataTable");
+        }
+        else {
+            alert("Before deleting the row you must delete the values already reported");
+        }
+
     }
 
     function integrity() {
@@ -197,8 +230,8 @@
                         <tbody>
                             @foreach (ODSForms.Objects.Table3Row row in Model.SelectedUseTypes)
                             {
-                                <tr id="@row.RowCode">
-                                    <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
+                                <tr id="row_@row.RowCode">
+                                    <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.UseType" /></td>
 
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
@@ -218,7 +251,7 @@
                                         }
                                         <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
                                     }
-                                    <td><span onclick="refreshOptions('@row.UseType.ToString()')" class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td> 
                                 </tr>
                             }
                         </tbody>
