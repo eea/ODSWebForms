@@ -40,59 +40,7 @@ function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuc
     }
 }
 
-function SaveAjaxFormAndGoTo(targetUrl, httpMethod, serializedForm, pURL) {
-    if (formIsValid()) {
-        $.ajax({
-            type: httpMethod,
-            url: targetUrl,
-            data: serializedForm,
-            cache: false,
-            async: true,
-            success: function (data) {
-                location.href = pURL;
-            },
-            error: function (data) {
-                ReportError(data);
-            }
-        });
-    }
-}
 
-function SaveAjaxFormAndAlert(targetUrl, httpMethod, serializedForm, onSuccess) {
-    if (formIsValid()) {
-        $.ajax({
-            type: httpMethod,
-            url: targetUrl,
-            data: serializedForm,
-            cache: false,
-            async: true,
-            success: function (data) {
-                alert(onSuccess);
-            },
-            error: function (data) {
-                ReportError(data);
-            }
-        });
-    }
-}
-
-function SaveAjaxFormAndContinueTo(targetUrl, httpMethod, serializedForm) {
-    if (formIsValid()) {
-        $.ajax({
-            type: httpMethod,
-            url: targetUrl,
-            data: serializedForm,
-            cache: false,
-            async: true,
-            success: function (data) {
-                window.location.href = data;
-            },
-            error: function (data) {
-                ReportError(data);
-            }
-        });
-    }
-}
 
 //Validate that every input has its value greter or equal to their minimum value
 $(document).on("keyup", "input[id^=val_]", function () {
@@ -102,14 +50,16 @@ $(document).on("keyup", "input[id^=val_]", function () {
 
 $(document).on("click", "#saveBtn", function (e) {
     var url = $(this).data("url");
-    SaveAjaxFormAndAlert(url, 'POST', $("form").serialize(), "Report saved successfully");
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { alert("Report saved succesfully"); });
 });
 
 $(document).on("click", "#tabSaveBtn", function (e) {
     var url = $(this).data("url");
     var returnUrl = $(this).data("returnurl");
-    SaveAjaxFormAndGoTo(url, 'POST', $("form").serialize(), returnUrl);
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = returnUrl; });
 });
+
+
 
 function refreshPattern() {
     $('input[type=number]').keypress(function (e) {
@@ -146,51 +96,26 @@ $(document).ready(function () {
 $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
     var returnUrl = $(this).data("return");
-    SaveAjaxFormAndGoTo(url, 'POST', $("form").serialize(), returnUrl);
+    SaveAjaxForm(url, 'POST', $("form").serialize(), data => { window.location.href = returnUrl; });
 });
 
 $(document).on("click", "#nextStepBtn", function (e) {
     var url = $("#reportForm").attr("action");
     var form = $("form[id=reportForm]").serialize();
     form = form + "&submit=Next";
-    //SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
-    SaveAjaxFormAndContinueTo(url, 'POST', $("form").serialize());
+    SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
 })
 
 $(document).on("click", "#previousStepBtn", function (e) {
     var url = $("#reportForm").attr("action");
     var form = $("form[id=reportForm]").serialize();
     form = form + "&submit=Previous";
-    SaveAjaxFormAndContinueTo(url, 'POST', form);
+    SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
 })
 
 $(document).on("click", "#runQABtn", function (e) {
     var url = $("#reportForm").attr("action");
     var form = $("form[id=reportForm]").serialize();
     form = form + "&submit=Run QA";
-    SaveAjaxFormAndContinueTo(url, 'POST', form);
+    SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
 })
-
-
-//Compatibility with IE
-if (!String.prototype.startsWith) {
-    String.prototype.startsWith = function (searchString, position) {
-        position = position || 0;
-        return this.substr(position, searchString.length) === searchString;
-    };
-}
-if (!String.prototype.includes) {
-    String.prototype.includes = function (match) {
-        return this.indexOf(match) !== -1;
-    }
-}
-
-function getFileFromBLOB(pData, pFilename, pType) {
-    if (window.navigator.msSaveOrOpenBlob) {
-        blob = new Blob(pData);
-    }
-    else {
-        blob = new File(pData, pFilename, { type: pType });
-    }
-    return blob;
-}

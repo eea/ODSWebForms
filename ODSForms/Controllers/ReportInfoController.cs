@@ -26,7 +26,7 @@ namespace ODSForms.Controllers
             }
                 
 
-            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+            long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
             if (db.ODSReporting.Any(x => x.idODSReporting == id) && db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
             {
@@ -38,7 +38,7 @@ namespace ODSForms.Controllers
             var myModel = new Models.ReportInfo();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
             if(((Objects.Traveler)Session["TRAVELER"]).ReportYear != "") { 
-                myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
+            myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             }
             else
             {
@@ -47,14 +47,14 @@ namespace ODSForms.Controllers
 
 
             myModel.allContacts = getFullContactList();
-            //long screenID = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+            long screenID = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
 
             //If report exits, load the data
-            if (id != -1 && db.ODSReporting.Any(x => x.idODSReporting == id))
+            if (screenID != -1 && db.ODSReporting.Any(x => x.idODSReporting == screenID))
             {
-                ODSEntities.ODSReporting report = db.ODSReporting.Find(id);
-                myModel.Status = report.M_Status.id;
-                myModel.Contacts = report.ContactInfo.ToList();
+                ODSEntities.ODSReporting report = db.ODSReporting.Find(((Objects.Traveler)Session["TRAVELER"]).ReportId);
+                myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == report.idODSReporting)).id;
+                myModel.Contacts = db.ContactInfo.Where(ci => ci.idODSReporting== report.idODSReporting).ToList<ContactInfo>();
                 myModel.Year = report.transactionYear.ToString();
                 myModel.Roles = getRoles(report, false);
 
@@ -76,10 +76,14 @@ namespace ODSForms.Controllers
             {
 
 
-                url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
-                jObject = Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(), getBakerSesion());
+                //TODO REMOVE MOC
+                url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
+                user = ConfigurationManager.AppSettings["DESA_USER"];
+                pass = ConfigurationManager.AppSettings["DESA_PASS"];
 
+                jObject = Objects.HTTPCaller.callToGet(url);
                 string companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+
                 string code = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
 
                 List<ODSEntities.Companies> companies = null;
@@ -184,8 +188,14 @@ namespace ODSForms.Controllers
         {
 
             Newtonsoft.Json.Linq.JObject jObject = null;
-            string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
-            jObject = Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(),getBakerSesion());
+            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + ConfigurationManager.AppSettings["COMPANYDATA"]);
+            url = url.Replace("{1}", ((Objects.Traveler)Session["TRAVELER"]).User);
+            url = url.Replace("{2}", ((Objects.Traveler)Session["TRAVELER"]).Pass);
+
+            //TODO REMOVE MOC
+            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/company_details_short&__ac_name=asensjos&__ac_password=disidencia";
+
+            jObject = Objects.HTTPCaller.callToGet(url);
             List<ODSEntities.ContactInfo> contactList = new List<ODSEntities.ContactInfo>();
             ODSEntities.ContactInfo contact = null;
            
@@ -216,9 +226,9 @@ namespace ODSForms.Controllers
                     contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
                     contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] :"");
                     contact.idCompany = id;
-                    //contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                    //db.ContactInfo.Add(contact);
-                    //storeInDB();
+                    contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                    db.ContactInfo.Add(contact);
+                    storeInDB();
                 }
                 contactList.Add(contact);
                 i++;
@@ -312,10 +322,24 @@ namespace ODSForms.Controllers
             }
         }
 
+        private Newtonsoft.Json.Linq.JObject callJson(string pAction)
+        {
+            string url = ConfigurationManager.AppSettings["LOGINURL"].Replace("{0}", ((Objects.Traveler)Session["TRAVELER"]).Envelope + pAction);
+            url = url.Replace("{1}", ConfigurationManager.AppSettings["ODSUSER"]);
+            url = url.Replace("{2}", HttpUtility.UrlEncode(ConfigurationManager.AppSettings["ODSPASS"]));
+
+            //TODO REMOVE MOC
+            url = "https://bdr.eionet.europa.eu/acl_users/cookie_auth/login?came_from=https%3A//bdr.eionet.europa.eu/ods/gb/ods23922/envxdowja/aggregated_licences&__ac_name=asensjos&__ac_password=disidencia";
+
+            return Objects.HTTPCaller.callToGet(url);
+
+
+        }
+
         private void loadStores()
         {
-            string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"];
-            Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
+
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["STOCKDATA"]);
 
             StocksData newStock = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;

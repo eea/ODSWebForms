@@ -21,6 +21,7 @@
     }   
 }
 
+
 $(document).ready(function () {
     $(document).on('blur', "#dataTable input[type='number']", function (e) {
         updateQuantitiesTable($("#dataTable"));

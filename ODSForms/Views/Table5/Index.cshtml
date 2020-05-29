@@ -147,7 +147,16 @@
                             @foreach (var row in Model.UseTypes.OrderByDescending(u => u.usetype))
                             {
                                 <tr>
-                                    <td>@row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
+                                    <td>@{if(row.usetype == "reclaimed")
+                                        {
+                                            @ODSForms.Resources.Resource.p5_reclaimed;
+                                        }
+                                        else
+                                        {
+                                            @ODSForms.Resources.Resource.p5_recycled;
+                                        }
+
+                                                } <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = ((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "");
