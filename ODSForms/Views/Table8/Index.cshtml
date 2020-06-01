@@ -5,6 +5,12 @@
     ViewBag.CurrentPage = 8;
 }
 
+<style>
+    div.modal-backdrop.fade.in {
+        z-index: 100;
+    }
+</style>
+
 <script>
 
     
@@ -47,11 +53,19 @@
         }
     }
 
+    function compareSearch(oldValue, substance, useTypeName) {
+        if (oldValue.substance_name_form == substance && oldValue.type == useTypeName)
+            return oldValue;
+        else
+            return 0;
+    }
+
     function checkTheOldValues(substance, useType, idSubstance, useTypeName,isClickedComment) {
         var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;        
         var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
 
-        var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
+        //var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
+        var comparsion = compareSearch(oldValue, substance, useTypeName);
         if (comparsion && newValue != "" ) {
             if (comparsion.result != newValue) {
                 var title = "";
