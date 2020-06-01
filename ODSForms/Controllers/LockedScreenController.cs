@@ -8,6 +8,9 @@ using System.Web;
 using System.Web.Mvc;
 using ODSEntities;
 using ODSForms.Objects;
+using System.Xml;
+using System.IO;
+using System.Xml.Serialization;
 
 namespace ODSForms.Controllers
 {
@@ -15,8 +18,7 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            if (Session["TRAVELER"] == null)
-                return RedirectToAction("Index", "CompanyReports");
+            
 
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
@@ -36,6 +38,7 @@ namespace ODSForms.Controllers
             myModel.Status = db.M_Status.First(x => x.ODSReporting.Any(c => c.idODSReporting == myModel.ReportId)).id;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
+            myModel.EnvelopeSaveXML = ((Objects.Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];
 
             // Countries are in the model 
             myModel.Countries = new List<Countries>();
@@ -123,5 +126,41 @@ namespace ODSForms.Controllers
                 return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        public JsonResult sendToBDR()
+        {
+            try
+            {
+
+                Log.debug("Starting sendToBDR");
+                long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
+                JsonResult response = new JsonResult();
+                //OutputXML getReport = new OutputXML();
+                XMLObjects getReport = new XMLObjects();
+                Log.debug("Generate the xml");
+                ODSReporting report = db.ODSReporting.Find(reportId);
+                List<StocksData> stockData = db.StocksData.Where(sd => sd.code == report.Companies.companyId && sd.stockYear == (report.transactionYear - 1).ToString()).ToList();
+
+                Models.ODSReporting xmlReport = getReport.generateXML(db.ODSReporting.Find(reportId), stockData);
+                Log.debug("XML generated, creating the file in memory");
+
+                MemoryStream msReport = new MemoryStream();
+                XmlSerializer serializer = new XmlSerializer(typeof(Models.ODSReporting));
+                serializer.Serialize(msReport, xmlReport);
+
+                Log.debug("Report generated");
+                string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];  //"https://bdr-test.eionet.europa.eu/ods/be/ods13/envxmiwfg/saveXML";
+                Log.debug("call to: " + url);
+                Newtonsoft.Json.Linq.JObject resp = HTTPCaller.callToSaveXML(url, getGingerSnap(), getBakerSesion(), msReport);
+                Log.debug("Response: " + ((resp!=null)?resp.ToString():""));
+                response = Json("OK", JsonRequestBehavior.AllowGet);
+                return response;
+            }
+            catch(Exception ex){
+                Log.error(ex.Message);
+                throw ex;
+            }
+        }
+
     }
 }

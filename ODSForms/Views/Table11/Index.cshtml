@@ -38,8 +38,8 @@
     function fncAddNeW() {
         if (checkCompleteness() && integrity()) {
 
+            var pattern = "<tr id=\"[ROWCODE]\"><td>[USETYPEDESC] <input type=\"hidden\" id=\"hdn_[ROWCODE].[USETYPE]\" name=\"hdn_[ROWCODE].[USETYPE]\" value=\"[USETYPE]\"/><input type=\"hidden\" id=\"hdnOD_[ROWCODE].[USETYPE]\" name=\"hdnOD_[ROWCODE].[USETYPE]\" value=\"[OTHERDESC]\"/></td><td>[COUNTRY] <input type=\"hidden\" id=\"hdnC_[ROWCODE].[USETYPE]\" name=\"hdnC_[ROWCODE].[USETYPE]\" value=\"[COUNTRYCODE]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCODE]\" /></td></tr>";
             var rowId = Date.now();
-            var pattern = "<tr id=\"[ROWCODE]\"><td>[USETYPEDESC] <input type=\"hidden\" id=\"hdn_[ROWCODE].[USETYPE]\" name=\"hdn_[ROWCODE].[USETYPE]\" value=\"[USETYPE]\"/><input type=\"hidden\" id=\"hdnOD_[ROWCODE].[USETYPE]\" name=\"hdnOD_[ROWCODE].[USETYPE]\" value=\"[OTHERDESC]\"/></td><td>[COUNTRY] <input type=\"hidden\" id=\"hdnC_[ROWCODE].[USETYPE]\" name=\"hdnC_[ROWCODE].[USETYPE]\" value=\"[COUNTRYCODE]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCODE]\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" /></td></tr>";
             var newRow = pattern.replace(/\[ROWCODE\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
             newRow = newRow.replace(/\[USETYPEDESC\]/g, $("#selUseTypes option:selected").text().replace('(specify)', '') + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? " : " + $("#otherType").val() : ""));
@@ -158,45 +158,6 @@
         else
             return true;
     }
-
-    
-    function refreshOptions(pThis) {
-        var useType_id = $(pThis).closest('tr')[0].id.replace("row_", "");
-        $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-        $(this).closest('tr').remove();
-    }
-    
-    function refreshOptions(pThis, pCode, pUseTypeCode) {
-        //check if there is any value in the current row
-        var currentRow;
-        if (pThis && pCode && pUseTypeCode) {
-            currentRow = $(document.getElementById("row_" + pThis)).closest("tr");
-        } else {
-            currentRow = $(document.getElementById(pThis.substring(4))).closest("tr"); //pThis.substring(4)) --> deleting "row_" string
-        }
-
-        var inputs = $(currentRow).find($(':input[type="number"]'));
-        var allZeros = true;
-        for (var i = 0; i < inputs.length; i++) {
-            if (inputs[i].value != "") {
-                allZeros = false;
-                break;
-            }
-        }
-
-        if (allZeros) {
-            $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
-            $(document.getElementById("optUT_" + pUseTypeCode)).removeAttr('disabled');
-            $(document.getElementById("row_" + pThis)).remove();
-            $(document.getElementById(pThis.substring(4))).remove();
-            $(document.getElementById("row_" + pCode)).remove();
-            updateQuantitiesTable("dataTable");
-        }
-        else {
-            alert("Before deleting the row you must delete the values already reported");
-        }
-    }
-
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -253,7 +214,7 @@
                         <tbody>
                             @foreach (ODSForms.Objects.Table11Row row in Model.SelectedUseTypes)
                             {
-                                <tr  id="row_@row.RowCode">
+                                <tr  id="@row.RowCode">
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
                                     <td>@row.CountryDesc <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.Country" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -269,7 +230,7 @@
 
                                         <td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()"  name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.RowCode" /></td>
                                 </tr>
                             }
                         </tbody>

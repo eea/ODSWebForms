@@ -24,7 +24,7 @@
 
     function checkCompleteness() {
         var allFilled = true;
-
+        
         if ($("#CompanyName").val() == "") {
             $("#CompanyName").css("border", "1px solid red")
             allFilled = false;
@@ -81,7 +81,7 @@
             var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
             var element = document.getElementById("hdn_" + code);
             var element2 = document.getElementById("hdnC_" + code);
-
+            
             if ($(element).length > 0) {
                 var otherTypeInTable = $(element).val();
                 if (otherTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
@@ -91,9 +91,9 @@
                     alert("The combination of the selected values already exits in the data table");
                     toReturn = false;
                     return false;
-                }
+                } 
             }
-
+            
         })
         return toReturn;
     }
@@ -102,8 +102,9 @@
 
     function fncAddNeW() {
         if (checkCompleteness() && integrity()) {
+            var pattern = "<tr id=\"row_[ROWCOD]\"><td>[COMPANYDESC]<input type=\"hidden\" id=\"hdnC_[ROWCOD].[USETYPE]\" name=\"hdnC_[ROWCOD].[USETYPE]\" value=\"[COMPANYINFO]\" /></td><td>[USETYPEDESC]<input type=\"hidden\" id=\"hdn_[ROWCOD].[USETYPE]\" name=\"hdn_[ROWCOD].[USETYPE]\" value=\"[USETYPE]\" /><input type=\"hidden\" id=\"hdnOD_[ROWCOD].[USETYPE]\" name=\"hdnOD_[ROWCOD].[USETYPE]\" value=\"[OTHERDESC]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCOD]\" /></td></tr>";
+
             var rowId = Date.now();
-            var pattern = "<tr id=\"row_[ROWCOD]\"><td>[COMPANYDESC]<input type=\"hidden\" id=\"hdnC_[ROWCOD].[USETYPE]\" name=\"hdnC_[ROWCOD].[USETYPE]\" value=\"[COMPANYINFO]\" /></td><td>[USETYPEDESC]<input type=\"hidden\" id=\"hdn_[ROWCOD].[USETYPE]\" name=\"hdn_[ROWCOD].[USETYPE]\" value=\"[USETYPE]\" /><input type=\"hidden\" id=\"hdnOD_[ROWCOD].[USETYPE]\" name=\"hdnOD_[ROWCOD].[USETYPE]\" value=\"[OTHERDESC]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCOD]\" onclick=\"removeTR('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" /></td></tr>";
             var newRow = pattern.replace(/\[ROWCOD\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
             newRow = newRow.replace(/\[COMPANYDESC\]/g, $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").text());
@@ -115,7 +116,7 @@
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
             }
-
+            
             newRow = newRow.replace('\[ROWS\]', rows);
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes").val(1);
@@ -124,49 +125,18 @@
             $("#otherTypeLa").attr("hidden", "true");
             $("#CompanyName").val("");
             $("#CompanyAddress").val("");
-            $("#CompanyCountry").val(-1);
+            $("#CompanyCountry").val(0);
             refreshPattern();
         }
         else {
-
+            
             return false;
         }
     }
     function removeTR(pThis) {
-        var useType_id = $(pThis).closest('tr')[0].id.replace("row_","");
-        $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
-        $(this).closest('tr').remove();
-    }
-
-    function removeTR(pThis, pCode, pUseTypeCode) {
-        //check if there is any value in the current row
-        var currentRow;
-        if (pThis && pCode && pUseTypeCode) {
-            currentRow = $(document.getElementById("row_" + pThis)).closest("tr");
-        } else {
-            currentRow = $(document.getElementById(pThis)).closest("tr");
-        }
-
-        var inputs = $(currentRow).find($(':input[type="number"]'));
-        var allZeros = true;
-        for (var i = 0; i < inputs.length; i++) {
-            if (inputs[i].value != "") {
-                allZeros = false;
-                break;
-            }
-        }
-
-        if (allZeros) {
-            $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
-            $(document.getElementById("optUT_" + pUseTypeCode)).removeAttr('disabled');
-            $(document.getElementById(pThis)).remove();
-            $(document.getElementById("row_" + pThis)).remove();
-            $(document.getElementById("row_" + pCode)).remove();
-            updateQuantitiesTable("dataTable");
-        }
-        else {
-            alert("Before deleting the row you must delete the values already reported");
-        }
+            var useType_id = $(pThis).closest('tr')[0].id.replace("row_","");
+            $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
+            $(this).closest('tr').remove();
     }
 
     function formIsValid() {
@@ -251,7 +221,7 @@
                         <tbody>
                             @foreach (ODSForms.Objects.Table10Row row in Model.SelectedUseTypes)
                             {
-                                <tr id="row_@row.RowCode">
+                                <tr id="@row.RowCode">
                                     <td>@row.getCompany().Trim() <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.getMediumCompany().Trim()" /></td>
                                     <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -265,7 +235,7 @@
                                         }
                                         <td><input type="number" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.UseType)" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(this);" /></td>
                                 </tr>
                             }
                         </tbody>

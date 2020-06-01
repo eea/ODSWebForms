@@ -9,8 +9,8 @@
     <script src="~/Scripts/common.js"></script>
     <link type="text/css" rel="stylesheet" media="screen" href="//www.eionet.europa.eu/styles/eionet2007/screen.css" title="Eionet 2007 style" />
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="//www.eionet.europa.eu/styles/eionet2007/print.css" media="print" />
-    <link rel="stylesheet" type="text/css" href="//www.eionet.europa.eu/styles/eionet2007/handheld.css" media="handheld" />
+    <link rel="stylesheet" type="text/css" href="https://www.eionet.europa.eu/styles/eionet2007/print.css" media="print" />
+    <link rel="stylesheet" type="text/css" href="https://www.eionet.europa.eu/styles/eionet2007/handheld.css" media="handheld" />
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
 
@@ -30,6 +30,9 @@
     <div id="menuribbon" style="margin-bottom: 5px"></div>
 
     <div class="container body-content" id="container">
+        <div class="left_buttons"> 
+            <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid  label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><span id="lan_div-value" class="xfValue"><a href="@Model.Envelope">Back to BDR</a></span></div>
+        </div>
         <div class="right_buttons">
             <div class="language-buttons">
                 <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid langue_label label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><span id="lan_div-value" class="xfValue">Lengua:</span></div>
