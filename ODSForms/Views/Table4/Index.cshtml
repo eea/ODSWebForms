@@ -68,7 +68,7 @@
                 <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + "name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
             }
 
-            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"" + $("#selUseTypes option:selected").val() + "\"  )\"></span></td>";
+            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" ><span></td>";
             newRow += "</tr>";
 
             @*if ($("#selUseTypes option:selected").val() != "@ODSForms.Objects.Constants.cteUseTypeOther") {
@@ -211,6 +211,45 @@
         else
             return true;
     }
+
+
+    function refreshOptions(pThis) {
+        var useType_id = $(pThis).closest('tr')[0].id.replace("row_", "");
+        $("#UseTypes option[value=" + useType_id + "]").removeAttr('disabled');
+        $(this).closest('tr').remove();
+    }
+
+    function refreshOptions(pThis, pCode, pUseTypeCode) {
+        //check if there is any value in the current row
+        var currentRow;
+        if (pThis && pCode && pUseTypeCode) {
+            currentRow = $(document.getElementById("row_" + pThis)).closest("tr");
+        } else {
+            currentRow = $(document.getElementById(pThis)).closest("tr");
+        }
+
+        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var allZeros = true;
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+
+        if (allZeros) {
+            $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
+            $(document.getElementById("optUT_" + pUseTypeCode)).removeAttr('disabled');
+            $(document.getElementById(pThis)).remove();
+            $(document.getElementById("row_" + pThis)).remove();
+            $(document.getElementById("row_" + pCode)).remove();
+            updateQuantitiesTable("dataTable");
+        }
+        else {
+            alert("Before deleting the row you must delete the values already reported");
+        }
+    }
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -259,7 +298,7 @@
                     <tbody>
                         @foreach (ODSForms.Objects.Table4Row row in Model.SelectedUseTypes)
                         {
-                            <tr id="@row.RowCode">
+                            <tr id="row_@row.RowCode">
                                 <td>@row.getCompany() <input type="hidden" class="hiddenDescription" id="hdn_C_@row.UseType.@row.RowCode" name="hdn_C_@row.UseType.@row.RowCode" value="@row.getFullCompany()" /></td>
                                 <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
 
@@ -275,7 +314,7 @@
 
                                     <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
                                 }
-                                <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.UseType.ToString()" /></td>
+                                <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
                             </tr>
                         }
                     </tbody>

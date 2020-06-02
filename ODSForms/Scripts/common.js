@@ -33,7 +33,7 @@ $(document).ready(function () {
     if ($("#optUT_15").text() == OPTUT_15_OTHER) {
         $("#optUT_15").text(OPTUT_15_OTHER_CHANGED);
     }
-
+    /*
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {
         //check if there is any value in the current row
@@ -58,7 +58,7 @@ $(document).ready(function () {
 
 
     });
-
+    */
     $(document).on('click', ".glyphicon-removewithouttype", function (e) {
         //function removeTR(useType_id) {
         //check if there is any value in the current row
