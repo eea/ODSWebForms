@@ -154,7 +154,8 @@ $(document).on("click", "#nextStepBtn", function (e) {
     var form = $("form[id=reportForm]").serialize();
     form = form + "&submit=Next";
     //SaveAjaxForm(url, 'POST', form, data => { window.location.href = data; });
-    SaveAjaxFormAndContinueTo(url, 'POST', $("form").serialize());
+    //SaveAjaxFormAndContinueTo(url, 'POST', $("form").serialize());
+    SaveAjaxFormAndContinueTo(url, 'POST', form);
 })
 
 $(document).on("click", "#previousStepBtn", function (e) {
