@@ -84,5 +84,48 @@ $(document).ready(function () {
 
     });
 
+    //Compatibility with IE
+if (!String.prototype.startsWith) {
+    String.prototype.startsWith = function (searchString, position) {
+        position = position || 0;
+        return this.substr(position, searchString.length) === searchString;
+    };
+}
+if (!String.prototype.includes) {
+    String.prototype.includes = function (match) {
+        return this.indexOf(match) !== -1;
+    }
+}
 
+function getFileFromBLOB(pData, pFilename, pType) {
+    if (window.navigator.msSaveOrOpenBlob) {
+        blob = new Blob(pData);
+    }
+    else {
+        blob = new File(pData, pFilename, { type: pType });
+    }
+    return blob;
+}
 });
+//Compatibility with IE
+if (!String.prototype.startsWith) {
+    String.prototype.startsWith = function (searchString, position) {
+        position = position || 0;
+        return this.substr(position, searchString.length) === searchString;
+    };
+}
+if (!String.prototype.includes) {
+    String.prototype.includes = function (match) {
+        return this.indexOf(match) !== -1;
+    }
+}
+
+function getFileFromBLOB(pData, pFilename, pType) {
+    if (window.navigator.msSaveOrOpenBlob) {
+        blob = new Blob(pData);
+    }
+    else {
+        blob = new File(pData, pFilename, { type: pType });
+    }
+    return blob;
+}
