@@ -952,6 +952,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Load report in BDR.
+        /// </summary>
+        public static string LoadXMLinBDR {
+            get {
+                return ResourceManager.GetString("LoadXMLinBDR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a At least one activity or NIL report have to be selected to confirm the information on transactions..
         /// </summary>
         public static string msg_activity_or_nil {
