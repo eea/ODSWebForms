@@ -14,6 +14,12 @@
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
 
+    <style>
+        .right_buttons div button {
+            color: #2a6495;
+        }
+    </style>
+
 </head>
 <body class="fullscreen" style="padding-top: 5px">
     <div id="toolribbon">
@@ -36,30 +42,30 @@
         <div class="right_buttons">
             <div class="language-buttons">
                 <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid langue_label label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><span id="lan_div-value" class="xfValue">Lengua:</span></div>
-                <div id="lan_div_bg" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_bg-value" name="t_lan_div_bg" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("BG", "ChangeLanguage", new { language = "bg" }, null)</button></div>
-                <div id="lan_div_cs" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_cs-value" name="t_lan_div_cs" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("CS", "ChangeLanguage", new { language = "cs" }, null)</button></div>
-                <div id="lan_div_da" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_da-value" name="t_lan_div_da" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("DA", "ChangeLanguage", new { language = "da" }, null)</button></div>
-                <div id="lan_div_de" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_de-value" name="t_lan_div_de" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("DE", "ChangeLanguage", new { language = "de" }, null)</button></div>
-                <div id="lan_div_el" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_el-value" name="t_lan_div_el" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("EL", "ChangeLanguage", new { language = "el" }, null)</button></div>
-                <div id="lan_div_en" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_en-value" name="t_lan_div_en" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("EN", "ChangeLanguage", new { language = "en" }, null)</button></div>
-                <div id="lan_div_es" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_es-value" name="t_lan_div_es" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("ES", "ChangeLanguage", new { language = "es" }, null)</button></div>
-                <div id="lan_div_et" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_et-value" name="t_lan_div_et" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("ET", "ChangeLanguage", new { language = "et" }, null)</button></div>
-                <div id="lan_div_fi" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_fi-value" name="t_lan_div_fi" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("FI", "ChangeLanguage", new { language = "fi" }, null)</button></div>
-                <div id="lan_div_fr" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_fr-value" name="t_lan_div_fr" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("FR", "ChangeLanguage", new { language = "fr" }, null)</button></div>
-                <div id="lan_div_ga" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_ga-value" name="t_lan_div_ga" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("GA", "ChangeLanguage", new { language = "ga" }, null)</button></div>
-                <div id="lan_div_hr" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_hr-value" name="t_lan_div_hr" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("HR", "ChangeLanguage", new { language = "hr" }, null)</button></div>
-                <div id="lan_div_hu" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_hu-value" name="t_lan_div_hu" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("HU", "ChangeLanguage", new { language = "hu" }, null)</button></div>
-                <div id="lan_div_it" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_it-value" name="t_lan_div_it" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("IT", "ChangeLanguage", new { language = "it" }, null)</button></div>
-                <div id="lan_div_lt" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_lt-value" name="t_lan_div_lt" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("LT", "ChangeLanguage", new { language = "lt" }, null)</button></div>
-                <div id="lan_div_lv" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_lv-value" name="t_lan_div_lv" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("LV", "ChangeLanguage", new { language = "lv" }, null)</button></div>
-                <div id="lan_div_mt" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_mt-value" name="t_lan_div_mt" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("MT", "ChangeLanguage", new { language = "mt" }, null)</button></div>
-                <div id="lan_div_nl" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_nl-value" name="t_lan_div_nl" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("NL", "ChangeLanguage", new { language = "nl" }, null)</button></div>
-                <div id="lan_div_pl" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_pl-value" name="t_lan_div_pl" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("PL", "ChangeLanguage", new { language = "pl" }, null)</button></div>
-                <div id="lan_div_pt" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_pt-value" name="t_lan_div_pt" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("PT", "ChangeLanguage", new { language = "pt" }, null)</button></div>
-                <div id="lan_div_ro" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_ro-value" name="t_lan_div_ro" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("RO", "ChangeLanguage", new { language = "ro" }, null)</button></div>
-                <div id="lan_div_sk" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sk-value" name="t_lan_div_sk" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("SK", "ChangeLanguage", new { language = "sk" }, null)</button></div>
-                <div id="lan_div_sl" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sl-value" name="t_lan_div_sl" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("SL", "ChangeLanguage", new { language = "sl" }, null)</button></div>
-                <div id="lan_div_sv" onclick="selectLanguageXfReadOnly(id)" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sv-value" name="t_lan_div_sv" onclick="selectLanguageBtnDisabled(id)" class="xfValue">@Html.ActionLink("SV", "ChangeLanguage", new { language = "sv" }, null)</button></div>
+                <div id="lan_div_bg" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_bg-value" name="t_lan_div_bg" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "bg" })"' class="xfValue">BG</button></div>
+                <div id="lan_div_cs" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_cs-value" name="t_lan_div_cs" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "cs" })"' class="xfValue">CS</button></div>
+                <div id="lan_div_da" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_da-value" name="t_lan_div_da" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "da" })"' class="xfValue">DA</button></div>
+                <div id="lan_div_de" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_de-value" name="t_lan_div_de" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "de" })"' class="xfValue">DE</button></div>
+                <div id="lan_div_el" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_el-value" name="t_lan_div_el" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "el" })"' class="xfValue">EL</button></div>
+                <div id="lan_div_en" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_en-value" name="t_lan_div_en" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "en" })"' class="xfValue">EN</button></div>
+                <div id="lan_div_es" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_es-value" name="t_lan_div_es" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "es" })"' class="xfValue">ES</button></div>
+                <div id="lan_div_et" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_et-value" name="t_lan_div_et" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "et" })"' class="xfValue">ET</button></div>
+                <div id="lan_div_fi" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_fi-value" name="t_lan_div_fi" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "fi" })"' class="xfValue">FI</button></div>
+                <div id="lan_div_fr" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_fr-value" name="t_lan_div_fr" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "fr" })"' class="xfValue">FR</button></div>
+                <div id="lan_div_ga" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_ga-value" name="t_lan_div_ga" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "ga" })"' class="xfValue">GA</button></div>
+                <div id="lan_div_hr" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_hr-value" name="t_lan_div_hr" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "hr" })"' class="xfValue">HR</button></div>
+                <div id="lan_div_hu" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_hu-value" name="t_lan_div_hu" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "hu" })"' class="xfValue">HU</button></div>
+                <div id="lan_div_it" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_it-value" name="t_lan_div_it" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "it" })"' class="xfValue">IT</button></div>
+                <div id="lan_div_lt" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_lt-value" name="t_lan_div_lt" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "lt" })"' class="xfValue">LT</button></div>
+                <div id="lan_div_lv" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_lv-value" name="t_lan_div_lv" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "lv" })"' class="xfValue">LV</button></div>
+                <div id="lan_div_mt" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_mt-value" name="t_lan_div_mt" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "mt" })"' class="xfValue">MT</button></div>
+                <div id="lan_div_nl" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_nl-value" name="t_lan_div_nl" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "nl" })"' class="xfValue">NL</button></div>
+                <div id="lan_div_pl" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_pl-value" name="t_lan_div_pl" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "pl" })"' class="xfValue">PL</button></div>
+                <div id="lan_div_pt" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_pt-value" name="t_lan_div_pt" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "pt" })"' class="xfValue">PT</button></div>
+                <div id="lan_div_ro" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_ro-value" name="t_lan_div_ro" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "ro" })"' class="xfValue">RO</button></div>
+                <div id="lan_div_sk" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sk-value" name="t_lan_div_sk" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "sk" })"' class="xfValue">SK</button></div>
+                <div id="lan_div_sl" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sl-value" name="t_lan_div_sl" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "sl" })"' class="xfValue">SL</button></div>
+                <div id="lan_div_sv" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_sv-value" name="t_lan_div_sv" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "sv" })"' class="xfValue">SV</button></div>
             </div>
         </div>
 
@@ -75,12 +81,20 @@
     <script>
         var languageArray = ["BG", "CS", "DA", "DE", "EL", "EN", "ES", "ET", "FI", "FR", "GA", "HR", "HU", "IT", "LT", "LV", "MT", "NL", "PL", "PT", "RO", "SK", "SL", "SV"];
 
+        //This function adds the xfReadOnly class to the div element with the chosen language
         function selectLanguageXfReadOnly(id) {
             document.getElementById(id).classList.add("xfReadOnly");
         }
 
+        /*
+        This function adds the xfReadOnly class to the div element whith the chosen language
+        and it sets to false the button disabled attribute.
+        This function comapares the chosen language with the others in order to remove and add the xfReadOnly
+        and xfReadWrite classes respectively
+        */
         function selectLanguageBtnDisabled(id) {
             var selected = document.getElementById(id);
+            selected.parentElement.classList.add("xfReadOnly");
             document.getElementById(id).disabled = false;
             for (i = 0; i < languageArray.length; i++) {
                 var compare = languageArray[i].toLowerCase();
