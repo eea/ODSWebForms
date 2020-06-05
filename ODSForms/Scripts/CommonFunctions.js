@@ -96,7 +96,7 @@ function SaveAjaxFormAndContinueTo(targetUrl, httpMethod, serializedForm) {
 
 //Validate that every input has its value greter or equal to their minimum value
 $(document).on("keyup", "input[id^=val_]", function () {
-    if ($(this).val() != "" && $(this).val() < $(this).attr("min"))
+    if ($(this).val() !== "" && $(this).val() < $(this).attr("min"))
         $(this).val($(this).attr("min"));
 });
 
@@ -114,7 +114,7 @@ $(document).on("click", "#tabSaveBtn", function (e) {
 function refreshPattern() {
     $('input[type=number]').keypress(function (e) {
         //if the letter is not digit then display error and don't type anything
-        if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+        if (e.which !== 8 && e.which !== 0 && (e.which < 48 || e.which > 57)) {
             //display error message
 
             return false;
@@ -126,7 +126,7 @@ $(document).ready(function () {
     //called when key is pressed in textbox
     $('input[type=number]').keypress(function (e) {
         //if the letter is not digit then display error and don't type anything
-        if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+        if (e.which !== 8 && e.which !== 0 && (e.which < 48 || e.which > 57)) {
             //display error message
 
             return false;

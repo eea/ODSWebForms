@@ -6,7 +6,7 @@
         var inputs = $(rows[rowIndex]).find("input[type='number']");        
 
         for (j = 0; j < inputs.length; j++) {
-            if (rowIndex == 0) {
+            if (rowIndex === 0) {
                 totals.push(0);
             }
             if (!inputs[j].disabled && inputs[j].value !== "") {
@@ -30,9 +30,10 @@ $(document).ready(function () {
     var OPTUT_15_OTHER = "other";
     var OPTUT_15_OTHER_CHANGED = "other (specify)";
 
-    if ($("#optUT_15").text() == OPTUT_15_OTHER) {
+    if ($("#optUT_15").text() === OPTUT_15_OTHER) {
         $("#optUT_15").text(OPTUT_15_OTHER_CHANGED);
     }
+});
     /*
     $(document).on('click', ".glyphicon-remove", function (e) {
         //function removeTR(useType_id) {
@@ -67,7 +68,7 @@ $(document).ready(function () {
         var inputs = $(currentRow).find($(':input[type="number"]'));
         var allZeros = true;
         for (var i = 0; i < inputs.length; i++) {
-            if (inputs[i].value != "") {
+            if (inputs[i].value !== "") {
                 allZeros = false;
                 break;
             }
@@ -106,26 +107,4 @@ function getFileFromBLOB(pData, pFilename, pType) {
     }
     return blob;
 }
-});
-//Compatibility with IE
-if (!String.prototype.startsWith) {
-    String.prototype.startsWith = function (searchString, position) {
-        position = position || 0;
-        return this.substr(position, searchString.length) === searchString;
-    };
-}
-if (!String.prototype.includes) {
-    String.prototype.includes = function (match) {
-        return this.indexOf(match) !== -1;
-    }
-}
 
-function getFileFromBLOB(pData, pFilename, pType) {
-    if (window.navigator.msSaveOrOpenBlob) {
-        blob = new Blob(pData);
-    }
-    else {
-        blob = new File(pData, pFilename, { type: pType });
-    }
-    return blob;
-}
