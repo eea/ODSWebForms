@@ -132,13 +132,54 @@
     }
 
     function removeTR(pThis, pCode) {
-        $("#selUseTypes option[data-code=" + pCode + "]").removeAttr('disabled');
-        //get all the inputs from the row in order to substract the  quantities
+        //check if there is any value in the current row
+        var currentRow1 = $(document.getElementById("row1_" + pThis)).closest("tr");
+        var currentRow2 = $(document.getElementById("row2_" + pThis)).closest("tr");
+        var currentRow3 = $(document.getElementById("row3_" + pThis)).closest("tr");
+        var currentRow4 = $(document.getElementById("row4_" + pThis)).closest("tr");
 
-        $("#dataTable tbody #row1_" + pThis).remove();
-        $("#dataTable tbody #row2_" + pThis).remove();
-        $("#dataTable tbody #row3_" + pThis).remove();
-        $("#dataTable tbody #row4_" + pThis).remove();
+        var inputs1 = $(currentRow1).find($(':input[type="number"]'));
+        var inputs2 = $(currentRow2).find($(':input[type="number"]'));
+        var inputs3 = $(currentRow3).find($(':input[type="number"]'));
+        var inputs4 = $(currentRow4).find($(':input[type="number"]'));
+
+        var allZeros = true;
+        for (var i = 0; i < inputs1.length; i++) {
+            if (inputs1[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+        for (var i = 0; i < inputs2.length; i++) {
+            if (inputs2[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+        for (var i = 0; i < inputs3.length; i++) {
+            if (inputs3[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+        for (var i = 0; i < inputs4.length; i++) {
+            if (inputs4[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+
+        if (allZeros) {
+            $("#selUseTypes option[data-code=" + pCode + "]").removeAttr('disabled');
+            //get all the inputs from the row in order to substract the  quantities
+            $("#dataTable tbody #row1_" + pThis).remove();
+            $("#dataTable tbody #row2_" + pThis).remove();
+            $("#dataTable tbody #row3_" + pThis).remove();
+            $("#dataTable tbody #row4_" + pThis).remove();
+        }
+        else {
+            alert("Before deleting the row you must delete the values already reported");
+        }
     }
 
     $(document).ready(function () {

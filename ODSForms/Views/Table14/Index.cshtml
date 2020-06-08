@@ -115,13 +115,34 @@
         }
     }
 
-    function removeTR(pThis, pCode) {
-        $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
-        //alert("");
-        $(document.getElementById(pThis)).remove();
-        $(document.getElementById("row_" + pThis)).remove();
-        updateQuantitiesTable("dataTable");
+    function removeTR(pThis, pCode, pDesTechCode) {
+        //check if there is any value in the current row
+        var currentRow;
+        if (pThis && pCode && pDesTechCode) {
+            currentRow = $(document.getElementById("row_" + pThis)).closest("tr");
+        } else {
+            currentRow = $(document.getElementById(pThis)).closest("tr");
+        }
 
+        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var allZeros = true;
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].value != "") {
+                allZeros = false;
+                break;
+            }
+        }
+        if (allZeros) {
+            $(document.getElementById("optUT_" + pCode)).removeAttr('disabled');
+            $(document.getElementById("optUT_" + pDesTechCode)).removeAttr('disabled');
+            $(document.getElementById(pThis)).remove();
+            $(document.getElementById("row_" + pThis)).remove();
+            $(document.getElementById("row_" + pCode)).remove();
+            updateQuantitiesTable("dataTable");
+        }
+        else {
+            alert("Before deleting the row you must delete the values already reported");
+        }
     }
 
 
@@ -240,7 +261,7 @@
 
                                 <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" /></td>
                             }
-                            <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id)" /></td>
+                            <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.Code)" /></td>
                             </tr>
                             }
                         </tbody>
