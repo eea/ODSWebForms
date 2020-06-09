@@ -542,7 +542,7 @@ namespace ODSForms.Controllers
 
 
             PdfDocument pdfDocument = new PdfDocument();
-            PdfDocument pdf = PdfGenerator.GeneratePdf(htmlpathern, PageSize.A4, 60);
+            PdfDocument pdf = PdfGenerator.GeneratePdf(htmlpathern, PageSize.A4, 70);
             MemoryStream stream = new MemoryStream();
             pdf.Save(stream, false);
             stream.Position = 0;
