@@ -17,9 +17,9 @@
                             {
                                 if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
                                 {
-                                    <li class="@(ViewBag.CurrentPage == i ? "active" : "")" style="cursor:pointer">
-                                        <a data-url="@(ViewBag.CurrentPage ==20 ? Url.Action("Index"): Url.Action("Save"))" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@(ODSForms.Resources.Resource.btn_page3.Substring(0, ODSForms.Resources.Resource.btn_page3.Length -1) + "" + i.ToString())</a>
-                                    </li>
+                        <li class="@(ViewBag.CurrentPage == i ? "active" : "")" style="cursor:pointer">
+                            <a data-url="@(ViewBag.CurrentPage ==20 ? Url.Action("Index"): Url.Action("Save"))" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@(ODSForms.Resources.Resource.btn_page999.Replace("|-|", i.ToString()))</a>
+                        </li>
                                 }
                             }
                         }

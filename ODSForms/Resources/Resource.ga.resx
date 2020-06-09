@@ -303,6 +303,9 @@
         <data name="btn_page2" xml:space="preserve">
     <value>Substaintí</value>
   </data>
+        <data name="btn_page999" xml:space="preserve">
+    <value>Tábla |-|</value>
+  </data>
         <data name="btn_page3" xml:space="preserve">
     <value>Tábla 3</value>
   </data>
@@ -912,7 +915,6 @@
         <data name="delete_in_progress" xml:space="preserve">
     <value>Tá an tsubstaint á scriosadh ...</value>
   </data>
-
         <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>

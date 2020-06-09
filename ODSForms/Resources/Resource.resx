@@ -306,6 +306,9 @@
   <data name="btn_page2" xml:space="preserve">
     <value>Substances</value>
   </data>
+  <data name="btn_page999" xml:space="preserve">
+    <value>Table |-|</value>
+  </data>
   <data name="btn_page3" xml:space="preserve">
     <value>Table 3</value>
   </data>

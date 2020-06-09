@@ -340,6 +340,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Table |-|.
+        /// </summary>
+        public static string btn_page999 {
+            get {
+                return ResourceManager.GetString("btn_page999", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Save.
         /// </summary>
         public static string btn_save {

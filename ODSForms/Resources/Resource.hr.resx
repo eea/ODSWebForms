@@ -303,6 +303,9 @@
         <data name="btn_page2" xml:space="preserve">
     <value>Tvari</value>
   </data>
+          <data name="btn_page999" xml:space="preserve">
+    <value>Tablica |-|.</value>
+  </data>
         <data name="btn_page3" xml:space="preserve">
     <value>Tablica 3.</value>
   </data>

@@ -303,8 +303,12 @@
         <data name="btn_page1" xml:space="preserve">
     <value>Údaje o společnosti</value>
   </data>
+
         <data name="btn_page2" xml:space="preserve">
     <value>Látky</value>
+  </data>
+          <data name="btn_page999" xml:space="preserve">
+    <value>Tabulka |-|</value>
   </data>
         <data name="btn_page3" xml:space="preserve">
     <value>Tabulka 3</value>
@@ -915,7 +919,6 @@
         <data name="delete_in_progress" xml:space="preserve">
     <value>Probíhá odstranění látky...</value>
   </data>
-
         <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>

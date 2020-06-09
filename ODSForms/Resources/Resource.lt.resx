@@ -307,6 +307,9 @@
         <data name="btn_page2" xml:space="preserve">
     <value>Medžiagos</value>
   </data>
+        <data name="btn_page999" xml:space="preserve">
+    <value>|-| lentelė</value>
+  </data>
         <data name="btn_page3" xml:space="preserve">
     <value>3 lentelė</value>
   </data>
