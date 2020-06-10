@@ -6,14 +6,14 @@
 }
 <script>
     function selectThis(pOption) {
-        var newId = pOption.id.replace("op_", "");
+        var newId = pOption;
         var elementExist = document.getElementById("li_"+newId);
-        if (!elementExist) {
-        var newVal = pOption.value;
-        var newText = pOption.text;
-        var newLi = document.createElement("li");
-        $("#selectedSubstances").append("<li id=\"li_" + newId + "\" class=\"capsule\"><input name=\"hdn_" + newId + "\" type=\"hidden\" value=\"" + newVal + "\"/><div class=\"container-fluid\"><div class=\"row\"><div class=\"col-lg-9\">" + newText + "</div><div class=\"col-lg-3\" ><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"remove('" + newId + "')\"></span></div></div></div></li>");
-        $("#" + pOption.id).attr("disabled", "disabled");
+        if (!elementExist && newId!="") {
+            var newVal = pOption;
+            var newText = $("#selSubstances option:selected").text();
+            var newLi = document.createElement("li");
+            $("#selectedSubstances").append("<li id=\"li_" + newId + "\" class=\"capsule\"><input name=\"hdn_" + newId + "\" type=\"hidden\" value=\"" + newVal + "\"/><div class=\"container-fluid\"><div class=\"row\"><div class=\"col-lg-9\">" + newText + "</div><div class=\"col-lg-3\" ><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"remove('" + newId + "')\"></span></div></div></div></li>");
+            $("#" + "op_" + newId).attr("disabled", "disabled");
             $("#selectedSubstances").prop("selectedIndex", -1);
         }
     }
@@ -116,10 +116,10 @@
                                 </div>
                             </div>
                             <div class="col-lg-6">
-                                <select id="selSubstances" multiple style="width:50%;min-height:initial;height:32em;">
+                                <select id="selSubstances" multiple style="width:50%;min-height:initial;height:32em;" onclick="selectThis(this.value)">
                                     @foreach (var substance in Model.Substances)
                                     {
-                                        <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") onclick="selectThis(this)">@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")</option>
+                                        <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "")>@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")</option>
                                     }
                                 </select>
 
