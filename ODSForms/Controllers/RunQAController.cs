@@ -4,16 +4,17 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+
 using System.Web;
 using System.Web.Mvc;
 using System.Text.RegularExpressions;
 using System.Configuration;
 using System.IO;
 using System.Web.UI;
-using System.Windows.Forms;
 using PdfSharp.Pdf;
 using TheArtOfDev.HtmlRenderer.PdfSharp;
 using PdfSharp;
+using System.Net;
 
 namespace ODSForms.Controllers
 {
@@ -548,5 +549,19 @@ namespace ODSForms.Controllers
             stream.Position = 0;
             return File(stream, "application/pdf", "Ozone_Depleting_SubstancesQAResult.pdf");
         }
+
+        public ActionResult Save(FormCollection pForm)
+        {
+            try
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
     }
-}
+    }
+   
+    

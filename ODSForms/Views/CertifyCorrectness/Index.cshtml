@@ -20,20 +20,6 @@
 
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
-   async function fncGoToFinishAndMakAsSubmitted() {
-        
-       //if ($.trim($("#reason").val())) {
-           document.getElementById('Status').value = 4
-           let myForm = document.getElementById("reportForm");
-          // the following screen needs the state changed when the index of the following screen is loaded
-           this.SaveAjaxFormAndRedirection("CertifyCorrectness/Save", "Post", $(myForm).serialize(),"LockedScreen")
-       /*} else {
-            alert("The comments or explanation section can't be empty");
-        }*/
-        
-    }
-
-
     function formIsValid() {
         if (!$.trim($("#reason").val())) {
             allEmpty = true;
@@ -42,7 +28,21 @@
         else {
             return true;
         }
-            }
+    }
+    function fncGoToFinishAndMakAsSubmitted() {
+        
+       //if ($.trim($("#reason").val())) {
+       document.getElementById('Status').value = 4;
+           let myForm = document.getElementById("reportForm");
+          // the following screen needs the state changed when the index of the following screen is loaded
+       this.SaveAjaxFormAndRedirection("CertifyCorrectness/Save", "Post", $(myForm).serialize(), "LockedScreen");
+       /*} else {
+            alert("The comments or explanation section can't be empty");
+        }*/
+        
+    }
+
+
 
 
 
