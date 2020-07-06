@@ -2,9 +2,11 @@
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Xml.Serialization;
 
 namespace ODSForms.Controllers
 {
@@ -181,10 +183,26 @@ namespace ODSForms.Controllers
             _traveldata.User = "";
             _traveldata.Pass = "";
 
+            if (Request.Params.AllKeys.Contains("file"))
+            {
+                Models.ODSReporting xml = new Models.ODSReporting();
+                XmlSerializer serializer = new XmlSerializer(typeof(Models.ODSReporting));
+                MemoryStream stream = new MemoryStream();
+
+                serializer.Serialize(stream, xml);
+
+                stream.Position = 0;
+                var file = File(stream, "application/xml", "Ozone_Depleting_Substances.xml");
+            }
+            else
+            {
+                Session.Add("TRAVELER", _traveldata);
+                return RedirectToAction("Index", "ReportInfo");
+            }
 
             //Show the page, in order to get the user and password needed for get the data from BDR
-            Session.Add("TRAVELER", _traveldata);
-            return RedirectToAction("Index", "CompanyReports");
+            //Session.Add("TRAVELER", _traveldata);
+            //return RedirectToAction("Index", "CompanyReports");
 
             //return View();
         }
