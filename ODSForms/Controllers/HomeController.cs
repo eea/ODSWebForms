@@ -193,6 +193,12 @@ namespace ODSForms.Controllers
 
                 stream.Position = 0;
                 var file = File(stream, "application/xml", "Ozone_Depleting_Substances.xml");
+
+                Session.Add("TRAVELER", _traveldata);
+                RedirectToAction("Upload", "LoadReport");
+
+                Session.Add("TRAVELER", _traveldata);
+                return RedirectToAction("Edit", "CompanyReports");
             }
             else
             {
