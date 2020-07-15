@@ -1,4 +1,26 @@
 ﻿<hr style="border-color:transparent;">
+
+<script>
+    function fncGetXMLFile() {
+            $('#overlay').css("display", "block");
+            $.ajax({
+                url: '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
+                type: "GET",
+                dataType:"text",
+                success: function(data) {
+                    var type = "application/xml";
+                    var filename = "Ozone_Depleting_Substances.xml"
+                    var blob = getFileFromBLOB([data], filename, type);
+                    fncUploadXMLToBDR(blob, filename);
+                },
+                error: function(){
+                    alert("Error getting the XML archive");
+                    $('#overlay').css("display", "none");
+                }
+            });
+        }
+</script>
+
 <div class="row">
     <div class="col-lg-12" style="text-align:left;padding:5px;">
         @if (ViewBag.CurrentPage != 20)
@@ -14,8 +36,8 @@
             }
             if (ViewBag.CurrentPage != 15)
             {
-                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Url.Action("Index","CompanyReports")" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer"/>
-                <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" class="btn btn-success btn-footer"/>
+                <a href="@Model.Envelope"><input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" @*data-return="@Url.Action("Index","CompanyReports")"*@ onclick="fncGetXMLFile();" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" /></a>
+                <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" onclick="fncGetXMLFile();" class="btn btn-success btn-footer"/>
             }
         }
         @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20 && ViewBag.CurrentPage != 15)
