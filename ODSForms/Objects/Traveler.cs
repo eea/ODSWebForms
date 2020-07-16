@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 
@@ -40,6 +41,8 @@ namespace ODSForms.Objects
 
         private List<SubstanceLazy> _substances = new List<SubstanceLazy>();
 
+        private MemoryStream _file = new MemoryStream();
+
         public void resetReport() {
             _reportId = -1;
             _reportYear = "";
@@ -61,7 +64,6 @@ namespace ODSForms.Objects
                 _originalResquest = value;
             }
         }
-
 
         #region "properties"
         public int CompanyId
@@ -243,6 +245,19 @@ namespace ODSForms.Objects
             set
             {
                 _flowMode = value;
+            }
+        }
+
+        public MemoryStream File
+        {
+            get
+            {
+                return _file;
+            }
+
+            set
+            {
+                _file = value;
             }
         }
 

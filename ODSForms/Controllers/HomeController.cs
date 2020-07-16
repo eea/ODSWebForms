@@ -190,15 +190,15 @@ namespace ODSForms.Controllers
                 MemoryStream stream = new MemoryStream();
 
                 serializer.Serialize(stream, xml);
-
                 stream.Position = 0;
+
                 var file = File(stream, "application/xml", "Ozone_Depleting_Substances.xml");
+                _traveldata.File = (MemoryStream)file.FileStream;
 
                 Session.Add("TRAVELER", _traveldata);
-                RedirectToAction("Upload", "LoadReport");
+                return RedirectToAction("Upload", "LoadReport");
 
-                Session.Add("TRAVELER", _traveldata);
-                return RedirectToAction("Edit", "CompanyReports");
+                //return RedirectToAction("Edit", "CompanyReports");
             }
             else
             {
