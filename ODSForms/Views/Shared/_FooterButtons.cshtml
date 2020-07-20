@@ -1,6 +1,21 @@
 ﻿<hr style="border-color:transparent;">
 
 <script>
+    function saveReportData() {
+        $.ajax({
+                url: '@Url.Action("Save", "ReportInfo")',
+                type: "GET",
+                dataType:"text",
+                success: function() {
+                    fncGetXMLFile();
+                },
+                error: function(){
+                    alert("Error saving the report data");
+                    $('#overlay').css("display", "none");
+                }
+            });
+    }
+
     function fncGetXMLFile() {
             $('#overlay').css("display", "block");
             $.ajax({
@@ -36,8 +51,8 @@
             }
             if (ViewBag.CurrentPage != 15)
             {
-                <a href="@Model.Envelope"><input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" @*data-return="@Url.Action("Index","CompanyReports")"*@ onclick="fncGetXMLFile();" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" /></a>
-                <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" onclick="fncGetXMLFile();" class="btn btn-success btn-footer"/>
+                <a href="@Model.Envelope"><input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" @*data-url="@Url.Action("Save")" data-return="@Url.Action("Index","CompanyReports")"*@ onclick="saveReportData();" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" /></a>
+                <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" @*data-url="@Url.Action("Save")"*@ onclick="saveReportData();" class="btn btn-success btn-footer"/>
             }
         }
         @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20 && ViewBag.CurrentPage != 15)
