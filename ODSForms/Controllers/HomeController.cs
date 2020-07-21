@@ -232,7 +232,7 @@ namespace ODSForms.Controllers
             {
                 report = new ODSReporting
                 {
-                    company = ((Objects.Traveler)Session["TRAVELER"]).CompanyId,
+                    company = myCompany.id,
                     useWithinReporting = "",
                     xml_lang = "EN",
                     status = 3, //At this point the report is no complete
