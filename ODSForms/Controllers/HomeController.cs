@@ -186,32 +186,57 @@ namespace ODSForms.Controllers
             long reportId = -1;
             string year = "";
             ODSReporting report;
-            if (Request.Params.AllKeys.Contains("file"))
+
+            //Delete previous report for the company if they exist
+            if (db.ODSReporting.Any(a => a.idODSReporting == myCompany.id))
+            {
+                var rep = db.ODSReporting.FirstOrDefault(a => a.idODSReporting == myCompany.id);
+                db.ODSReporting.Remove(rep);
+                storeInDB();
+            }
+
+            //Check if "file" parameter exists and is not empty
+            if (Request.Params.AllKeys.Count() > 0 && Request.Params.AllKeys.Contains("file_id"))
             {
                 string xml = "";
+
                 //Obtain the xml in order to store it in DB
-                //  call to the url of the file (envelope + filename)
-                var webRequest = System.Net.WebRequest.Create(_traveldata.Envelope + "\\" + Request.Params["file"]);
-                //Convert the file into a string
-                xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
-                //And create the xml object
-                System.Xml.XmlDocument doc = new System.Xml.XmlDocument();
-                doc.LoadXml(xml);
-                //with the xml-stream decompose the xml and insert it into db
-                Objects.XML2DB creator = new Objects.XML2DB();
-                //Obtain the id for the report
-                reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
-                report = db.ODSReporting.Find(reportId);
+                //call to the url of the file (envelope + filename)
+                try
+                {
+                    var webRequest = System.Net.WebRequest.Create(_traveldata.Envelope + "\\" + Request.Params["file_id"]);
+
+                    //Convert the file into a string
+                    xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
+
+                    //And create the xml object
+                    System.Xml.XmlDocument doc = new System.Xml.XmlDocument();
+                    doc.LoadXml(xml);
+
+                    //with the xml-stream decompose the xml and insert it into db
+                    Objects.XML2DB creator = new Objects.XML2DB();
+
+                    //Obtain the id for the report
+                    reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
+                    report = db.ODSReporting.Find(reportId);
+                }
+                catch (Exception ex)
+                {
+                    Session.Add("COMEFROM", "Error obtaining the XML");
+                    throw ex;
+                }
+
             }
             else
             {
-                report = new ODSReporting();
-
-                report.company = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
-                report.useWithinReporting = "";
-                report.xml_lang = "EN";
-                report.status = 3; //At this point the report is no complete
-                report.creationDate = DateTime.Now;
+                report = new ODSReporting
+                {
+                    company = ((Objects.Traveler)Session["TRAVELER"]).CompanyId,
+                    useWithinReporting = "",
+                    xml_lang = "EN",
+                    status = 3, //At this point the report is no complete
+                    creationDate = DateTime.Now
+                };
 
                 this.db.ODSReporting.Add(report);
 
