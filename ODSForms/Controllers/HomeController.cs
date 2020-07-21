@@ -101,7 +101,7 @@ namespace ODSForms.Controllers
 
             List<ODSEntities.Companies> companies = null;
             try { 
-            companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
+                companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
             }
             catch (Exception ex)
             {
@@ -112,7 +112,7 @@ namespace ODSForms.Controllers
             JObject jObject = null;
             string url = _traveldata.Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
             try { 
-            jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(), getBakerSesion());
+                jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(), getBakerSesion());
             }
             catch (Exception ex)
             {
@@ -138,7 +138,7 @@ namespace ODSForms.Controllers
                     myCompany.status = Objects.Constants.cteIncomplete;
                     myCompany.VatCode = "";
 
-                db.Companies.Add(myCompany);
+                    db.Companies.Add(myCompany);
                 }
                 catch (Exception ex)
                 {
@@ -150,18 +150,18 @@ namespace ODSForms.Controllers
             else if (companies.Count > 0)
             {
                 try { 
-                myCompany = companies[0];
-                myCompany.companyId = companyCode;
-                myCompany.address = (string)jObject["address"];
-                myCompany.city = (string)jObject["city"];
-                myCompany.code = companyCode;
-                countryCode = (string)jObject["country"];
-                myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
-                myCompany.EoriCode = (string)jObject["eori_code"];
-                myCompany.name = (string)jObject["company_name"];
-                myCompany.postalCode = (string)jObject["postal_code"];
-                myCompany.region = myCompany.region;
-                myCompany.VatCode = myCompany.VatCode;
+                    myCompany = companies[0];
+                    myCompany.companyId = companyCode;
+                    myCompany.address = (string)jObject["address"];
+                    myCompany.city = (string)jObject["city"];
+                    myCompany.code = companyCode;
+                    countryCode = (string)jObject["country"];
+                    myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                    myCompany.EoriCode = (string)jObject["eori_code"];
+                    myCompany.name = (string)jObject["company_name"];
+                    myCompany.postalCode = (string)jObject["postal_code"];
+                    myCompany.region = myCompany.region;
+                    myCompany.VatCode = myCompany.VatCode;
                 }
                 catch (Exception ex)
                 {
@@ -185,13 +185,17 @@ namespace ODSForms.Controllers
             _traveldata.Pass = "";
             long reportId = -1;
             string year = "";
+            //Delete the previuos repot for the company
+
             ODSReporting report;
+            //Check if file exists and is not empty
             if (Request.Params.AllKeys.Contains("file"))
             {
                 string xml = "";
                 //Obtain the xml in order to store it in DB
                 //  call to the url of the file (envelope + filename)
                 var webRequest = System.Net.WebRequest.Create(_traveldata.Envelope + "\\" + Request.Params["file"]);
+                
                 //Convert the file into a string
                 xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
                 //And create the xml object
@@ -207,7 +211,7 @@ namespace ODSForms.Controllers
             {
                 report = new ODSReporting();
 
-                report.company = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+                report.company = _traveldata.CompanyId;
                 report.useWithinReporting = "";
                 report.xml_lang = "EN";
                 report.status = 3; //At this point the report is no complete
