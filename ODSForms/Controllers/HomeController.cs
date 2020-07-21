@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
+using ODSEntities;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -182,29 +183,48 @@ namespace ODSForms.Controllers
             _traveldata.CompanyCode = myCompany.code;
             _traveldata.User = "";
             _traveldata.Pass = "";
-
+            long reportId = -1;
+            string year = "";
+            ODSReporting report;
             if (Request.Params.AllKeys.Contains("file"))
             {
-                Models.ODSReporting xml = new Models.ODSReporting();
-                XmlSerializer serializer = new XmlSerializer(typeof(Models.ODSReporting));
-                MemoryStream stream = new MemoryStream();
-
-                serializer.Serialize(stream, xml);
-                stream.Position = 0;
-
-                var file = File(stream, "application/xml", "Ozone_Depleting_Substances.xml");
-                _traveldata.File = (MemoryStream)file.FileStream;
-
-                Session.Add("TRAVELER", _traveldata);
-                return RedirectToAction("Upload", "LoadReport");
-
-                //return RedirectToAction("Edit", "CompanyReports");
+                string xml = "";
+                //Obtain the xml in order to store it in DB
+                //  call to the url of the file (envelope + filename)
+                var webRequest = System.Net.WebRequest.Create(_traveldata.Envelope + "\\" + Request.Params["file"]);
+                //Convert the file into a string
+                xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
+                //And create the xml object
+                System.Xml.XmlDocument doc = new System.Xml.XmlDocument();
+                doc.LoadXml(xml);
+                //with the xml-stream decompose the xml and insert it into db
+                Objects.XML2DB creator = new Objects.XML2DB();
+                //Obtain the id for the report
+                reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
+                report = db.ODSReporting.Find(reportId);
             }
             else
             {
-                Session.Add("TRAVELER", _traveldata);
-                return RedirectToAction("Index", "ReportInfo");
+                report = new ODSReporting();
+
+                report.company = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+                report.useWithinReporting = "";
+                report.xml_lang = "EN";
+                report.status = 3; //At this point the report is no complete
+                report.creationDate = DateTime.Now;
+
+                this.db.ODSReporting.Add(report);
+
+                storeInDB();
+                reportId = report.idODSReporting;
+                year = report.transactionYear.ToString();
+
             }
+           
+            _traveldata.ReportId = reportId;
+            _traveldata.ReportYear = year;
+            Session.Add("TRAVELER", _traveldata);
+            return RedirectToAction("Index", "ReportInfo");
 
             //Show the page, in order to get the user and password needed for get the data from BDR
             //Session.Add("TRAVELER", _traveldata);
