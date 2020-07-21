@@ -101,7 +101,7 @@ namespace ODSForms.Controllers
 
             List<ODSEntities.Companies> companies = null;
             try { 
-            companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
+                companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
             }
             catch (Exception ex)
             {
@@ -112,7 +112,7 @@ namespace ODSForms.Controllers
             JObject jObject = null;
             string url = _traveldata.Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
             try { 
-            jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(), getBakerSesion());
+                jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(), getBakerSesion());
             }
             catch (Exception ex)
             {
@@ -138,7 +138,7 @@ namespace ODSForms.Controllers
                     myCompany.status = Objects.Constants.cteIncomplete;
                     myCompany.VatCode = "";
 
-                db.Companies.Add(myCompany);
+                    db.Companies.Add(myCompany);
                 }
                 catch (Exception ex)
                 {
@@ -150,18 +150,18 @@ namespace ODSForms.Controllers
             else if (companies.Count > 0)
             {
                 try { 
-                myCompany = companies[0];
-                myCompany.companyId = companyCode;
-                myCompany.address = (string)jObject["address"];
-                myCompany.city = (string)jObject["city"];
-                myCompany.code = companyCode;
-                countryCode = (string)jObject["country"];
-                myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
-                myCompany.EoriCode = (string)jObject["eori_code"];
-                myCompany.name = (string)jObject["company_name"];
-                myCompany.postalCode = (string)jObject["postal_code"];
-                myCompany.region = myCompany.region;
-                myCompany.VatCode = myCompany.VatCode;
+                    myCompany = companies[0];
+                    myCompany.companyId = companyCode;
+                    myCompany.address = (string)jObject["address"];
+                    myCompany.city = (string)jObject["city"];
+                    myCompany.code = companyCode;
+                    countryCode = (string)jObject["country"];
+                    myCompany.country = db.Countries.Where(c => c.name == countryCode).Select(c => c.id).First();
+                    myCompany.EoriCode = (string)jObject["eori_code"];
+                    myCompany.name = (string)jObject["company_name"];
+                    myCompany.postalCode = (string)jObject["postal_code"];
+                    myCompany.region = myCompany.region;
+                    myCompany.VatCode = myCompany.VatCode;
                 }
                 catch (Exception ex)
                 {
@@ -185,9 +185,10 @@ namespace ODSForms.Controllers
             _traveldata.Pass = "";
             long reportId = -1;
             string year = "";
+
             ODSReporting report;
 
-            //Delete previous report for the company if they exist
+            //Delete previous report for the company if it exists
             if (db.ODSReporting.Any(a => a.idODSReporting == myCompany.id))
             {
                 var rep = db.ODSReporting.FirstOrDefault(a => a.idODSReporting == myCompany.id);
