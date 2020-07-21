@@ -285,7 +285,6 @@
     <Compile Include="Objects\UsesLazy.cs" />
     <Compile Include="Objects\UsesLazyTab8.cs" />
     <Compile Include="Objects\ValidationLazy.cs" />
-    <Compile Include="Objects\XML2DB.cs" />
     <Compile Include="Objects\XMLObjects.cs" />
     <Compile Include="Objects\XMLReport.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
