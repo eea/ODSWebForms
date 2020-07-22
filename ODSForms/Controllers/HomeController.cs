@@ -262,7 +262,6 @@ namespace ODSForms.Controllers
                 storeInDB();
                 reportId = report.idODSReporting;
                 year = report.transactionYear.ToString();
-                return RedirectToAction("Index", "ReportInfo");
             }
            
             _traveldata.ReportId = reportId;
