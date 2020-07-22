@@ -193,12 +193,16 @@ namespace ODSForms.Controllers
 
             ODSReporting report;
 
-            //Delete previous report for the company if it exists
-            if (db.ODSReporting.Any(a => a.company == myCompany.id))
+            //Delete previous reports for the company if it exists
+            var rep = db.ODSReporting.Where(a => a.company == myCompany.id);
+
+            if (rep != null)
             {
-                var rep = db.ODSReporting.FirstOrDefault(a => a.company == myCompany.id);
-                db.ODSReporting.Remove(rep);
-                storeInDB();
+                foreach (ODSReporting odsRep in rep)
+                {
+                    db.ODSReporting.Remove(odsRep);
+                    storeInDB();
+                }
             }
 
             //Check if "file" parameter exists and is not empty
