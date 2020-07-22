@@ -15,17 +15,15 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-
             string companyCode = "";
             string countryCode = "";
             string language = "";
             string obligation = "";
             string envelope = "";
             string schema = "";
-
             string originalRequest = "";
 
-            //Session doesn't exists and there is no company in the request
+            //Session doesn't exist and there is no company in the request
             //Not logged
             if (Session["TRAVELER"] == null && !Request.Params.AllKeys.Contains("companyId"))
             {
@@ -54,7 +52,8 @@ namespace ODSForms.Controllers
                 
             }
             else if (Request.Params.AllKeys.Contains("companyId")) {
-                try { 
+                try
+                { 
                     companyCode = Request.Params["companyId"];
                     countryCode = ((Request.Params.AllKeys.Contains("country")) ? Request.Params["country"] : "it");
                     language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN");
@@ -70,15 +69,16 @@ namespace ODSForms.Controllers
                 }
             }
             else if (Session["TRAVELER"] != null) {
-                try { 
-                int companyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
-                companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
-                countryCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCountryCode; 
-                language = ((Objects.Traveler)Session["TRAVELER"]).Language;
-                obligation = ((Objects.Traveler)Session["TRAVELER"]).ObligationUrl;
-                envelope = ((Objects.Traveler)Session["TRAVELER"]).Envelope;
-                schema = ((Objects.Traveler)Session["TRAVELER"]).SchemaUrl;
-                originalRequest = ((Objects.Traveler)Session["TRAVELER"]).OriginalRequest;
+                try
+                { 
+                    int companyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+                    companyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+                    countryCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCountryCode; 
+                    language = ((Objects.Traveler)Session["TRAVELER"]).Language;
+                    obligation = ((Objects.Traveler)Session["TRAVELER"]).ObligationUrl;
+                    envelope = ((Objects.Traveler)Session["TRAVELER"]).Envelope;
+                    schema = ((Objects.Traveler)Session["TRAVELER"]).SchemaUrl;
+                    originalRequest = ((Objects.Traveler)Session["TRAVELER"]).OriginalRequest;
                 }
                 catch (Exception ex)
                 {
@@ -98,9 +98,10 @@ namespace ODSForms.Controllers
             _traveldata.Envelope = envelope;
             _traveldata.SchemaUrl = schema;
 
-
             List<ODSEntities.Companies> companies = null;
-            try { 
+
+            try
+            { 
                 companies = db.Companies.Where(c => c.companyId == companyCode).ToList();
             }
             catch (Exception ex)
@@ -108,10 +109,13 @@ namespace ODSForms.Controllers
                 Session.Add("COMEFROM", "Company Where fails");
                 throw ex;
             }
+
             ODSEntities.Companies myCompany = null;
             JObject jObject = null;
             string url = _traveldata.Envelope + System.Configuration.ConfigurationManager.AppSettings["COMPANYDATA"];
-            try { 
+
+            try
+            { 
                 jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(), getBakerSesion());
             }
             catch (Exception ex)
@@ -119,6 +123,7 @@ namespace ODSForms.Controllers
                 Session.Add("COMEFROM", "HttpCaller fails");
                 throw ex;
             }
+
             if (companies == null || companies.Count == 0)
             {
                 //Is not in our DB
@@ -189,9 +194,9 @@ namespace ODSForms.Controllers
             ODSReporting report;
 
             //Delete previous report for the company if it exists
-            if (db.ODSReporting.Any(a => a.idODSReporting == myCompany.id))
+            if (db.ODSReporting.Any(a => a.company == myCompany.id))
             {
-                var rep = db.ODSReporting.FirstOrDefault(a => a.idODSReporting == myCompany.id);
+                var rep = db.ODSReporting.FirstOrDefault(a => a.company == myCompany.id);
                 db.ODSReporting.Remove(rep);
                 storeInDB();
             }
@@ -226,8 +231,8 @@ namespace ODSForms.Controllers
                     Session.Add("COMEFROM", "Error obtaining the XML");
                     throw ex;
                 }
-
             }
+            //If it is a new report
             else
             {
                 report = new ODSReporting
@@ -236,7 +241,16 @@ namespace ODSForms.Controllers
                     useWithinReporting = "",
                     xml_lang = "EN",
                     status = 3, //At this point the report is no complete
-                    creationDate = DateTime.Now
+                    creationDate = DateTime.Now,
+                    actorFeedstock = false,
+                    actor_Destruction = false,
+                    actor_Exporter = false,
+                    actor_Importer = false,
+                    actor_NoReporting = false,
+                    actor_ProcessAgent = false,
+                    actor_Producer = false,
+                    transactionYear = DateTime.Now.Year - 1,
+                    transactionYear_valid = true
                 };
 
                 this.db.ODSReporting.Add(report);
@@ -244,7 +258,7 @@ namespace ODSForms.Controllers
                 storeInDB();
                 reportId = report.idODSReporting;
                 year = report.transactionYear.ToString();
-
+                return RedirectToAction("Index", "ReportInfo");
             }
            
             _traveldata.ReportId = reportId;
