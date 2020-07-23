@@ -17,8 +17,20 @@ namespace ODSForms.Models
         private String _year = "";
         private Dictionary<int, Rol> _actions = new Dictionary<int, Rol>() { { Constants.cteProducer, Objects.Roles.getProducerRol()}, { Constants.cteImporter, Objects.Roles.getImporterRol() }, { Constants.cteExporter, Objects.Roles.getExporterRol() }, { Constants.cteDestroyer, Objects.Roles.getDestroyerRol() }, { Constants.cteFeedstocker, Objects.Roles.getFeedstockUserRol() }, { Constants.cteNILer, Objects.Roles.getNotASneakRol() }, { Constants.cteProcessUserAgent, Objects.Roles.getProcessUserAgentRol() } };
         private List<int> _roles = new List<int>();
+        private string _envelope = "";
 
+        public string EnvelopeSaveXML
+        {
+            get
+            {
+                return _envelope;
+            }
 
+            set
+            {
+                _envelope = value;
+            }
+        }
 
         public Companies Company
         {

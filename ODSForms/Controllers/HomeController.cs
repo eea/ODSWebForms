@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using ODSEntities;
+using ODSForms.Objects;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -97,6 +98,7 @@ namespace ODSForms.Controllers
             _traveldata.ObligationUrl = obligation;
             _traveldata.Envelope = envelope;
             _traveldata.SchemaUrl = schema;
+            Log.info("Session regenerated.");
 
             List<ODSEntities.Companies> companies = null;
 
@@ -144,6 +146,7 @@ namespace ODSForms.Controllers
                     myCompany.VatCode = "";
 
                     db.Companies.Add(myCompany);
+                    Log.info("New company created.");
                 }
                 catch (Exception ex)
                 {
@@ -203,6 +206,7 @@ namespace ODSForms.Controllers
                     db.ODSReporting.Remove(odsRep);
                 }
                 storeInDB();
+                Log.info("Previous reportes deleted.");
             }
 
             //Check if "file" parameter exists and is not empty
@@ -229,6 +233,8 @@ namespace ODSForms.Controllers
                     //Obtain the id for the report
                     reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
                     report = db.ODSReporting.Find(reportId);
+
+                    Log.info("XML successfully obtained.");
                 }
                 catch (Exception ex)
                 {
@@ -262,6 +268,8 @@ namespace ODSForms.Controllers
                 storeInDB();
                 reportId = report.idODSReporting;
                 year = report.transactionYear.ToString();
+
+                Log.info("New report created.");
             }
            
             _traveldata.ReportId = reportId;

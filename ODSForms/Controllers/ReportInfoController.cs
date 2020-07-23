@@ -37,7 +37,8 @@ namespace ODSForms.Controllers
 
             var myModel = new Models.ReportInfo();
             myModel.Company = db.Companies.Find(((Objects.Traveler)Session["TRAVELER"]).CompanyId);
-            if(((Objects.Traveler)Session["TRAVELER"]).ReportYear != "") { 
+            myModel.EnvelopeSaveXML = ((Objects.Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];
+            if (((Objects.Traveler)Session["TRAVELER"]).ReportYear != "") { 
                 myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             }
             else
