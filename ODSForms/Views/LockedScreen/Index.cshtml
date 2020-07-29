@@ -52,55 +52,6 @@
     }
     
 
-    function fncUploadXMLToBDR_2(pBlob, pName) {
-        var form_data = new FormData();
-        form_data.append('file', pBlob);
-        form_data.append('file_id', pName);
-        $.ajax({
-            url: "@Model.EnvelopeSaveXML",
-            type: "POST",
-            data: form_data,
-            contentType: false,
-            cache: false,
-            processData: false,
-            xhrFields: {
-                withCredentials: true
-            },
-            success: function (data) {
-                if (data.startsWith("1")) {
-                    alert("File uploaded successfully");
-                }
-                else {
-                    alert("An error has occurred in BDR and the file is not uploaded");
-                }
-                $('#overlay').css("display", "none");
-            },
-            error: function () {
-                alert("error in ajax form submission");
-                $('#overlay').css("display", "none");
-            }
-        });
-
-    }
-
-    function fncGetXMLFile_2() {
-        $('#overlay').css("display", "block");
-        $.ajax({
-            url: '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
-            type: "GET",
-            dataType:"text",
-            success: function(data) {
-                var type = "application/xml";
-                var filename = "Ozone_Depleting_Substances.xml"
-                var blob = getFileFromBLOB([data], filename, type);
-                fncUploadXMLToBDR(blob, filename);
-            },
-            error: function(){
-                alert("Error getting the XML archive");
-                $('#overlay').css("display", "none");
-            }
-        });
-    }
 </script>
 
 @Scripts.Render("~/Scripts/CommonFunctions.js")
