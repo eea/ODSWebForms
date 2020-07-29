@@ -14,6 +14,13 @@
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
 
+    <script>
+        //Declared as global to be used in CommonsFunciotns.js
+        urlSaveXML = "@Model.URLSaveXML";
+        urlGenXML = '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })';
+        urlEnvelope = '@Model.Envelope';
+    </script>
+
     <style>
         .right_buttons div button {
             color: #2a6495;
@@ -36,7 +43,7 @@
     <div id="menuribbon" style="margin-bottom: 5px"></div>
 
     <div class="container body-content" id="container">
-        <div class="left_buttons"> 
+        <div class="left_buttons">
             <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid  label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><span id="lan_div-value" class="xfValue"><a href="@Model.Envelope">Back to BDR</a></span></div>
         </div>
         <div class="right_buttons">
@@ -145,5 +152,6 @@
             <br>Kgs. Nytorv 6, DK-1050 Copenhagen K, Denmark
         </p>
     </div>
+    <div id="overlay"></div>
 </body>
 </html>

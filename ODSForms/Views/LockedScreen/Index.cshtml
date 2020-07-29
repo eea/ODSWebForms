@@ -50,8 +50,9 @@
         var dateString = y + "/" + m + "/" + d;
         document.w
     }
+    
 
-    function fncUploadXMLToBDR(pBlob, pName) {
+    function fncUploadXMLToBDR_2(pBlob, pName) {
         var form_data = new FormData();
         form_data.append('file', pBlob);
         form_data.append('file_id', pName);
@@ -82,7 +83,7 @@
 
     }
 
-    function fncGetXMLFile() {
+    function fncGetXMLFile_2() {
         $('#overlay').css("display", "block");
         $.ajax({
             url: '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
@@ -141,5 +142,5 @@
         @Html.Partial("_FooterButtonsLocked")
     }
 </div>
-<div id="overlay"></div>
+
 

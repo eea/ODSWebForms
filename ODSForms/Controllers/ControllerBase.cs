@@ -199,5 +199,44 @@ namespace ODSForms.Controllers
             }
 
         }
+
+        protected string sendToBDR()
+        {
+            try
+            {
+
+                Log.debug("Starting sendToBDR");
+                long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
+                JsonResult response = new JsonResult();
+                //OutputXML getReport = new OutputXML();
+                XMLObjects getReport = new XMLObjects();
+                Log.debug("Generate the xml");
+                ODSReporting report = db.ODSReporting.Find(reportId);
+                List<StocksData> stockData = db.StocksData.Where(sd => sd.code == report.Companies.companyId && sd.stockYear == (report.transactionYear - 1).ToString()).ToList();
+
+                Models.ODSReporting xmlReport = getReport.generateXML(db.ODSReporting.Find(reportId), stockData);
+                Log.debug("XML generated, creating the file in memory");
+
+                System.IO.MemoryStream msReport = new System.IO.MemoryStream();
+                System.Xml.Serialization.XmlSerializer serializer = new System.Xml.Serialization.XmlSerializer(typeof(Models.ODSReporting));
+                serializer.Serialize(msReport, xmlReport);
+
+                Log.debug("Report generated");
+                string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];  //"https://bdr-test.eionet.europa.eu/ods/be/ods13/envxmiwfg/saveXML";
+                Log.debug("call to: " + url);
+                Log.debug("Fuilename: " + ((Traveler)Session["TRAVELER"]).FileName);
+                //Newtonsoft.Json.Linq.JObject resp = HTTPCaller.callToSaveXML(url, getGingerSnap(), getBakerSesion(), msReport, ((Traveler)Session["TRAVELER"]).FileName);
+                Newtonsoft.Json.Linq.JObject resp = HTTPCaller.callToSaveXML(url, getGingerSnap(), getBakerSesion(), msReport);
+                Log.debug("Response: " + ((resp != null) ? resp.ToString() : ""));
+                response = Json("OK", JsonRequestBehavior.AllowGet);
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                Log.error(ex.Message);
+                throw ex;
+            }
+        }
+
     }
 }

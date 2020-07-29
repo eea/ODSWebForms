@@ -98,13 +98,4 @@ if (!String.prototype.includes) {
     }
 }
 
-function getFileFromBLOB(pData, pFilename, pType) {
-    if (window.navigator.msSaveOrOpenBlob) {
-        blob = new Blob(pData);
-    }
-    else {
-        blob = new File(pData, pFilename, { type: pType });
-    }
-    return blob;
-}
 

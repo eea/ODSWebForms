@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using ODSEntities;
+using ODSForms.Objects;
 
 namespace ODSForms.Controllers
 {
@@ -13,12 +14,18 @@ namespace ODSForms.Controllers
         public ActionResult Index()
         {
             if (Session["TRAVELER"] == null)
+            {
+                Log.error("SubstanceListController, No session");
                 return RedirectToAction("Index", "CompanyReports");
+
+            }
+                
 
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
             if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
             {
+                Log.info("SubstanceListController, To LockedScreen");
                 return RedirectToAction("Index", "LockedScreen");
             }
 
@@ -30,17 +37,21 @@ namespace ODSForms.Controllers
             myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             //Get substances list
+            Log.info("SubstanceListController, getting substances list");
             myModel.Substances = db.Substances.OrderBy(rs => rs.tabOrder).ThenBy(rs => rs.id).ToList();
             //If the selected substances are in the Session
+
             if (((Objects.Traveler)Session["TRAVELER"]).Substances.Count() <1) {
+                Log.info("SubstanceListController, no substances in session, check the table");
                 //If not in the session we should load on it
                 List<long> selectedSubstances= db.SubstancesInReport.Where(rs => rs.reportId == myModel.ReportId).Select(rs=> rs.substanceId).ToList<long>();
 
                 if (selectedSubstances.Count == 0) {
+                    Log.info("SubstanceListController, no substances in table");
                     List<int> process = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == myModel.ReportId).Select(pbq => pbq.id).ToList();
                     selectedSubstances = db.ReportSubstancesProcess.Where(rs => process.Contains((int)rs.idProcessByQty)).Select(rs => rs.idSubstance).Distinct().ToList<long>();
                 }
-                
+                Log.info("SubstanceListController, create the selected substances list");
                 foreach (long substance in selectedSubstances)
                 {
                     Objects.SubstanceLazy mySubstance = new Objects.SubstanceLazy();
@@ -51,8 +62,9 @@ namespace ODSForms.Controllers
                     ((Objects.Traveler)Session["TRAVELER"]).Substances.Add(mySubstance);
                 }
             }
+            Log.info("SubstanceListController, attach list to the model");
             myModel.SelectedSubstances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
-
+            Log.info("SubstanceListController, out");
             return View(myModel);
         }
 
@@ -139,7 +151,6 @@ namespace ODSForms.Controllers
             try
             {
                 this.StoreForm(pForm);
-
                 return new HttpStatusCodeResult((int)HttpStatusCode.OK);
             }
             catch (Exception ex)

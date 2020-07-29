@@ -30,6 +30,7 @@ namespace ODSForms.Objects
         private string _envelope = "";
         private string _obligationUrl = "";
         private string _schemaUrl = "";
+        private string _fileId = "";
 
 
         //Data for the report
@@ -141,6 +142,19 @@ namespace ODSForms.Objects
             set
             {
                 _envelope = value;
+            }
+        }
+
+        public string FileName
+        {
+            get
+            {
+                return _fileId;
+            }
+
+            set
+            {
+                _fileId = value;
             }
         }
 

@@ -16,5 +16,14 @@ namespace ODSForms.Models
             }
         }
 
+
+        public string URLSaveXML
+        {
+            get
+            {
+                return ((Objects.Traveler)HttpContext.Current.Session["TRAVELER"]).Envelope.ToString() + System.Configuration.ConfigurationManager.AppSettings["SAVEXML"];
+            }
+        }
+
     }
 }

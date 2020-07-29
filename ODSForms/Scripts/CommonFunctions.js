@@ -94,6 +94,109 @@ function SaveAjaxFormAndContinueTo(targetUrl, httpMethod, serializedForm) {
     }
 }
 
+
+function fncUploadXMLToBDR(pBlob, pName) {
+    var form_data = new FormData();
+    form_data.append('file', pBlob);
+    form_data.append('file_id', pName);
+    $.ajax({
+        url: urlSaveXML,// "@Model.EnvelopeSaveXML",
+        type: "POST",
+        data: form_data,
+        contentType: false,
+        cache: false,
+        processData: false,
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function (data) {
+            if (data.startsWith("1")) {
+                alert("File uploaded successfully");
+            }
+            else {
+                alert("An error has occurred in BDR and the file is not uploaded");
+            }
+            $('#overlay').css("display", "none");
+        },
+        error: function () {
+            alert("error in ajax form submission");
+            $('#overlay').css("display", "none");
+        }
+    });
+
+}
+
+function fncGetXMLFile() {
+    $('#overlay').css("display", "block");
+    $.ajax({
+        url: urlGenXML, //'@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
+        type: "GET",
+        dataType: "text",
+        success: function (data) {
+            var type = "application/xml";
+            var filename = "Ozone_Depleting_Substances.xml"
+            var blob = getFileFromBLOB([data], filename, type);
+            fncUploadXMLToBDR(blob, filename);
+        },
+        error: function () {
+            alert("Error getting the XML archive");
+            $('#overlay').css("display", "none");
+        }
+    });
+}
+
+function fncGetXMLFileAndGo() {
+    $('#overlay').css("display", "block");
+    $.ajax({
+        url: urlGenXML, //'@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
+        type: "GET",
+        dataType: "text",
+        success: function (data) {
+            var type = "application/xml";
+            var filename = "Ozone_Depleting_Substances.xml"
+            var blob = getFileFromBLOB([data], filename, type);
+            fncUploadXMLToBDRAndClose(blob, filename);
+        },
+        error: function () {
+            alert("Error getting the XML archive");
+            $('#overlay').css("display", "none");
+        }
+    });
+}
+
+function fncUploadXMLToBDRAndClose(pBlob, pName) {
+    var form_data = new FormData();
+    form_data.append('file', pBlob);
+    form_data.append('file_id', pName);
+    $.ajax({
+        url: urlSaveXML,// "@Model.EnvelopeSaveXML",
+        type: "POST",
+        data: form_data,
+        contentType: false,
+        cache: false,
+        processData: false,
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function (data) {
+            if (data.startsWith("1")) {
+                alert("File uploaded successfully");
+                window.location.href = urlEnvelope;
+            }
+            else {
+                alert("An error has occurred in BDR and the file is not uploaded");
+            }
+            $('#overlay').css("display", "none");
+        },
+        error: function () {
+            alert("error in ajax form submission");
+            $('#overlay').css("display", "none");
+        }
+    });
+}
+
+
+
 //Validate that every input has its value greter or equal to their minimum value
 $(document).on("keyup", "input[id^=val_]", function () {
     if ($(this).val() !== "" && $(this).val() < $(this).attr("min"))
@@ -102,7 +205,8 @@ $(document).on("keyup", "input[id^=val_]", function () {
 
 $(document).on("click", "#saveBtn", function (e) {
     var url = $(this).data("url");
-    SaveAjaxFormAndAlert(url, 'POST', $("form").serialize(), "Report saved successfully");
+    //SaveAjaxFormAndAlert(url, 'POST', $("form").serialize(), "Report saved successfully");
+    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFile);
 });
 
 $(document).on("click", "#tabSaveBtn", function (e) {
@@ -145,8 +249,8 @@ $(document).ready(function () {
 
 $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
-    var returnUrl = $(this).data("return");
-    SaveAjaxFormAndGoTo(url, 'POST', $("form").serialize(), returnUrl);
+    //urlEnvelope = $(this).data("return");
+    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
 });
 
 $(document).on("click", "#nextStepBtn", function (e) {
@@ -172,4 +276,13 @@ $(document).on("click", "#runQABtn", function (e) {
     SaveAjaxFormAndContinueTo(url, 'POST', form);
 })
 
+function getFileFromBLOB(pData, pFilename, pType) {
+    if (window.navigator.msSaveOrOpenBlob) {
+        blob = new Blob(pData);
+    }
+    else {
+        blob = new File(pData, pFilename, { type: pType });
+    }
+    return blob;
+}
 

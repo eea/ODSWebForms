@@ -39,7 +39,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="TotalProduction">
+                            <xs:element name="TotalProduction" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Total production quantities of substances for indicated use (table
                                         3)
@@ -52,7 +52,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="IndustrialRationalisation">
+                            <xs:element name="IndustrialRationalisation" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Production under industrial rationalisation (table 4)
                                     </xs:documentation>
@@ -64,7 +64,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="RecycledReclaimed">
+                            <xs:element name="RecycledReclaimed" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Recycling and reclamation for any uses inside or outside EU (table
                                         5)
@@ -77,7 +77,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="TotalRecieved">
+                            <xs:element name="TotalRecieved" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Quantities received from undertakings in the EU (e.g. purchases)
                                         (table 6)
@@ -90,7 +90,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="TotalImports">
+                            <xs:element name="TotalImports" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Total imports from countries or territories outside of the EU
                                         (table 7)
@@ -102,7 +102,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="TotalStocks">
+                            <xs:element name="TotalStocks" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Total stocks at the beginning, at the end of the reporting year
                                         (table 8)
@@ -114,7 +114,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="ProducerStocks">
+                            <xs:element name="ProducerStocks" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Stocks reported in total stocks that are resulting from production
                                         in the reporting year (table 9)
@@ -126,7 +126,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="SalesEUMarket">
+                            <xs:element name="SalesEUMarket" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Placing on the EU market during the reporting year (sales etc.)
                                         (table 10)
@@ -138,7 +138,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="ExportFromEU">
+                            <xs:element name="ExportFromEU" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Export to other countries and territories outside EU (table 11)
                                     </xs:documentation>
@@ -150,7 +150,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="PauFdst">
+                            <xs:element name="PauFdst" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Process agent or Feedstock use within the reporting undertaking
                                         (table 12)
@@ -164,14 +164,14 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
-                            <xs:element name="UseWithinReporting">
+                            <xs:element name="UseWithinReporting" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>
                                         Use within the reporting undertaking - no longer applicable (table 13)
                                     </xs:documentation>
                                 </xs:annotation>
                             </xs:element>
-                            <xs:element name="Destruction">
+                            <xs:element name="Destruction" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation>Waste originating from the reporting company or imports (table 14)
                                     </xs:documentation>

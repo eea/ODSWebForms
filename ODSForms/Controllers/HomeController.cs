@@ -108,6 +108,7 @@ namespace ODSForms.Controllers
             }
             catch (Exception ex)
             {
+                Log.error(ex.Message);
                 Session.Add("COMEFROM", "Company Where fails");
                 throw ex;
             }
@@ -122,6 +123,7 @@ namespace ODSForms.Controllers
             }
             catch (Exception ex)
             {
+                Log.error(ex.Message);
                 Session.Add("COMEFROM", "HttpCaller fails");
                 throw ex;
             }
@@ -150,6 +152,7 @@ namespace ODSForms.Controllers
                 }
                 catch (Exception ex)
                 {
+                    Log.error(ex.Message);
                     Session.Add("COMEFROM", "Company doesn't exist in DB");
                     throw ex;
                 }
@@ -173,6 +176,7 @@ namespace ODSForms.Controllers
                 }
                 catch (Exception ex)
                 {
+                    Log.error(ex.Message);
                     Session.Add("COMEFROM", "Company exists in DB");
                     throw ex;
                 }
@@ -209,11 +213,12 @@ namespace ODSForms.Controllers
                 Log.info("Previous reportes deleted.");
             }
 
+            bool createNew = false;
             //Check if "file" parameter exists and is not empty
             if (Request.Params.AllKeys.Count() > 0 && Request.Params.AllKeys.Contains("file_id"))
             {
                 string xml = "";
-
+                _traveldata.FileName = Request.Params["file_id"];
                 //Obtain the xml in order to store it in DB
                 //call to the url of the file (envelope + filename)
                 try
@@ -238,13 +243,17 @@ namespace ODSForms.Controllers
                 }
                 catch (Exception ex)
                 {
+                    Log.error(ex.Message);
                     Session.Add("COMEFROM", "Error obtaining the XML");
-                    throw ex;
+                    createNew = true;
+                    //throw ex;
                 }
             }
             //If it is a new report
-            else
+            if(!Request.Params.AllKeys.Contains("file_id") || createNew)
             {
+                _traveldata.FileName = System.Configuration.ConfigurationManager.AppSettings["DEFAULTFILENAME"];
+
                 report = new ODSReporting
                 {
                     company = myCompany.id,
@@ -276,13 +285,7 @@ namespace ODSForms.Controllers
             _traveldata.ReportYear = year;
             Session.Add("TRAVELER", _traveldata);
             return RedirectToAction("Index", "ReportInfo");
-
-            //Show the page, in order to get the user and password needed for get the data from BDR
-            //Session.Add("TRAVELER", _traveldata);
-            //return RedirectToAction("Index", "CompanyReports");
-
-            //return View();
-        }
+       }
 
     }
 }
