@@ -1436,6 +1436,16 @@ namespace ODSForms.Controllers
                 }
             }
 
+            //Check if there are more than one "Other destruction" entries
+            List<string> lstOtherDestruction = pNode.SelectNodes("DestructionQuantity/DestructionTechnology//@code").Cast<XmlAttribute>().Select(a => a.Value).ToList();
+            foreach (string value in lst)
+            {
+                if (pNode.SelectNodes("DestructionQuantity/DestructionTechnology[@code='" + value + "']").Count > 1 && value == "other")
+                {
+                    throw new XMLValidationException("The usetype " + value + " appears more than one time in Destruction/DestructionQuantity.");
+                }
+            }
+
             foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))
             {
                 int destruction = getDestructionId(element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value);
