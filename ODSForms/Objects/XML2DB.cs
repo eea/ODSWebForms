@@ -62,28 +62,45 @@ namespace ODSForms.Objects
             int nSubstances = 0;
             try
             {
+                Log.info("loadFromXML Init the load on Db");
                 int companyId = checkCompany(root.SelectSingleNode("GeneralReportData/Company"),pCompanyCode);
+                Log.info("loadFromXML companyId: " + companyId);
                 reportId = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId);
+                Log.info("loadFromXML reportId: " + reportId);
                 loadContacts(root.SelectNodes("GeneralReportData/Company/ContactInfo"), companyId, reportId);
+                Log.info("loadFromXML loadContacts done ");
                 nSubstances = loadSubstances(root.SelectNodes("ODSSubstances/Substance"), reportId);
+                Log.info("loadFromXML loadSubstances: " + nSubstances.ToString());
 
                 loadTotalProduction(root.SelectSingleNode("ODSQuantities/TotalProduction"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadIndustrialRationalisation(root.SelectSingleNode("ODSQuantities/IndustrialRationalisation"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadRecycledReclaimed(root.SelectSingleNode("ODSQuantities/RecycledReclaimed"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadTotalRecieved(root.SelectSingleNode("ODSQuantities/TotalRecieved"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadTotalImports(root.SelectSingleNode("ODSQuantities/TotalImports"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadTotalStocks(root.SelectSingleNode("ODSQuantities/TotalStocks"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadProducerStocks(root.SelectSingleNode("ODSQuantities/ProducerStocks"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadSalesEUMarket(root.SelectSingleNode("ODSQuantities/SalesEUMarket"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadExportFromEU(root.SelectSingleNode("ODSQuantities/ExportFromEU"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadPauFdst(root.SelectSingleNode("ODSQuantities/PauFdst"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
                 loadDestruction(root.SelectSingleNode("ODSQuantities/Destruction"), reportId);
+                Log.info("loadFromXML loadTotalProduction done ");
 
                 storeInDB();
 
             }
             catch (Exception ex)
             {
+                Log.error("loadFromXML error on load " + ex.Message + "(" + ex.Source + ")");
                 throw ex;
             }
 

@@ -147,6 +147,47 @@ namespace ODSForms.Objects
             return jObject;
         }
 
+        public static string callToSecureGet2(string pAction, string pGingerSnap, string pBeakerSession)
+        {
+            //Open the Secutity protocols
+            System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
+                    | System.Net.SecurityProtocolType.Tls
+                    | System.Net.SecurityProtocolType.Tls11
+                    | System.Net.SecurityProtocolType.Tls12;
+
+            var baseAddress = new Uri(pAction);
+            var cookieContainer = new CookieContainer();
+            var handler = new HttpClientHandler() { CookieContainer = cookieContainer };
+
+            client = new HttpClient(handler) { BaseAddress = baseAddress };
+            if (pGingerSnap != "")
+            {
+                cookieContainer.Add(baseAddress, new Cookie("__ginger_snap", pGingerSnap));
+            }
+            if (pBeakerSession != "")
+            {
+                cookieContainer.Add(baseAddress, new Cookie("beaker.session", pBeakerSession));
+            }
+            string json = "";
+            //Newtonsoft.Json.Linq.JObject jObject = null;
+            //MOC looks like the caller is a navigator
+            client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
+            var resp = client.GetAsync(pAction).Result;
+
+            if (resp.IsSuccessStatusCode)
+            {
+                // by calling .Result you are synchronously reading the result
+                json = resp.Content.ReadAsStringAsync().Result;
+                //json = "{\"blas\":" + json + "}";
+                //jObject = Newtonsoft.Json.Linq.JObject.Parse(json);
+            }
+            else
+            {
+
+            }
+            return json;
+        }
+
         public static Newtonsoft.Json.Linq.JObject callToSaveXML(string pAction, string pGingerSnap, string pBeakerSession, MemoryStream pFile)
         {
             //Open the Secutity protocols

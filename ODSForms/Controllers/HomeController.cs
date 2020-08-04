@@ -219,31 +219,38 @@ namespace ODSForms.Controllers
             {
                 string xml = "";
                 _traveldata.FileName = Request.Params["file_id"];
+                Log.info("XML file : " + _traveldata.Envelope + "/" + Request.Params["file_id"]);
                 //Obtain the xml in order to store it in DB
                 //call to the url of the file (envelope + filename)
                 try
                 {
-                    var webRequest = System.Net.WebRequest.Create(_traveldata.Envelope + "\\" + Request.Params["file_id"]);
-
+                    var webRequest = System.Net.WebRequest.Create(_traveldata.Envelope + "/" + Request.Params["file_id"]);
+                    Log.info("Reading XML file online whith the following cookies (ginger/beaker) " + getGingerSnap() + " / " + getBakerSesion());
                     //Convert the file into a string
-                    xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
+                    //xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
+                    xml = HTTPCaller.callToSecureGet2(_traveldata.Envelope + "/" + Request.Params["file_id"], getGingerSnap(), getBakerSesion());
+                    Log.info("Readed: " + xml);
+                    xml = xml.Replace("http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd", "https://bdr-test.eionet.europa.eu/ODSForms/Content/ODSReport.xsd");
 
                     //And create the xml object
                     System.Xml.XmlDocument doc = new System.Xml.XmlDocument();
+                    Log.info("Generating the xml");
                     doc.LoadXml(xml);
-
+                    Log.info("Generated the xml");
                     //with the xml-stream decompose the xml and insert it into db
                     Objects.XML2DB creator = new Objects.XML2DB();
 
                     //Obtain the id for the report
                     reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
+                    Log.info("XML stored.");
                     report = db.ODSReporting.Find(reportId);
 
                     Log.info("XML successfully obtained.");
                 }
                 catch (Exception ex)
                 {
-                    Log.error(ex.Message);
+                    Log.error("Error in the getting of the report with the XML format: " + ex.Message);
+                    Log.info("A new one will be generated");
                     Session.Add("COMEFROM", "Error obtaining the XML");
                     createNew = true;
                     //throw ex;
@@ -286,6 +293,9 @@ namespace ODSForms.Controllers
             Session.Add("TRAVELER", _traveldata);
             return RedirectToAction("Index", "ReportInfo");
        }
+
+
+
 
     }
 }
