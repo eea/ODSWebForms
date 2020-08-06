@@ -418,7 +418,7 @@
     <value>6. Quantities received from undertakings in the EU (e.g. purchases)</value>
   </data>
   <data name="p6_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p6_supplier" xml:space="preserve">
     <value>Supplier</value>
@@ -427,7 +427,7 @@
     <value>7. Total imports from countries or territories outside EU.</value>
   </data>
   <data name="p7_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p7_title1" xml:space="preserve">
     <value>Customs procedure</value>
@@ -439,7 +439,7 @@
     <value>8. Total stocks</value>
   </data>
   <data name="p8_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p8_label_CommentText" xml:space="preserve">
     <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
@@ -481,7 +481,7 @@
     <value>9. Stocks resulting from excess production during the reporting year</value>
   </data>
   <data name="p9_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p9_Stocks_reported" xml:space="preserve">
     <value>Stocks reported in table 8 resulting from production in the reporting year:</value>
@@ -493,7 +493,7 @@
     <value>10. Placing on the EU market during the reporting year (sales etc.)</value>
   </data>
   <data name="p10_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p10_recipient" xml:space="preserve">
     <value>Recipient</value>
@@ -508,7 +508,7 @@
     <value>Destination country</value>
   </data>
   <data name="p11_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
   <data name="p11_note" xml:space="preserve">
     <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non_EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
@@ -517,7 +517,7 @@
     <value>12. Feedstock and process agent use within the reporting undertaking</value>
   </data>
   <data name="p12_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p12_protcesses" xml:space="preserve">
     <value>Processes</value>
@@ -574,7 +574,7 @@
     <value>13. Use within the reporting undertaking other than process agent or feedstock uses</value>
   </data>
   <data name="p12a_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non_virgin materials separately)</value>
+    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p16_h2" xml:space="preserve">
     <value>Certify correctness</value>
