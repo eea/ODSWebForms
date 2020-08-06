@@ -328,12 +328,31 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadIndustrialRationalisation(XmlNode pNode, long pIdODSReporting)
         {
-            List<string> lst = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            //All the usetypes for this section
+            List<string> lstUseTypes = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+            
+            foreach (string value in lstUseTypes)
             {
-                if (pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                Log.info("loadIndustrialRationalisation lstUseTypes: " + value);
+                XmlNodeList selectedSubects = pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']");
+                if (selectedSubects.Count > 1 && value != "other")
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
+                    Log.info("loadIndustrialRationalisation lstUseTypes: " + value + "has more than 1 result");
+                    //Ask for the country if the subject appears more than one times
+                    foreach (XmlNode subject in selectedSubects) {
+                        XmlNode parent = subject.ParentNode;
+                        string country = parent.SelectSingleNode("Company/Country").InnerText;
+                        string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
+                        string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
+                        Log.info("loadIndustrialRationalisation Company: " + country + "/" + company + "/" + address);
+                        //Should we check the subject description value when it is "other"??
+                        XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                        Log.info("loadIndustrialRationalisation selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                        if (selectedCompanies.Count > 1) {
+                            throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address +") / " + country + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
+                        }
+                    }
+                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
                 }
             }
 
