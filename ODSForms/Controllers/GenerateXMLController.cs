@@ -379,7 +379,7 @@ namespace ODSForms.Controllers
 
             //TotalImports
             
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9).Select(rs => new { rs.useType, rs.country, rs.subject }).Distinct().ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9).Select(rs => new { rs.useType, rs.country, rs.subject, rs.customProcedure }).Distinct().ToList())
             {
                 ODSReportingODSQuantitiesTotalImportsImportQuantity oDSQuantitiesTotalImportsImportQuantity = new ODSReportingODSQuantitiesTotalImportsImportQuantity();
                 //Country
@@ -401,7 +401,7 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesTotalImportsImportQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject && rs.customProcedure == company.customProcedure).ToList())
                 {
 
                     //Country

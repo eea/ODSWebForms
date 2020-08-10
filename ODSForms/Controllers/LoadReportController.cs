@@ -788,12 +788,33 @@ namespace ODSForms.Controllers
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadIndustrialRationalisation(XmlNode pNode, long pIdODSReporting)
         {
-            List<string> lst = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            //All the usetypes for this section
+            List<string> lstUseTypes = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+
+            foreach (string value in lstUseTypes)
             {
-                if (pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                Log.info("loadIndustrialRationalisation lstUseTypes: " + value);
+                XmlNodeList selectedSubects = pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']");
+                if (selectedSubects.Count > 1 && value != "other")
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
+                    Log.info("loadIndustrialRationalisation lstUseTypes: " + value + "has more than 1 result");
+                    //Ask for the country if the subject appears more than one times
+                    foreach (XmlNode subject in selectedSubects)
+                    {
+                        XmlNode parent = subject.ParentNode;
+                        string country = parent.SelectSingleNode("Company/Country").InnerText;
+                        string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
+                        string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
+                        Log.info("loadIndustrialRationalisation Company: " + country + "/" + company + "/" + address);
+                        //Should we check the subject description value when it is "other"??
+                        XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                        Log.info("loadIndustrialRationalisation selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                        if (selectedCompanies.Count > 1)
+                        {
+                            throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
+                        }
+                    }
+                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
                 }
             }
 
@@ -810,7 +831,7 @@ namespace ODSForms.Controllers
                     if (country > -1)
                     {
                         company = getCompanyId(companyName, companyAddress, country);
-                        if (company <0)
+                        if (company < 0)
                         {
                             CompaniesLazy newCompany = new CompaniesLazy();
                             newCompany.name = companyName;
@@ -834,7 +855,7 @@ namespace ODSForms.Controllers
                                     myElement.useType = (int)usetype;
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     myElement.company = company;
                                     db.ReportSubstances.Add(myElement);
                                 }
@@ -851,7 +872,8 @@ namespace ODSForms.Controllers
 
 
                     }
-                    else {
+                    else
+                    {
                         _errors.Add("The country " + element.SelectSingleNode("Company/Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
                     }
                 }
@@ -923,12 +945,33 @@ namespace ODSForms.Controllers
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadTotalRecieved(XmlNode pNode, long pIdODSReporting)
         {
-            List<string> lst = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            //All the usetypes for this section
+            List<string> lstUseTypes = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+
+            foreach (string value in lstUseTypes)
             {
-                if (pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                Log.info("loadTotalRecieved lstUseTypes: " + value);
+                XmlNodeList selectedSubjects = pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']");
+                if (selectedSubjects.Count > 1 && value != "other")
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalRecieved/CompanyQuantity.");
+                    Log.info("loadTotalRecieved lstUseTypes: " + value + "has more than 1 result");
+                    //Ask for the country if the subject appears more than one times
+                    foreach (XmlNode subject in selectedSubjects)
+                    {
+                        XmlNode parent = subject.ParentNode;
+                        string country = parent.SelectSingleNode("Company/Country").InnerText;
+                        string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
+                        string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
+                        Log.info("loadTotalRecieved Company: " + country + "/" + company + "/" + address);
+                        //Should we check the subject description value when it is "other"??
+                        XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                        Log.info("loadTotalRecieved selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                        if (selectedCompanies.Count > 1)
+                        {
+                            throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in TotalRecieved/CompanyQuantity.");
+                        }
+                    }
+                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalRecieved/CompanyQuantity.");
                 }
             }
 
@@ -1002,14 +1045,34 @@ namespace ODSForms.Controllers
         /// </summary>
         /// <param name="pNodes">List of the TotalImports nodes in the XML</param>
         /// <param name="pIdODSReporting">Id of the new report</param>
-        private void loadTotalImports(XmlNode pNode, long pIdODSReporting) {
+        private void loadTotalImports(XmlNode pNode, long pIdODSReporting)
+        {
+            //All the usetypes for this section
+            List<string> lstUseTypes = pNode.SelectNodes("ImportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
 
-            List<string> lst = pNode.SelectNodes("ImportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            foreach (string value in lstUseTypes)
             {
-                if (pNode.SelectNodes("ImportQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                Log.info("loadTotalImports lstUseTypes: " + value);
+                XmlNodeList selectedSubjects = pNode.SelectNodes("ImportQuantity/Subject[@usetype='" + value + "']");
+                if (selectedSubjects.Count > 1 && value != "other")
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalImports/ImportQuantity.");
+                    Log.info("loadTotalImports lstUseTypes: " + value + "has more than 1 result");
+                    //Ask for the country if the subject appears more than one times
+                    foreach (XmlNode subject in selectedSubjects)
+                    {
+                        XmlNode parent = subject.ParentNode;
+                        string country = parent.SelectSingleNode("Country").InnerText;
+                        string customsProcedure = parent.SelectSingleNode("CustomsProcedure").InnerText;
+                        Log.info("loadTotalImports Country: " + country + "/ Customs Procedure: " + customsProcedure);
+                        //Should we check the subject description value when it is "other"??
+                        XmlNodeList selectedOptions = pNode.SelectNodes("ImportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "' and CustomsProcedure='" + customsProcedure + "']");
+                        Log.info("loadTotalImports selectedOptions.Count: " + selectedOptions.Count.ToString());
+                        if (selectedOptions.Count > 1)
+                        {
+                            throw new XMLValidationException("The usetype " + value + " for " + country + " and " + customsProcedure + " appears more than one time in TotalImports/ImportQuantity.");
+                        }
+                    }
+                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalImports/ImportQuantity.");
                 }
             }
 
@@ -1179,12 +1242,33 @@ namespace ODSForms.Controllers
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadSalesEUMarket(XmlNode pNode, long pIdODSReporting)
         {
-            List<string> lst = pNode.SelectNodes("SaleEUQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            //All the usetypes for this section
+            List<string> lstUseTypes = pNode.SelectNodes("SaleEUQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+
+            foreach (string value in lstUseTypes)
             {
-                if (pNode.SelectNodes("SaleEUQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                Log.info("loadSalesEUMarket lstUseTypes: " + value);
+                XmlNodeList selectedSubjects = pNode.SelectNodes("SaleEUQuantity/Subject[@usetype='" + value + "']");
+                if (selectedSubjects.Count > 1 && value != "other")
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in SalesEUMarket/SaleEUQuantity.");
+                    Log.info("loadSalesEUMarket lstUseTypes: " + value + "has more than 1 result");
+                    //Ask for the country if the subject appears more than one times
+                    foreach (XmlNode subject in selectedSubjects)
+                    {
+                        XmlNode parent = subject.ParentNode;
+                        string country = parent.SelectSingleNode("Company/Country").InnerText;
+                        string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
+                        string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
+                        Log.info("loadSalesEUMarket Company: " + country + "/" + company + "/" + address);
+                        //Should we check the subject description value when it is "other"??
+                        XmlNodeList selectedCompanies = pNode.SelectNodes("SaleEUQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                        Log.info("loadSalesEUMarket selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                        if (selectedCompanies.Count > 1)
+                        {
+                            throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in SalesEUMarket/SaleEUQuantity.");
+                        }
+                    }
+                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in SalesEUMarket/CompanyQuantity.");
                 }
             }
 
@@ -1259,12 +1343,31 @@ namespace ODSForms.Controllers
         /// <param name="pNodes">List of the ExportFromEU nodes in the XML</param>
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadExportFromEU(XmlNode pNode, long pIdODSReporting) {
-            List<string> lst = pNode.SelectNodes("ExportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            //All the usetypes for this section
+            List<string> lstUseTypes = pNode.SelectNodes("ExportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+
+            foreach (string value in lstUseTypes)
             {
-                if (pNode.SelectNodes("ExportQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                Log.info("loadExportFromEU lstUseTypes: " + value);
+                XmlNodeList selectedSubjects = pNode.SelectNodes("ExportQuantity/Subject[@usetype='" + value + "']");
+                if (selectedSubjects.Count > 1 && value != "other")
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in ExportFromEU/ExportQuantity.");
+                    Log.info("loadExportFromEU lstUseTypes: " + value + "has more than 1 result");
+                    //Ask for the country if the subject appears more than one times
+                    foreach (XmlNode subject in selectedSubjects)
+                    {
+                        XmlNode parent = subject.ParentNode;
+                        string country = parent.SelectSingleNode("Country").InnerText;
+                        Log.info("loadExportFromEU Country: " + country);
+                        //Should we check the subject description value when it is "other"??
+                        XmlNodeList selectedCompanies = pNode.SelectNodes("ExportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "']");
+                        Log.info("loadExportFromEU selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                        if (selectedCompanies.Count > 1)
+                        {
+                            throw new XMLValidationException("The usetype " + value + " for " + country + " appears more than one time in ExportFromEU/ExportQuantity.");
+                        }
+                    }
+                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in ExportFromEU/ExportQuantity.");
                 }
             }
 
@@ -1436,7 +1539,7 @@ namespace ODSForms.Controllers
                 }
             }
 
-            //Check if there are more than one "Other destruction" entries
+            /*//Check if there are more than one "Other destruction" entries
             List<string> lstOtherDestruction = pNode.SelectNodes("DestructionQuantity/DestructionTechnology//@code").Cast<XmlAttribute>().Select(a => a.Value).ToList();
             foreach (string value in lst)
             {
@@ -1444,7 +1547,7 @@ namespace ODSForms.Controllers
                 {
                     throw new XMLValidationException("The usetype " + value + " appears more than one time in Destruction/DestructionQuantity.");
                 }
-            }
+            }*/
 
             foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))
             {
@@ -1463,7 +1566,7 @@ namespace ODSForms.Controllers
                                 myElement.idSection = getSectionId(Constants.cteScreen14);
                                 myElement.useType = 3; //destruction type
                                 myElement.destructionCode = destruction;
-                                myElement.subject = element.SelectSingleNode("DestructionTechnology").Value;
+                                myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
                                 myElement.idSubstance = substance;
                                 myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                 db.ReportSubstances.Add(myElement);
