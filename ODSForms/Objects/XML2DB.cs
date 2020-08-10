@@ -75,25 +75,25 @@ namespace ODSForms.Objects
                 loadTotalProduction(root.SelectSingleNode("ODSQuantities/TotalProduction"), reportId);
                 Log.info("loadFromXML loadTotalProduction done ");
                 loadIndustrialRationalisation(root.SelectSingleNode("ODSQuantities/IndustrialRationalisation"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadIndustrialRationalisation done ");
                 loadRecycledReclaimed(root.SelectSingleNode("ODSQuantities/RecycledReclaimed"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadRecycledReclaimed done ");
                 loadTotalRecieved(root.SelectSingleNode("ODSQuantities/TotalRecieved"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadTotalRecieved done ");
                 loadTotalImports(root.SelectSingleNode("ODSQuantities/TotalImports"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadTotalImports done ");
                 loadTotalStocks(root.SelectSingleNode("ODSQuantities/TotalStocks"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadTotalStocks done ");
                 loadProducerStocks(root.SelectSingleNode("ODSQuantities/ProducerStocks"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadProducerStocks done ");
                 loadSalesEUMarket(root.SelectSingleNode("ODSQuantities/SalesEUMarket"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadSalesEUMarket done ");
                 loadExportFromEU(root.SelectSingleNode("ODSQuantities/ExportFromEU"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadExportFromEU done ");
                 loadPauFdst(root.SelectSingleNode("ODSQuantities/PauFdst"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadPauFdst done ");
                 loadDestruction(root.SelectSingleNode("ODSQuantities/Destruction"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
+                Log.info("loadFromXML loadDestruction done ");
 
                 storeInDB();
 
