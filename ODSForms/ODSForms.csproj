@@ -214,6 +214,7 @@
     <Compile Include="Controllers\CheckerController.cs" />
     <Compile Include="Controllers\CompanyReportsController.cs" />
     <Compile Include="Controllers\ControllerBase.cs" />
+    <Compile Include="Controllers\ErrorPageController.cs" />
     <Compile Include="Controllers\GenerateXMLController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CertifyCorrectnessController.cs" />
@@ -526,6 +527,8 @@
     <Content Include="Views\LoadReport\Index.cshtml" />
     <Content Include="Views\LoadReport\PartialloadReportResult.cshtml" />
     <Content Include="Views\Checker\Index.cshtml" />
+    <Content Include="Views\ErrorPage\Error500.cshtml" />
+    <Content Include="Views\ErrorPage\Error404.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

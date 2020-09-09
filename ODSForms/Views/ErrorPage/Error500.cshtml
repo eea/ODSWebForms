@@ -1,0 +1,23 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";//Layout = "_Layout.cshtml";
+    ViewBag.Title = "Error500";
+}
+<div class="list-header clearfix">
+    <span>Sorry, an error occurred while processing your request.</span>
+</div>
+<div class="list-sfs-holder">
+    <div class="alert alert-error">
+        No data for this company.
+    </div>
+    @if (Model != null && HttpContext.Current.IsDebuggingEnabled)
+    {
+        <div>
+            <p>
+                <b>Exception:</b> @Model.Exception.Message<br />
+                <b>Controller:</b> @Model.ControllerName<br />
+                <b>Action:</b> @Model.ActionName
+            </p>
+        </div>
+    }
+</div>
