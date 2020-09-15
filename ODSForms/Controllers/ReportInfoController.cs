@@ -193,36 +193,41 @@ namespace ODSForms.Controllers
             string name = "";
             int id = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             int i = 0;
-            foreach (var contac in jObject["contact_persons"])
+
+            if(jObject["contact_persons"] != null)
             {
-                contact = new ODSEntities.ContactInfo();
-                name = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
-
-                List<ODSEntities.ContactInfo> blas = db.ContactInfo.Where(ci => ci.ContactPerson == name && ci.idCompany == id).ToList();
-
-                if (blas.Count() > 0)
+                foreach (var contac in jObject["contact_persons"])
                 {
-                    //Exists in the Contact
-                    contact.idContactInfo = blas.First().idContactInfo;
-                    contact.ContactPerson = blas.First().ContactPerson;
-                    contact.Email = ((contac["email"] != null && ((string)contac["email"]) != "") ? (string)contac["email"] : blas.First().Email);
-                    contact.Telephone = ((contac["telephone"] != null && ((string)contac["telephone"]) != "") ? (string)contac["telephone"] : blas.First().Telephone);
-                    contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : blas.First().FaxNumber);
+                    contact = new ODSEntities.ContactInfo();
+                    name = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
 
+                    List<ODSEntities.ContactInfo> blas = db.ContactInfo.Where(ci => ci.ContactPerson == name && ci.idCompany == id).ToList();
+
+                    if (blas.Count() > 0)
+                    {
+                        //Exists in the Contact
+                        contact.idContactInfo = blas.First().idContactInfo;
+                        contact.ContactPerson = blas.First().ContactPerson;
+                        contact.Email = ((contac["email"] != null && ((string)contac["email"]) != "") ? (string)contac["email"] : blas.First().Email);
+                        contact.Telephone = ((contac["telephone"] != null && ((string)contac["telephone"]) != "") ? (string)contac["telephone"] : blas.First().Telephone);
+                        contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : blas.First().FaxNumber);
+
+                    }
+                    else
+                    {
+                        //contact.idContactInfo = (long)new Random(i).Next();
+                        contact.ContactPerson = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
+                        contact.Email = ((string)contac["email"]);
+                        contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
+                        contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
+                        contact.idCompany = id;
+                        //contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                        //db.ContactInfo.Add(contact);
+                        //storeInDB();
+                    }
+                    contactList.Add(contact);
+                    i++;
                 }
-                else {
-                    //contact.idContactInfo = (long)new Random(i).Next();
-                    contact.ContactPerson = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
-                    contact.Email = ((string)contac["email"]);
-                    contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
-                    contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] :"");
-                    contact.idCompany = id;
-                    //contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                    //db.ContactInfo.Add(contact);
-                    //storeInDB();
-                }
-                contactList.Add(contact);
-                i++;
             }
 
             return contactList;

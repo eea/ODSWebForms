@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Windows.Forms;
 using System.Xml.Serialization;
 
 namespace ODSForms.Controllers
@@ -178,7 +179,17 @@ namespace ODSForms.Controllers
                 {
                     Log.error(ex.Message);
                     Session.Add("COMEFROM", "Company exists in DB");
-                    throw ex;
+                    //throw ex;
+
+                    //Redirect to BDR and show a message
+                    string message = "The company doesn't exist. Click to go back to BDR.";
+                    string title = "Go bakc to BDR";
+                    MessageBoxButtons buttons = MessageBoxButtons.OK;
+                    DialogResult result = MessageBox.Show(message, title, buttons);
+                    if (result == DialogResult.OK)
+                    {
+                        Response.Redirect("https://bdr-test.eionet.europa.eu/");
+                    }
                 }
             }
             else
