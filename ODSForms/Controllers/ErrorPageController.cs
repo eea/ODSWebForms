@@ -26,7 +26,7 @@ namespace ODSForms.Controllers
             return View("Error500");
         }
 
-        public ViewResult Error400()//ActionResult Error404()
+        public ViewResult Error404()//ActionResult Error404()
         {
             Response.StatusCode = 404; //404 Not found
             return View("Error404");

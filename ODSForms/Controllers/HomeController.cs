@@ -183,7 +183,7 @@ namespace ODSForms.Controllers
 
                     //Redirect to BDR and show a message
                     string message = "The company doesn't exist. Click to go back to BDR.";
-                    string title = "Go bakc to BDR";
+                    string title = "Go back to BDR";
                     MessageBoxButtons buttons = MessageBoxButtons.OK;
                     DialogResult result = MessageBox.Show(message, title, buttons);
                     if (result == DialogResult.OK)
