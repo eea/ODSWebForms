@@ -326,7 +326,7 @@ namespace ODSForms.Controllers
             Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
             */
 
-            string xml = HTTPCaller.callToSecureGet2(System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"], getGingerSnap(), getBakerSesion());
+            string xml = System.IO.File.ReadAllText(Server.MapPath("~/Content/ods-stocks.xml"));
             xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n", " ");
             SqlParameter param1 = new SqlParameter("@CompanyId", ((Traveler)Session["TRAVELER"]).CompanyCode);
 
