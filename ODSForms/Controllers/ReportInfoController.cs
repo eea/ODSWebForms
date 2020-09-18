@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.Entity;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -320,13 +321,23 @@ namespace ODSForms.Controllers
 
         private void loadStores()
         {
+            /*
             string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"];
             Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
+            */
 
+            string xml = HTTPCaller.callToSecureGet2(System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"], getGingerSnap(), getBakerSesion());
+            xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n", " ");
+            SqlParameter param1 = new SqlParameter("@CompanyId", ((Traveler)Session["TRAVELER"]).CompanyCode);
+
+            SqlParameter param2 = new SqlParameter("@XML", xml);
+            db.Database.ExecuteSqlCommand("ImportStocks @CompanyId, @XML", param1, param2);
+            /*
             StocksData newStock = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
             string year = (int.Parse(((Traveler)Session["TRAVELER"]).ReportYear) - 1).ToString();
 
+            
             if (jObject["result"].ToString() == "Ok")
             {
                 //Remove previous licenses for the company and year
@@ -336,25 +347,25 @@ namespace ODSForms.Controllers
                 }
                 //Load the new ones
                 foreach (var stock in jObject["licences"])
-                {
-                    /*How is the response?*/
-                    newStock = new StocksData();
-                    newStock.is_virgin = (((string)stock["substance"]) == "true") ? true : false;
-                    newStock.result = (int)stock["company_id"];
-                    newStock.stockYear = (string)stock["stockYear"]; //country 
-                    newStock.substance_name_form = year;
-                    newStock.code = companyCode;
+                {*/
+            /*How is the response?*/
+            /*newStock = new StocksData();
+            newStock.is_virgin = (((string)stock["substance"]) == "true") ? true : false;
+            newStock.result = (int)stock["company_id"];
+            newStock.stockYear = (string)stock["stockYear"]; //country 
+            newStock.substance_name_form = year;
+            newStock.code = companyCode;
 
-                    db.StocksData.Add(newStock);
+            db.StocksData.Add(newStock);
 
-                }
-                storeInDB();
-            }
-            else
-            {
-                //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
+        }
+        storeInDB();
+    }
+    else
+    {
+        //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
 
-            }
+    }*/
 
         }
 
