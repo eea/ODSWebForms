@@ -271,51 +271,54 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadTotalProduction(XmlNode pNode, long pIdODSReporting)
         {
-            //Check if there are repeted usetypes.
-            List<string> lst = pNode.SelectNodes("ProductionQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
-            {
-                if (pNode.SelectNodes("ProductionQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+            if (pNode.HasChildNodes == true)
+            { 
+                //Check if there are repeted usetypes.
+                List<string> lst = pNode.SelectNodes("ProductionQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+                foreach (string value in lst)
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalProduction/ProductionQuantity.");
-                }
-            }
-            foreach (XmlNode element in pNode.SelectNodes("ProductionQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
-                {
-                    foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                    if (pNode.SelectNodes("ProductionQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
                     {
-                        long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                        if (substance > -1)
+                        throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalProduction/ProductionQuantity.");
+                    }
+                }
+                foreach (XmlNode element in pNode.SelectNodes("ProductionQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                         {
-                            if (isInSubstanceList(pIdODSReporting, substance))
+                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                            if (substance > -1)
                             {
-                                ReportSubstances myElement = new ReportSubstances();
-                                myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = getSectionId(Constants.cteScreen3);
-                                myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                myElement.idSubstance = substance;
-                                myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                db.ReportSubstances.Add(myElement);
+                                if (isInSubstanceList(pIdODSReporting, substance))
+                                {
+                                    ReportSubstances myElement = new ReportSubstances();
+                                    myElement.idODSReporting = pIdODSReporting;
+                                    myElement.idSection = getSectionId(Constants.cteScreen3);
+                                    myElement.useType = (int)usetype;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                    myElement.idSubstance = substance;
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    db.ReportSubstances.Add(myElement);
+                                }
+                                else
+                                {
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                }
                             }
                             else
                             {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-                        else
-                        {
-                            _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                        }
                     }
-                }
-                else
-                {
-                    //Usetype doesn't exists, markit as error
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    else
+                    {
+                        //Usetype doesn't exists, markit as error
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    }
                 }
             }
         }
@@ -327,96 +330,99 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadIndustrialRationalisation(XmlNode pNode, long pIdODSReporting)
         {
-            //All the usetypes for this section
-            List<string> lstUseTypes = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+            if (pNode.HasChildNodes == true)
+            { 
+                //All the usetypes for this section
+                List<string> lstUseTypes = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
             
-            foreach (string value in lstUseTypes)
-            {
-                Log.info("loadIndustrialRationalisation lstUseTypes: " + value);
-                XmlNodeList selectedSubects = pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']");
-                if (selectedSubects.Count > 1 && value != "other")
+                foreach (string value in lstUseTypes)
                 {
-                    Log.info("loadIndustrialRationalisation lstUseTypes: " + value + "has more than 1 result");
-                    //Ask for the country if the subject appears more than one times
-                    foreach (XmlNode subject in selectedSubects) {
-                        XmlNode parent = subject.ParentNode;
-                        string country = parent.SelectSingleNode("Company/Country").InnerText;
-                        string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
-                        string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
-                        Log.info("loadIndustrialRationalisation Company: " + country + "/" + company + "/" + address);
-                        //Should we check the subject description value when it is "other"??
-                        XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
-                        Log.info("loadIndustrialRationalisation selectedCompanies.Count: " + selectedCompanies.Count.ToString());
-                        if (selectedCompanies.Count > 1) {
-                            throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address +") / " + country + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
-                        }
-                    }
-                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
-                }
-            }
-
-            foreach (XmlNode element in pNode.SelectNodes("CompanyQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
-                {
-                    //Search if the comany exists
-                    int company = -1;
-                    string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
-                    string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
-                    int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
-                    if (country > -1)
+                    Log.info("loadIndustrialRationalisation lstUseTypes: " + value);
+                    XmlNodeList selectedSubects = pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']");
+                    if (selectedSubects.Count > 1 && value != "other")
                     {
-                        company = getCompanyId(companyName, companyAddress, country);
-                        if (company < 0)
-                        {
-                            CompaniesLazy newCompany = new CompaniesLazy();
-                            newCompany.name = companyName;
-                            newCompany.address = companyAddress;
-                            newCompany.country = country;
-                            db.CompaniesLazy.Add(newCompany);
-                            storeInDB();
-                            company = newCompany.id;
+                        Log.info("loadIndustrialRationalisation lstUseTypes: " + value + "has more than 1 result");
+                        //Ask for the country if the subject appears more than one times
+                        foreach (XmlNode subject in selectedSubects) {
+                            XmlNode parent = subject.ParentNode;
+                            string country = parent.SelectSingleNode("Company/Country").InnerText;
+                            string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
+                            string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
+                            Log.info("loadIndustrialRationalisation Company: " + country + "/" + company + "/" + address);
+                            //Should we check the subject description value when it is "other"??
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                            Log.info("loadIndustrialRationalisation selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                            if (selectedCompanies.Count > 1) {
+                                throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address +") / " + country + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
+                            }
                         }
+                        //throw new XMLValidationException("The usetype " + value + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
+                    }
+                }
 
-                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                foreach (XmlNode element in pNode.SelectNodes("CompanyQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        //Search if the comany exists
+                        int company = -1;
+                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
+                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
+                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
+                        if (country > -1)
                         {
-                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                            if (substance > -1)
+                            company = getCompanyId(companyName, companyAddress, country);
+                            if (company < 0)
                             {
-                                if (isInSubstanceList(pIdODSReporting, substance))
+                                CompaniesLazy newCompany = new CompaniesLazy();
+                                newCompany.name = companyName;
+                                newCompany.address = companyAddress;
+                                newCompany.country = country;
+                                db.CompaniesLazy.Add(newCompany);
+                                storeInDB();
+                                company = newCompany.id;
+                            }
+
+                            foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                            {
+                                long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                                if (substance > -1)
                                 {
-                                    ReportSubstances myElement = new ReportSubstances();
-                                    myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = getSectionId(Constants.cteScreen4);
-                                    myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                    myElement.idSubstance = substance;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    myElement.company = company;
-                                    db.ReportSubstances.Add(myElement);
+                                    if (isInSubstanceList(pIdODSReporting, substance))
+                                    {
+                                        ReportSubstances myElement = new ReportSubstances();
+                                        myElement.idODSReporting = pIdODSReporting;
+                                        myElement.idSection = getSectionId(Constants.cteScreen4);
+                                        myElement.useType = (int)usetype;
+                                        myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                        myElement.idSubstance = substance;
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.company = company;
+                                        db.ReportSubstances.Add(myElement);
+                                    }
+                                    else
+                                    {
+                                        _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    }
                                 }
                                 else
                                 {
-                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-                            else
-                            {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                            }
+
+
                         }
-
-
+                        else
+                        {
+                            _errors.Add("The country " + element.SelectSingleNode("Company/Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        }
                     }
                     else
                     {
-                        _errors.Add("The country " + element.SelectSingleNode("Company/Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
-                }
-                else
-                {
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                 }
             }
         }
@@ -428,52 +434,54 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadRecycledReclaimed(XmlNode pNode, long pIdODSReporting)
         {
-
-            List<string> lst = pNode.SelectNodes("RecycledReclaimedQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            if (pNode.HasChildNodes == true)
             {
-                if (pNode.SelectNodes("RecycledReclaimedQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                List<string> lst = pNode.SelectNodes("RecycledReclaimedQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+                foreach (string value in lst)
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in RecycledReclaimed/RecycledReclaimedQuantity.");
-                }
-            }
-
-            foreach (XmlNode element in pNode.SelectNodes("RecycledReclaimedQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
-                {
-                    foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                    if (pNode.SelectNodes("RecycledReclaimedQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
                     {
-                        long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                        if (substance > -1)
+                        throw new XMLValidationException("The usetype " + value + " appears more than one time in RecycledReclaimed/RecycledReclaimedQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("RecycledReclaimedQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                         {
-                            if (isInSubstanceList(pIdODSReporting, substance))
+                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                            if (substance > -1)
                             {
-                                ReportSubstances myElement = new ReportSubstances();
-                                myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = getSectionId(Constants.cteScreen5);
-                                myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                myElement.idSubstance = substance;
-                                myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                db.ReportSubstances.Add(myElement);
+                                if (isInSubstanceList(pIdODSReporting, substance))
+                                {
+                                    ReportSubstances myElement = new ReportSubstances();
+                                    myElement.idODSReporting = pIdODSReporting;
+                                    myElement.idSection = getSectionId(Constants.cteScreen5);
+                                    myElement.useType = (int)usetype;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                    myElement.idSubstance = substance;
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    db.ReportSubstances.Add(myElement);
+                                }
+                                else
+                                {
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                }
                             }
                             else
                             {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-                        else
-                        {
-                            _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                        }
                     }
-                }
-                else
-                {
-                    //Usetype doesn't exists, markit as error
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    else
+                    {
+                        //Usetype doesn't exists, markit as error
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    }
                 }
             }
         }
@@ -485,98 +493,101 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadTotalRecieved(XmlNode pNode, long pIdODSReporting)
         {
-            //All the usetypes for this section
-            List<string> lstUseTypes = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-
-            foreach (string value in lstUseTypes)
+            if (pNode.HasChildNodes == true)
             {
-                Log.info("loadTotalRecieved lstUseTypes: " + value);
-                XmlNodeList selectedSubjects = pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']");
-                if (selectedSubjects.Count > 1 && value != "other")
-                {
-                    Log.info("loadTotalRecieved lstUseTypes: " + value + "has more than 1 result");
-                    //Ask for the country if the subject appears more than one times
-                    foreach (XmlNode subject in selectedSubjects)
-                    {
-                        XmlNode parent = subject.ParentNode;
-                        string country = parent.SelectSingleNode("Company/Country").InnerText;
-                        string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
-                        string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
-                        Log.info("loadTotalRecieved Company: " + country + "/" + company + "/" + address);
-                        //Should we check the subject description value when it is "other"??
-                        XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
-                        Log.info("loadTotalRecieved selectedCompanies.Count: " + selectedCompanies.Count.ToString());
-                        if (selectedCompanies.Count > 1)
-                        {
-                            throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in TotalRecieved/CompanyQuantity.");
-                        }
-                    }
-                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalRecieved/CompanyQuantity.");
-                }
-            }
+                //All the usetypes for this section
+                List<string> lstUseTypes = pNode.SelectNodes("CompanyQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
 
-            foreach (XmlNode element in pNode.SelectNodes("CompanyQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
+                foreach (string value in lstUseTypes)
                 {
-                    //Search if the comany exists
-                    int company = -1;
-                    string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
-                    string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
-                    int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
-                    if (country > -1)
+                    Log.info("loadTotalRecieved lstUseTypes: " + value);
+                    XmlNodeList selectedSubjects = pNode.SelectNodes("CompanyQuantity/Subject[@usetype='" + value + "']");
+                    if (selectedSubjects.Count > 1 && value != "other")
                     {
-                        company = getCompanyId(companyName, companyAddress, country);
-                        if (company < 0)
+                        Log.info("loadTotalRecieved lstUseTypes: " + value + "has more than 1 result");
+                        //Ask for the country if the subject appears more than one times
+                        foreach (XmlNode subject in selectedSubjects)
                         {
-                            CompaniesLazy newCompany = new CompaniesLazy();
-                            newCompany.name = companyName;
-                            newCompany.address = companyAddress;
-                            newCompany.country = country;
-                            db.CompaniesLazy.Add(newCompany);
-                            storeInDB();
-                            company = newCompany.id;
-                        }
-
-                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
-                        {
-                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                            if (substance > -1)
+                            XmlNode parent = subject.ParentNode;
+                            string country = parent.SelectSingleNode("Company/Country").InnerText;
+                            string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
+                            string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
+                            Log.info("loadTotalRecieved Company: " + country + "/" + company + "/" + address);
+                            //Should we check the subject description value when it is "other"??
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                            Log.info("loadTotalRecieved selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                            if (selectedCompanies.Count > 1)
                             {
-                                if (isInSubstanceList(pIdODSReporting, substance))
+                                throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in TotalRecieved/CompanyQuantity.");
+                            }
+                        }
+                        //throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalRecieved/CompanyQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("CompanyQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        //Search if the comany exists
+                        int company = -1;
+                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
+                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
+                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
+                        if (country > -1)
+                        {
+                            company = getCompanyId(companyName, companyAddress, country);
+                            if (company < 0)
+                            {
+                                CompaniesLazy newCompany = new CompaniesLazy();
+                                newCompany.name = companyName;
+                                newCompany.address = companyAddress;
+                                newCompany.country = country;
+                                db.CompaniesLazy.Add(newCompany);
+                                storeInDB();
+                                company = newCompany.id;
+                            }
+
+                            foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                            {
+                                long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                                if (substance > -1)
                                 {
-                                    ReportSubstances myElement = new ReportSubstances();
-                                    myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = getSectionId(Constants.cteScreen6);
-                                    myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                    myElement.idSubstance = substance;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    myElement.company = company;
-                                    db.ReportSubstances.Add(myElement);
+                                    if (isInSubstanceList(pIdODSReporting, substance))
+                                    {
+                                        ReportSubstances myElement = new ReportSubstances();
+                                        myElement.idODSReporting = pIdODSReporting;
+                                        myElement.idSection = getSectionId(Constants.cteScreen6);
+                                        myElement.useType = (int)usetype;
+                                        myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                        myElement.idSubstance = substance;
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.company = company;
+                                        db.ReportSubstances.Add(myElement);
+                                    }
+                                    else
+                                    {
+                                        _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    }
                                 }
                                 else
                                 {
-                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-                            else
-                            {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                            }
+
+
                         }
-
-
+                        else
+                        {
+                            _errors.Add("The country " + element.SelectSingleNode("Company/Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        }
                     }
                     else
                     {
-                        _errors.Add("The country " + element.SelectSingleNode("Company/Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
-                }
-                else
-                {
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                 }
             }
         }
@@ -588,81 +599,84 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadTotalImports(XmlNode pNode, long pIdODSReporting)
         {
-            //All the usetypes for this section
-            List<string> lstUseTypes = pNode.SelectNodes("ImportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-
-            foreach (string value in lstUseTypes)
+            if (pNode.HasChildNodes == true)
             {
-                Log.info("loadTotalImports lstUseTypes: " + value);
-                XmlNodeList selectedSubjects = pNode.SelectNodes("ImportQuantity/Subject[@usetype='" + value + "']");
-                if (selectedSubjects.Count > 1 && value != "other")
-                {
-                    Log.info("loadTotalImports lstUseTypes: " + value + "has more than 1 result");
-                    //Ask for the country if the subject appears more than one times
-                    foreach (XmlNode subject in selectedSubjects)
-                    {
-                        XmlNode parent = subject.ParentNode;
-                        string country = parent.SelectSingleNode("Country").InnerText;
-                        string customsProcedure = parent.SelectSingleNode("CustomsProcedure").InnerText;
-                        Log.info("loadTotalImports Country: " + country + "/ Customs Procedure: " + customsProcedure);
-                        //Should we check the subject description value when it is "other"??
-                        XmlNodeList selectedOptions = pNode.SelectNodes("ImportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "' and CustomsProcedure='" + customsProcedure + "']");
-                        Log.info("loadTotalImports selectedOptions.Count: " + selectedOptions.Count.ToString());
-                        if (selectedOptions.Count > 1)
-                        {
-                            throw new XMLValidationException("The usetype " + value + " for " + country + " and " + customsProcedure + " appears more than one time in TotalImports/ImportQuantity.");
-                        }
-                    }
-                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalImports/ImportQuantity.");
-                }
-            }
+                //All the usetypes for this section
+                List<string> lstUseTypes = pNode.SelectNodes("ImportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
 
-            foreach (XmlNode element in pNode.SelectNodes("ImportQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
+                foreach (string value in lstUseTypes)
                 {
-                    int country = getCountryId(element.SelectSingleNode("Country").InnerText);
-                    if (country > -1)
+                    Log.info("loadTotalImports lstUseTypes: " + value);
+                    XmlNodeList selectedSubjects = pNode.SelectNodes("ImportQuantity/Subject[@usetype='" + value + "']");
+                    if (selectedSubjects.Count > 1 && value != "other")
                     {
-                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                        Log.info("loadTotalImports lstUseTypes: " + value + "has more than 1 result");
+                        //Ask for the country if the subject appears more than one times
+                        foreach (XmlNode subject in selectedSubjects)
                         {
-                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                            if (substance > -1)
+                            XmlNode parent = subject.ParentNode;
+                            string country = parent.SelectSingleNode("Country").InnerText;
+                            string customsProcedure = parent.SelectSingleNode("CustomsProcedure").InnerText;
+                            Log.info("loadTotalImports Country: " + country + "/ Customs Procedure: " + customsProcedure);
+                            //Should we check the subject description value when it is "other"??
+                            XmlNodeList selectedOptions = pNode.SelectNodes("ImportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "' and CustomsProcedure='" + customsProcedure + "']");
+                            Log.info("loadTotalImports selectedOptions.Count: " + selectedOptions.Count.ToString());
+                            if (selectedOptions.Count > 1)
                             {
-                                if (isInSubstanceList(pIdODSReporting, substance))
+                                throw new XMLValidationException("The usetype " + value + " for " + country + " and " + customsProcedure + " appears more than one time in TotalImports/ImportQuantity.");
+                            }
+                        }
+                        //throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalImports/ImportQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("ImportQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        int country = getCountryId(element.SelectSingleNode("Country").InnerText);
+                        if (country > -1)
+                        {
+                            foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                            {
+                                long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                                if (substance > -1)
                                 {
-                                    ReportSubstances myElement = new ReportSubstances();
-                                    myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = getSectionId(Constants.cteScreen7);
-                                    myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                    myElement.idSubstance = substance;
-                                    myElement.country = country;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
-                                    db.ReportSubstances.Add(myElement);
+                                    if (isInSubstanceList(pIdODSReporting, substance))
+                                    {
+                                        ReportSubstances myElement = new ReportSubstances();
+                                        myElement.idODSReporting = pIdODSReporting;
+                                        myElement.idSection = getSectionId(Constants.cteScreen7);
+                                        myElement.useType = (int)usetype;
+                                        myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                        myElement.idSubstance = substance;
+                                        myElement.country = country;
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
+                                        db.ReportSubstances.Add(myElement);
+                                    }
+                                    else
+                                    {
+                                        _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    }
                                 }
                                 else
                                 {
-                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-                            else
-                            {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                            }
+                        }
+                        else
+                        {
+                            _errors.Add("The country " + element.SelectSingleNode("Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
                         }
                     }
                     else
                     {
-                        _errors.Add("The country " + element.SelectSingleNode("Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        //Usetype doesn't exists, markit as error
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
-                }
-                else
-                {
-                    //Usetype doesn't exists, markit as error
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                 }
             }
         }
@@ -674,53 +688,56 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadTotalStocks(XmlNode pNode, long pIdODSReporting)
         {
-            List<string> lst = pNode.SelectNodes("StockQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            if (pNode.HasChildNodes == true)
             {
-                if (pNode.SelectNodes("StockQuantity/Subject[@usetype='" + value + "']").Count != 2 && value != "other")
+                List<string> lst = pNode.SelectNodes("StockQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+                foreach (string value in lst)
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalStocks/StockQuantity.");
-                }
-            }
-
-            foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
-                {
-                    foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                    if (pNode.SelectNodes("StockQuantity/Subject[@usetype='" + value + "']").Count != 2 && value != "other")
                     {
-                        long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                        if (substance > -1)
+                        throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalStocks/StockQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                         {
-                            if (isInSubstanceList(pIdODSReporting, substance))
+                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                            if (substance > -1)
                             {
-                                ReportSubstances myElement = new ReportSubstances();
-                                myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = getSectionId(Constants.cteScreen8);
-                                myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                myElement.idSubstance = substance;
-                                //myElement.estimatedQuantity = (quantity.Attributes["stocksPrevYear"].Value == "")? (int?)(null) : int.Parse(quantity.Attributes["stocksPrevYear"].Value);
-                                myElement.stocksDate = element.Attributes["date"].Value;
-                                myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                db.ReportSubstances.Add(myElement);
+                                if (isInSubstanceList(pIdODSReporting, substance))
+                                {
+                                    ReportSubstances myElement = new ReportSubstances();
+                                    myElement.idODSReporting = pIdODSReporting;
+                                    myElement.idSection = getSectionId(Constants.cteScreen8);
+                                    myElement.useType = (int)usetype;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                    myElement.idSubstance = substance;
+                                    //myElement.estimatedQuantity = (quantity.Attributes["stocksPrevYear"].Value == "")? (int?)(null) : int.Parse(quantity.Attributes["stocksPrevYear"].Value);
+                                    myElement.stocksDate = element.Attributes["date"].Value;
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    db.ReportSubstances.Add(myElement);
+                                }
+                                else
+                                {
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                }
                             }
                             else
                             {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-                        else
-                        {
-                            _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                        }
                     }
-                }
-                else
-                {
-                    //Usetype doesn't exists, markit as error
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    else
+                    {
+                        //Usetype doesn't exists, markit as error
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    }
                 }
             }
         }
@@ -732,53 +749,56 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadProducerStocks(XmlNode pNode, long pIdODSReporting)
         {
-            List<string> lst = pNode.SelectNodes("StockQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            if (pNode.HasChildNodes == true)
             {
-                if (pNode.SelectNodes("StockQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
+                List<string> lst = pNode.SelectNodes("StockQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+                foreach (string value in lst)
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in ProducerStocks/StockQuantity.");
-                }
-            }
-
-            foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
-                {
-                    foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                    if (pNode.SelectNodes("StockQuantity/Subject[@usetype='" + value + "']").Count > 1 && value != "other")
                     {
-                        long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                        if (substance > -1)
+                        throw new XMLValidationException("The usetype " + value + " appears more than one time in ProducerStocks/StockQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                         {
-                            if (isInSubstanceList(pIdODSReporting, substance))
+                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                            if (substance > -1)
                             {
-                                ReportSubstances myElement = new ReportSubstances();
-                                myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = getSectionId(Constants.cteScreen9);
-                                myElement.useType = (int)usetype;
-                                myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                myElement.idSubstance = substance;
-                                //myElement.estimatedQuantity = int.Parse(quantity.Attributes["stocksPrevYear"].Value);
-                                myElement.stocksDate = element.Attributes["date"].Value;
-                                myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                db.ReportSubstances.Add(myElement);
+                                if (isInSubstanceList(pIdODSReporting, substance))
+                                {
+                                    ReportSubstances myElement = new ReportSubstances();
+                                    myElement.idODSReporting = pIdODSReporting;
+                                    myElement.idSection = getSectionId(Constants.cteScreen9);
+                                    myElement.useType = (int)usetype;
+                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                    myElement.idSubstance = substance;
+                                    //myElement.estimatedQuantity = int.Parse(quantity.Attributes["stocksPrevYear"].Value);
+                                    myElement.stocksDate = element.Attributes["date"].Value;
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    db.ReportSubstances.Add(myElement);
+                                }
+                                else
+                                {
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                }
                             }
                             else
                             {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-                        else
-                        {
-                            _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                        }
                     }
-                }
-                else
-                {
-                    //Usetype doesn't exists, markit as error
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    else
+                    {
+                        //Usetype doesn't exists, markit as error
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    }
                 }
             }
         }
@@ -790,98 +810,101 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadSalesEUMarket(XmlNode pNode, long pIdODSReporting)
         {
-            //All the usetypes for this section
-            List<string> lstUseTypes = pNode.SelectNodes("SaleEUQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-
-            foreach (string value in lstUseTypes)
+            if (pNode.HasChildNodes == true)
             {
-                Log.info("loadSalesEUMarket lstUseTypes: " + value);
-                XmlNodeList selectedSubjects = pNode.SelectNodes("SaleEUQuantity/Subject[@usetype='" + value + "']");
-                if (selectedSubjects.Count > 1 && value != "other")
-                {
-                    Log.info("loadSalesEUMarket lstUseTypes: " + value + "has more than 1 result");
-                    //Ask for the country if the subject appears more than one times
-                    foreach (XmlNode subject in selectedSubjects)
-                    {
-                        XmlNode parent = subject.ParentNode;
-                        string country = parent.SelectSingleNode("Company/Country").InnerText;
-                        string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
-                        string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
-                        Log.info("loadSalesEUMarket Company: " + country + "/" + company + "/" + address);
-                        //Should we check the subject description value when it is "other"??
-                        XmlNodeList selectedCompanies = pNode.SelectNodes("SaleEUQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
-                        Log.info("loadSalesEUMarket selectedCompanies.Count: " + selectedCompanies.Count.ToString());
-                        if (selectedCompanies.Count > 1)
-                        {
-                            throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in SalesEUMarket/SaleEUQuantity.");
-                        }
-                    }
-                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in SalesEUMarket/CompanyQuantity.");
-                }
-            }
+                //All the usetypes for this section
+                List<string> lstUseTypes = pNode.SelectNodes("SaleEUQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
 
-            foreach (XmlNode element in pNode.SelectNodes("SaleEUQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
+                foreach (string value in lstUseTypes)
                 {
-                    //Search if the comany exists
-                    int company = -1;
-                    string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
-                    string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
-                    int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
-                    if (country > -1)
+                    Log.info("loadSalesEUMarket lstUseTypes: " + value);
+                    XmlNodeList selectedSubjects = pNode.SelectNodes("SaleEUQuantity/Subject[@usetype='" + value + "']");
+                    if (selectedSubjects.Count > 1 && value != "other")
                     {
-                        company = getCompanyId(companyName, companyAddress, country);
-                        if (company < 0)
+                        Log.info("loadSalesEUMarket lstUseTypes: " + value + "has more than 1 result");
+                        //Ask for the country if the subject appears more than one times
+                        foreach (XmlNode subject in selectedSubjects)
                         {
-                            CompaniesLazy newCompany = new CompaniesLazy();
-                            newCompany.name = companyName;
-                            newCompany.address = companyAddress;
-                            newCompany.country = country;
-                            db.CompaniesLazy.Add(newCompany);
-                            storeInDB();
-                            company = newCompany.id;
-                        }
-
-                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
-                        {
-                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                            if (substance > -1)
+                            XmlNode parent = subject.ParentNode;
+                            string country = parent.SelectSingleNode("Company/Country").InnerText;
+                            string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
+                            string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
+                            Log.info("loadSalesEUMarket Company: " + country + "/" + company + "/" + address);
+                            //Should we check the subject description value when it is "other"??
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("SaleEUQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                            Log.info("loadSalesEUMarket selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                            if (selectedCompanies.Count > 1)
                             {
-                                if (isInSubstanceList(pIdODSReporting, substance))
+                                throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in SalesEUMarket/SaleEUQuantity.");
+                            }
+                        }
+                        //throw new XMLValidationException("The usetype " + value + " appears more than one time in SalesEUMarket/CompanyQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("SaleEUQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        //Search if the comany exists
+                        int company = -1;
+                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
+                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
+                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
+                        if (country > -1)
+                        {
+                            company = getCompanyId(companyName, companyAddress, country);
+                            if (company < 0)
+                            {
+                                CompaniesLazy newCompany = new CompaniesLazy();
+                                newCompany.name = companyName;
+                                newCompany.address = companyAddress;
+                                newCompany.country = country;
+                                db.CompaniesLazy.Add(newCompany);
+                                storeInDB();
+                                company = newCompany.id;
+                            }
+
+                            foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                            {
+                                long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                                if (substance > -1)
                                 {
-                                    ReportSubstances myElement = new ReportSubstances();
-                                    myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = getSectionId(Constants.cteScreen10);
-                                    myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                    myElement.idSubstance = substance;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    myElement.company = company;
-                                    db.ReportSubstances.Add(myElement);
+                                    if (isInSubstanceList(pIdODSReporting, substance))
+                                    {
+                                        ReportSubstances myElement = new ReportSubstances();
+                                        myElement.idODSReporting = pIdODSReporting;
+                                        myElement.idSection = getSectionId(Constants.cteScreen10);
+                                        myElement.useType = (int)usetype;
+                                        myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                        myElement.idSubstance = substance;
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.company = company;
+                                        db.ReportSubstances.Add(myElement);
+                                    }
+                                    else
+                                    {
+                                        _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    }
                                 }
                                 else
                                 {
-                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-                            else
-                            {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                            }
+
+
                         }
-
-
+                        else
+                        {
+                            _errors.Add("The country " + element.SelectSingleNode("Company/Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        }
                     }
                     else
                     {
-                        _errors.Add("The country " + element.SelectSingleNode("Company/Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
-                }
-                else
-                {
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                 }
             }
         }
@@ -893,79 +916,82 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadExportFromEU(XmlNode pNode, long pIdODSReporting)
         {
-            //All the usetypes for this section
-            List<string> lstUseTypes = pNode.SelectNodes("ExportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-
-            foreach (string value in lstUseTypes)
+            if (pNode.HasChildNodes == true)
             {
-                Log.info("loadExportFromEU lstUseTypes: " + value);
-                XmlNodeList selectedSubjects = pNode.SelectNodes("ExportQuantity/Subject[@usetype='" + value + "']");
-                if (selectedSubjects.Count > 1 && value != "other")
-                {
-                    Log.info("loadExportFromEU lstUseTypes: " + value + "has more than 1 result");
-                    //Ask for the country if the subject appears more than one times
-                    foreach (XmlNode subject in selectedSubjects)
-                    {
-                        XmlNode parent = subject.ParentNode;
-                        string country = parent.SelectSingleNode("Country").InnerText;
-                        Log.info("loadExportFromEU Country: " + country);
-                        //Should we check the subject description value when it is "other"??
-                        XmlNodeList selectedCompanies = pNode.SelectNodes("ExportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "']");
-                        Log.info("loadExportFromEU selectedCompanies.Count: " + selectedCompanies.Count.ToString());
-                        if (selectedCompanies.Count > 1)
-                        {
-                            throw new XMLValidationException("The usetype " + value + " for " + country + " appears more than one time in ExportFromEU/ExportQuantity.");
-                        }
-                    }
-                    //throw new XMLValidationException("The usetype " + value + " appears more than one time in ExportFromEU/ExportQuantity.");
-                }
-            }
+                //All the usetypes for this section
+                List<string> lstUseTypes = pNode.SelectNodes("ExportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
 
-            foreach (XmlNode element in pNode.SelectNodes("ExportQuantity"))
-            {
-                long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
-                if (usetype > -1)
+                foreach (string value in lstUseTypes)
                 {
-                    int country = getCountryId(element.SelectSingleNode("Country").InnerText);
-                    if (country > -1)
+                    Log.info("loadExportFromEU lstUseTypes: " + value);
+                    XmlNodeList selectedSubjects = pNode.SelectNodes("ExportQuantity/Subject[@usetype='" + value + "']");
+                    if (selectedSubjects.Count > 1 && value != "other")
                     {
-                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                        Log.info("loadExportFromEU lstUseTypes: " + value + "has more than 1 result");
+                        //Ask for the country if the subject appears more than one times
+                        foreach (XmlNode subject in selectedSubjects)
                         {
-                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                            if (substance > -1)
+                            XmlNode parent = subject.ParentNode;
+                            string country = parent.SelectSingleNode("Country").InnerText;
+                            Log.info("loadExportFromEU Country: " + country);
+                            //Should we check the subject description value when it is "other"??
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("ExportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "']");
+                            Log.info("loadExportFromEU selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                            if (selectedCompanies.Count > 1)
                             {
-                                if (isInSubstanceList(pIdODSReporting, substance))
+                                throw new XMLValidationException("The usetype " + value + " for " + country + " appears more than one time in ExportFromEU/ExportQuantity.");
+                            }
+                        }
+                        //throw new XMLValidationException("The usetype " + value + " appears more than one time in ExportFromEU/ExportQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("ExportQuantity"))
+                {
+                    long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    if (usetype > -1)
+                    {
+                        int country = getCountryId(element.SelectSingleNode("Country").InnerText);
+                        if (country > -1)
+                        {
+                            foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                            {
+                                long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                                if (substance > -1)
                                 {
-                                    ReportSubstances myElement = new ReportSubstances();
-                                    myElement.idODSReporting = pIdODSReporting;
-                                    myElement.idSection = getSectionId(Constants.cteScreen11);
-                                    myElement.useType = (int)usetype;
-                                    myElement.subject = element.SelectSingleNode("Subject").InnerText;
-                                    myElement.idSubstance = substance;
-                                    myElement.country = country;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    db.ReportSubstances.Add(myElement);
+                                    if (isInSubstanceList(pIdODSReporting, substance))
+                                    {
+                                        ReportSubstances myElement = new ReportSubstances();
+                                        myElement.idODSReporting = pIdODSReporting;
+                                        myElement.idSection = getSectionId(Constants.cteScreen11);
+                                        myElement.useType = (int)usetype;
+                                        myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                        myElement.idSubstance = substance;
+                                        myElement.country = country;
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        db.ReportSubstances.Add(myElement);
+                                    }
+                                    else
+                                    {
+                                        _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    }
                                 }
                                 else
                                 {
-                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-                            else
-                            {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                            }
+                        }
+                        else
+                        {
+                            _errors.Add("The country " + element.SelectSingleNode("Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
                         }
                     }
                     else
                     {
-                        _errors.Add("The country " + element.SelectSingleNode("Country").InnerText + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't exist");
+                        //Usetype doesn't exists, markit as error
+                        _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
-                }
-                else
-                {
-                    //Usetype doesn't exists, markit as error
-                    _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                 }
             }
         }
@@ -979,103 +1005,103 @@ namespace ODSForms.Objects
         {
             if (pNode.HasChildNodes == true)
             { 
-            List<string> lst = pNode.SelectNodes("ProcessQuantity/Process//@code").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
-            {
-                if (pNode.SelectNodes("ProcessQuantity/Emissions/Quantity/Subject[@usetype='" + value + "']").Count > 1 && value != "000 FDST other")
+                List<string> lst = pNode.SelectNodes("ProcessQuantity/Process//@code").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+                foreach (string value in lst)
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in PauFdst/ProcessQuantity.");
-                }
-            }
-            //Store in the field the coments for this element
-            db.ODSReporting.Find(pIdODSReporting).PauFdstcomments = pNode.SelectSingleNode("Comments").InnerText;
-            foreach (XmlNode element in pNode.SelectNodes("ProcessQuantity"))
-            {
-                int process = getProccessIdByDesc(element.SelectSingleNode("Process").Attributes["code"].Value);
-                if (process > -1)
-                {
-                    ProcessByQyt myElement = new ProcessByQyt();
-                    myElement.idODSReporting = pIdODSReporting;
-                    myElement.idProcessCode = process;
-                    myElement.comment = element.SelectSingleNode("Process").Attributes["comment"].Value;
-                    myElement.containment = element.SelectSingleNode("Process").Attributes["containment"].Value;
-                    //element.SelectSingleNode("Process").Attributes["code"].Value has the short description of the process
-                    myElement.code = db.Process.Find(process).code;
-                    db.ProcessByQyt.Add(myElement);
-                    storeInDB();
-                    foreach (XmlNode quantity in element.SelectNodes("MakeUp/Quantity"))
+                    if (pNode.SelectNodes("ProcessQuantity/Emissions/Quantity/Subject[@usetype='" + value + "']").Count > 1 && value != "000 FDST other")
                     {
-                        long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                        if (substance > -1)
+                        throw new XMLValidationException("The usetype " + value + " appears more than one time in PauFdst/ProcessQuantity.");
+                    }
+                }
+                //Store in the field the coments for this element
+                db.ODSReporting.Find(pIdODSReporting).PauFdstcomments = pNode.SelectSingleNode("Comments").InnerText;
+                foreach (XmlNode element in pNode.SelectNodes("ProcessQuantity"))
+                {
+                    int process = getProccessIdByDesc(element.SelectSingleNode("Process").Attributes["code"].Value);
+                    if (process > -1)
+                    {
+                        ProcessByQyt myElement = new ProcessByQyt();
+                        myElement.idODSReporting = pIdODSReporting;
+                        myElement.idProcessCode = process;
+                        myElement.comment = element.SelectSingleNode("Process").Attributes["comment"].Value;
+                        myElement.containment = element.SelectSingleNode("Process").Attributes["containment"].Value;
+                        //element.SelectSingleNode("Process").Attributes["code"].Value has the short description of the process
+                        myElement.code = db.Process.Find(process).code;
+                        db.ProcessByQyt.Add(myElement);
+                        storeInDB();
+                        foreach (XmlNode quantity in element.SelectNodes("MakeUp/Quantity"))
                         {
-                            if (isInSubstanceList(pIdODSReporting, substance))
+                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                            if (substance > -1)
                             {
-                                ReportSubstancesProcess myElementChild = new ReportSubstancesProcess();
-                                myElementChild.idProcessByQty = myElement.id;
-                                myElementChild.idSection = 4;
-                                myElementChild.idSubstance = substance;
-                                if (quantity.SelectSingleNode("Value").InnerText != "")
+                                if (isInSubstanceList(pIdODSReporting, substance))
                                 {
-                                    myElementChild.quantity = decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    ReportSubstancesProcess myElementChild = new ReportSubstancesProcess();
+                                    myElementChild.idProcessByQty = myElement.id;
+                                    myElementChild.idSection = 4;
+                                    myElementChild.idSubstance = substance;
+                                    if (quantity.SelectSingleNode("Value").InnerText != "")
+                                    {
+                                        myElementChild.quantity = decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    }
+                                    if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
+                                    {
+                                        myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
+                                    }
+                                    db.ReportSubstancesProcess.Add(myElementChild);
                                 }
-                                if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
+                                else
                                 {
-                                    myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
                                 }
-                                db.ReportSubstancesProcess.Add(myElementChild);
                             }
                             else
                             {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-                        else
+                        foreach (XmlNode quantity in element.SelectNodes("Emissions/Quantity"))
                         {
-                            _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                        }
-                    }
-                    foreach (XmlNode quantity in element.SelectNodes("Emissions/Quantity"))
-                    {
-                        long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                        if (substance > -1)
-                        {
-                            if (isInSubstanceList(pIdODSReporting, substance))
+                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                            if (substance > -1)
                             {
-                                ReportSubstancesProcess myElementChild = new ReportSubstancesProcess();
-                                myElementChild.idProcessByQty = myElement.id;
-                                myElementChild.idSection = 5;
-                                myElementChild.idSubstance = substance;
-                                if (quantity.SelectSingleNode("Value").InnerText != "")
+                                if (isInSubstanceList(pIdODSReporting, substance))
                                 {
-                                    myElementChild.quantity = decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    ReportSubstancesProcess myElementChild = new ReportSubstancesProcess();
+                                    myElementChild.idProcessByQty = myElement.id;
+                                    myElementChild.idSection = 5;
+                                    myElementChild.idSubstance = substance;
+                                    if (quantity.SelectSingleNode("Value").InnerText != "")
+                                    {
+                                        myElementChild.quantity = decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    }
+                                    if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
+                                    {
+                                        myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
+                                    }
+                                    db.ReportSubstancesProcess.Add(myElementChild);
                                 }
-                                if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
+                                else
                                 {
-                                    myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
                                 }
-                                db.ReportSubstancesProcess.Add(myElementChild);
                             }
                             else
                             {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-                        else
-                        {
-                            _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                        }
+
+
+                        storeInDB();
                     }
 
-
-                    storeInDB();
+                    else
+                    {
+                        //Usetype doesn't exists, mark it as error
+                        _errors.Add("The process " + element.SelectSingleNode("Process").Attributes["code"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the proccess list");
+                    }
                 }
-
-                else
-                {
-                    //Usetype doesn't exists, mark it as error
-                    _errors.Add("The process " + element.SelectSingleNode("Process").Attributes["code"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the proccess list");
-                }
-            }
             }
         }
 
@@ -1086,52 +1112,55 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadDestruction(XmlNode pNode, long pIdODSReporting)
         {
-            List<string> lst = pNode.SelectNodes("DestructionQuantity/DestructionTechnology//@code").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
-            foreach (string value in lst)
+            if (pNode.HasChildNodes == true)
             {
-                if (pNode.SelectNodes("DestructionQuantity/DestructionTechnology[@code='" + value + "']").Count > 1 && value != "other")
+                List<string> lst = pNode.SelectNodes("DestructionQuantity/DestructionTechnology//@code").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+                foreach (string value in lst)
                 {
-                    throw new XMLValidationException("The usetype " + value + " appears more than one time in Destruction/DestructionQuantity.");
-                }
-            }
-
-            foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))
-            {
-                int destruction = getDestructionId(element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value);
-                if (destruction > -1)
-                {
-                    foreach (XmlNode quantity in element.SelectNodes("Quantity"))
+                    if (pNode.SelectNodes("DestructionQuantity/DestructionTechnology[@code='" + value + "']").Count > 1 && value != "other")
                     {
-                        long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
-                        if (substance > -1)
+                        throw new XMLValidationException("The usetype " + value + " appears more than one time in Destruction/DestructionQuantity.");
+                    }
+                }
+
+                foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))
+                {
+                    int destruction = getDestructionId(element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value);
+                    if (destruction > -1)
+                    {
+                        foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                         {
-                            if (isInSubstanceList(pIdODSReporting, substance))
+                            long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
+                            if (substance > -1)
                             {
-                                ReportSubstances myElement = new ReportSubstances();
-                                myElement.idODSReporting = pIdODSReporting;
-                                myElement.idSection = getSectionId(Constants.cteScreen14);
-                                myElement.useType = 3; //destruction type
-                                myElement.destructionCode = destruction;
-                                myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
-                                myElement.idSubstance = substance;
-                                myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                db.ReportSubstances.Add(myElement);
+                                if (isInSubstanceList(pIdODSReporting, substance))
+                                {
+                                    ReportSubstances myElement = new ReportSubstances();
+                                    myElement.idODSReporting = pIdODSReporting;
+                                    myElement.idSection = getSectionId(Constants.cteScreen14);
+                                    myElement.useType = 3; //destruction type
+                                    myElement.destructionCode = destruction;
+                                    myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
+                                    myElement.idSubstance = substance;
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    db.ReportSubstances.Add(myElement);
+                                }
+                                else
+                                {
+                                    _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                }
                             }
                             else
                             {
-                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") doesn't match any substance with in the allowed substance list");
+                                _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-                        else
-                        {
-                            _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
-                        }
                     }
-                }
-                else
-                {
-                    //Usetype doesn't exists, markit as error
-                    _errors.Add("The destruction " + element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    else
+                    {
+                        //Usetype doesn't exists, markit as error
+                        _errors.Add("The destruction " + element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
+                    }
                 }
             }
         }
