@@ -71,7 +71,6 @@ namespace ODSForms.Objects
                 Log.info("loadFromXML loadContacts done ");
                 nSubstances = loadSubstances(root.SelectNodes("ODSSubstances/Substance"), reportId);
                 Log.info("loadFromXML loadSubstances: " + nSubstances.ToString());
-
                 loadTotalProduction(root.SelectSingleNode("ODSQuantities/TotalProduction"), reportId);
                 Log.info("loadFromXML loadTotalProduction done ");
                 loadIndustrialRationalisation(root.SelectSingleNode("ODSQuantities/IndustrialRationalisation"), reportId);
@@ -978,7 +977,8 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadPauFdst(XmlNode pNode, long pIdODSReporting)
         {
-
+            if (pNode.HasChildNodes == true)
+            { 
             List<string> lst = pNode.SelectNodes("ProcessQuantity/Process//@code").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
             foreach (string value in lst)
             {
@@ -1069,11 +1069,13 @@ namespace ODSForms.Objects
 
                     storeInDB();
                 }
+
                 else
                 {
                     //Usetype doesn't exists, mark it as error
                     _errors.Add("The process " + element.SelectSingleNode("Process").Attributes["code"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the proccess list");
                 }
+            }
             }
         }
 
