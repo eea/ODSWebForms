@@ -327,7 +327,8 @@ namespace ODSForms.Controllers
             */
 
             string xml = System.IO.File.ReadAllText(Server.MapPath("~/Content/ods-stocks.xml"));
-            xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n", " ");
+            xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + Environment.NewLine, "");
+            xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n", "");
             SqlParameter param1 = new SqlParameter("@CompanyId", ((Traveler)Session["TRAVELER"]).CompanyCode);
 
             SqlParameter param2 = new SqlParameter("@XML", xml);

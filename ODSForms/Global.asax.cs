@@ -44,7 +44,7 @@ namespace ODSForms
             if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
             {
 
-                Uri url = new Uri("https://bdr-test.eionet.europa.eu/acl_users/cookie_auth/login?came_from=/&__ac_name=carraand&__ac_password=Lekanda514");
+                Uri url = new Uri("https://bdr-test.eionet.europa.eu/acl_users/cookie_auth/login?came_from=/&__ac_name=carraand&__ac_password=Argalario514");
                 System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
                    | System.Net.SecurityProtocolType.Tls
                    | System.Net.SecurityProtocolType.Tls11

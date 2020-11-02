@@ -217,7 +217,13 @@ namespace ODSForms.Controllers
 
         private void loadStores()
         {
+            string xml = System.IO.File.ReadAllText(Server.MapPath("~/Content/ods-stocks.xml"));
+            xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n", " ");
+            SqlParameter param1 = new SqlParameter("@CompanyId", ((Traveler)Session["TRAVELER"]).CompanyCode);
 
+            SqlParameter param2 = new SqlParameter("@XML", xml);
+            db.Database.ExecuteSqlCommand("ImportStocks @CompanyId, @XML", param1, param2);
+            /*reactivate when the Stocks Api is available
             Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["STOCKDATA"]);
 
             StocksData newStock = null;
@@ -233,25 +239,25 @@ namespace ODSForms.Controllers
                 }
                 //Load the new ones
                 foreach (var stock in jObject["licences"])
-                {
-                    /*How is the response?*/
-                    newStock = new StocksData();
-                    newStock.is_virgin = (((string)stock["substance"]) == "true") ? true : false;
-                    newStock.result = (int)stock["company_id"];
-                    newStock.stockYear = (string)stock["stockYear"]; //country 
-                    newStock.substance_name_form = year;
-                    newStock.code = companyCode;
+                {*/
+            /*How is the response?*/
+            /*newStock = new StocksData();
+            newStock.is_virgin = (((string)stock["substance"]) == "true") ? true : false;
+            newStock.result = (int)stock["company_id"];
+            newStock.stockYear = (string)stock["stockYear"]; //country 
+            newStock.substance_name_form = year;
+            newStock.code = companyCode;
 
-                    db.StocksData.Add(newStock);
+            db.StocksData.Add(newStock);
 
-                }
-                storeInDB();
-            }
-            else
-            {
-                //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
+        }
+        storeInDB();
+    }
+    else
+    {
+        //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
 
-            }
+    }*/
 
         }
 
@@ -300,7 +306,7 @@ namespace ODSForms.Controllers
         private Newtonsoft.Json.Linq.JObject callJson(string pAction)
         {
             string url = ((Traveler)Session["TRAVELER"]).Envelope + pAction;
-            return Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
+            return Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(), getBakerSesion());
         }
 
         public ActionResult Export()
@@ -322,13 +328,14 @@ namespace ODSForms.Controllers
             {
                 htmlpathern = htmlpathern.Replace("{blockerdesc}", ConstantsQA.blockerdesc);
             }
-            else {
+            else
+            {
                 htmlpathern = htmlpathern.Replace("{blockerdesc}", "");
             }
 
             if (myModel.BlockerCount == 0)
             {
-               htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.countOk);
+                htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.countOk);
             }
             else
             {
@@ -562,6 +569,6 @@ namespace ODSForms.Controllers
             }
         }
     }
-    }
-   
-    
+}
+
+
