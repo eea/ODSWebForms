@@ -302,8 +302,9 @@ namespace ODSForms.Controllers
             _traveldata.ReportId = reportId;
             _traveldata.ReportYear = year;
             Session.Add("TRAVELER", _traveldata);
-            return RedirectToAction("Index", "ReportInfo");
-       }
+            //return RedirectToAction("Index", "ReportInfo");
+            return RedirectToAction("Index", "CompanyReports");
+        }
 
 
 

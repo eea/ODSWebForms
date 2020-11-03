@@ -1150,7 +1150,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a To &apos;Confirm the information on transactions&apos; you need to confirm your company information first..
+        ///   Busca una cadena traducida similar a To confirm the information on transactions you need to confirm your company information first..
         /// </summary>
         public static string p_complete_company_info_text {
             get {

@@ -202,7 +202,7 @@
     <value>Confirm the information on transactions (Year, Activities)</value>
   </data>
   <data name="p_complete_company_info_text" xml:space="preserve">
-    <value>To 'Confirm the information on transactions' you need to confirm your company information first.</value>
+    <value>To confirm the information on transactions you need to confirm your company information first.</value>
   </data>
   <data name="contactPerson" xml:space="preserve">
     <value>Contact person</value>

@@ -3,6 +3,11 @@
     <div class="col-lg-6">
         <div class="row">
             <div class="col-lg-1"></div>
+            <div class="col-lg-10">Do not include any data from legal entities other than the one indicated below (e.g. subsidiaries or sister companies). Each legal entity needs to complete an individual form.</div>
+            <div class="col-lg-1"></div>
+        </div>
+        <div class="row">
+            <div class="col-lg-1"></div>
             <div class="col-lg-4">@ODSForms.Resources.Resource.companyId</div>
             <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.code, new { @readonly = "readonly" })</div>
             <div class="col-lg-1"></div>
@@ -66,7 +71,7 @@
                                         <div class="row">
                                             <div class="col-lg-1"><span class="glyphicon glyphicon-user"></span></div>
                                             <div class="col-lg-8" onclick="showMoreInfo(@contact.idContactInfo);">@contact.ContactPerson</div>
-                                            <div class="col-lg-3"><input type="checkbox" name="contact_@contact.ContactPerson" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" @((Model.Contacts.Find(c=> c.ContactPerson == @contact.ContactPerson) != null) ? "checked='checked'" : "") /></div>
+                                            <div class="col-lg-3"><input type="checkbox" name="contact_@contact.ContactPerson" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) != null) ? "checked='checked'" : "") /></div>
                                         </div>
                                         <div id="info_@contact.idContactInfo" style="display:none;">
                                             <div class="row">
@@ -88,14 +93,19 @@
                     </div>
                 </div>
             </div>
+            <div class="col-lg-7" style="text-align:center;padding:10px; max-width:500px; max-height:300px; background-color:lightgray;">
+                <b>Important note:</b></br></br>
+                Please make sure that all the information provided in this page is correct befor clicking on the 'Confirm' button. After this point you will not be able to change your company data.</br></br>
+                For adjustments related to company information, please contact CLIMA-ODS@ec.europa.eu</br>
+            </div>
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-7" style="text-align:right;padding:10px;">
+        <div class="col-lg-7" style="text-align:left;padding:10px;">
             @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
-            <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" class="btn btn-success" />
+            <input type="button" id="validateCompany" value="Validate company data" onclick="validateCompanyData();" title="You need to validate the company data in order to proceed." class="btn btn-success" />
 
-            <input type="button" id="reloadCompany" value="Reload Company Info." onclick="reloadCompanyInfo();" class="btn btn-primary" />
+            <input type="button" id="reloadCompany" value="Reload company info" onclick="reloadCompanyInfo();" class="btn btn-primary" />
         </div>
     </div>
 </div>
