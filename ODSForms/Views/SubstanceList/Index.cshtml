@@ -17,6 +17,7 @@
             $("#selectedSubstances").prop("selectedIndex", -1);
         }
     }
+
     function remove(pLi) {
 
         $("#li_" + pLi).remove();
@@ -38,6 +39,25 @@
     $(document).on("click", "#previousStepBtn", function (e) {
         abortValidation = true;
     })
+    
+    $(document).on("click", "#saveBtn", function (e) {
+        abortValidation = true;
+    })
+    
+    $(document).on("click", "#saveAndCloseBtn", function (e) {
+        abortValidation = true;
+    })
+
+    $(document).on("click", "#tabSaveBtnCompanyInfo", function (e) {
+        abortValidation = true;
+    })
+
+    $(document).on("click", "#tabSaveBtn", function (e) {
+        if ($('#selectedSubstances li').length == 0) {
+            abortValidation = false;
+        }
+    })
+    
 
 
 </script>
@@ -74,7 +94,7 @@
 
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px">Edit report: Substances</h1>
+        <h1 style="float:left; margin-left:15px"><b>Ozone-Depleting Substances Report</b></h1>
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -90,7 +110,7 @@
         <div class="row">
             <div class="col-lg-12">
                 <div>
-                    <h2><span>@ODSForms.Resources.Resource.label_substance</span></h2>
+                    <h2><span>@ODSForms.Resources.Resource.p2_h2</span></h2> <!--<h2><span>@ODSForms.Resources.Resource.label_substance</span></h2>-->
                     <div>
                         @Html.HiddenFor(model => model.ReportId)
                         <div class="row">

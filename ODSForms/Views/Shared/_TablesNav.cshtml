@@ -3,7 +3,7 @@
         <div class="nav">
             <ul style="background-color: #00446a; list-style-image:none; list-style-type:none; margin-left:10px" >
                 <li class="@(ViewBag.CurrentPage == 1 ? "active" : "")" style="cursor:pointer">
-                    <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "ReportInfo")" id="tabSaveBtn">@ODSForms.Resources.Resource.btn_page1</a>
+                    <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "ReportInfo")" id="tabSaveBtnCompanyInfo">@ODSForms.Resources.Resource.btn_page1</a>
                 </li>
                 @{ if (ViewBag.CurrentPage > 1)
                     {

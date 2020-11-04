@@ -75,9 +75,15 @@ namespace ODSForms.Controllers
                 //Get the previous substances
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<long> previousSubstances = db.SubstancesInReport.Where(rs => rs.reportId == reportId).Select(rs => rs.substanceId).ToList<long>();
-                previousSubstances.Sort();
+                //previousSubstances.Sort();
                 //Get the new list of substances
                 List<long> actualSubstances = new List<long>();
+
+                if (pForm.AllKeys.Where(ak => ak.Contains("hdn_")).Count() == 0)
+                {
+                    ((Objects.Traveler)Session["TRAVELER"]).Substances.Clear();
+                }
+
                 if (pForm.AllKeys.Where(ak => ak.Contains("hdn_")).Count() > 0)
                 {
                     ((Objects.Traveler)Session["TRAVELER"]).Substances.Clear();
@@ -93,7 +99,7 @@ namespace ODSForms.Controllers
                         actualSubstances.Add(substanceLazy.Id);
                     }
                 }
-                actualSubstances.Sort();
+                //actualSubstances.Sort();
 
                 //Remove previous substances that are no longer selected
                 List<SubstancesInReport> ListOfSubatancesInReport = db.SubstancesInReport.Where(rs => rs.reportId == reportId && (previousSubstances.Contains(rs.substanceId) && !actualSubstances.Contains(rs.substanceId))).ToList();

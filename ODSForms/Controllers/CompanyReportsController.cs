@@ -23,7 +23,7 @@ namespace ODSForms.Controllers
             // if (Session["TRAVELER"] != null) Session.Remove("TRAVELER");
             int companyid = ((Traveler)Session["TRAVELER"]).CompanyId;
 
-            ((Traveler)Session["TRAVELER"]).resetReport();
+            //((Traveler)Session["TRAVELER"]).resetReport();
             //TODO remove this
             //myModel.Company = db.Companies.Find(Int32.Parse(ConfigurationManager.AppSettings["COMPANY"]));
             try

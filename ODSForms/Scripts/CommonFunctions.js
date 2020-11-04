@@ -215,6 +215,12 @@ $(document).on("click", "#tabSaveBtn", function (e) {
     SaveAjaxFormAndGoTo(url, 'POST', $("form").serialize(), returnUrl);
 });
 
+$(document).on("click", "#tabSaveBtnCompanyInfo", function (e) {
+    var url = $(this).data("url");
+    var returnUrl = $(this).data("returnurl");
+    SaveAjaxFormAndGoTo(url, 'POST', $("form").serialize(), returnUrl);
+});
+
 function refreshPattern() {
     $('input[type=number]').keypress(function (e) {
         //if the letter is not digit then display error and don't type anything
