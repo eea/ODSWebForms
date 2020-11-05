@@ -271,7 +271,7 @@
     <value>The report is certified</value>
   </data>
   <data name="p_certified_text" xml:space="preserve">
-    <value>The report is certified and successfully stored in BDR's envelope. Continue with BDR envelope to finalise the submission by running automatic QA and submitting the envelope. Click "Reopen form" button to re_edit the report.</value>
+    <value>The report is certified and successfully stored in BDR's envelope. Continue with BDR envelope to finalise the submission by running automatic QA and submitting the envelope. Click "Reopen form" button to re-edit the report.</value>
   </data>
   <data name="p_note1" xml:space="preserve">
     <value>Important note:</value>

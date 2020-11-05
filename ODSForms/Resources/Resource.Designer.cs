@@ -1123,7 +1123,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a The report is certified and successfully stored in BDR&apos;s envelope. Continue with BDR envelope to finalise the submission by running automatic QA and submitting the envelope. Click &quot;Reopen form&quot; button to re_edit the report..
+        ///   Busca una cadena traducida similar a The report is certified and successfully stored in BDR&apos;s envelope. Continue with BDR envelope to finalise the submission by running automatic QA and submitting the envelope. Click &quot;Reopen form&quot; button to re-edit the report..
         /// </summary>
         public static string p_certified_text {
             get {

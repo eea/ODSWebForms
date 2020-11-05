@@ -58,7 +58,7 @@
 <div class="container-fluid" id="workarea">
     <!-- Company info -->
     <div class="row">
-        <h1 style="float:left; margin-left:25px">Company details, transactions and year</h1>
+        <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
         <!-- Company info -->
         <div style="float:right; margin-right:15px">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -82,10 +82,10 @@
             <hr style="border-color:transparent;">
             <div>
                 @Html.HiddenFor(x => x.Status)
-                <input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" class="btn btn-primary" onclick="fncGetXMLFile();">
+                <!--input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" class="btn btn-primary" onclick="fncGetXMLFile();"-->
                 <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Model.Envelope'" />
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
-                <input type="button" id="cancelBtn" name="cancelBtn" value="@ODSForms.Resources.Resource.label_cancle"  class="btn btn-primary"  onclick="location.href='@Url.Action("Index","CompanyReports")'">
+                <!--input type="button" id="cancelBtn" name="cancelBtn" value="@ODSForms.Resources.Resource.label_cancle"  class="btn btn-primary"  onclick="location.href='@Url.Action("Index","CompanyReports")'"-->
 
             </div>
         </fieldset>
