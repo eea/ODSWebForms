@@ -5,21 +5,19 @@
 }
 
 function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
-    if (formIsValid()) {
-        $.ajax({
-            type: httpMethod,
-            url: targetUrl,
-            data: serializedForm,
-            cache: false,
-            async: true,
-            success: function (data) {
-                onSuccess(data);
-            },
-            error: function (data) {
-                ReportError(data);
-            }
-        });
-    }
+    $.ajax({
+        type: httpMethod,
+        url: targetUrl,
+        data: serializedForm,
+        cache: false,
+        async: true,
+        success: function (data) {
+            onSuccess(data);
+        },
+        error: function (data) {
+            ReportError(data);
+        }
+    });
 }
 
 function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuccess) {
@@ -94,6 +92,21 @@ function SaveAjaxFormAndContinueTo(targetUrl, httpMethod, serializedForm) {
     }
 }
 
+function SaveAjaxFormAndGoToPrevious(targetUrl, httpMethod, serializedForm) {
+    $.ajax({
+        type: httpMethod,
+        url: targetUrl,
+        data: serializedForm,
+        cache: false,
+        async: true,
+        success: function (data) {
+            window.location.href = data;
+        },
+        error: function (data) {
+            ReportError(data);
+        }
+    });
+}
 
 function fncUploadXMLToBDR(pBlob, pName) {
     var form_data = new FormData();
@@ -272,7 +285,7 @@ $(document).on("click", "#previousStepBtn", function (e) {
     var url = $("#reportForm").attr("action");
     var form = $("form[id=reportForm]").serialize();
     form = form + "&submit=Previous";
-    SaveAjaxFormAndContinueTo(url, 'POST', form);
+    SaveAjaxFormAndGoToPrevious(url, 'POST', form);
 })
 
 $(document).on("click", "#runQABtn", function (e) {
