@@ -216,7 +216,7 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        //contact.idContactInfo = (long)new Random(i).Next();
+                        contact.idContactInfo = (long)new Random(i).Next();
                         contact.ContactPerson = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
                         contact.Email = ((string)contac["email"]);
                         contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");

@@ -93,7 +93,7 @@
                             $("#Company_EoriCode").removeAttr("readonly");
                             $("#Company_VatCode").removeAttr("readonly");
                             $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                            //$("#btnYearTransactions").val("Validate Year and transactions");
+                            $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
                             $("#validateCompany").removeAttr("disabled")
                             //activateTY(false);
                             $("#reloadCompany").removeAttr("disabled");
@@ -196,7 +196,7 @@
         </style>
         <div class="container-fluid" id="workarea">
             <div class="row">
-                <h1 style="float:left; margin-left: 15px">Company details, transactions and year</h1>
+                <h1 style="float:left; margin-left: 15px"><b>Ozone-Depleting Substances Report</b></h1>
                 <!-- Company info -->
                 <div style="float:right; margin-right: 15px">
                     <ul style="border:solid; border-width: 1px; list-style:none">
@@ -207,7 +207,7 @@
                 </div>
             </div>
             <div class="row">
-                <h1 style="float:left; margin-left: 15px"><b>Ozone-Depleting Substances Report</b></h1>
+                <h1 style="float:left; margin-left: 15px">Company details, transactions and year</h1>
             </div>
             @*@Html.Partial("_TablesNav")*@
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))

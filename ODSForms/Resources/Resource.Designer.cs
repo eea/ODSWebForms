@@ -655,7 +655,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Ozone_Depleting Substances Report.
+        ///   Busca una cadena traducida similar a Ozone-Depleting Substances Report.
         /// </summary>
         public static string h1 {
             get {
@@ -1240,7 +1240,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a To start select a use by clicking on the &quot;Add&quot; button below..
+        ///   Busca una cadena traducida similar a To start select a use from the drop-down menu and click on the “Add use type” button..
         /// </summary>
         public static string p_first_select_use {
             get {

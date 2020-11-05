@@ -121,7 +121,7 @@
     <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
   <data name="h1" xml:space="preserve">
-    <value>Ozone_Depleting Substances Report</value>
+    <value>Ozone-Depleting Substances Report</value>
   </data>
   <data name="h_language" xml:space="preserve">
     <value>Language:</value>
@@ -637,7 +637,7 @@
     <value>Before completing this form please read the reporting manual available on our website:</value>
   </data>
   <data name="p_first_select_use" xml:space="preserve">
-    <value>To start select a use by clicking on the "Add" button below.</value>
+    <value>To start select a use from the drop-down menu and click on the “Add use type” button.</value>
   </data>
   <data name="p_first_select_process" xml:space="preserve">
     <value>To start select a process by clicking on the "Add" button below.</value>
