@@ -44,7 +44,7 @@
             //if ($("#selUseTypes option:selected").val() != 1 && $("#CompanyName").val() != "" && $("#CompanyAddress").val() != "" && $("#CompanyCountry option:selected").val() != "") {
             var text = $("#selUseTypes option:selected").text().replace('(specify)', '').trim();
             var rowId = Date.now();
-            var newRow = "<tr id=\"row_" + rowId + "\"><td class=\"sticky\">";
+            var newRow = "<tr id=\"row_" + rowId + "\"><td>";
 
             //Company
             newRow += $("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").text();
@@ -58,7 +58,7 @@
             }else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
                 text = text + ":" + $("#otherType").val();
             }
-            newRow += "<td class=\"sticky2\">" + text;
+            newRow += "<td>" + text;
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
                 newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#otherType").val() + "\"/>";
             }
@@ -174,100 +174,11 @@
         return toReturn;
     }
 
-    var abortValidation = false;
-
-    $(document).on("click", "#previousStepBtn", function (e) {
-        abortValidation = true;
-    })
-
-    $(document).on("click", "#saveBtn", function (e) {
-        abortValidation = true;
-    })
-
-    $(document).on("click", "#saveAndCloseBtn", function (e) {
-        abortValidation = true;
-    })
-
-    $(document).on("click", "#tabSaveBtnCompanyInfo", function (e) {
-        abortValidation = true;
-    })
-
-    $(document).on("click", "#tabSaveBtn", function (e) {
-        /*if ($('#selectedSubstances li').length == 0) {
-            abortValidation = false;
-        }*/
-        var rows = $("#dataTable tbody tr");
-        //check if there are use-type rows without quantities
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
-            var rowEmpty = true;
-            for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
-                    abortValidation = true;
-                    rowEmpty = false;//20201105 12:58
-                    break;
-                }
-            }
-            if (rowEmpty) {
-                //abortValidation = false;
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
-            }
-        }
-    })
-
-    $(document).on("click", "#nextStepBtn", function (e) {
-        var rows = $("#dataTable tbody tr");
-        //check if there are use-type rows without quantities
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
-            var rowEmpty = true;
-            for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
-                    abortValidation = true;
-                    rowEmpty = false;
-                    break;
-                }
-            }
-            if (rowEmpty) {
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
-            }
-        }
-    })
-
-    $(document).on("click", "a[data-returnurl='/SubstanceList']", function (e) {
-        abortValidation = true;
-    })
-
-    $(document).on("click", "a[data-returnurl='/Table3']", function (e) {
-        abortValidation = true;
-    })
-
-    $(document).on("click", "a[data-returnurl='/Table4']", function (e) {
-        abortValidation = true;
-    })
-
-    /*$(document).on("click", "a[data-returnurl='/Table5']", function (e) {
-        alert("prueba");
-    })*/
-    
     function formIsValid() {
-        //
-        /*$('a[class="prueba"]').on("click", function (e) {
-            alert("prueba");
-        })*/
-        /*$('a[data-returnurl="/Table5"]').on("click", function (e) {
-            alert("prueba");
-        })*/
-        //
+
         anyRowEmpty = false;
         submitted = document.activeElement.value;
-        /*var rows = $("#dataTable tbody tr");
+        var rows = $("#dataTable tbody tr");
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input[type='number']");
@@ -285,12 +196,8 @@
             else {
                 $(rows[rowIndex]).css("border", "");
             }
-        }*/
-        //20201104
-        if (!abortValidation) {
-            anyRowEmpty = true;
         }
-        //
+
         if (anyRowEmpty) {
             window.setTimeout(function () {
                 var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
@@ -345,48 +252,13 @@
         }
     }
 
-    /*$(document).ready(function () {
-        var table = $('#dataTable').DataTable({
-            fixedColumns: {
-                leftColumns: 2
-            }
-        });
-    });*/
 
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 
-<style>
-    div.table-responsive-test {
-        overflow: scroll;
-    }
-
-    .table .sticky {
-        position: sticky;
-        left: 0;
-    }
-
-    .table thead th.sticky, .table tbody td.sticky, .table tfoot td.sticky {
-        position: sticky;
-        left: 0;
-        background: white;
-    }
-
-    .table thead th.sticky2, .table tbody td.sticky2, .table tfoot td.sticky2 {
-        position: sticky;
-        left: 100px;
-        background: white;
-    }
-
-    /*div.col-lg-12.table-responsive{
-        border-left: solid 1px black;
-        background-color: white;
-    }*/
-</style>
-
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px"><b>@ODSForms.Resources.Resource.h1</b></h1><!--<h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>-->
+        <h1 style="float:left; margin-left:15px"><b>@ODSForms.Resources.Resource.h1</b></h1>
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -413,63 +285,65 @@
         </div>
         <hr style="border-color:transparent;">
         <div class="row">
-            <!--<div class="col-lg-2"></div>-->
-            <div class="col-lg-12 table-responsive"> <!--<div class="col-lg-12 table-responsive-test">-->
-                <table id="dataTable" class="table" border="1" style="width:100%;">
-                    <thead>
-                        <tr>
-                            <th style="width: 100px;" class="sticky">@ODSForms.Resources.Resource.p4_undertaking</th><!--Create the header-->
-                            <th style="width:20%;" class="sticky2">@ODSForms.Resources.Resource.p4_use</th>
-                            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                            {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
-                            }
-                            <th style="width:2%;">&nbsp;</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (ODSForms.Objects.Table4Row row in Model.SelectedUseTypes)
-                        {
-                            <tr id="row_@row.RowCode">
-                                <td class="sticky">@row.getCompany() <input type="hidden" class="hiddenDescription" id="hdn_C_@row.UseType.@row.RowCode" name="hdn_C_@row.UseType.@row.RowCode" value="@row.getFullCompany()" /></td>
-                                <td class="sticky2">@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
-
+            <div class="col-lg-1"></div>
+            <div class="col-lg-10">
+                <div style="min-width:100%;overflow-y:auto;padding: 0;">
+                    <table id="dataTable" class="table" border="1" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p4_undertaking</th><!--Create the header-->
+                                <th style="width:20%;">@ODSForms.Resources.Resource.p4_use</th>
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                    var value = "";
-
-                                    value = Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString() : "";
-                                    if (value == "-1")
-                                    {
-                                        value = "";
-                                    }
-
-                                    <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
-                                <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
+                                <th style="width:2%;">&nbsp;</th>
                             </tr>
-                        }
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td class="sticky"><b>@ODSForms.Resources.Resource.total</b></td>
-                            <td class="sticky2">&nbsp;</td>
-                            @if (@Model.TotalRow != null)
+                        </thead>
+                        <tbody>
+                            @foreach (ODSForms.Objects.Table4Row row in Model.SelectedUseTypes)
                             {
-                                foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <th style="text-align:right">
-                                        @if (Model.TotalRow.ContainsKey(substance.Id))
-                                        {@Model.TotalRow[substance.Id]}
-                                    </th>
-                                }
+                                <tr id="row_@row.RowCode">
+                                    <td>@row.getCompany() <input type="hidden" class="hiddenDescription" id="hdn_C_@row.UseType.@row.RowCode" name="hdn_C_@row.UseType.@row.RowCode" value="@row.getFullCompany()" /></td>
+                                    <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
+
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        var value = "";
+
+                                        value = Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString() : "";
+                                        if (value == "-1")
+                                        {
+                                            value = "";
+                                        }
+
+                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
+                                    }
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
+                                </tr>
                             }
-                            <td>&nbsp;</td>
-                        </tr>
-                    </tfoot>
-                </table>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
+                                <td>&nbsp;</td>
+                                @if (@Model.TotalRow != null)
+                                {
+                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <th style="text-align:right">
+                                            @if (Model.TotalRow.ContainsKey(substance.Id))
+                                            {@Model.TotalRow[substance.Id]}
+                                        </th>
+                                    }
+                                }
+                                <td>&nbsp;</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
             </div>
-            <!--<div class="col-lg-2"></div>-->
+            <div class="col-lg-1"></div>
         </div>
         <hr style="border-color:transparent;">
         <div class="row">
