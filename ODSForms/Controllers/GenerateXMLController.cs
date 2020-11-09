@@ -818,7 +818,7 @@ namespace ODSForms.Controllers
 
 
                 xml.ODSQuantities.PauFdst.ProcessQuantity.Add(reportingODSQuantitiesPauFdstProcessQuantity);
-                xml.ODSQuantities.PauFdst.Comments = "";
+                xml.ODSQuantities.PauFdst.Comments = odsReporting.PauFdstcomments;
 
             }
 

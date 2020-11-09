@@ -939,4 +939,16 @@
   <data name="pri_CompanyDetails" xml:space="preserve">
     <value>Company details, transactions and year</value>
   </data>
+  <data name="p12_AddProcess" xml:space="preserve">
+    <value>Add process</value>
+  </data>
+  <data name="p12_Comments" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="p12_first_select_process" xml:space="preserve">
+    <value>To start select a process from the drop-down menu and click on the “Add process” button.</value>
+  </data>
+  <data name="p12_PAU_Mandatory" xml:space="preserve">
+    <value>The “Containment technologies used to minimise emissions (if applicable)” field is mandatory for Process Agent Uses</value>
+  </data>
 </root>

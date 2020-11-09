@@ -807,7 +807,7 @@ namespace ODSForms.Objects
 
 
                 xml.ODSQuantities.PauFdst.ProcessQuantity.Add(PauFdst);
-                xml.ODSQuantities.PauFdst.Comments = "";
+                xml.ODSQuantities.PauFdst.Comments = pReport.PauFdstcomments;
 
             }
 

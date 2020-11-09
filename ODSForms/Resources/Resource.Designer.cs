@@ -1429,6 +1429,24 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Add process.
+        /// </summary>
+        public static string p12_AddProcess {
+            get {
+                return ResourceManager.GetString("p12_AddProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comments.
+        /// </summary>
+        public static string p12_Comments {
+            get {
+                return ResourceManager.GetString("p12_Comments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Containment technologies used to minimise emissions (if applicable).
         /// </summary>
         public static string p12_containment {
@@ -1483,6 +1501,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a To start select a process from the drop-down menu and click on the “Add process” button..
+        /// </summary>
+        public static string p12_first_select_process {
+            get {
+                return ResourceManager.GetString("p12_first_select_process", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately).
         /// </summary>
         public static string p12_formHelpText {
@@ -1515,6 +1542,15 @@ namespace ODSForms.Resources {
         public static string p12_makeup_description {
             get {
                 return ResourceManager.GetString("p12_makeup_description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a The “Containment technologies used to minimise emissions (if applicable)” field is mandatory for Process Agent Uses.
+        /// </summary>
+        public static string p12_PAU_Mandatory {
+            get {
+                return ResourceManager.GetString("p12_PAU_Mandatory", resourceCulture);
             }
         }
         

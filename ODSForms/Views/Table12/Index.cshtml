@@ -15,7 +15,7 @@
 
 
     function openOther(pStatus) {
-        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther") {
+        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field")) {
             $("#txtComments").removeAttr("hidden")
             $("#otherTypeLa").removeAttr("hidden")
         }
@@ -44,19 +44,26 @@
 
     function checkCompleteness() {
         var allFilled = true;
+        var type = "";
+
+        sel = $("#selUseTypes option:selected");
         
         if ($("#selUseTypes").val() == null) {
-            $("#selUseTypes").css("border", "1px solid red")
+            $("#selUseTypes").css("border", "1px solid red");
             allFilled = false;
-        }else if ($("#selUseTypes option:selected").val() == @ODSForms.Objects.Constants.cteProcessOther && $("#txtComments").val() == "") {
-            $("#txtComments").css("border", "1px solid red")
+        } else if (sel.val() == @ODSForms.Objects.Constants.cteProcessOther && $("#txtComments").val() == "") {
+            $("#txtComments").css("border", "1px solid red");
             allFilled = false;
-        } else if ($("#selUseTypes option:selected").text().includes("CAS") && $("#txtContainment").val() == "") {
+        } else if ((sel.text().includes("comments field") || sel.text().includes("FDST CTC – Aluminiumtrichloride")) && $("#txtComments").val() == "") {
+            $("#txtComments").css("border", "1px solid red");
+            allFilled = false;
+        } else if (sel.text().includes("CAS") && $("#txtContainment").val() == "") {
             $("#txtContainment").css("border", "1px solid red");
             allFilled = false;
-        } else if ($("#selUseTypes option:selected").text().includes("PAU") && $("#txtContainment").val() == "") {
+        } else if (sel.text().includes("PAU") && $("#txtContainment").val() == "") {
             $("#txtContainment").css("border", "1px solid red");
             allFilled = false;
+            type = "PAU";
         }
         else {
             $("#selUseTypes").css("border", "");
@@ -64,8 +71,10 @@
             $("#txtContainment").css("border", "");
         }
 
-        if (!allFilled) {
-            alert("Missing mandatory values");
+        if (!allFilled && type == "PAU") {
+            alert('@ODSForms.Resources.Resource.p12_PAU_Mandatory');
+        }else if (!allFilled){
+            alert("@ODSForms.Resources.Resource.msg_missing_value");
         }
 
         return allFilled;
@@ -82,7 +91,10 @@
             newRow = newRow.replace(/\[ROWPROCESSCODE\]/g, rowCode.replace(".","_"));
             newRow = newRow.replace(/\[PROCCODE\]/g, $("#selUseTypes option:selected").data("code"));
             //newRow = newRow.replace(/\[PROCESSID\]/g, $("#selUseTypes option:selected").val() + "." + rowId);
-            newRow = newRow.replace("[PROCESSDESC]", $("#selUseTypes option:selected").text().replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)","") + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
+            text = $("#selUseTypes option:selected").text().replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
+            text = text.replace(" (specify substance and use in comments field)", "");
+            text = text.replace(" (chemical name and CAS number specified in the comments field)", "");
+            newRow = newRow.replace("[PROCESSDESC]", text + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
 
             var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther");
 
@@ -250,7 +262,7 @@
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -272,7 +284,7 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
-                @ODSForms.Resources.Resource.p_first_select_process
+                @ODSForms.Resources.Resource.p12_first_select_process
             </div>
         </div>
         <hr style="border-color:transparent;">
@@ -285,7 +297,7 @@
                             <th style="width:40%;" colspan="2">Process</th>
                             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                             {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "virgin" : "(non-virgin)")</th>
+                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                             }
                             <th style="width:2%;">&nbsp;</th>
                         </tr>
@@ -374,48 +386,39 @@
         </div>
         <hr style="border-color:transparent;">
         <div class="row">
-            <div class="col-lg-12">
-                <fieldset>
-                    <h2>@ODSForms.Resources.Resource.label_add_row</h2>
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="col-lg-4">@ODSForms.Resources.Resource.p12_protcesses</div>
-                            <div id="otherTypeLa" hidden="hidden" class="col-lg-2">@ODSForms.Resources.Resource.label_other</div>
-                        </div>
-                        <div class="col-lg-12">
-                            <div class="row">
-
-                                <div class="col-lg-4">
-                                    <select id="selUseTypes" onchange="openOther();">
-                                        @foreach (ODSEntities.Process process in Model.Processes)
-                                        {
-                                            <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
-                                        }
-                                    </select>
-                                </div>
-                                <div class="col-lg-2">
-                                    @Html.TextBox("txtComments", "", new {  @hidden = "true" })
-                                </div>
-                                <div class="col-lg-5"></div>
-                            </div>
-                            
-                        </div>
+         <div class="col-lg-12">
+          <h2>@ODSForms.Resources.Resource.label_add_row</h2>
+          <div class="row">
+           <div class="col-lg-7">@ODSForms.Resources.Resource.p12_protcesses</div>
+           <div id="otherTypeLa" hidden="hidden" class="col-lg-5">@ODSForms.Resources.Resource.p12_Comments</div>
+          </div>
+          <div class="row">
+           <div class="col-lg-7">
+            <select id="selUseTypes" onchange="openOther();">
+                @foreach (ODSEntities.Process process in Model.Processes)
+                {
+                    <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                }
+            </select>
+           </div>
+           <div class="col-lg-5">@Html.TextBox("txtComments", "", new { @hidden = "true" })</div>
+          </div>
+         </div>
         </div>
         <div class="row">
-            <div class="col-lg-12">
-                @ODSForms.Resources.Resource.p12_containment
-                <br />
-                @Html.TextArea("txtContainment", "")
-            </div>
+         <div class="col-lg-12">
+          @ODSForms.Resources.Resource.p12_containment
+          <br />
+          @Html.TextArea("txtContainment", "")
+         </div>
         </div>
         <div class="row">
-            <div class="col-lg-12">
-                <input type="button" id="addUseType" value="Add Process" class="btn btn-success" onclick="fncAddNeW();" />
-            </div>
+         <div class="col-lg-12">
+          <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.p12_AddProcess" class="btn btn-success" onclick="fncAddNeW();" />
+         </div>
         </div>
-        </fieldset>
     </div>
-        </div>
+  
         <div class="row">
             <div class="cal-lg-12">
                 <fieldset>
@@ -428,7 +431,7 @@
                 </fieldset>
             </div>
         </div>
-    </div>
+
         @Html.Partial("_FooterButtons")
     }
 </div>
