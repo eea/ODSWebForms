@@ -936,4 +936,7 @@
   <data name="Table14_Destruction_technology" xml:space="preserve">
     <value>Add destruction technology</value>
   </data>
+  <data name="pri_CompanyDetails" xml:space="preserve">
+    <value>Company details, transactions and year</value>
+  </data>
 </root>

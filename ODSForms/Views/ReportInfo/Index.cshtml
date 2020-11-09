@@ -3,18 +3,19 @@
     ViewBag.Title = "First step";
     ViewBag.CurrentPage = 1;
 }
-        <script>
-            $(document).ready(function () {
-                // check if the company data is already validated.
-                if (@Model.Roles.Count() != 0) {
-                    validateCompanyData();
-                    validateYearTransactions()
-                } else {
-              //disable buttons in order to ensure that the user validates the data.    
-                    //activateTY(false);
-                    activateButtons(false);
-                }
-                $(".chk_action").change( function (e) {
+<script>
+    $(document).ready(function () {
+        // check if the company data is already validated.
+        if (@Model.Roles.Count() != 0) {
+            validateCompanyData();
+            validateYearTransactions()
+        }
+        else {
+        //disable buttons in order to ensure that the user validates the data.    
+            //activateTY(false);
+            activateButtons(false);
+        }
+        $(".chk_action").change(function (e) {
             //if the nil is clicked 
             if (this.value == @ODSForms.Objects.Constants.cteNILer) {
                 if (this.checked) {
@@ -46,15 +47,10 @@
                 }
             }
             //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
-
         });
     });
 
-
-
-
     function activateTY(pActive) {
-
         $('#Year option:not(:selected)').attr('disabled', !pActive);
         if (pActive) {
             $('.chk_action').unbind('click');
@@ -63,7 +59,6 @@
         }
     }
 
-
     function activateButtons(pActive) {
         $("#nextStepBtn").prop('disabled', !pActive);
         //$("#saveAndCloseBtn").prop('disabled', !pActive);
@@ -71,46 +66,41 @@
 
     }
 
-
     function showMoreInfo(pID){
-        if($("#info_"+pID).is(":hidden"))
-            $("#info_"+pID).show();
-        else
-            $("#info_"+pID).hide();
+        if ($("#info_" + pID).is(":hidden")) {
+            $("#info_" + pID).show();
+        }
+        else {
+            $("#info_" + pID).hide();
+        }
+    }
+
+    function reloadCompanyInfo() {
+        $("#reloadCompany").attr("disabled", "disabled");
+        $.ajax({
+            //base address/controller/Action
+            url: '@Url.Action("ReloadCompanyInfo", "ReportInfo")',
+            type: 'POST',
+            data: $("form").serialize(),
+            success: function (result) {
+                $('#CompanyInfo').html(result);
+                $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+                $("#Company_EoriCode").removeAttr("readonly");
+                $("#Company_VatCode").removeAttr("readonly");
+                $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+                $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
+                $("#validateCompany").removeAttr("disabled")
+                //activateTY(false);
+                $("#reloadCompany").removeAttr("disabled");
+                $("#btnYearTransactions").attr("disabled", "disabled");
+                $("#validateCompany").val("Validate company data");
+                enableActionButtons(false);
+            },
+            error: function () {
+                alert("an error has ocurred");
             }
-
-            function reloadCompanyInfo() {
-                $("#reloadCompany").attr("disabled", "disabled");
-                    $.ajax({
-                        //base address/controller/Action
-                        url: '@Url.Action("ReloadCompanyInfo", "ReportInfo")',
-                        type: 'POST',
-                        data: $("form").serialize()
-                        ,
-                        success: function (result) {
-                            $('#CompanyInfo').html(result);
-                            $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                            $("#Company_EoriCode").removeAttr("readonly");
-                            $("#Company_VatCode").removeAttr("readonly");
-                            $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                            $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
-                            $("#validateCompany").removeAttr("disabled")
-                            //activateTY(false);
-                            $("#reloadCompany").removeAttr("disabled");
-                            $("#btnYearTransactions").attr("disabled", "disabled");
-                            $("#validateCompany").val("Validate company data");
-                                enableActionButtons(false);
-
-                            },
-                        error: function () {
-                                alert("an error has ocurred");
-                            }
-                        });
-                   
-              
-           
-
-            }
+        });
+    }
 
     function enableActionButtons() {
         if ($("#Company_status").val() == "@ODSForms.Objects.Constants.cteConfirmed.ToString()" && $("#hdnYearTransactions").val() == "@ODSForms.Objects.Constants.cteConfirmed.ToString()") {
@@ -174,7 +164,7 @@
             } else {
                 alert("Validate the company information");
             }
-         }
+        }
     }
 
     function formIsValid() {
@@ -184,19 +174,14 @@
         }
 
         return true;
-            }
-
-
-
-
-
-        </script>
-        @Scripts.Render("~/Scripts/CommonFunctions.js")
-        <style>
-        </style>
+    }
+</script>
+@Scripts.Render("~/Scripts/CommonFunctions.js")
+<style>
+</style>
         <div class="container-fluid" id="workarea">
             <div class="row">
-                <h1 style="float:left; margin-left: 15px"><b>Ozone-Depleting Substances Report</b></h1>
+                <h1 style="float:left; margin-left: 15px">@ODSForms.Resources.Resource.h1</h1>
                 <!-- Company info -->
                 <div style="float:right; margin-right: 15px">
                     <ul style="border:solid; border-width: 1px; list-style:none">
@@ -207,7 +192,7 @@
                 </div>
             </div>
             <div class="row">
-                <h1 style="float:left; margin-left: 15px">Company details, transactions and year</h1>
+                <h1 style="float:left; margin-left: 15px">@ODSForms.Resources.Resource.pri_CompanyDetails</h1>
             </div>
             @*@Html.Partial("_TablesNav")*@
             @using (Html.BeginForm("nextStep", "ReportInfo", FormMethod.Post, new { id = "reportForm" }))

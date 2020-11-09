@@ -2185,6 +2185,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Company details, transactions and year.
+        /// </summary>
+        public static string pri_CompanyDetails {
+            get {
+                return ResourceManager.GetString("pri_CompanyDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Process agent use.
         /// </summary>
         public static string ProcessAgent {
