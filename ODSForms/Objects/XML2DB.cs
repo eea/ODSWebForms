@@ -1142,7 +1142,9 @@ namespace ODSForms.Objects
                                     myElement.destructionCode = destruction;
                                     myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
                                     myElement.idSubstance = substance;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    //In order to store a logical "no value" in the database
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
                                 }
                                 else

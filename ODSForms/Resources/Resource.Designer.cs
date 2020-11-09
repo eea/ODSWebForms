@@ -1618,6 +1618,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a To start select a destruction technology from the drop-down menu and click on the “Add destruction technology” button.
+        /// </summary>
+        public static string p14_first_select_use {
+            get {
+                return ResourceManager.GetString("p14_first_select_use", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Provide here any further comments or explanations you wish to provide in relation to the reported data..
         /// </summary>
         public static string p16_comment {
@@ -2271,6 +2280,15 @@ namespace ODSForms.Resources {
         public static string table_16_comments_incomplete_error {
             get {
                 return ResourceManager.GetString("table_16_comments_incomplete_error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Add destruction technology.
+        /// </summary>
+        public static string Table14_Destruction_technology {
+            get {
+                return ResourceManager.GetString("Table14_Destruction_technology", resourceCulture);
             }
         }
         

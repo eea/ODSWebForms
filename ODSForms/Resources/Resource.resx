@@ -930,4 +930,10 @@
   <data name="LoadXMLinBDR" xml:space="preserve">
     <value>Load report in BDR</value>
   </data>
+  <data name="p14_first_select_use" xml:space="preserve">
+    <value>To start select a destruction technology from the drop-down menu and click on the “Add destruction technology” button</value>
+  </data>
+  <data name="Table14_Destruction_technology" xml:space="preserve">
+    <value>Add destruction technology</value>
+  </data>
 </root>

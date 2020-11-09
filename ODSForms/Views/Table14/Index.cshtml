@@ -82,10 +82,9 @@
     function addDestrTech() {
         if (checkCompleteness() && integrity())
         {
-            //alert($("#selUseTypes").val())
-            var text = $("#selDesctTech option:selected").text().replace('(specify in comments field)', '');
+            var text = $("#selDesctTech option:selected").text();
             if ($("#selDesctTech option:selected").val() == "@ODSForms.Objects.Constants.cteDestructionOther" && $("#otherType").val() != "") {
-                text = $("#selDesctTech option:selected").text() + ": " + $("#otherType").val();
+                text = $("#selDesctTech option:selected").text().replace('(specify in comments field)', '') + ": " + $("#otherType").val();
             }
             var rowId = Date.now();
             var newRow = "<tr id=\"row_" + rowId + "\">";
@@ -190,7 +189,7 @@
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -212,75 +211,79 @@
             </div>
             <div class="row">
                 <div class="col-lg-12">
-                    @ODSForms.Resources.Resource.p_first_select_use
+                    @ODSForms.Resources.Resource.p14_first_select_use
                 </div>
             </div>
             <hr style="border-color:transparent;">
             <div class="row">
-                <div class="col-lg-2"></div>
-                <div class="col-lg-8">
-                    <table id="dataTable" class="table" border="1" style="width:100%;">
-                        <thead>
-                            <tr>
-                                <th style="width:20%;">@ODSForms.Resources.Resource.p13_destruction</th><!--Create the header-->
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
-                                }
-                                <th style="width:2%;">&nbsp;</th>
-                            </tr>
-                        </thead>
-                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
-                        <tbody>
-                            @foreach (ODSForms.Objects.Table14Row row in Model.SelectedDestruction)
-                            {
-                            <tr id="row_@row.RowCode">
-                                <td>
-                                    @row.getDesctruction()
-                                <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
-                                <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
-                                <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />
-                            </td>
-
-                            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                            {
-                                //<td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@(Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
-
-                                var value = "";
-
-                                if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()))
-                                {
-                                    value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
-
-                                    if (value == "-1")
+                <div class="col-lg-1"></div>
+                <div class="col-lg-10">
+                    <div style="min-width:100%;overflow-y:auto;padding: 0;">
+                        <table id="dataTable" class="table" border="1" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>@ODSForms.Resources.Resource.p13_destruction</th><!--Create the header-->
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        value = "";
+                                        <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                     }
-                                }
+                                    <th style="width:2%;">&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                            <tbody>
+                                @foreach (ODSForms.Objects.Table14Row row in Model.SelectedDestruction)
+                                {
+                                    <tr id="row_@row.RowCode">
+                                        <td>
 
-                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" /></td>
-                            }
-                            <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.Code)" /></td>
-                            </tr>
-                            }
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td><b>@ODSForms.Resources.Resource.total</b></td>
+                                            @row.getDesctruction()
+                                            <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
+                                            <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
+                                            <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />
+                                        </td>
 
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                                <th style="text-align:right">
-                                    @if (Model.TotalRow.ContainsKey(substance.Id))
-                                    {@Model.TotalRow[substance.Id]}
-                                </th>
+                                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                        {
+                                            //<td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@(Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+
+                                            var value = "";
+
+                                            if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()))
+                                            {
+                                                value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
+
+                                                if (value == "-1")
+                                                {
+                                                    value = "";
+                                                }
+                                            }
+
+                                            <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        }
+                                        <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.Code)" /></td>
+                                    </tr>
                                 }
-                                <td>&nbsp;</td>
-                            </tr>
-                        </tfoot>
-                    </table>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><b>@ODSForms.Resources.Resource.total</b></td>
+
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <th style="text-align:right">
+                                            @if (Model.TotalRow.ContainsKey(substance.Id))
+                                            {@Model.TotalRow[substance.Id]}
+                                        </th>
+                                    }
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                    </div>
                 </div>
-                <div class="col-lg-2">
+                <div class="col-lg-1">
                 </div>
             </div>
             <hr style="border-color:transparent;">
@@ -289,11 +292,12 @@
                     <fieldset>
                         <h2>@ODSForms.Resources.Resource.label_add_row</h2>
                         <div class="row">
-                            <div class="col-lg-12">
-                                <div class="col-lg-4">@ODSForms.Resources.Resource.p13_destruction</div>
-                                <div id="otherTypeLa" hidden="hidden" class="col-lg-2">@ODSForms.Resources.Resource.label_other</div>
-                            </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">@ODSForms.Resources.Resource.p13_destruction</div>
+                            <div id="otherTypeLa" hidden="hidden" class="col-lg-2">@ODSForms.Resources.Resource.label_other</div>
+                            <div class="col-lg-4"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
                                 <select id="selDesctTech" onchange="openOther();">
                                     @foreach (ODSEntities.DestructionTechs desctruction in Model.Destruction)
                                     {
@@ -304,12 +308,10 @@
                             <div class="col-lg-2">
                                 @Html.TextBox("otherType", "", new { @hidden = "true" })
                             </div>
-                            <div class="col-lg-2">
-                                <input type="button" id="addDesctTech" value="Add destruction tech" class="btn btn-success" onclick="addDestrTech();" />
-                                </div>
-
-
+                            <div class="col-lg-4">
+                                <input type="button" id="addDesctTech" value="@ODSForms.Resources.Resource.Table14_Destruction_technology" class="btn btn-success" onclick="addDestrTech();" />
                             </div>
+                        </div>
                     </fieldset>
                 </div>
             </div>

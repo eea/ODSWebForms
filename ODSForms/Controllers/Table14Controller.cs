@@ -44,7 +44,7 @@ namespace ODSForms.Controllers
             myModel.Destruction.AddRange(db.DestructionTechs.ToList());
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.destructionCode).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).ToList();
 
             Dictionary<string, string> rowsByDestructionTech = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
