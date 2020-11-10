@@ -105,7 +105,7 @@
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid"  id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -127,40 +127,43 @@
             </div>
             <hr style="border-color:transparent;">
             <div class="row">
-                <div class="col-lg-2"></div>
-                <div class="col-lg-8">
-                    <table id="dataTable" class="table" border="1" style="width:100%;">
-                        <thead>
-                            <tr>
-                                <th style="width:20%;">@ODSForms.Resources.Resource.p5_th1</th><!--Create the header-->
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
-                                }
-                            </tr>
-                        </thead>
-                        @if ((bool)ViewBag.EmptyQty)
-                        {
-                            <p><label for="error">Quantities cannot be empty</label></p>
-                        }
-                        <tbody>
-                            @foreach (var row in Model.UseTypes.OrderByDescending(u => u.usetype))
-                            {
+                <div class="col-lg-1"></div>
+                <div class="col-lg-10">
+                    <div style="min-width:100%;overflow-y:auto;padding:0;">
+                        <table id="dataTable" class="table" border="1" style="width:100%;">
+                            <thead>
                                 <tr>
-                                    <td>@{if(row.usetype == "reclaimed")
-                                        {
-                                            @ODSForms.Resources.Resource.p5_reclaimed;
-                                        }
-                                        else
-                                        {
-                                            @ODSForms.Resources.Resource.p5_recycled;
-                                        }
+                                    <th style="width:20%;">@ODSForms.Resources.Resource.p5_th1</th><!--Create the header-->
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                    }
+                                </tr>
+                            </thead>
+                            @if ((bool)ViewBag.EmptyQty)
+                            {
+                                <p><label for="error">Quantities cannot be empty</label></p>
+                            }
+                            <tbody>
+                                @foreach (var row in Model.UseTypes.OrderByDescending(u => u.usetype))
+                                {
+                                    <tr>
+                                        <td>
+                                            @{if (row.usetype == "reclaimed")
+                                                {
+                                                    @ODSForms.Resources.Resource.p5_reclaimed;
+                                                }
+                                                else
+                                                {
+                                                    @ODSForms.Resources.Resource.p5_recycled;
+                                                }
 
-                                                } <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" /></td>
+                                        } <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" />
+                                    </td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = ((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "");
-                                        if(value == "-1")
+                                        if (value == "-1")
                                         {
                                             value = "";
                                         }
@@ -169,25 +172,26 @@
                                     }
                                 </tr>
                             }
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td><b>@ODSForms.Resources.Resource.total</b></td>
-                                @if (@Model.TotalRow != null)
-                                {
-                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><b>@ODSForms.Resources.Resource.total</b></td>
+                                    @if (@Model.TotalRow != null)
                                     {
-                                        <th style="text-align:right">
-                                            @if (Model.TotalRow.ContainsKey(substance.Id))
-                                            {@Model.TotalRow[substance.Id]}
-                                        </th>
+                                        foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                        {
+                                            <th style="text-align:right">
+                                                @if (Model.TotalRow.ContainsKey(substance.Id))
+                                                {@Model.TotalRow[substance.Id]}
+                                            </th>
+                                        }
                                     }
-                                }
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-                <div class="col-lg-2"></div>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        </div>
+                    </div>
+                <div class="col-lg-1"></div>
             </div>
             <hr style="border-color:transparent;">
             <div class="row">

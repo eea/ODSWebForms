@@ -212,7 +212,7 @@
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -239,84 +239,87 @@
             </div>
             <hr style="border-color:transparent;">
             <div class="row">
-                <div class="col-lg-2"></div>
-                <div class="col-lg-8">
-                    <table id="dataTable" class="table" border="1" style="width:100%;">
-                        <thead>
-                            <tr>
-                                <!--// CAUTION locate company name
-    // Here there is a column additional (Companies' names) (before USE column)-->
-                                <th style="width:20%;">@ODSForms.Resources.Resource.p4_use</th><!--Company name-->
-                                <th style="width:20%;">@ODSForms.Resources.Resource.p7_title1</th>   <!--Substance-->
-                                <th style="width:20%;">@ODSForms.Resources.Resource.p7_title2</th>   <!--Substance-->
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
-                                }
-                                <th style="width:2%;">&nbsp;</th>
-                            </tr>
-                        </thead>
-                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
-                        <p class="integerError" style="color:red;display:none"><label for="error" class="error">Values must be integer</label></p>
-                        <tbody>
-
-                            <!--  CAUTION locate company name -->
-                            @foreach (ODSForms.Objects.Table7Row row in Model.SelectedUseTypes)
-                            {
-                               
-                            <tr id="row_@row.RowCode">
-                                
-                                <td>@row.getUseType() 
-                                    <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" />
-                                    <input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" />
-                                </td>
-                                <td>@row.CustomProcess <input type="hidden" id="hdnCP_@row.RowCode.@row.UseType" name="hdnCP_@row.RowCode.@row.UseType" value="@row.CustomProcess" /></td>
-                                <td>@row.CPCountry <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.CPCountryId" /></td>
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    var value = "";
-
-                                    if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
+                <div class="col-lg-1"></div>
+                <div class="col-lg-10">
+                    <div style="min-width:100%;overflow-y:auto;padding:0;">
+                        <table id="dataTable" class="table" border="1" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <!--// CAUTION locate company name
+                    // Here there is a column additional (Companies' names) (before USE column)-->
+                                    <th style="width:20%;">@ODSForms.Resources.Resource.p4_use</th><!--Company name-->
+                                    <th style="width:20%;">@ODSForms.Resources.Resource.p7_title1</th>   <!--Substance-->
+                                    <th style="width:20%;">@ODSForms.Resources.Resource.p7_title2</th>   <!--Substance-->
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
+
+                                        <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                    }
+                                    <th style="width:2%;">&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                            <p class="integerError" style="color:red;display:none"><label for="error" class="error">Values must be integer</label></p>
+                            <tbody>
+
+                                <!--  CAUTION locate company name -->
+                                @foreach (ODSForms.Objects.Table7Row row in Model.SelectedUseTypes)
+                                {
+
+                                    <tr id="row_@row.RowCode">
+
+                                        <td>
+                                            @row.getUseType()
+                                        <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" />
+                                        <input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" />
+                                    </td>
+                                    <td>@row.CustomProcess <input type="hidden" id="hdnCP_@row.RowCode.@row.UseType" name="hdnCP_@row.RowCode.@row.UseType" value="@row.CustomProcess" /></td>
+                                    <td>@row.CPCountry <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.CPCountryId" /></td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        var value = "";
+
                                         if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                         {
-                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString(): "";
-
-                                            if(value == "-1")
+                                            if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                             {
-                                                value = "";
+                                                value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString() : "";
+
+                                                if (value == "-1")
+                                                {
+                                                    value = "";
+                                                }
                                             }
                                         }
+                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                     }
-                                    <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
-                                }
-                                <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
-                            </tr>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
+                                </tr>
 
-                    }
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td><b>@ODSForms.Resources.Resource.total</b></td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                                @if (@Model.TotalRow != null)
-                                {
-                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                            }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><b>@ODSForms.Resources.Resource.total</b></td>
+                                    <td>&nbsp;</td>
+                                    <td>&nbsp;</td>
+                                    @if (@Model.TotalRow != null)
                                     {
-                                        <th id="tot_@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
-                                            @if (Model.TotalRow.ContainsKey(substance.Id))
-                                            {@Decimal.ToInt32(Model.TotalRow[substance.Id])}
-                                        </th>
+                                        foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                        {
+                                            <th id="tot_@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
+                                                @if (Model.TotalRow.ContainsKey(substance.Id))
+                                                {@Decimal.ToInt32(Model.TotalRow[substance.Id])}
+                                            </th>
+                                        }
                                     }
-                                }
-                                <td>&nbsp;</td>
-                            </tr>
-                        </tfoot>
-                    </table>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
                 </div>
-                <div class="col-lg-2">
+                <div class="col-lg-1">
                 </div>
             </div>
             <hr style="border-color:transparent;">
