@@ -44,7 +44,7 @@ namespace ODSForms.Controllers
                 name = "",
                 ReportSubstances = null
             });
-            myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).ToList());
+            myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).OrderBy(c => c.name).ToList());
             myModel.UseTypes = db.UseTypes.Where(ut => ut.purchase == true && ut.usetype != "emissions during production").ToList();
 
             //Get all the records for this table (idSection)
