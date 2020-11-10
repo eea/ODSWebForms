@@ -1402,6 +1402,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a To start select a use from the drop-down menu and click on the &quot;Add use type&quot; button..
+        /// </summary>
+        public static string p11_first_select_process {
+            get {
+                return ResourceManager.GetString("p11_first_select_process", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country).
         /// </summary>
         public static string p11_formHelpText {

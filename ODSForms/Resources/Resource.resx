@@ -951,4 +951,7 @@
   <data name="p12_PAU_Mandatory" xml:space="preserve">
     <value>The “Containment technologies used to minimise emissions (if applicable)” field is mandatory for Process Agent Uses</value>
   </data>
+  <data name="p11_first_select_process" xml:space="preserve">
+    <value>To start select a use from the drop-down menu and click on the "Add use type" button.</value>
+  </data>
 </root>
