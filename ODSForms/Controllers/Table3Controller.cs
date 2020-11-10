@@ -39,7 +39,7 @@ namespace ODSForms.Controllers
                 };
 
                 //Get all the records for this table (idSection)
-                List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+                List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).ToList();
 
                 //We create a key using the combination for each row (useType) and colunm (substance)
                 ViewBag.EmptyQty = false;

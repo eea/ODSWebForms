@@ -252,7 +252,7 @@
                                         }
                                         else
                                         {
-                                            value = Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString();
+                                            value = (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode)? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString():"");
                                             if (value == "-1")
                                             {
                                                 value = "";
