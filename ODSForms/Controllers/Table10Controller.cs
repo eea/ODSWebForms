@@ -44,12 +44,12 @@ namespace ODSForms.Controllers
                 name = "",
                 ReportSubstances = null
             });
-            myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).ToList());
+            myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).OrderBy(c=>c.name).ToList());
 
             myModel.UseTypes = db.UseTypes.Where(ut => ut.saleEU == true).ToList();
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).ToList();
             Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {

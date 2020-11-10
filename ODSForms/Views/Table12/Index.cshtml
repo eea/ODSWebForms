@@ -289,100 +289,102 @@
         </div>
         <hr style="border-color:transparent;">
         <div class="row">
-            <div class="col-lg-2"></div>
-            <div class="col-lg-8">
-                <table id="dataTable" class="table" border="1" style="width:100%;">
-                    <thead>
-                        <tr>
-                            <th style="width:40%;" colspan="2">Process</th>
-                            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+            <div class="col-lg-1"></div>
+            <div class="col-lg-10">
+                <div style="min-width:100%;overflow-y:auto;padding: 0;">
+                    <table id="dataTable" class="table" border="1" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th style="width:40%;" colspan="2">Process</th>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                }
+                                <th style="width:2%;">&nbsp;</th>
+                            </tr>
+                        </thead>
+                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                        <tbody>
+                            @foreach (var row in Model.ProcessByQyts)
                             {
-                                <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
-                            }
-                            <th style="width:2%;">&nbsp;</th>
-                        </tr>
-                    </thead>
-                    <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
-                    <tbody>
-                        @foreach (var row in Model.ProcessByQyts)
-                        {
-                            var rowCode = row.id.ToString() + "." + row.idProcessCode.ToString();
+                                var rowCode = row.id.ToString() + "." + row.idProcessCode.ToString();
 
-                            <tr id="row1_@rowCode.Replace(".","_")">
-                                <td rowspan="4">
-                                    @Model.clearDescription(row.Process.description.Trim()) <br /> @((row.comment == null) ? "" : row.comment.Trim())<br /> @row.containment
-                                    <input type="hidden" class="hiddenDescription" name="hdn_@rowCode" id="hdn_@rowCode" value="@row.comment" />
-                                    <input type="hidden" class="hiddenDescription" name="hdnC_@rowCode" id="hdnC_@rowCode" value="@row.containment" />
-                                </td>
-                                <td rowspan="2" style="text-align:left; margin-top:10%; "><b>@ODSForms.Resources.Resource.td_strong_make_up</b><br /><br style="line-height:2em;" />@ODSForms.Resources.Resource.td_estimation_next_year</td>
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <!-- Quantity -->
-                                    <td><input type="number" id="val_@rowCode.4.@substance.Id.ToString()" name="val_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTable.ContainsKey(rowCode + ".4." + substance.Id.ToString()) ? " value=" + Model.DataTable[rowCode + ".4." + substance.Id.ToString()].ToString() : "value=") /></td>
-                                }
-                                <td rowspan="4" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
-                            </tr>
-                            <tr id="row2_@rowCode.Replace(".","_")">
-                                <!-- Estimation -->
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <td><input type="number" id="valE_@rowCode.4.@substance.Id.ToString()" name="valE_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTableEstimated.ContainsKey(rowCode + ".4." + substance.Id.ToString()) ? " value=" + Model.DataTableEstimated[rowCode + ".4." + substance.Id.ToString()].ToString() : "value=") /></td>
-                                }
-                            </tr>
-                            <tr id="row3_@rowCode.Replace(".","_")">
-                                <td rowspan="2" style="text-align:left;"><b>@ODSForms.Resources.Resource.td_strong_emission</b><br /><br style="line-height:2em;" />@ODSForms.Resources.Resource.td_estimation_next_year</td>
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <!-- Quantity -->
-                                    <td><input type="number" id="val_@rowCode.5.@substance.Id.ToString()" name="val_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTable.ContainsKey(rowCode + ".5." + substance.Id.ToString()) ? " value=" + Model.DataTable[rowCode + ".5." + substance.Id.ToString()].ToString() : "value=") /></td>
-                                }
-                            </tr>
-                            <tr id="row4_@rowCode.Replace(".","_")">
-                                <!-- Estimation -->
-                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <td><input type="number" id="valE_@rowCode.5.@substance.Id.ToString()" name="valE_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTableEstimated.ContainsKey(rowCode + ".5." + substance.Id.ToString()) ? " value=" + Model.DataTableEstimated[rowCode + ".5." + substance.Id.ToString()].ToString() : "") /></td>
-                                }
-                            </tr>
-                        }
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="2"><b>@ODSForms.Resources.Resource.total @ODSForms.Resources.Resource.td_strong_make_up</b></td>
-                            @if (@Model.TotalRow != null)
-                            {
-                                foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                {
-                                    <td id="tot_4.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
-                                        @if (Model.TotalRow.ContainsKey("4." + substance.Id.ToString()))
-                                        {
-                                            @Model.TotalRow["4." + substance.Id.ToString()].ToString().Trim()
-                                        }
+                                <tr id="row1_@rowCode.Replace(".","_")">
+                                    <td rowspan="4">
+                                        @Model.clearDescription(row.Process.description.Trim()) <br /> @((row.comment == null) ? "" : row.comment.Trim())<br /> @row.containment
+                                        <input type="hidden" class="hiddenDescription" name="hdn_@rowCode" id="hdn_@rowCode" value="@row.comment" />
+                                        <input type="hidden" class="hiddenDescription" name="hdnC_@rowCode" id="hdnC_@rowCode" value="@row.containment" />
                                     </td>
-                                }
+                                    <td rowspan="2" style="text-align:left; margin-top:10%; "><b>@ODSForms.Resources.Resource.td_strong_make_up</b><br /><br style="line-height:2em;" />@ODSForms.Resources.Resource.td_estimation_next_year</td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <!-- Quantity -->
+                                        <td><input type="number" id="val_@rowCode.4.@substance.Id.ToString()" name="val_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTable.ContainsKey(rowCode + ".4." + substance.Id.ToString()) ? " value=" + Model.DataTable[rowCode + ".4." + substance.Id.ToString()].ToString() : "value=") /></td>
+                                    }
+                                    <td rowspan="4" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
+                                </tr>
+                                <tr id="row2_@rowCode.Replace(".","_")">
+                                    <!-- Estimation -->
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <td><input type="number" id="valE_@rowCode.4.@substance.Id.ToString()" name="valE_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTableEstimated.ContainsKey(rowCode + ".4." + substance.Id.ToString()) ? " value=" + Model.DataTableEstimated[rowCode + ".4." + substance.Id.ToString()].ToString() : "value=") /></td>
+                                    }
+                                </tr>
+                                <tr id="row3_@rowCode.Replace(".","_")">
+                                    <td rowspan="2" style="text-align:left;"><b>@ODSForms.Resources.Resource.td_strong_emission</b><br /><br style="line-height:2em;" />@ODSForms.Resources.Resource.td_estimation_next_year</td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <!-- Quantity -->
+                                        <td><input type="number" id="val_@rowCode.5.@substance.Id.ToString()" name="val_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTable.ContainsKey(rowCode + ".5." + substance.Id.ToString()) ? " value=" + Model.DataTable[rowCode + ".5." + substance.Id.ToString()].ToString() : "value=") /></td>
+                                    }
+                                </tr>
+                                <tr id="row4_@rowCode.Replace(".","_")">
+                                    <!-- Estimation -->
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <td><input type="number" id="valE_@rowCode.5.@substance.Id.ToString()" name="valE_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") @(Model.DataTableEstimated.ContainsKey(rowCode + ".5." + substance.Id.ToString()) ? " value=" + Model.DataTableEstimated[rowCode + ".5." + substance.Id.ToString()].ToString() : "") /></td>
+                                    }
+                                </tr>
                             }
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2"><b>@ODSForms.Resources.Resource.total @ODSForms.Resources.Resource.td_strong_emission</b></td>
-                            @if (@Model.TotalRow != null)
-                            {
-                                foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2"><b>@ODSForms.Resources.Resource.total @ODSForms.Resources.Resource.td_strong_make_up</b></td>
+                                @if (@Model.TotalRow != null)
                                 {
-                                    <td id="tot_5.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
-                                        @if (Model.TotalRow.ContainsKey("5." + substance.Id.ToString()))
-                                        {
-                                            @Model.TotalRow["5." + substance.Id.ToString()].ToString().Trim()
-                                        }
-                                    </td>
+                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <td id="tot_4.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
+                                            @if (Model.TotalRow.ContainsKey("4." + substance.Id.ToString()))
+                                            {
+                                                @Model.TotalRow["4." + substance.Id.ToString()].ToString().Trim()
+                                            }
+                                        </td>
+                                    }
                                 }
-                            }
-                            <td>&nbsp;</td>
-                        </tr>
-                    </tfoot>
-                </table>
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><b>@ODSForms.Resources.Resource.total @ODSForms.Resources.Resource.td_strong_emission</b></td>
+                                @if (@Model.TotalRow != null)
+                                {
+                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <td id="tot_5.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
+                                            @if (Model.TotalRow.ContainsKey("5." + substance.Id.ToString()))
+                                            {
+                                                @Model.TotalRow["5." + substance.Id.ToString()].ToString().Trim()
+                                            }
+                                        </td>
+                                    }
+                                }
+                                <td>&nbsp;</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
             </div>
-            <div class="col-lg-2"></div>
+            <div class="col-lg-1"></div>
         </div>
         <hr style="border-color:transparent;">
         <div class="row">

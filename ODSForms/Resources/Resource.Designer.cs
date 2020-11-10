@@ -1357,6 +1357,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a To start select a use from the drop-down menu, add company details and click on the &quot;Add use type&quot; button..
+        /// </summary>
+        public static string p10_first_select_use {
+            get {
+                return ResourceManager.GetString("p10_first_select_use", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately).
         /// </summary>
         public static string p10_formHelpText {
