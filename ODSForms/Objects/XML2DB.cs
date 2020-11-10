@@ -300,7 +300,8 @@ namespace ODSForms.Objects
                                     myElement.useType = (int)usetype;
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
                                 }
                                 else
@@ -463,7 +464,7 @@ namespace ODSForms.Objects
                                     myElement.useType = (int)usetype;
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
                                 }
                                 else
@@ -562,7 +563,7 @@ namespace ODSForms.Objects
                                         myElement.useType = (int)usetype;
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
                                     }
@@ -652,7 +653,7 @@ namespace ODSForms.Objects
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
                                         myElement.country = country;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
                                         db.ReportSubstances.Add(myElement);
                                     }
@@ -719,7 +720,7 @@ namespace ODSForms.Objects
                                     myElement.idSubstance = substance;
                                     //myElement.estimatedQuantity = (quantity.Attributes["stocksPrevYear"].Value == "")? (int?)(null) : int.Parse(quantity.Attributes["stocksPrevYear"].Value);
                                     myElement.stocksDate = element.Attributes["date"].Value;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
                                 }
                                 else
@@ -780,7 +781,7 @@ namespace ODSForms.Objects
                                     myElement.idSubstance = substance;
                                     //myElement.estimatedQuantity = int.Parse(quantity.Attributes["stocksPrevYear"].Value);
                                     myElement.stocksDate = element.Attributes["date"].Value;
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
                                 }
                                 else
@@ -879,7 +880,7 @@ namespace ODSForms.Objects
                                         myElement.useType = (int)usetype;
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
                                     }
@@ -968,7 +969,7 @@ namespace ODSForms.Objects
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
                                         myElement.country = country;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         db.ReportSubstances.Add(myElement);
                                     }
                                     else
@@ -1044,9 +1045,16 @@ namespace ODSForms.Objects
                                     {
                                         myElementChild.quantity = decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     }
+                                    else {
+                                        myElementChild.quantity = -1;
+                                    }
                                     if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
                                     {
                                         myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
+                                    }
+                                    else
+                                    {
+                                        myElementChild.estimatedQuantity = -1;
                                     }
                                     db.ReportSubstancesProcess.Add(myElementChild);
                                 }
@@ -1075,9 +1083,17 @@ namespace ODSForms.Objects
                                     {
                                         myElementChild.quantity = decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     }
+                                    else
+                                    {
+                                        myElementChild.quantity = -1;
+                                    }
                                     if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
                                     {
                                         myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
+                                    }
+                                    else
+                                    {
+                                        myElementChild.estimatedQuantity = -1;
                                     }
                                     db.ReportSubstancesProcess.Add(myElementChild);
                                 }

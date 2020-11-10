@@ -56,8 +56,8 @@ namespace ODSForms.Controllers
                 foreach (ReportSubstancesProcess record in records)
                 {
                     
-                    myModel.DataTable.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance , (record.quantity!=null)? ((int)record.quantity.GetValueOrDefault()).ToString():"");
-                    myModel.DataTableEstimated.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance, (record.estimatedQuantity != null) ? ((int)record.estimatedQuantity.GetValueOrDefault()).ToString():"");
+                    myModel.DataTable.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance , (record.quantity!=null && record.quantity !=-1) ? ((int)record.quantity.GetValueOrDefault()).ToString():"");
+                    myModel.DataTableEstimated.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance, (record.estimatedQuantity != null && record.quantity != -1) ? ((int)record.estimatedQuantity.GetValueOrDefault()).ToString():"");
 
                     if (!myModel.TotalRow.ContainsKey(record.idSection.ToString() + "." + record.idSubstance))
                     {
