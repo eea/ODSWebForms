@@ -15,7 +15,7 @@
 
 
     function openOther(pStatus) {
-        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field")) {
+        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field") || $("#selUseTypes option:selected").text().includes("FDST CTC - Aluminiumtrichloride")) {
             $("#txtComments").removeAttr("hidden")
             $("#otherTypeLa").removeAttr("hidden")
         }
@@ -54,7 +54,7 @@
         } else if (sel.val() == @ODSForms.Objects.Constants.cteProcessOther && $("#txtComments").val() == "") {
             $("#txtComments").css("border", "1px solid red");
             allFilled = false;
-        } else if ((sel.text().includes("comments field") || sel.text().includes("FDST CTC – Aluminiumtrichloride")) && $("#txtComments").val() == "") {
+        } else if ((sel.text().includes("comments field") || sel.text().includes("FDST CTC - Aluminiumtrichloride")) && $("#txtComments").val() == "") {
             $("#txtComments").css("border", "1px solid red");
             allFilled = false;
         } else if (sel.text().includes("CAS") && $("#txtContainment").val() == "") {
@@ -94,6 +94,7 @@
             text = $("#selUseTypes option:selected").text().replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
             text = text.replace(" (specify substance and use in comments field)", "");
             text = text.replace(" (chemical name and CAS number specified in the comments field)", "");
+            text = text.replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
             newRow = newRow.replace("[PROCESSDESC]", text + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
 
             var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther");
@@ -391,11 +392,11 @@
          <div class="col-lg-12">
           <h2>@ODSForms.Resources.Resource.label_add_row</h2>
           <div class="row">
-           <div class="col-lg-7">@ODSForms.Resources.Resource.p12_protcesses</div>
-           <div id="otherTypeLa" hidden="hidden" class="col-lg-5">@ODSForms.Resources.Resource.p12_Comments</div>
+           <div class="col-lg-6">@ODSForms.Resources.Resource.p12_protcesses</div>
+           <div id="otherTypeLa" hidden="hidden" class="col-lg-6">@ODSForms.Resources.Resource.p12_Comments</div>
           </div>
           <div class="row">
-           <div class="col-lg-7">
+           <div class="col-lg-6">
             <select id="selUseTypes" onchange="openOther();">
                 @foreach (ODSEntities.Process process in Model.Processes)
                 {
@@ -403,7 +404,7 @@
                 }
             </select>
            </div>
-           <div class="col-lg-5">@Html.TextBox("txtComments", "", new { @hidden = "true" })</div>
+           <div class="col-lg-6">@Html.TextBox("txtComments", "", new { @hidden = "true" })</div>
           </div>
          </div>
         </div>
