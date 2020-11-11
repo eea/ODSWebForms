@@ -128,7 +128,7 @@
             $("#Company_EoriCode").removeAttr("readonly");
             $("#Company_VatCode").removeAttr("readonly");
             $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-            $("#btnYearTransactions").val("Validate Year and transactions");
+            //$("#btnYearTransactions").val("Validate Year and transactions");
             //activateTY(true);
             $("#validateCompany").val("Validate company data");
             alert("Eori or VAT code are required.");
@@ -137,33 +137,31 @@
     }
 
     function validateYearTransactions() {
-        if (document.getElementById("Year").value != (new Date().getFullYear() - 1)) {
-            alert("The selected transaction year is not the present reporting year (year X-1). Please make sure that you have selected the appropriate year");
-        }
-        else {
-            if ($("#validateCompany").val() != "Validate company data" && $("#validateCompany").val() == "Company validated"  ) {
-                if ($("#btnYearTransactions").val() != "Edit company information") {
-                    if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
-                        $("#hdnYearTransactions").  val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
-                        $("#btnYearTransactions").val("Edit company information");
-                        //activateTY(false);
-                    }
-                    else {
-                        $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                        $("#btnYearTransactions").val("Validate Year and transactions");
-                        //activateTY(true);
-                        alert("At least one activity or NIL report have to be selected to confirm the information on transactions.");
+        if ($("#validateCompany").val() != "Validate company data" && $("#validateCompany").val() == "Company validated"  ) {
+            if ($("#btnYearTransactions").val() != "Edit company information") {
+                if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
+                    $("#hdnYearTransactions").  val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
+                    $("#btnYearTransactions").val("Edit company information");
+                    //activateTY(false);
+                    if (document.getElementById("Year").value != (new Date().getFullYear() - 1)) {
+                        alert("The selected transaction year is not the present reporting year (year X-1). Please make sure that you have selected the appropriate year");
                     }
                 }
                 else {
                     $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                    $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
+                    //$("#btnYearTransactions").val("Validate Year and transactions");
                     //activateTY(true);
+                    alert("At least one activity or NIL report have to be selected to confirm the information on transactions.");
                 }
-                enableActionButtons();
-            } else {
-                alert("Validate the company information");
             }
+            else {
+                $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
+                $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
+                //activateTY(true);
+            }
+            enableActionButtons();
+        } else {
+            alert("Validate the company information");
         }
     }
 
