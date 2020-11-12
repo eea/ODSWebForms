@@ -957,4 +957,7 @@
   <data name="p11_first_select_process" xml:space="preserve">
     <value>To start select a use from the drop-down menu and click on the "Add use type" button.</value>
   </data>
+  <data name="p8_first_reporting_stocks" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the blue field under your reported value.</value>
+  </data>
 </root>

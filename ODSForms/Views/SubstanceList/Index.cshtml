@@ -62,7 +62,7 @@
         abortValidation = true;
     })
 
-    $(document).on("click", "a[data-returnurl='ODSForms/SubstanceList']", function (e) {
+    $(document).on("click", "a[data-returnurl='/ODSForms/SubstanceList']", function (e) {
         abortValidation = true;
     })
     
@@ -143,7 +143,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-6">
-                                <select id="selSubstances" multiple style="width:50%;min-height:initial;height:32em;" onclick="selectThis(this.value)">
+                                <select id="selSubstances" multiple style="width:60%;min-height:initial;height:32em;" onclick="selectThis(this.value)">
                                     @foreach (var substance in Model.Substances)
                                     {
                                         <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") title="@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")">@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")</option>

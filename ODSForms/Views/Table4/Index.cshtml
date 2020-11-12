@@ -174,7 +174,7 @@
         return toReturn;
     }
 
-    function formIsValid() {
+    /*function formIsValid() {
 
         anyRowEmpty = false;
         submitted = document.activeElement.value;
@@ -209,6 +209,41 @@
                     return true;
                 }
             }, 10);
+        }
+        else
+            return true;
+    }*/
+
+    function formIsValid() {
+        $(".qtyError").css("display", "hidden");
+        var rows = $("#dataTable tbody tr input[type='number']");
+        //check if there are use-type rows without quantities
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]);//.find("input[type='number']");
+            var allEmpty = true;
+
+            for (j = 0; j < inputs.length; j++) {
+                if (!inputs[j].disabled && inputs[j].value !== "") {
+                    allEmpty = false;
+                    break;
+                }
+            }
+            if (allEmpty) {
+                $(rows[rowIndex]).css("border", "4px solid red");
+            }
+            else {
+                $(rows[rowIndex]).css("border", "");
+            }
+        }
+
+        if (allEmpty) {
+            $(".qtyError").css("display", "block");
+            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            if (!btnRes) {
+                return false;
+            }
+            else
+                return true
         }
         else
             return true;
@@ -280,7 +315,7 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
-                @ODSForms.Resources.Resource.p_first_select_use
+                @ODSForms.Resources.Resource.p10_first_select_use
             </div>
         </div>
         <hr style="border-color:transparent;">

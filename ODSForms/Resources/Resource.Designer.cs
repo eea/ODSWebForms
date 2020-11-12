@@ -2057,7 +2057,18 @@ namespace ODSForms.Resources {
                 return ResourceManager.GetString("p7_title2", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the blue field under your reported value.
+        /// </summary>
+        public static string p8_first_reporting_stocks
+        {
+            get
+            {
+                return ResourceManager.GetString("p8_first_reporting_stocks", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Busca una cadena traducida similar a &quot;1 January stocks&quot;.
         /// </summary>
