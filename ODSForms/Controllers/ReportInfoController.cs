@@ -107,7 +107,7 @@ namespace ODSForms.Controllers
                     myCompany.postalCode = (string)jObject["postal_code"];
                     myCompany.region = "";
                     myCompany.status = Objects.Constants.cteIncomplete;
-                    myCompany.VatCode = "";
+                    //myCompany.VatCode = "";
 
                     db.Companies.Add(myCompany);
 
@@ -125,7 +125,7 @@ namespace ODSForms.Controllers
                     myCompany.name = (string)jObject["company_name"];
                     myCompany.postalCode = (string)jObject["postal_code"];
                     myCompany.region = myCompany.region;
-                    myCompany.VatCode = myCompany.VatCode;
+                    //myCompany.VatCode = myCompany.VatCode;
 
                 }
                 else
@@ -436,7 +436,7 @@ namespace ODSForms.Controllers
             company.country = int.Parse(pForm["Company.Country"]);
 
             company.EoriCode = pForm["Company.EoriCode"];
-            company.VatCode = pForm["Company.VatCode"];
+            //company.VatCode = pForm["Company.VatCode"];
 
 
             pReport.useWithinReporting = "";
@@ -479,8 +479,8 @@ namespace ODSForms.Controllers
                     myContact.idCompany = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
                     //myContact.idContactInfo = long.Parse(contactData[0].ToString());
                     myContact.ContactPerson = contactData[1].ToString();
-                    myContact.Telephone = contactData[2].ToString();
-                    myContact.FaxNumber = contactData[3].ToString();
+                    myContact.Telephone = pForm["tlf_" + contactData[0].ToString()].ToString(); //contactData[2].ToString();
+                    myContact.FaxNumber = pForm["fax_" + contactData[0].ToString()].ToString(); //contactData[3].ToString();
                     myContact.Email = contactData[4].ToString();
 
                     this.db.ContactInfo.Add(myContact);

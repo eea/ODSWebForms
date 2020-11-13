@@ -2,7 +2,9 @@
 using ODSForms.Controllers;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity.Validation;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Xml;
@@ -10,6 +12,34 @@ using System.Xml.Schema;
 
 namespace ODSForms.Objects
 {
+
+    public class myParam
+    {
+        private String _name = "";
+        private System.Data.SqlDbType _type;
+        private object _value = "";
+
+        public myParam(string name, SqlDbType type, object value)
+        {
+            _name = name;
+            _type = type;
+            _value = value;
+        }
+
+        public string Name
+        {
+            get { return _name; }
+        }
+        public SqlDbType Type
+        {
+            get { return _type; }
+        }
+        public object Value
+        {
+            get { return _value; }
+        }
+    }
+
     public class XML2DB
     {
         protected ODSDB db = new ODSDB();
@@ -50,6 +80,58 @@ namespace ODSForms.Objects
                     ie = ie.InnerException;
                 }
                 return false;
+            }
+        }
+
+        
+        private int traditionalInsert(string pTable, List<myParam> pParameters, Boolean pReturnID = false) {
+            SqlConnection connection = null;
+            SqlCommand command =null;
+            String sqlInsert = "";
+            try
+            {
+                connection = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["AUXData"].ToString());
+                command = new SqlCommand();
+                sqlInsert = "INSERT INTO [TABLE] ([FIELDS]) VALUES ([DATA])";
+                String fields = "";
+                String values = "";
+                foreach (myParam param in pParameters)
+                {
+                    fields += ((fields != "") ? "," : "") + param.Name;
+                    values += ((values != "") ? ",@" : "@") + param.Name;
+                    command.Parameters.Add("@" + param.Name, param.Type).Value = ((param.Value==null)? DBNull.Value: param.Value);
+                }
+                sqlInsert = sqlInsert.Replace("[TABLE]", pTable).Replace("[FIELDS]", fields).Replace("[DATA]", values);
+                
+                connection.Open();
+                command.Connection = connection;
+                if (pReturnID)
+                {
+                    command.CommandText = sqlInsert + " SET @ID = SCOPE_IDENTITY();";
+                    command.Parameters.Add("@ID", SqlDbType.Int, 4).Direction = ParameterDirection.Output;
+                    command.ExecuteNonQuery();
+                    return (int)command.Parameters["@ID"].Value;
+                }
+                else
+                {
+                    command.CommandText = sqlInsert + ";";
+                    command.ExecuteNonQuery();
+                    return -1;
+                }
+
+                
+                
+            }
+            catch(Exception ex){
+                Log.error("traditionalInsert - Error executing " + sqlInsert + " -> " + ex.Message);
+                throw ex;
+            }
+            finally {
+                if(command != null) { command = null; }
+                if (connection != null && connection.State != System.Data.ConnectionState.Closed) {
+                    connection.Close();
+                }
+                connection = null;
             }
         }
 
@@ -94,7 +176,7 @@ namespace ODSForms.Objects
                 loadDestruction(root.SelectSingleNode("ODSQuantities/Destruction"), reportId);
                 Log.info("loadFromXML loadDestruction done ");
 
-                storeInDB();
+                //storeInDB();
 
             }
             catch (Exception ex)
@@ -172,8 +254,30 @@ namespace ODSForms.Objects
             myReport.actor_Destruction = ((pNode.SelectSingleNode("Company/Actor/Destruction").InnerText == "true") ? true : false);
             myReport.company = pCompanyId;
 
-            db.ODSReporting.Add(myReport);
-            storeInDB();
+            //db.ODSReporting.Add(myReport);
+            //storeInDB();
+
+            List<myParam> parameters = new List<myParam>();
+            parameters.Add(new myParam("status", System.Data.SqlDbType.Int, myReport.status));
+            parameters.Add(new myParam("xml_lang", System.Data.SqlDbType.NVarChar, myReport.xml_lang));
+            parameters.Add(new myParam("company", System.Data.SqlDbType.Int, myReport.company));
+            parameters.Add(new myParam("actor_NoReporting", System.Data.SqlDbType.Bit , myReport.actor_NoReporting));
+            parameters.Add(new myParam("actor_Producer", System.Data.SqlDbType.Bit, myReport.actor_Producer));
+            parameters.Add(new myParam("actor_Importer", System.Data.SqlDbType.Bit, myReport.actor_Importer));
+            parameters.Add(new myParam("actor_Exporter", System.Data.SqlDbType.Bit, myReport.actor_Exporter));
+            parameters.Add(new myParam("actor_ProcessAgent", System.Data.SqlDbType.Bit, myReport.actor_ProcessAgent));
+            parameters.Add(new myParam("actorFeedstock", System.Data.SqlDbType.Bit, myReport.actorFeedstock));
+            parameters.Add(new myParam("actor_Destruction", System.Data.SqlDbType.Bit, myReport.actor_Destruction));
+            parameters.Add(new myParam("submissionDate", System.Data.SqlDbType.Date, myReport.submissionDate));
+            parameters.Add(new myParam("transactionYear", System.Data.SqlDbType.Int, myReport.transactionYear));
+            parameters.Add(new myParam("transactionYear_valid", System.Data.SqlDbType.Bit, myReport.transactionYear_valid));
+            parameters.Add(new myParam("comments", System.Data.SqlDbType.NVarChar, myReport.comments));
+            parameters.Add(new myParam("useWithinReporting", System.Data.SqlDbType.NVarChar, myReport.useWithinReporting));
+            parameters.Add(new myParam("PauFdstcomments", System.Data.SqlDbType.NVarChar, myReport.PauFdstcomments));
+            parameters.Add(new myParam("creationDate", System.Data.SqlDbType.Date, myReport.creationDate));
+
+            myReport.idODSReporting = traditionalInsert("ODSReporting",parameters,true);
+
             return myReport.idODSReporting;
 
         }
@@ -228,6 +332,18 @@ namespace ODSForms.Objects
                     myContact.FaxNumber = contact.SelectSingleNode("FaxNumber").InnerText;
                     myContact.Telephone = contact.SelectSingleNode("Telephone").InnerText;
                     db.ContactInfo.Add(myContact);
+
+                    List<myParam> parameters = new List<myParam>();
+                    parameters.Add(new myParam("idCompany", System.Data.SqlDbType.Int, myContact.idCompany));
+                    parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myContact.idODSReporting));
+                    parameters.Add(new myParam("ContactPerson", System.Data.SqlDbType.NVarChar, myContact.ContactPerson));
+                    parameters.Add(new myParam("Email", System.Data.SqlDbType.NVarChar, myContact.Email));
+                    parameters.Add(new myParam("FaxNumber", System.Data.SqlDbType.NVarChar, myContact.FaxNumber));
+                    parameters.Add(new myParam("Telephone", System.Data.SqlDbType.NVarChar, myContact.Telephone));
+
+                    traditionalInsert("ContactInfo", parameters);
+
+
                 }
                 else
                 {
@@ -253,13 +369,20 @@ namespace ODSForms.Objects
                     mySubstance.substanceId = code;
                     mySubstance.reportId = pIdODSReporting;
                     db.SubstancesInReport.Add(mySubstance);
+                    List<myParam> parameters = new List<myParam>();
+                    parameters.Add(new myParam("substanceId", System.Data.SqlDbType.BigInt, mySubstance.substanceId));
+                    parameters.Add(new myParam("reportId", System.Data.SqlDbType.BigInt, mySubstance.reportId));
+
+                    traditionalInsert("SubstancesInReport", parameters);
+
+
                 }
                 else
                 {
                     _errors.Add("The substance " + substance.SelectSingleNode("code").InnerText + " (" + ((substance.Attributes["virgin"].Value == "true") ? "virgin" : "no virgin") + ") in the substances list in the XML doesn't exist in the database");
                     throw new Exception("Error loading the substance list");
                 }
-                storeInDB(); //We must store the list of the substances, because we will use to compare then following substances.
+                //storeInDB(); //We must store the list of the substances, because we will use to compare then following substances.
             }
             return pNodes.Count;
         }
@@ -303,6 +426,19 @@ namespace ODSForms.Objects
                                     //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
+
+
+                                    List<myParam> parameters = new List<myParam>();
+                                    parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                    parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                    parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                    parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                    parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                    parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+                                    
+                                    traditionalInsert("ReportSubstances", parameters);
+
+
                                 }
                                 else
                                 {
@@ -356,6 +492,8 @@ namespace ODSForms.Objects
                             if (selectedCompanies.Count > 1) {
                                 throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address +") / " + country + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
                             }
+
+
                         }
                         //throw new XMLValidationException("The usetype " + value + " appears more than one time in IndustrialRationalisation/CompanyQuantity.");
                     }
@@ -381,8 +519,14 @@ namespace ODSForms.Objects
                                 newCompany.address = companyAddress;
                                 newCompany.country = country;
                                 db.CompaniesLazy.Add(newCompany);
-                                storeInDB();
-                                company = newCompany.id;
+
+                                List<myParam> parameters = new List<myParam>();
+                                parameters.Add(new myParam("name", System.Data.SqlDbType.NVarChar, newCompany.name));
+                                parameters.Add(new myParam("address", System.Data.SqlDbType.NVarChar, newCompany.address));
+                                parameters.Add(new myParam("country", System.Data.SqlDbType.Int, newCompany.country));
+                                company = traditionalInsert("CompaniesLazy", parameters, true);
+
+                                
                             }
 
                             foreach (XmlNode quantity in element.SelectNodes("Quantity"))
@@ -401,6 +545,18 @@ namespace ODSForms.Objects
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
+
+                                        List<myParam> parameters = new List<myParam>();
+                                        parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                        parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                        parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                        parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                        parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                        parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+                                        parameters.Add(new myParam("company", System.Data.SqlDbType.Int, myElement.company));
+
+                                        traditionalInsert("ReportSubstances", parameters);
+
                                     }
                                     else
                                     {
@@ -466,6 +622,16 @@ namespace ODSForms.Objects
                                     myElement.idSubstance = substance;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
+
+                                    List<myParam> parameters = new List<myParam>();
+                                    parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                    parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                    parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                    parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                    parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                    parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+                                    
+                                    traditionalInsert("ReportSubstances", parameters);
                                 }
                                 else
                                 {
@@ -546,8 +712,13 @@ namespace ODSForms.Objects
                                 newCompany.address = companyAddress;
                                 newCompany.country = country;
                                 db.CompaniesLazy.Add(newCompany);
-                                storeInDB();
-                                company = newCompany.id;
+                                //storeInDB();
+                                //company = newCompany.id;
+                                List<myParam> parameters = new List<myParam>();
+                                parameters.Add(new myParam("name", System.Data.SqlDbType.NVarChar, newCompany.name));
+                                parameters.Add(new myParam("address", System.Data.SqlDbType.NVarChar, newCompany.address));
+                                parameters.Add(new myParam("country", System.Data.SqlDbType.Int, newCompany.country));
+                                company = traditionalInsert("CompaniesLazy", parameters, true);
                             }
 
                             foreach (XmlNode quantity in element.SelectNodes("Quantity"))
@@ -566,6 +737,17 @@ namespace ODSForms.Objects
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
+
+                                        List<myParam> parameters = new List<myParam>();
+                                        parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                        parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                        parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                        parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                        parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                        parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+                                        parameters.Add(new myParam("company", System.Data.SqlDbType.Int, myElement.company));
+
+                                        traditionalInsert("ReportSubstances", parameters);
                                     }
                                     else
                                     {
@@ -656,6 +838,18 @@ namespace ODSForms.Objects
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
                                         db.ReportSubstances.Add(myElement);
+
+                                        List<myParam> parameters = new List<myParam>();
+                                        parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                        parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                        parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                        parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                        parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                        parameters.Add(new myParam("country", System.Data.SqlDbType.Int, myElement.country));
+                                        parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+                                        parameters.Add(new myParam("customProcedure", System.Data.SqlDbType.NVarChar, myElement.customProcedure));
+
+                                        traditionalInsert("ReportSubstances", parameters);
                                     }
                                     else
                                     {
@@ -722,6 +916,17 @@ namespace ODSForms.Objects
                                     myElement.stocksDate = element.Attributes["date"].Value;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
+
+                                    List<myParam> parameters = new List<myParam>();
+                                    parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                    parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                    parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                    parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                    parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                    parameters.Add(new myParam("stocksDate", System.Data.SqlDbType.NVarChar, myElement.stocksDate));
+                                    parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+
+                                    traditionalInsert("ReportSubstances", parameters);
                                 }
                                 else
                                 {
@@ -783,6 +988,17 @@ namespace ODSForms.Objects
                                     myElement.stocksDate = element.Attributes["date"].Value;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
+
+                                    List<myParam> parameters = new List<myParam>();
+                                    parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                    parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                    parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                    parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                    parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                    parameters.Add(new myParam("stocksDate", System.Data.SqlDbType.NVarChar, myElement.stocksDate));
+                                    parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+
+                                    traditionalInsert("ReportSubstances", parameters);
                                 }
                                 else
                                 {
@@ -863,8 +1079,14 @@ namespace ODSForms.Objects
                                 newCompany.address = companyAddress;
                                 newCompany.country = country;
                                 db.CompaniesLazy.Add(newCompany);
-                                storeInDB();
-                                company = newCompany.id;
+                                //storeInDB();
+                                //company = newCompany.id;
+                                List<myParam> parameters = new List<myParam>();
+                                parameters.Add(new myParam("name", System.Data.SqlDbType.NVarChar, newCompany.name));
+                                parameters.Add(new myParam("address", System.Data.SqlDbType.NVarChar, newCompany.address));
+                                parameters.Add(new myParam("country", System.Data.SqlDbType.Int, newCompany.country));
+                                company = traditionalInsert("CompaniesLazy", parameters,true);
+
                             }
 
                             foreach (XmlNode quantity in element.SelectNodes("Quantity"))
@@ -883,6 +1105,17 @@ namespace ODSForms.Objects
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
+
+                                        List<myParam> parameters = new List<myParam>();
+                                        parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                        parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                        parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                        parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                        parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                        parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+                                        parameters.Add(new myParam("company", System.Data.SqlDbType.Int, myElement.company));
+
+                                        traditionalInsert("ReportSubstances", parameters);
                                     }
                                     else
                                     {
@@ -971,6 +1204,16 @@ namespace ODSForms.Objects
                                         myElement.country = country;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         db.ReportSubstances.Add(myElement);
+
+                                        List<myParam> parameters = new List<myParam>();
+                                        parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                        parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                        parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                        parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                        parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                        parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+
+                                        traditionalInsert("ReportSubstances", parameters);
                                     }
                                     else
                                     {
@@ -1029,7 +1272,17 @@ namespace ODSForms.Objects
                         //element.SelectSingleNode("Process").Attributes["code"].Value has the short description of the process
                         myElement.code = db.Process.Find(process).code;
                         db.ProcessByQyt.Add(myElement);
-                        storeInDB();
+
+                        List<myParam> parameters = new List<myParam>();
+                        parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                        parameters.Add(new myParam("idProcessCode", System.Data.SqlDbType.Int, myElement.idProcessCode));
+                        parameters.Add(new myParam("comment", System.Data.SqlDbType.NVarChar, myElement.comment));
+                        parameters.Add(new myParam("containment", System.Data.SqlDbType.NVarChar, myElement.containment));
+                        parameters.Add(new myParam("code", System.Data.SqlDbType.NVarChar, myElement.code));
+
+                        myElement.id = traditionalInsert("ProcessByQyt", parameters, true);
+
+                        //storeInDB();
                         foreach (XmlNode quantity in element.SelectNodes("MakeUp/Quantity"))
                         {
                             long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
@@ -1057,6 +1310,16 @@ namespace ODSForms.Objects
                                         myElementChild.estimatedQuantity = -1;
                                     }
                                     db.ReportSubstancesProcess.Add(myElementChild);
+
+                                    parameters = new List<myParam>();
+                                    parameters.Add(new myParam("idProcessByQty", System.Data.SqlDbType.Int, myElementChild.idProcessByQty));
+                                    parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElementChild.idSection));
+                                    parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElementChild.idSubstance));
+                                    parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElementChild.quantity));
+                                    parameters.Add(new myParam("estimatedQuantity", System.Data.SqlDbType.Decimal, myElementChild.estimatedQuantity));
+ 
+                                    traditionalInsert("ReportSubstancesProcess", parameters);
+
                                 }
                                 else
                                 {
@@ -1096,6 +1359,15 @@ namespace ODSForms.Objects
                                         myElementChild.estimatedQuantity = -1;
                                     }
                                     db.ReportSubstancesProcess.Add(myElementChild);
+
+                                    parameters = new List<myParam>();
+                                    parameters.Add(new myParam("idProcessByQty", System.Data.SqlDbType.Int, myElementChild.idProcessByQty));
+                                    parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElementChild.idSection));
+                                    parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElementChild.idSubstance));
+                                    parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElementChild.quantity));
+                                    parameters.Add(new myParam("estimatedQuantity", System.Data.SqlDbType.Decimal, myElementChild.estimatedQuantity));
+
+                                    traditionalInsert("ReportSubstancesProcess", parameters);
                                 }
                                 else
                                 {
@@ -1109,7 +1381,7 @@ namespace ODSForms.Objects
                         }
 
 
-                        storeInDB();
+                        //storeInDB();
                     }
 
                     else
@@ -1162,6 +1434,17 @@ namespace ODSForms.Objects
                                     //In order to store a logical "no value" in the database
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
+
+                                    List<myParam> parameters = new List<myParam>();
+                                    parameters.Add(new myParam("idODSReporting", System.Data.SqlDbType.BigInt, myElement.idODSReporting));
+                                    parameters.Add(new myParam("idSection", System.Data.SqlDbType.Int, myElement.idSection));
+                                    parameters.Add(new myParam("useType", System.Data.SqlDbType.Int, myElement.useType));
+                                    parameters.Add(new myParam("destructionCode", System.Data.SqlDbType.Int, myElement.destructionCode));
+                                    parameters.Add(new myParam("subject", System.Data.SqlDbType.NVarChar, myElement.subject));
+                                    parameters.Add(new myParam("idSubstance", System.Data.SqlDbType.BigInt, myElement.idSubstance));
+                                    parameters.Add(new myParam("quantity", System.Data.SqlDbType.Decimal, myElement.quantity));
+
+                                    traditionalInsert("ReportSubstances", parameters);
                                 }
                                 else
                                 {

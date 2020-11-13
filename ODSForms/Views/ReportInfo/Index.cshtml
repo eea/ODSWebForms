@@ -86,7 +86,7 @@
                 $('#CompanyInfo').html(result);
                 $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                 $("#Company_EoriCode").removeAttr("readonly");
-                $("#Company_VatCode").removeAttr("readonly");
+                //$("#Company_VatCode").removeAttr("readonly");
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                 $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
                 $("#validateCompany").removeAttr("disabled")
@@ -114,10 +114,10 @@
 
     function validateCompanyData() {
 
-        if ($("#Company_EoriCode").val() != "" && $("#Company_VatCode").val() != "") {
+        if ($("#Company_EoriCode").val() != "") { // && $("#Company_VatCode").val() != "") {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
             $("#Company_EoriCode").attr("readonly", "readonly");
-            $("#Company_VatCode").attr("readonly", "readonly");
+            //$("#Company_VatCode").attr("readonly", "readonly");
             //activateTY(true);
             $("#validateCompany").val("Company validated");
             $("#validateCompany").attr("disabled", "disabled")
@@ -126,12 +126,13 @@
         else {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
             $("#Company_EoriCode").removeAttr("readonly");
-            $("#Company_VatCode").removeAttr("readonly");
+            //$("#Company_VatCode").removeAttr("readonly");
             $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
             //$("#btnYearTransactions").val("Validate Year and transactions");
             //activateTY(true);
             $("#validateCompany").val("Validate company data");
-            alert("Eori or VAT code are required.");
+            //alert("Eori or VAT code are required.");
+            alert("Eori code is required.");
         }
         enableActionButtons();
     }
