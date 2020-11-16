@@ -39,6 +39,10 @@
     $(document).on("click", "#previousStepBtn", function (e) {
         abortValidation = true;
     })
+    
+    $(document).on("click", "#tabSaveBtnCompanyInfo", function (e) {
+        abortValidation = true;
+    })
 
     $(document).on("click", "#tabSaveBtn", function (e) {
         if ($('#selectedSubstances li').length == 0) {
