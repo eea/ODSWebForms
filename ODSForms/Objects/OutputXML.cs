@@ -574,7 +574,7 @@ namespace ODSForms.Objects
             ODSEntities.ODSReporting report = db.ODSReporting.Find(pODSReportId);
             Models.ODSReporting gXML = new Models.ODSReporting();
             gXML.GeneralReportData = getGeneralData(report);
-            gXML.ODSSubstances = getSubstances(db.SubstancesInReport.Where(sir => sir.reportId == pODSReportId).ToList());
+            gXML.ODSSubstances = getSubstances(db.SubstancesInReport.Where(sir => sir.reportId == pODSReportId).OrderBy(sir => sir.col).ToList());
 
             gXML.ODSQuantities = new ODSReportingODSQuantities();
             gXML.ODSQuantities.TotalProduction = getTotalProduction(pODSReportId); //Table3

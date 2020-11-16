@@ -44,7 +44,7 @@ namespace ODSForms.Controllers
             if (((Objects.Traveler)Session["TRAVELER"]).Substances.Count() <1) {
                 Log.info("SubstanceListController, no substances in session, check the table");
                 //If not in the session we should load on it
-                List<long> selectedSubstances= db.SubstancesInReport.Where(rs => rs.reportId == myModel.ReportId).Select(rs=> rs.substanceId).ToList<long>();
+                List<long> selectedSubstances= db.SubstancesInReport.Where(rs => rs.reportId == myModel.ReportId).OrderBy(rs=>rs.col).Select(rs=> rs.substanceId).ToList<long>();
 
                 if (selectedSubstances.Count == 0) {
                     Log.info("SubstanceListController, no substances in table");
@@ -74,7 +74,7 @@ namespace ODSForms.Controllers
             {
                 //Get the previous substances
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                List<long> previousSubstances = db.SubstancesInReport.Where(rs => rs.reportId == reportId).Select(rs => rs.substanceId).ToList<long>();
+                List<long> previousSubstances = db.SubstancesInReport.Where(rs => rs.reportId == reportId).OrderBy(rs => rs.col).Select(rs => rs.substanceId).ToList<long>();
                 //previousSubstances.Sort();
                 //Get the new list of substances
                 List<long> actualSubstances = new List<long>();
@@ -108,31 +108,54 @@ namespace ODSForms.Controllers
                 foreach (SubstancesInReport SubstanceAndReport in ListOfSubatancesInReport) {
                     if (db.ReportSubstances.Any(x => x.idSubstance == SubstanceAndReport.substanceId && x.idODSReporting == SubstanceAndReport.reportId))
                     {
-                   List<ReportSubstances> agregate = db.ReportSubstances.Where(x => x.idSubstance == SubstanceAndReport.substanceId && x.idODSReporting == SubstanceAndReport.reportId).ToList();
-                      SubstancesToDelete.AddRange(agregate);
+                        List<ReportSubstances> agregate = db.ReportSubstances.Where(x => x.idSubstance == SubstanceAndReport.substanceId && x.idODSReporting == SubstanceAndReport.reportId).ToList();
+                        SubstancesToDelete.AddRange(agregate);
                     }
                     if (db.ReportSubstancesProcess.Any(x => x.idSubstance == SubstanceAndReport.substanceId && x.ProcessByQyt.idODSReporting == SubstanceAndReport.reportId)) { 
-                    List<ReportSubstancesProcess> agregatePBQ = db.ReportSubstancesProcess.Where(x=> x.idSubstance == SubstanceAndReport.substanceId && x.ProcessByQyt.idODSReporting == SubstanceAndReport.reportId).ToList();
-                    ProcessByQtyToDelete.AddRange(agregatePBQ);
+                        List<ReportSubstancesProcess> agregatePBQ = db.ReportSubstancesProcess.Where(x=> x.idSubstance == SubstanceAndReport.substanceId && x.ProcessByQyt.idODSReporting == SubstanceAndReport.reportId).ToList();
+                        ProcessByQtyToDelete.AddRange(agregatePBQ);
                     }
                 }
-                if (SubstancesToDelete != null) db.ReportSubstances.RemoveRange(SubstancesToDelete);
-                if (ListOfSubatancesInReport != null) db.SubstancesInReport.RemoveRange(ListOfSubatancesInReport);
-                if (ProcessByQtyToDelete != null)  db.ReportSubstancesProcess.RemoveRange(ProcessByQtyToDelete);
-
+                if (SubstancesToDelete != null)
+                {
+                    db.ReportSubstances.RemoveRange(SubstancesToDelete);
+                    storeInDB();
+                }
+                if (ProcessByQtyToDelete != null)
+                {
+                    db.ReportSubstancesProcess.RemoveRange(ProcessByQtyToDelete);
+                    storeInDB();
+                }
+                if (ListOfSubatancesInReport != null)
+                {
+                    db.SubstancesInReport.RemoveRange(ListOfSubatancesInReport);
+                    storeInDB();
+                }
+                
                 //Add new substances to the reportsubstances collection
                 foreach (int substanceId in actualSubstances)
                 {
                     if (previousSubstances.Any(previousSubstanceId => previousSubstanceId == substanceId))
+                    {
                         continue;
-
+                    }
                     ReportSubstances reportSubstance = new ReportSubstances();
-                    //reportSubstance.
                     SubstancesInReport Substances = new SubstancesInReport();
                     Substances.reportId = reportId;
                     Substances.substanceId = substanceId;
-
+                    Substances.col = actualSubstances.IndexOf(substanceId);
                     db.SubstancesInReport.Add(Substances);
+                    storeInDB();
+                    //db.SubstancesInReport.Add(Substances);
+                    /*
+                    List<myParam> parameters = new List<myParam>();
+                    parameters.Add(new myParam("reportId", System.Data.SqlDbType.BigInt, reportId));
+                    parameters.Add(new myParam("substanceId", System.Data.SqlDbType.Int, substanceId));
+                    parameters.Add(new myParam("col", System.Data.SqlDbType.Int, actualSubstances.IndexOf(substanceId)));
+                    TraditionalDB tdb = new TraditionalDB();
+                    tdb.traditionalInsert("SubstancesInReport", parameters);
+                    */
+
                 }
 
 
@@ -142,8 +165,9 @@ namespace ODSForms.Controllers
                     //Remove all records of this rol for the tables (sections)
                     List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSubstance == rolId).ToList();
                     if (records != null) db.ReportSubstances.RemoveRange(records);
+                    storeInDB();
                 }
-                storeInDB();
+                //storeInDB();
             }
             catch (Exception ex)
             {

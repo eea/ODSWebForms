@@ -91,7 +91,7 @@ namespace ODSForms.Controllers
             
             //ODSSubstances
 
-            foreach (SubstancesInReport reportSubstances in db.SubstancesInReport.Where(sir => sir.reportId == odsReporting.idODSReporting).ToList())
+            foreach (SubstancesInReport reportSubstances in db.SubstancesInReport.Where(sir => sir.reportId == odsReporting.idODSReporting).OrderBy(sir => sir.col).ToList())
             {
                 ODSReportingSubstance reportingSubstanceXML = new ODSReportingSubstance();
 

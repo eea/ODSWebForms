@@ -41,7 +41,7 @@ namespace ODSForms.Controllers
 
             Dictionary<int, string> typeList = new Dictionary<int, string>{{ 4, "Make-up" },{ 5, "Emission" }};
 
-            List<long> idSubstancesInReport = db.SubstancesInReport.Where(x => x.reportId == reportId).Select(x => x.substanceId).ToList();
+            List<long> idSubstancesInReport = db.SubstancesInReport.Where(x => x.reportId == reportId).OrderBy(x => x.col).Select(x => x.substanceId).ToList();
 
             //get all the processes for this report 
             //myModel.ProcessByQyts = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == reportId).ToList();

@@ -17,6 +17,7 @@ namespace ODSEntities
         public long reportId { get; set; }
         public long substanceId { get; set; }
         public Nullable<int> col { get; set; }
+        public Nullable<int> iOrder { get; set; }
     
         public virtual ODSReporting ODSReporting { get; set; }
         public virtual Substances Substances { get; set; }
