@@ -98,7 +98,7 @@ namespace ODSForms.Controllers
             int idCompany = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
             //return RedirectToAction("Index");
             Models.CompanyReports myModel = new Models.CompanyReports();
-            myModel.Company = db.Companies.Find(Int32.Parse(ConfigurationManager.AppSettings["COMPANY"]));
+            myModel.Company = db.Companies.Find(idCompany);
 
             List<ODSReporting> reports = db.ODSReporting.Where(r => r.company == idCompany).ToList();
             myModel.Reports = new List<CompanyReportRow>();
