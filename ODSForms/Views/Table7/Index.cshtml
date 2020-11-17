@@ -327,7 +327,7 @@
                                 <div class="row">
                                     <div class="col-lg-4">@ODSForms.Resources.Resource.usetype</div>
                                     <div class="col-lg-8">
-                                        <select id="selUseTypes" onchange="openOther();">
+                                        <select id="selUseTypes" onchange="openOther();" style="width:100%;">
                                             @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
                                             {
                                                 <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
@@ -337,15 +337,15 @@
                                 </div>
                                 <div class="row" id="otherTypeLa" hidden="hidden">
                                     <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
-                                    <div class="col-lg-8"> @Html.TextBox("otherType", "", new { @hidden = "true" })</div>
+                                    <div class="col-lg-8"> @Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-4">@ODSForms.Resources.Resource.p7_title1:</div>
-                                    <div class="col-lg-8">@Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures, "Key", "Value"))</div>
+                                    <div class="col-lg-8">@Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures, "Key", "Value"), new { @style = "width:100%;" })</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-4">@ODSForms.Resources.Resource.country:</div>
-                                    <div class="col-lg-8">@Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))</div>
+                                    <div class="col-lg-8">@Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"), new { @style = "width:100%;" })</div>
                                 </div>
                             </div>
                             <div class="col-lg-6">
