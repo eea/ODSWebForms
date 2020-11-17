@@ -1032,6 +1032,21 @@
   <data name="p9_At31December" xml:space="preserve">
     <value>At 31 December</value>
   </data>
+  <data name="prqa_Incomplete" xml:space="preserve">
+    <value>Incomplete</value>
+  </data>
+  <data name="prqa_PrintPDF" xml:space="preserve">
+    <value>Print PDF</value>
+  </data>
+  <data name="prqa_Results" xml:space="preserve">
+    <value>Results from the QA/QC validations</value>
+  </data>
+  <data name="prqa_Resutls_T" xml:space="preserve">
+    <value>Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</value>
+  </data>
+  <data name="prqa_WrongStatus" xml:space="preserve">
+    <value>Wrong status</value>
+  </data>
   <data name="p_CombinationExists_Msg" xml:space="preserve">
     <value>The combination of the selected values already exits in the data table</value>
   </data>
