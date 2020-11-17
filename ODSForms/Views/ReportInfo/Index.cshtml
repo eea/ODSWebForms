@@ -81,7 +81,7 @@
             type: 'POST',
             data: $("form").serialize(),
             success: function (result) {
-                $('#CompanyInfo').html(result);
+                //$('#CompanyInfo').html(result);
                 $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                 $("#Company_EoriCode").removeAttr("readonly");
                 //$("#Company_VatCode").removeAttr("readonly");

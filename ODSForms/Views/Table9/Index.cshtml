@@ -87,8 +87,8 @@
 
             <hr style="border-color:transparent;">
             <div class="row">
-                <div class="col-lg-2"></div>
-                <div class="col-lg-8">
+                <!--<div class="col-lg-2"></div>-->
+                <div class="col-lg-12">
                     <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
@@ -107,52 +107,50 @@
                                     <td>
                                         @ODSForms.Resources.Resource.p9_At31December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
                                     </td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var value = "";
-
-
-                                        if (Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
+                                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                         {
+                                            var value = "";
+
+
                                             if (Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
                                             {
-                                                value = Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()]).ToString() : "";
-                                                if (value == "-1")
+                                                if (Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
                                                 {
-                                                    value = "";
+                                                    value = Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()]).ToString() : "";
+                                                    if (value == "-1")
+                                                    {
+                                                        value = "";
+                                                    }
                                                 }
                                             }
+
+                                            <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><b>@ODSForms.Resources.Resource.p9_total_december</b></td>
+                                    @if (@Model.TotalRow != null)
+                                    {
+                                        foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                        {
+                                            <th style="text-align:right">
+                                                @if (Model.TotalRow.ContainsKey(substance.Id))
+                                                {@Model.TotalRow[substance.Id]}
+                                            </th>
+                                        }
                                     }
 
                                 </tr>
-                            }
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td><b>@ODSForms.Resources.Resource.p9_total_december</b></td>
-                                @if (@Model.TotalRow != null)
-                                {
-                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        <th style="text-align:right">
-                                            @if (Model.TotalRow.ContainsKey(substance.Id))
-                                            {@Model.TotalRow[substance.Id]}
-                                        </th>
-                                    }
-                                }
-
-                            </tr>
-                        </tfoot>
-                    </table>
+                            </tfoot>
+                        </table>
+                    </div>
                 </div>
-                <div class="col-lg-2">
-                </div>
+                <!--<div class="col-lg-2"></div>-->
             </div>
-
-        </div>
         @Html.Partial("_FooterButtons")
     }
 </div>
