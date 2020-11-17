@@ -6,7 +6,7 @@
 }
 
 <script>
-  
+
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("hidden")
@@ -60,9 +60,9 @@
             $("#selUseTypes").css("border", "");
             $("#otherType").css("border", "");
         }
-        
+
         if (!allFilled) {
-            alert("Missing mandatory values");
+            alert("@ODSForms.Resources.Resource.msg_missing_value");
         }
 
         return allFilled;
@@ -83,7 +83,7 @@
             var rows = "";
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "."  + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
-             }
+            }
 
             newRow = newRow.replace('\[ROWS\]', rows);
 
@@ -101,7 +101,7 @@
     }
 
     function integrity() {
-        //JQuery doesn't recognize those elements with a '.' in the ID.  
+        //JQuery doesn't recognize those elements with a '.' in the ID.
         var toReturn = true;
         var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
         var useType = $("#selUseTypes option:selected").val()
@@ -119,51 +119,13 @@
 
             }
             if ($(companyInTable).length > 0 && $(companyInTable).val().toLowerCase().indexOf(company) > -1 && useType == useTypeInTable){
-                alert("The combination of the selected values already exits in the data table");
+                alert("@ODSForms.Resources.Resource.p_CombinationExists_Msg");
                 toReturn = false;
                 return false;
             }
         })
         return toReturn;
     }
-
-    /*function formIsValid() {
-        anyRowEmpty = false;
-        submitted = document.activeElement.value;
-        var rows = $("#dataTable tbody tr");
-        //check if there are use-type rows without quantities
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
-            var rowEmpty = true;
-            for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
-                    rowEmpty = false;
-                    break;
-                }
-            }
-            if (rowEmpty) {
-                anyRowEmpty = true;
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
-            }
-        }
-        if (anyRowEmpty) {
-            window.setTimeout(function () {
-                var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                $(".qtyError").css("display", "block");
-                if (!btnRes) {
-                    return false;
-                }
-                else {
-                    return true;
-                }
-            }, 10);
-        }
-        else
-            return true;
-    }*/
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
@@ -189,7 +151,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
             if (!btnRes) {
                 return false;
             }
@@ -234,7 +196,7 @@
             updateQuantitiesTable("dataTable");
         }
         else {
-            alert("Before deleting the row you must delete the values already reported");
+            alert("@ODSForms.Resources.Resource.err_removeRow");
         }
     }
 
@@ -374,7 +336,7 @@
                                     @Html.TextBox("otherType", "", new { @hidden = "true" })
                                 </div>
                                 <div class="col-lg-1">
-                                    <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
+                                    <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.p_AddUseType" class="btn btn-success" onclick="fncAddNeW()" />
                                 </div>
 
                             </li>

@@ -1,74 +1,18 @@
 ﻿@model ODSForms.Models.Table5Model
 @{
-    //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
     ViewBag.CurrentPage = 5;
 }
 
 <script>
-       function openOther(pStatus) {
-        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-        //    $("#addUseType").attr("enabled", "enabled");
-        }
-        else {
-            $("#otherType").attr("readonly", "readonly");
-            $("#otherType").val("");
-            $("#addUseType").attr("enabled", "enabled");
-        }
-    }
-    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
-    function fncAddNeW() {
-        //   if ($("#selUseTypes option:selected").val() != "") {
-        if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null)
-        {
-            var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                alert("The type other requires a description");
-                return false;
-            }
-            else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                text = text + ": " + $("#otherType").val();
-            }
-            var newRow = "<tr id=\"row_" + $("#UseTypes option:selected").val() + "\"><td>" + text;
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                newRow += "<input type=\"hidden\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() +"\" value=\"" + $("#otherType").val() + "\"/>";
-            }
-            newRow += "</td>";
-            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
-             }
-            newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR(this)\"></span></td>";
-
-            $("#dataTable tbody").append(newRow);
-            $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
-            $("#selUseTypes").val(1);
-            $("#otherType").val("");
-            $("#otherType").attr("readonly", "readonly");
-            refreshPattern();
-        }
-        else {
-            alert("Select a use type.");
-            return false;
-        }
-    }
-
-    $(document).ready(
-        function () {
-            var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
-            $(document).on('submit', 'form', function (e) {
-                
-            });
-        });
-
- function formIsValid() {
+    function formIsValid() {
         anyRowEmpty = false;
         submitted = document.activeElement.value;
         var rows = $("#dataTable tbody tr");
         //check if there are use-type rows without quantities
 
-   for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input[type='number']");
             var rowEmpty = true;
             for (j = 0; j < inputs.length; j++) {
@@ -77,28 +21,8 @@
                     break;
                 }
             }
-           /* if (rowEmpty) {
-                anyRowEmpty = true;
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
-            }*/
         }
-        /*if (anyRowEmpty) {
-            window.setTimeout(function () {
-                var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                $(".qtyError").css("display", "block");
-                if (!btnRes) {
-                    return false;
-                }
-                else {
-                    return true;
-                }
-            }, 10);
-        }
-        else*/
-            return true;
+        return true;
     }
 
 </script>
@@ -142,7 +66,7 @@
                             </thead>
                             @if ((bool)ViewBag.EmptyQty)
                             {
-                                <p><label for="error">Quantities cannot be empty</label></p>
+                                <p><label for="error"> @ODSForms.Resources.Resource.p_QuantitiesNoEmpty</label></p>
                             }
                             <tbody>
                                 @foreach (var row in Model.UseTypes.OrderByDescending(u => u.usetype))
@@ -200,6 +124,5 @@
             </div>
         </div>
         @Html.Partial("_FooterButtons")
-
     }
 </div>

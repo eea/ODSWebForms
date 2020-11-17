@@ -32,7 +32,7 @@
             var elementsDescription = document.getElementsByClassName("hiddenDescription");
             for (var i = 0; i < elementsDescription.length; i++) {
                 if (valueCurrentDescriptions != "" && elementsDescription.item(i).value == valueCurrentDescriptions) {
-                    alert('The description of the "Other" type cannot be duplicated')
+                    alert('@ODSForms.Resources.Resource.p_OtherDescriptionDuplicated')
                     return false;
                 }
             }
@@ -194,7 +194,7 @@
             $("#dataTable tbody #row4_" + pThis).remove();
         }
         else {
-            alert("Before deleting the row you must delete the values already reported");
+            alert("@ODSForms.Resources.Resource.p_AddUseType");
         }
     }
 
@@ -249,7 +249,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
             if (!btnRes) {
                 return false;
             }
@@ -304,7 +304,7 @@
                                 <th style="width:2%;">&nbsp;</th>
                             </tr>
                         </thead>
-                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">@ODSForms.Resources.Resource.p_QuantitiesNoEmpty</label></p>
                         <tbody>
                             @foreach (var row in Model.ProcessByQyts)
                             {

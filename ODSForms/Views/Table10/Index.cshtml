@@ -54,7 +54,6 @@
             $("#selUseTypes").css("border", "1px solid red")
             allFilled = false;
         }else if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val() == "") {
-           //alert("The type other requires a description");
             $("#otherType").css("border", "1px solid red")
             allFilled = false;
         }
@@ -63,7 +62,7 @@
             $("#otherType").css("border", "");
         }
         if (!allFilled) {
-            alert("Missing mandatory values");
+            alert("@ODSForms.Resources.Resource.p_ConfirmToGo");
         }
         return allFilled;
     }
@@ -88,7 +87,7 @@
                     otherTypeInTable = otherTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
                 }
                 if (otherTypeInTable == otherType && $(element2).val().toLowerCase().indexOf(company) > -1) {
-                    alert("The combination of the selected values already exits in the data table");
+                    alert("@ODSForms.Resources.Resource.p_CombinationExists_Msg");
                     toReturn = false;
                     return false;
                 } 
@@ -165,7 +164,7 @@
             updateQuantitiesTable("dataTable");
         }
         else {
-            alert("Before deleting the row you must delete the values already reported");
+            alert("@ODSForms.Resources.Resource.err_removeRow");
         }
     }
 
@@ -193,7 +192,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
             if (!btnRes) {
                 return false;
             }
@@ -337,7 +336,7 @@
                                     @Html.TextBox("otherType", "", new { @hidden = "true" })
                                 </div>
                                 <div class="col-lg-1">
-                                    <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
+                                    <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.p_AddUseType" class="btn btn-success" onclick="fncAddNeW()" />
                                 </div>
 
                             </li>

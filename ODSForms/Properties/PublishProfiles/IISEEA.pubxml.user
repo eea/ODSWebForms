@@ -9,316 +9,457 @@ edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 
   </PropertyGroup>
   <ItemGroup>
     <File Include="ApplicationInsights.config">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="bin/Antlr3.Runtime.dll">
-      <publishTime>02/22/2013 07:43:40</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="bin/Antlr3.Runtime.pdb">
-      <publishTime>02/22/2013 07:43:40</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="bin/ApplicationInsights.config">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="bin/bg/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:54</publishTime>
+    </File>
+    <File Include="bin/cs/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:54</publishTime>
+    </File>
+    <File Include="bin/da/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:54</publishTime>
+    </File>
+    <File Include="bin/de/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:54</publishTime>
+    </File>
+    <File Include="bin/de/PdfSharp.Charting.resources.dll">
+      <publishTime>05/16/2013 17:13:08</publishTime>
+    </File>
+    <File Include="bin/de/PdfSharp.resources.dll">
+      <publishTime>05/16/2013 17:13:08</publishTime>
+    </File>
+    <File Include="bin/el/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:55</publishTime>
     </File>
     <File Include="bin/en/ODSForms.resources.dll">
-      <publishTime>12/17/2019 14:53:02</publishTime>
+      <publishTime>11/13/2020 13:31:58</publishTime>
     </File>
     <File Include="bin/EntityFramework.dll">
-      <publishTime>12/10/2019 11:47:39</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/EntityFramework.SqlServer.dll">
-      <publishTime>12/10/2019 11:47:39</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/es/ODSForms.resources.dll">
-      <publishTime>12/17/2019 14:53:02</publishTime>
+      <publishTime>11/13/2020 13:31:55</publishTime>
+    </File>
+    <File Include="bin/et/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:55</publishTime>
+    </File>
+    <File Include="bin/fi/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:55</publishTime>
+    </File>
+    <File Include="bin/fr/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:55</publishTime>
+    </File>
+    <File Include="bin/ga/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:55</publishTime>
+    </File>
+    <File Include="bin/hr/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:56</publishTime>
+    </File>
+    <File Include="bin/HtmlRenderer.dll">
+      <publishTime>10/09/2014 18:41:18</publishTime>
+    </File>
+    <File Include="bin/HtmlRenderer.pdb">
+      <publishTime>10/09/2014 18:41:18</publishTime>
+    </File>
+    <File Include="bin/HtmlRenderer.PdfSharp.dll">
+      <publishTime>05/06/2015 10:39:04</publishTime>
+    </File>
+    <File Include="bin/HtmlRenderer.PdfSharp.pdb">
+      <publishTime>05/06/2015 10:39:04</publishTime>
+    </File>
+    <File Include="bin/hu/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:56</publishTime>
+    </File>
+    <File Include="bin/it/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:56</publishTime>
+    </File>
+    <File Include="bin/lt/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:56</publishTime>
+    </File>
+    <File Include="bin/lv/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:56</publishTime>
     </File>
     <File Include="bin/Microsoft.AI.Agent.Intercept.dll">
-      <publishTime>12/07/2015 19:04:38</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AI.DependencyCollector.dll">
-      <publishTime>03/10/2016 14:26:18</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AI.PerfCounterCollector.dll">
-      <publishTime>03/10/2016 14:26:26</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AI.ServerTelemetryChannel.dll">
-      <publishTime>03/09/2016 12:00:14</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AI.Web.dll">
-      <publishTime>03/10/2016 14:26:26</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AI.WindowsServer.dll">
-      <publishTime>03/10/2016 14:26:26</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.ApplicationInsights.dll">
-      <publishTime>03/09/2016 11:57:34</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AspNet.Identity.Core.dll">
-      <publishTime>04/03/2015 16:07:22</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AspNet.Identity.EntityFramework.dll">
-      <publishTime>04/03/2015 16:07:22</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.AspNet.Identity.Owin.dll">
-      <publishTime>04/03/2015 16:07:22</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
-      <publishTime>06/15/2015 01:06:24</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.dll">
-      <publishTime>02/13/2015 12:16:30</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
-      <publishTime>02/13/2015 12:16:34</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
-      <publishTime>02/13/2015 12:16:38</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Security.dll">
-      <publishTime>02/13/2015 12:16:36</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Security.Facebook.dll">
-      <publishTime>02/13/2015 12:16:38</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Security.Google.dll">
-      <publishTime>02/13/2015 12:16:38</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Security.MicrosoftAccount.dll">
-      <publishTime>02/13/2015 12:16:40</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Security.OAuth.dll">
-      <publishTime>02/13/2015 12:16:40</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Owin.Security.Twitter.dll">
-      <publishTime>02/13/2015 12:16:42</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/Microsoft.Web.Infrastructure.dll">
-      <publishTime>04/23/2012 14:23:58</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
+    </File>
+    <File Include="bin/mt/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:56</publishTime>
     </File>
     <File Include="bin/Newtonsoft.Json.dll">
-      <publishTime>08/03/2014 19:33:56</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
+    </File>
+    <File Include="bin/nl/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:57</publishTime>
     </File>
     <File Include="bin/ODSEntities.dll">
-      <publishTime>12/17/2019 14:53:00</publishTime>
+      <publishTime>11/13/2020 13:31:47</publishTime>
     </File>
     <File Include="bin/ODSEntities.dll.config">
-      <publishTime>12/12/2019 07:57:01</publishTime>
+      <publishTime>11/13/2020 11:31:39</publishTime>
     </File>
     <File Include="bin/ODSEntities.pdb">
-      <publishTime>12/17/2019 14:53:00</publishTime>
+      <publishTime>11/13/2020 13:31:47</publishTime>
     </File>
     <File Include="bin/ODSForms.dll">
-      <publishTime>12/17/2019 14:53:02</publishTime>
+      <publishTime>11/13/2020 13:31:54</publishTime>
     </File>
     <File Include="bin/ODSForms.pdb">
-      <publishTime>12/17/2019 14:53:02</publishTime>
+      <publishTime>11/13/2020 13:31:54</publishTime>
     </File>
     <File Include="bin/Owin.dll">
-      <publishTime>11/27/2012 12:00:52</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
+    </File>
+    <File Include="bin/PdfSharp.Charting.dll">
+      <publishTime>05/16/2013 17:13:08</publishTime>
+    </File>
+    <File Include="bin/PdfSharp.dll">
+      <publishTime>05/16/2013 17:13:08</publishTime>
+    </File>
+    <File Include="bin/pl/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:57</publishTime>
+    </File>
+    <File Include="bin/pt/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:57</publishTime>
+    </File>
+    <File Include="bin/ro/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:57</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
-      <publishTime>06/18/2015 19:19:44</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/System.Collections.Immutable.dll">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/System.Reflection.Metadata.dll">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/vbc.exe">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/VBCSCompiler.exe">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/roslyn/VBCSCompiler.exe.config">
-      <publishTime>06/18/2015 19:19:46</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
+    </File>
+    <File Include="bin/sk/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:57</publishTime>
+    </File>
+    <File Include="bin/sl/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:57</publishTime>
+    </File>
+    <File Include="bin/sv/ODSForms.resources.dll">
+      <publishTime>11/13/2020 13:31:58</publishTime>
     </File>
     <File Include="bin/System.Web.Helpers.dll">
-      <publishTime>01/28/2015 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/System.Web.Mvc.dll">
-      <publishTime>01/28/2015 03:02:18</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/System.Web.Optimization.dll">
-      <publishTime>02/11/2014 14:26:04</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/System.Web.Razor.dll">
-      <publishTime>01/28/2015 03:02:32</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/System.Web.WebPages.Deployment.dll">
-      <publishTime>01/28/2015 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/System.Web.WebPages.dll">
-      <publishTime>01/28/2015 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/System.Web.WebPages.Razor.dll">
-      <publishTime>01/28/2015 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
-      <publishTime>09/10/2013 16:28:38</publishTime>
+      <publishTime>10/29/2020 09:26:34</publishTime>
     </File>
     <File Include="Content/bootstrap.css">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Content/bootstrap.min.css">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Content/ods-stocks.xml">
+      <publishTime>09/18/2020 11:58:28</publishTime>
+    </File>
+    <File Include="Content/ODSReport.xsd">
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Content/pathernQA.txt">
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Content/Site.css">
-      <publishTime>12/16/2019 12:03:15</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Content/style.css">
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="favicon.ico">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="fonts/glyphicons-halflings-regular.eot">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="fonts/glyphicons-halflings-regular.svg">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="fonts/glyphicons-halflings-regular.ttf">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="fonts/glyphicons-halflings-regular.woff">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Global.asax">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="packages.config">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>11/02/2020 13:14:06</publishTime>
     </File>
     <File Include="Scripts/ai.0.22.9-build00167.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/ai.0.22.9-build00167.min.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/bootstrap.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/bootstrap.min.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/common.js">
-      <publishTime>12/12/2019 12:56:28</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Scripts/CommonFunctions.js">
+      <publishTime>11/05/2020 16:51:46</publishTime>
     </File>
     <File Include="Scripts/jquery-1.10.2.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/jquery-1.10.2.min.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/jquery-1.10.2.min.map">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Scripts/jquery.unobtrusive-ajax.js">
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Scripts/jquery.unobtrusive-ajax.min.js">
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/jquery.validate.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/jquery.validate.min.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/jquery.validate.unobtrusive.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/jquery.validate.unobtrusive.min.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/modernizr-2.6.2.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/respond.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/respond.min.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Scripts/_references.js">
-      <publishTime>12/08/2019 03:04:30</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/ConfirmEmail.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/ExternalLoginConfirmation.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/ExternalLoginFailure.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/ForgotPassword.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/ForgotPasswordConfirmation.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/Login.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/Register.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/ResetPassword.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/ResetPasswordConfirmation.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/SendCode.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/VerifyCode.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Account/_ExternalLoginsListPartial.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/CertifyCorrectness/Index.cshtml">
+      <publishTime>11/05/2020 16:16:36</publishTime>
+    </File>
+    <File Include="Views/Checker/Index.cshtml">
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/CompanyReports/Index.cshtml">
-      <publishTime>12/03/2019 15:43:51</publishTime>
+      <publishTime>11/05/2020 09:52:51</publishTime>
+    </File>
+    <File Include="Views/CompanyReports/PartialAjaxReportsView.cshtml">
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/ErrorPage/Error404.cshtml">
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/ErrorPage/Error500.cshtml">
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Home/About.cshtml">
-      <publishTime>11/15/2019 09:31:10</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Home/Contact.cshtml">
-      <publishTime>11/15/2019 09:31:10</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Home/Index.cshtml">
-      <publishTime>12/05/2019 14:24:54</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/LoadReport/Index.cshtml">
+      <publishTime>11/11/2020 07:49:53</publishTime>
+    </File>
+    <File Include="Views/LoadReport/PartialloadReportResult.cshtml">
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/LockedScreen/Index.cshtml">
+      <publishTime>11/05/2020 16:28:48</publishTime>
+    </File>
+    <File Include="Views/LockedScreen/_FooterButtonsLocked.cshtml">
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/LockedScreen/_TablesNavLocked.cshtml">
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Manage/AddPhoneNumber.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Manage/ChangePassword.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Manage/Index.cshtml">
-      <publishTime>11/15/2019 09:31:32</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Manage/ManageLogins.cshtml">
-      <publishTime>11/15/2019 09:31:34</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Manage/SetPassword.cshtml">
-      <publishTime>11/15/2019 09:31:34</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Manage/VerifyPhoneNumber.cshtml">
-      <publishTime>11/15/2019 09:31:34</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/ReportInfo/Create.cshtml">
       <publishTime>11/15/2019 11:01:06</publishTime>
@@ -333,85 +474,94 @@ edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 
       <publishTime>11/15/2019 11:01:08</publishTime>
     </File>
     <File Include="Views/ReportInfo/Index.cshtml">
-      <publishTime>12/10/2019 15:20:54</publishTime>
+      <publishTime>11/11/2020 11:55:35</publishTime>
+    </File>
+    <File Include="Views/ReportInfo/_CompanyInfo.cshtml">
+      <publishTime>11/12/2020 12:08:12</publishTime>
     </File>
     <File Include="Views/RunQA/Index.cshtml">
-      <publishTime>12/16/2019 12:03:15</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Shared/Error.cshtml">
-      <publishTime>12/03/2019 10:15:10</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/Shared/images/eea-print-logo.gif">
+      <publishTime>10/29/2020 09:26:33</publishTime>
+    </File>
+    <File Include="Views/Shared/images/eealogo-1.gif">
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Shared/Lockout.cshtml">
-      <publishTime>12/03/2019 10:15:10</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Shared/_FooterButtons.cshtml">
-      <publishTime>12/16/2019 12:03:15</publishTime>
+      <publishTime>11/05/2020 16:23:30</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>12/11/2019 08:24:01</publishTime>
+      <publishTime>11/11/2020 11:11:34</publishTime>
     </File>
     <File Include="Views/Shared/_LoginPartial.cshtml">
-      <publishTime>12/03/2019 10:15:10</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Shared/_TablesNav.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/04/2020 16:43:40</publishTime>
     </File>
     <File Include="Views/SubstanceList/Create.cshtml">
-      <publishTime>11/18/2019 13:17:50</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/SubstanceList/Delete.cshtml">
-      <publishTime>11/18/2019 13:17:52</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/SubstanceList/Details.cshtml">
-      <publishTime>11/18/2019 13:17:52</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/SubstanceList/Edit.cshtml">
-      <publishTime>11/18/2019 13:17:52</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/SubstanceList/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/13/2020 09:21:38</publishTime>
     </File>
     <File Include="Views/Table10/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/10/2020 12:58:47</publishTime>
     </File>
     <File Include="Views/Table11/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/10/2020 12:57:00</publishTime>
     </File>
     <File Include="Views/Table12/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/10/2020 16:38:11</publishTime>
     </File>
     <File Include="Views/Table14/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/09/2020 08:14:03</publishTime>
     </File>
     <File Include="Views/Table3/Index.cshtml">
-      <publishTime>12/16/2019 12:03:15</publishTime>
+      <publishTime>11/13/2020 09:21:38</publishTime>
     </File>
     <File Include="Views/Table4/Index.cshtml">
-      <publishTime>12/16/2019 12:03:15</publishTime>
+      <publishTime>11/13/2020 09:21:38</publishTime>
     </File>
     <File Include="Views/Table5/Index.cshtml">
-      <publishTime>12/16/2019 12:03:15</publishTime>
+      <publishTime>11/11/2020 07:49:53</publishTime>
     </File>
     <File Include="Views/Table6/Index.cshtml">
-      <publishTime>12/16/2019 12:03:15</publishTime>
+      <publishTime>11/13/2020 09:21:38</publishTime>
     </File>
     <File Include="Views/Table7/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/11/2020 07:49:53</publishTime>
     </File>
     <File Include="Views/Table8/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>11/13/2020 09:21:38</publishTime>
     </File>
     <File Include="Views/Table9/Index.cshtml">
-      <publishTime>12/17/2019 14:16:24</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/Web.config">
-      <publishTime>11/15/2019 09:31:10</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Views/_ViewStart.cshtml">
-      <publishTime>11/15/2019 09:31:10</publishTime>
+      <publishTime>10/29/2020 09:26:33</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>12/17/2019 14:53:02</publishTime>
+      <publishTime>11/13/2020 13:31:58</publishTime>
     </File>
   </ItemGroup>
 </Project>

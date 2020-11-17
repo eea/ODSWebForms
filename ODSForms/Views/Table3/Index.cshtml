@@ -1,6 +1,5 @@
 ﻿@model ODSForms.Models.Table3Model
 @{
-    //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
     ViewBag.CurrentPage = 3;
 }
@@ -21,67 +20,61 @@
     var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
     var submit_clicked = false;
 
-    $(document).ready(
-        function () {
-            onPageLoad();
-        }
-    );
+    $(document).ready(function () {onPageLoad();});
 
-    function onPageLoad() {
+    function onPageLoad()
+    {
         var other = "@ODSForms.Objects.Constants.cteUseTypeOther";
         var submit_clicked = false;
         var submitted = "";
 
         $("#addUseType").on("click", function () {
             if (integrity()) {
-            //if ($("#selUseTypes option:selected").val() != "")
                 if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null) {
-                //   alert($("#selUseTypes").val())
-                var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
+                    var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                    alert("The type other requires a description");
-                    return false;
-                }
-                else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                    text = text + ": "+ $("#otherType").val();
-                }
+                        alert("@ODSForms.Resources.Resource.p_OtherTypeRequires_Msg");
+                        return false;
+                    }
+                    else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
+                        text = text + ": "+ $("#otherType").val();
+                    }
 
-                var rowId = Date.now();
-                var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>" + text;
+                    var rowId = Date.now();
+                    var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>" + text;
 
-                if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-                    newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#otherType").val() + "\"/>";
-                }
+                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
+                        newRow += "<input type=\"hidden\" class=\"hiddenDescription\" id=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" name=\"hdn_" + $("#selUseTypes option:selected").val() + "." + rowId + "\" value=\"" + $("#otherType").val() + "\"/>";
+                    }
 
-                newRow += "</td>";
+                    newRow += "</td>";
 
-                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
-                }
+                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
+                    }
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" ></span></td>";
 
-                if ($("#selUseTypes option:selected").val() != other) {
-                    $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
+                    if ($("#selUseTypes option:selected").val() != other) {
+                        $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
+                    }
+
+                    $("#dataTable tbody").append(newRow);
+                    $("#selUseTypes").val(1);
+                    $("#otherType").val("");
+                    $("#otherType").attr("hidden", "true");
+                    $("#otherTypeLa").attr("hidden", "true");
+
+                    updateQuantitiesTable($("dataTable"));
+                    refreshPattern();
                 }
-
-                $("#dataTable tbody").append(newRow);
-                $("#selUseTypes").val(1);
-                $("#otherType").val("");
-                $("#otherType").attr("hidden", "true");
-                $("#otherTypeLa").attr("hidden", "true");
-
-                updateQuantitiesTable($("dataTable"));
-                refreshPattern();
-                }
-
                 else {
-                    alert("Select a use type.  ");
+                    alert("@ODSForms.Resources.Resource.p_SelectUseType");
                     return false;
                 }
             }
 
             else {
-                alert('The description of the "Other" type cannot be duplicated')
+                alert('@ODSForms.Resources.Resource.p_OtherDescriptionDuplicated')
             }
         });
     }
@@ -124,7 +117,7 @@
             updateQuantitiesTable("dataTable");
         }
         else {
-            alert("Before deleting the row you must delete the values already reported");
+            alert("@ODSForms.Resources.Resource.p_DeleteBeforeRemove");
         }
 
     }
@@ -144,52 +137,13 @@
         return true;
     }
 
-    /*function formIsValid() {
-        anyRowEmpty = false;
-        submitted = document.activeElement.value;
-        var rows = $("#dataTable tbody tr");
-        //check if there are use-type rows without quantities
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
-            var rowEmpty = true;
-            for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
-                    rowEmpty = false;
-                    break;
-                }
-            }
-            if (rowEmpty) {
-                anyRowEmpty = true;
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
-            }
-        }
-        if (anyRowEmpty) {
-            window.setTimeout(function () {
-                var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                $(".qtyError").css("display", "block");
-                if (!btnRes) {
-                    return false;
-                }
-                else {
-                    return true;
-                }
-            }, 10);
-        }
-        else
-            return true;
-    }*/
-
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
         var rows = $("#dataTable tbody tr input[type='number']");
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]);//.find("input[type='number']");
+            var inputs = $(rows[rowIndex]);
             var allEmpty = true;
-
             for (j = 0; j < inputs.length; j++) {
                 if (!inputs[j].disabled && inputs[j].value !== "") {
                     allEmpty = false;
@@ -203,18 +157,18 @@
                 $(rows[rowIndex]).css("border", "");
             }
         }
-
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
             if (!btnRes) {
                 return false;
             }
             else
                 return true
         }
-        else
+        else {
             return true;
+        }
     }
 
 </script>
@@ -262,7 +216,7 @@
                                     <th style="width:2%;">&nbsp;</th>
                                 </tr>
                             </thead>
-                            <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                            <p class="qtyError" style="color:red;display:none"><label for="error" class="error">@ODSForms.Resources.Resource.p_QuantitiesNoEmpty</label></p>
                             <tbody>
                                 @foreach (ODSForms.Objects.Table3Row row in Model.SelectedUseTypes)
                                 {
@@ -323,7 +277,6 @@
             </div>
             <hr style="border-color:transparent;">
             <div class="row">
-
                 <div class="col-lg-12">
                     <fieldset>
                         <h2>@ODSForms.Resources.Resource.label_add_row</h2>
@@ -344,16 +297,15 @@
                                 @Html.TextBox("otherType", "", new { @hidden = "true" })
                             </div>
                             <div class="col-lg-2">
-                                <input type="button" id="addUseType" value="Add use type" class="btn btn-success" />
+                                <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.p_AddUseType" class="btn btn-success" />
                             </div>
                             <div class="col-lg-5"></div>
                         </div>
                     </fieldset>
                 </div>
             </div>
-
         </div>
-            @Html.Partial("_FooterButtons")
+     @Html.Partial("_FooterButtons")
     }
 </div>
 

@@ -40,18 +40,18 @@
     <div id="pagehead">
         <a href="/"><img src="https://www.eionet.europa.eu/styles/eionet2007/top_graphic.gif" alt="Logo" id="logo"></a>
         <div id="networktitle">Eionet</div>
-        <div id="sitetitle">Web Questionnaires</div>
-        <div id="sitetagline">This service is part of Reportnet</div>
+        <div id="sitetitle">@ODSForms.Resources.Resource.p_WebQuestionaries</div>
+        <div id="sitetagline">@ODSForms.Resources.Resource.p_ThisServiceReportNet</div>
     </div>
     <div id="menuribbon" style="margin-bottom: 5px"></div>
 
     <div class="container body-content" id="container">
         <div class="left_buttons">
-            <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid  label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><!--<span id="lan_div-value" class="xfValue"><a href="@Model.Envelope">Back to BDR</a></span>--></div>
+            <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid  label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label></div>
         </div>
         <div class="right_buttons">
             <div class="language-buttons">
-                <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid langue_label label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><span id="lan_div-value" class="xfValue">Lengua:</span></div>
+                <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid langue_label label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label><span id="lan_div-value" class="xfValue">@ODSForms.Resources.Resource.span_language:</span></div>
                 <div id="lan_div_bg" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_bg-value" name="t_lan_div_bg" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "bg" })"' class="xfValue">BG</button></div>
                 <div id="lan_div_cs" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_cs-value" name="t_lan_div_cs" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "cs" })"' class="xfValue">CS</button></div>
                 <div id="lan_div_da" class="xfControl xfReadWrite mediatypeText"><button id="lan_div_da-value" name="t_lan_div_da" onclick='selectLanguageBtnDisabled(this.id); location.href="@Url.Action("ChangeLanguage",new { language = "da" })"' class="xfValue">DA</button></div>

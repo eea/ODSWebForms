@@ -11,12 +11,11 @@
             validateYearTransactions()
         }
         else {
-        //disable buttons in order to ensure that the user validates the data.    
-            //activateTY(false);
+        //disable buttons in order to ensure that the user validates the data.
             activateButtons(false);
         }
         $(".chk_action").change(function (e) {
-            //if the nil is clicked 
+            //if the nil is clicked
             if (this.value == @ODSForms.Objects.Constants.cteNILer) {
                 if (this.checked) {
                     //disable all but the NIL
@@ -27,7 +26,7 @@
                     $(this).removeAttr("disabled");
                 }
                 else {
-                    //enable all 
+                    //enable all
                     $(".chk_action").removeAttr("checked");
                     $(".chk_action").removeAttr("disabled");
                 }
@@ -46,7 +45,6 @@
                     }
                 }
             }
-            //$("#btnNext").css("visibility", companyValidated && $(".chk_action:checked").length > 0 ? "visible" : "hidden");
         });
     });
 
@@ -88,12 +86,12 @@
                 $("#Company_EoriCode").removeAttr("readonly");
                 //$("#Company_VatCode").removeAttr("readonly");
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
+                $("#btnYearTransactions").val("@ODSForms.Resources.Resource.p_complete_company_info_btn");
                 $("#validateCompany").removeAttr("disabled")
                 //activateTY(false);
                 $("#reloadCompany").removeAttr("disabled");
                 $("#btnYearTransactions").attr("disabled", "disabled");
-                $("#validateCompany").val("Validate company data");
+                $("#validateCompany").val("@ODSForms.Resources.Resource.p1_ValidateData");
                 enableActionButtons(false);
             },
             error: function () {
@@ -114,61 +112,55 @@
 
     function validateCompanyData() {
 
-        if ($("#Company_EoriCode").val() != "") { // && $("#Company_VatCode").val() != "") {
+        if ($("#Company_EoriCode").val() != "") { 
             $("#Company_status").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
             $("#Company_EoriCode").attr("readonly", "readonly");
-            //$("#Company_VatCode").attr("readonly", "readonly");
-            //activateTY(true);
-            $("#validateCompany").val("Company validated");
+            $("#validateCompany").val("@ODSForms.Resources.Resource.p1_CompanyValidated");
             $("#validateCompany").attr("disabled", "disabled")
             $("#btnYearTransactions").removeAttr("disabled");
         }
         else {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
             $("#Company_EoriCode").removeAttr("readonly");
-            //$("#Company_VatCode").removeAttr("readonly");
             $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-            //$("#btnYearTransactions").val("Validate Year and transactions");
-            //activateTY(true);
             $("#validateCompany").val("Validate company data");
-            //alert("Eori or VAT code are required.");
             alert("Eori code is required.");
         }
         enableActionButtons();
     }
 
     function validateYearTransactions() {
-        if ($("#validateCompany").val() != "Validate company data" && $("#validateCompany").val() == "Company validated"  ) {
-            if ($("#btnYearTransactions").val() != "Edit company information") {
+        if ($("#validateCompany").val() != "@ODSForms.Resources.Resource.p1_ValidateData" && $("#validateCompany").val() == "@ODSForms.Resources.Resource.p1_CompanyValidated"  ) {
+            if ($("#btnYearTransactions").val() != "@ODSForms.Resources.Resource.label_edit_info") {
                 if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
                     $("#hdnYearTransactions").  val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
-                    $("#btnYearTransactions").val("Edit company information");
+                    $("#btnYearTransactions").val("@ODSForms.Resources.Resource.label_edit_info");
                     //activateTY(false);
                     if (document.getElementById("Year").value != (new Date().getFullYear() - 1)) {
-                        alert("The selected transaction year is not the present reporting year (year X-1). Please make sure that you have selected the appropriate year");
+                        alert("@ODSForms.Resources.Resource.p1_YearValidationMsg");
                     }
                 }
                 else {
                     $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                     //$("#btnYearTransactions").val("Validate Year and transactions");
                     //activateTY(true);
-                    alert("At least one activity or NIL report have to be selected to confirm the information on transactions.");
+                    alert("@ODSForms.Resources.Resource.msg_activity_or_nil");
                 }
             }
             else {
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                $("#btnYearTransactions").val("Confirm the information on transactions (Year, Activities)");
+                $("#btnYearTransactions").val("@ODSForms.Resources.Resource.p_complete_company_info_btn");
                 //activateTY(true);
             }
             enableActionButtons();
         } else {
-            alert("Validate the company information");
+            alert("@ODSForms.Resources.Resource.p1_ValidateComInfo_Msg");
         }
     }
 
     function formIsValid() {
         if ($("input[name^=contact_]:checked").length == 0 || $("input[name^=chk_]:checked").length == 0) {
-            alert("At least one contact and one transaction must be selected.")
+            alert("@ODSForms.Resources.Resource.p1_FormNotValidMsg")
             return false;
         }
 
@@ -202,12 +194,12 @@
                 </fieldset>
                 <hr style="border-color:transparent;">
                 <fieldset>
-                    <h2><span>Year to be reported</span></h2>
+                    <h2><span>@ODSForms.Resources.Resource.p1_YearBeReported</span></h2>
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="row">
                                 <div class="col-lg-1"></div>
-                                <div class="col-lg-4">Year to which this report applies</div>
+                                <div class="col-lg-4">@ODSForms.Resources.Resource.p1_YearReportApplies</div>
                                 <div class="col-lg-6">
                                     @Html.DropDownListFor(o => o.Year, new SelectList(Model.Years, "Text", "Text", Model.Year))
                                 </div>
@@ -217,7 +209,7 @@
                     </div>
                 </fieldset>
                 <fieldset>
-                    <h2><span>Transactions to be reported</span></h2>
+                    <h2><span>@ODSForms.Resources.Resource.p1_TransactionsBeReported</span></h2>
                     <div class="actions_container">
                         <ul>
                             @foreach (var action in Model.Actions.OrderBy(a => a.Value.Id))
@@ -265,7 +257,7 @@
                         <div class="row">
                             <div class="col-lg-1"></div>
                             <div class="col-lg-11">
-                                "@ODSForms.Resources.Resource.p_complete_company_info_text"
+                                @ODSForms.Resources.Resource.p_complete_company_info_text
                             </div>
                         </div>
                     </div>

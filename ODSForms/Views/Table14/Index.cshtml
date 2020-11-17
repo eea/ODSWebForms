@@ -44,7 +44,7 @@
         }
 
         if (!allFilled) {
-            alert("Missing mandatory values");
+            alert("@ODSForms.Resources.Resource.msg_missing_value");
         }
 
         return allFilled;
@@ -67,7 +67,7 @@
                 }
             }
             if (otherTypeInTable == otherType) {
-                alert("The combination of the selected values already exits in the data table");
+                alert("@ODSForms.Resources.Resource.p_CombinationExists_Msg");
                 toReturn = false;
                 return false;
             }
@@ -140,7 +140,7 @@
             updateQuantitiesTable("dataTable");
         }
         else {
-            alert("Before deleting the row you must delete the values already reported");
+            alert("@ODSForms.Resources.Resource.err_removeRow");
         }
     }
 
@@ -175,7 +175,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
             if (!btnRes) {
                 return false;
             }

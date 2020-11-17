@@ -646,7 +646,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Language:.
+        ///   Busca una cadena traducida similar a Language.
         /// </summary>
         public static string h_language {
             get {
@@ -1114,6 +1114,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Add use type.
+        /// </summary>
+        public static string p_AddUseType {
+            get {
+                return ResourceManager.GetString("p_AddUseType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a The report is certified.
         /// </summary>
         public static string p_certified_h2 {
@@ -1141,6 +1150,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a The combination of the selected values already exits in the data table.
+        /// </summary>
+        public static string p_CombinationExists_Msg {
+            get {
+                return ResourceManager.GetString("p_CombinationExists_Msg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Confirm the information on transactions (Year, Activities).
         /// </summary>
         public static string p_complete_company_info_btn {
@@ -1155,6 +1173,24 @@ namespace ODSForms.Resources {
         public static string p_complete_company_info_text {
             get {
                 return ResourceManager.GetString("p_complete_company_info_text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a There shouldn´t be use types without any quantity. Do you want to continue?.
+        /// </summary>
+        public static string p_ConfirmToGo {
+            get {
+                return ResourceManager.GetString("p_ConfirmToGo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Before deleting the row you must delete the values already reported.
+        /// </summary>
+        public static string p_DeleteBeforeRemove {
+            get {
+                return ResourceManager.GetString("p_DeleteBeforeRemove", resourceCulture);
             }
         }
         
@@ -1258,6 +1294,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Please do enter integer values. Do not use any commas, points or spaces..
+        /// </summary>
+        public static string p_IntegerValues_Msg {
+            get {
+                return ResourceManager.GetString("p_IntegerValues_Msg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a More details.
         /// </summary>
         public static string p_more_details {
@@ -1303,11 +1348,65 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a The description of the &quot;Other&quot; type cannot be duplicated.
+        /// </summary>
+        public static string p_OtherDescriptionDuplicated {
+            get {
+                return ResourceManager.GetString("p_OtherDescriptionDuplicated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a The type other requires a description.
+        /// </summary>
+        public static string p_OtherTypeRequires_Msg {
+            get {
+                return ResourceManager.GetString("p_OtherTypeRequires_Msg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Quantities cannot be empty.
+        /// </summary>
+        public static string p_QuantitiesNoEmpty {
+            get {
+                return ResourceManager.GetString("p_QuantitiesNoEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Select a use type..
+        /// </summary>
+        public static string p_SelectUseType {
+            get {
+                return ResourceManager.GetString("p_SelectUseType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a This service is part of Reportnet.
+        /// </summary>
+        public static string p_ThisServiceReportNet {
+            get {
+                return ResourceManager.GetString("p_ThisServiceReportNet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a VAT code:.
         /// </summary>
         public static string p_VatCode {
             get {
                 return ResourceManager.GetString("p_VatCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Web Questionnaires.
+        /// </summary>
+        public static string p_WebQuestionaries {
+            get {
+                return ResourceManager.GetString("p_WebQuestionaries", resourceCulture);
             }
         }
         
@@ -1321,6 +1420,24 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Company validated.
+        /// </summary>
+        public static string p1_CompanyValidated {
+            get {
+                return ResourceManager.GetString("p1_CompanyValidated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a At least one contact and one transaction must be selected..
+        /// </summary>
+        public static string p1_FormNotValidMsg {
+            get {
+                return ResourceManager.GetString("p1_FormNotValidMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Company information.
         /// </summary>
         public static string p1_h2 {
@@ -1330,11 +1447,56 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Important note.
+        /// </summary>
+        public static string p1_ImportantNote {
+            get {
+                return ResourceManager.GetString("p1_ImportantNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Please make sure that all the information provided in this page is correct before clicking on the &apos;Confirm&apos; button. After this point you will not be able to change your company data..
+        /// </summary>
+        public static string p1_ImportantNoteText1 {
+            get {
+                return ResourceManager.GetString("p1_ImportantNoteText1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a For adjustments related to company information, please contact.
+        /// </summary>
+        public static string p1_ImportantNoteText2 {
+            get {
+                return ResourceManager.GetString("p1_ImportantNoteText2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a The reporting will end at this stage and you are forwarded to another webpage where company information can be changed. Are you sure you want to proceed with modifying company information?.
         /// </summary>
         public static string p1_modify {
             get {
                 return ResourceManager.GetString("p1_modify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Reload company info.
+        /// </summary>
+        public static string p1_ReloadCompanyInfo {
+            get {
+                return ResourceManager.GetString("p1_ReloadCompanyInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Transactions to be reported.
+        /// </summary>
+        public static string p1_TransactionsBeReported {
+            get {
+                return ResourceManager.GetString("p1_TransactionsBeReported", resourceCulture);
             }
         }
         
@@ -1353,6 +1515,60 @@ namespace ODSForms.Resources {
         public static string p1_usertext2 {
             get {
                 return ResourceManager.GetString("p1_usertext2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a You need to validate the company data in order to proceed..
+        /// </summary>
+        public static string p1_ValidateCampanyTitle {
+            get {
+                return ResourceManager.GetString("p1_ValidateCampanyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Validate the company information.
+        /// </summary>
+        public static string p1_ValidateComInfo_Msg {
+            get {
+                return ResourceManager.GetString("p1_ValidateComInfo_Msg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Validate company data.
+        /// </summary>
+        public static string p1_ValidateData {
+            get {
+                return ResourceManager.GetString("p1_ValidateData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Year to be reported.
+        /// </summary>
+        public static string p1_YearBeReported {
+            get {
+                return ResourceManager.GetString("p1_YearBeReported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Year to which this report applies.
+        /// </summary>
+        public static string p1_YearReportApplies {
+            get {
+                return ResourceManager.GetString("p1_YearReportApplies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a The selected transaction year is not the present reporting year (year X-1). Please make sure that you have selected the appropriate year.
+        /// </summary>
+        public static string p1_YearValidationMsg {
+            get {
+                return ResourceManager.GetString("p1_YearValidationMsg", resourceCulture);
             }
         }
         
@@ -2041,6 +2257,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Values must be integer.
+        /// </summary>
+        public static string p7_IntegerValues {
+            get {
+                return ResourceManager.GetString("p7_IntegerValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Customs procedure.
         /// </summary>
         public static string p7_title1 {
@@ -2057,18 +2282,7 @@ namespace ODSForms.Resources {
                 return ResourceManager.GetString("p7_title2", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Busca una cadena traducida similar a Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the blue field under your reported value.
-        /// </summary>
-        public static string p8_first_reporting_stocks
-        {
-            get
-            {
-                return ResourceManager.GetString("p8_first_reporting_stocks", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a &quot;1 January stocks&quot;.
         /// </summary>
@@ -2093,6 +2307,15 @@ namespace ODSForms.Resources {
         public static string p8_description_hint {
             get {
                 return ResourceManager.GetString("p8_description_hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the blue field under your reported value..
+        /// </summary>
+        public static string p8_first_reporting_stocks {
+            get {
+                return ResourceManager.GetString("p8_first_reporting_stocks", resourceCulture);
             }
         }
         
@@ -2196,6 +2419,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a At 31 December.
+        /// </summary>
+        public static string p9_At31December {
+            get {
+                return ResourceManager.GetString("p9_At31December", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately).
         /// </summary>
         public static string p9_formHelpText {
@@ -2277,6 +2509,51 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Incomplete.
+        /// </summary>
+        public static string prqa_Incomplete {
+            get {
+                return ResourceManager.GetString("prqa_Incomplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Print PDF.
+        /// </summary>
+        public static string prqa_PrintPDF {
+            get {
+                return ResourceManager.GetString("prqa_PrintPDF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Results from the QA/QC validations.
+        /// </summary>
+        public static string prqa_Results {
+            get {
+                return ResourceManager.GetString("prqa_Results", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Your delivery did not pass some important checks. In the following sections you will find more information on these errors..
+        /// </summary>
+        public static string prqa_Resutls_T {
+            get {
+                return ResourceManager.GetString("prqa_Resutls_T", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Wrong status.
+        /// </summary>
+        public static string prqa_WrongStatus {
+            get {
+                return ResourceManager.GetString("prqa_WrongStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Select company.
         /// </summary>
         public static string selectCompany {
@@ -2295,7 +2572,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Language:.
+        ///   Busca una cadena traducida similar a Language.
         /// </summary>
         public static string span_language {
             get {

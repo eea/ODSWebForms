@@ -2,38 +2,10 @@
 @{
     ViewBag.Title = "List of reports";
 }
-<style>
-    .tr_3 {
-        background-color: #EBFFF1;
-    }
-
-    .tr_3 {
-        background-color: #FFF3EB;
-    }
-
-    .tr_3 {
-        background-color: #E0F4FF;
-    }
-
-    .check_False {
-    }
-
-    .check_True {
-    }
-</style>
 <script>
-    function newReport() {
+    function initReport() {
         window.location.href = '@Url.Action("Index", "ReportInfo")/';
     }
-
-    function loadReport() {
-         window.location.href = '@Url.Action("Index", "LoadReport")/';
-    }
-
-    function showCurrentReports() {
-        $("#currentReports").show();
-    }
-
 
 </script>
 
@@ -49,7 +21,7 @@
         </div>
     </div>
     <div title="info">
-        <h2>Introduction</h2>
+        <h2>@ODSForms.Resources.Resource.btn_page17</h2>
         <p>
             @ODSForms.Resources.Resource.p17_introtext_1
             <ul style="margin-left:3em;">
@@ -87,11 +59,7 @@
         @Html.Partial("PartialAjaxReportsView", Model)
     </div>
     <div id="controlButton">
-        <input type="button" id="newReport" value="Next form" onclick="newReport()" class="btn btn-success" style="width: 175px" />
-        @*<input type="button" id="onGoingReport" value="Ongoing Reports" onclick="showCurrentReports()" class="btn btn-primary" style="width: 175px" />
-        <input type="button" id="loadReport" value="Load Report" onclick="loadReport()" class="btn btn-primary" style="width: 175px" />*@
-        @*<input type="button" id="prefilling" value="Prefilling" onclick="" class="btn btn-default" style="width: 175px" />*@
-        @*<input type="button" id="uploadXML" value="Upload existing XML file" onclick="" class="btn btn-primary" />*@
+        <input type="button" value="@ODSForms.Resources.Resource.label_next_form" onclick="initReport()" class="btn btn-success" style="min-width: 175px" />
     </div>
 </div>
 @section scripts{

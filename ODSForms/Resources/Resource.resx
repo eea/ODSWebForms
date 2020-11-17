@@ -124,7 +124,7 @@
     <value>Ozone-Depleting Substances Report</value>
   </data>
   <data name="h_language" xml:space="preserve">
-    <value>Language:</value>
+    <value>Language</value>
   </data>
   <data name="total" xml:space="preserve">
     <value>Total</value>
@@ -703,7 +703,7 @@
     <value>Save failed:</value>
   </data>
   <data name="span_language" xml:space="preserve">
-    <value>Language:</value>
+    <value>Language</value>
   </data>
   <data name="label_validation_errors" xml:space="preserve">
     <value>Form validation errors</value>
@@ -959,5 +959,83 @@
   </data>
   <data name="p8_first_reporting_stocks" xml:space="preserve">
     <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the blue field under your reported value.</value>
+  </data>
+  <data name="p1_CompanyValidated" xml:space="preserve">
+    <value>Company validated</value>
+  </data>
+  <data name="p1_FormNotValidMsg" xml:space="preserve">
+    <value>At least one contact and one transaction must be selected.</value>
+  </data>
+  <data name="p1_ImportantNote" xml:space="preserve">
+    <value>Important note</value>
+  </data>
+  <data name="p1_ImportantNoteText1" xml:space="preserve">
+    <value>Please make sure that all the information provided in this page is correct before clicking on the 'Confirm' button. After this point you will not be able to change your company data.</value>
+  </data>
+  <data name="p1_ImportantNoteText2" xml:space="preserve">
+    <value>For adjustments related to company information, please contact</value>
+  </data>
+  <data name="p1_ReloadCompanyInfo" xml:space="preserve">
+    <value>Reload company info</value>
+  </data>
+  <data name="p1_TransactionsBeReported" xml:space="preserve">
+    <value>Transactions to be reported</value>
+  </data>
+  <data name="p1_ValidateCampanyTitle" xml:space="preserve">
+    <value>You need to validate the company data in order to proceed.</value>
+  </data>
+  <data name="p1_ValidateComInfo_Msg" xml:space="preserve">
+    <value>Validate the company information</value>
+  </data>
+  <data name="p1_ValidateData" xml:space="preserve">
+    <value>Validate company data</value>
+  </data>
+  <data name="p1_YearBeReported" xml:space="preserve">
+    <value>Year to be reported</value>
+  </data>
+  <data name="p1_YearReportApplies" xml:space="preserve">
+    <value>Year to which this report applies</value>
+  </data>
+  <data name="p1_YearValidationMsg" xml:space="preserve">
+    <value>The selected transaction year is not the present reporting year (year X-1). Please make sure that you have selected the appropriate year</value>
+  </data>
+  <data name="p_ThisServiceReportNet" xml:space="preserve">
+    <value>This service is part of Reportnet</value>
+  </data>
+  <data name="p_WebQuestionaries" xml:space="preserve">
+    <value>Web Questionnaires</value>
+  </data>
+  <data name="p_AddUseType" xml:space="preserve">
+    <value>Add use type</value>
+  </data>
+  <data name="p_ConfirmToGo" xml:space="preserve">
+    <value>There shouldn´t be use types without any quantity. Do you want to continue?</value>
+  </data>
+  <data name="p_DeleteBeforeRemove" xml:space="preserve">
+    <value>Before deleting the row you must delete the values already reported</value>
+  </data>
+  <data name="p_OtherDescriptionDuplicated" xml:space="preserve">
+    <value>The description of the "Other" type cannot be duplicated</value>
+  </data>
+  <data name="p_OtherTypeRequires_Msg" xml:space="preserve">
+    <value>The type other requires a description</value>
+  </data>
+  <data name="p_QuantitiesNoEmpty" xml:space="preserve">
+    <value>Quantities cannot be empty</value>
+  </data>
+  <data name="p_SelectUseType" xml:space="preserve">
+    <value>Select a use type.</value>
+  </data>
+  <data name="p7_IntegerValues" xml:space="preserve">
+    <value>Values must be integer</value>
+  </data>
+  <data name="p9_At31December" xml:space="preserve">
+    <value>At 31 December</value>
+  </data>
+  <data name="p_CombinationExists_Msg" xml:space="preserve">
+    <value>The combination of the selected values already exits in the data table</value>
+  </data>
+  <data name="p_IntegerValues_Msg" xml:space="preserve">
+    <value>Please do enter integer values. Do not use any commas, points or spaces.</value>
   </data>
 </root>

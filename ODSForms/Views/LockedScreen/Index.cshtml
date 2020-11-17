@@ -7,29 +7,6 @@
 
 <script>
 
-    $(document).ready(function () {
-        $(document).on("click", "#btnLoadXMLInBDR_old", function (e) {
-            //var form = new FormData($('#uploader')[0])
-            //var fileInput = document.getElementById('xmlFile');
-            //form.append(fileInput.files[0].name, fileInput.files[0]);
-            $("#reportResult").hide();
-            $("#lblResult").text("");
-            $("#tblResults > tbody").html("");
-            $('#overlay').css("display", "block");
-            $.ajax({
-                url: '@Url.Action("sendToBDR", "LockedScreen")/',
-                type: 'GET',
-                success: function (data) {
-                    onSuccessResponse(data);
-                },
-                error: function (data) {
-                    onErrorResponse(data);
-
-                }
-            });
-        });
-    });
-
     function fncGoToFinishAndMakAsNoSubmited() {
         document.getElementById('Status').value = 3
         let myForm = document.getElementById("reportForm");
@@ -50,10 +27,7 @@
         var dateString = y + "/" + m + "/" + d;
         document.w
     }
-    
-
 </script>
-
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <!-- Company info -->
@@ -82,11 +56,8 @@
             <hr style="border-color:transparent;">
             <div>
                 @Html.HiddenFor(x => x.Status)
-                <!--input type="button" id="btnLoadXMLInBDR" value="@ODSForms.Resources.Resource.LoadXMLinBDR" class="btn btn-primary" onclick="fncGetXMLFile();"-->
                 <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Model.Envelope'" />
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
-                <!--input type="button" id="cancelBtn" name="cancelBtn" value="@ODSForms.Resources.Resource.label_cancle"  class="btn btn-primary"  onclick="location.href='@Url.Action("Index","CompanyReports")'"-->
-
             </div>
         </fieldset>
         <hr style="border-color:transparent;">

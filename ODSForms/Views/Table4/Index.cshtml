@@ -1,6 +1,5 @@
 ﻿@model ODSForms.Models.Table4Model
 @{
-    //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
     ViewBag.CurrentPage = 4;
 }
@@ -121,7 +120,7 @@
         }
 
         if (!allFilled) {
-           alert("Missing mandatory values");
+            alert("@ODSForms.Resources.Resource.msg_missing_value");
         }
         return allFilled;
     }
@@ -174,45 +173,7 @@
         return toReturn;
     }
 
-    /*function formIsValid() {
-
-        anyRowEmpty = false;
-        submitted = document.activeElement.value;
-        var rows = $("#dataTable tbody tr");
-        //check if there are use-type rows without quantities
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
-            var rowEmpty = true;
-            for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
-                    rowEmpty = false;
-                    break;
-                }
-            }
-            if (rowEmpty) {
-                anyRowEmpty = true;
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
-            }
-        }
-
-        if (anyRowEmpty) {
-            window.setTimeout(function () {
-                var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
-                $(".qtyError").css("display", "block");
-                if (!btnRes) {
-                    return false;
-                }
-                else {
-                    return true;
-                }
-            }, 10);
-        }
-        else
-            return true;
-    }*/
+  
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
@@ -408,14 +369,10 @@
                     </ul>
                     <ul style="float: left; margin:0px; margin-left: 50px; list-style:none">
                         <li class="row">
-
-                                <div class="col-lg-6">@ODSForms.Resources.Resource.usetype</div>
-                                <div id="otherTypeLa" hidden="hidden" class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
-
-
+                            <div class="col-lg-6">@ODSForms.Resources.Resource.usetype</div>
+                            <div id="otherTypeLa" hidden="hidden" class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
                         </li>
                         <li class="row">
-
                                 <div class="col-lg-6">
                                     <select id="selUseTypes" onchange="openOther();">
                                         @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
@@ -428,7 +385,7 @@
                                     @Html.TextBox("otherType", "", new { @hidden = "true" })
                                 </div>
                                 <div class="col-lg-2">
-                                    <input type="button" id="addUseType" value="Add use type" class="btn btn-success" onclick="fncAddNeW()" />
+                                    <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.p_AddUseType" class="btn btn-success" onclick="fncAddNeW()" />
                                 </div>
 
                         </li>

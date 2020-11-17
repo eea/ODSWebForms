@@ -1,6 +1,5 @@
 ﻿@model ODSForms.Models.Table9Model
 @{
-    //Layout = "~/Views/Shared/_LayoutTables.cshtml";
     ViewBag.Title = "Producer";
     ViewBag.CurrentPage = 9;
 }
@@ -51,7 +50,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
             if (!btnRes) {
                 return false;
             }
@@ -65,7 +64,7 @@
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
-        <h1 style="float:left; margin-left:15px">User @ViewBag.RoleTitle</h1>
+        <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
         <!-- Company info -->
         <div style="float:right;">
             <ul style="border:solid; border-width: 1px; list-style:none">
@@ -96,19 +95,17 @@
                                 <th style="width:20%;"></th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-
                                     <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
-
                             </tr>
                         </thead>
-                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
+                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">@ODSForms.Resources.Resource.p_QuantitiesNoEmpty</label></p>
                         <tbody>
                             @foreach (ODSEntities.UseTypes row in Model.UseTypes)
                             {
                                 <tr>
                                     <td>
-                                        At 31 December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
+                                        @ODSForms.Resources.Resource.p9_At31December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
                                     </td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
