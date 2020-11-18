@@ -1053,4 +1053,19 @@
   <data name="p_IntegerValues_Msg" xml:space="preserve">
     <value>Please do enter integer values. Do not use any commas, points or spaces.</value>
   </data>
+  <data name="errMsg_ErrorInAJAX" xml:space="preserve">
+    <value>Error in ajax form submission.</value>
+  </data>
+  <data name="errMsg_ErrorinBDR" xml:space="preserve">
+    <value>An error has occurred in BDR and the file is not uploaded.</value>
+  </data>
+  <data name="errMsg_ErrorInXML" xml:space="preserve">
+    <value>Error getting the XML archive.</value>
+  </data>
+  <data name="errMsg_ProcessRequest" xml:space="preserve">
+    <value>An error has occurred while processing the request.</value>
+  </data>
+  <data name="msg_FileUploaded" xml:space="preserve">
+    <value>File uploaded successfully.</value>
+  </data>
 </root>

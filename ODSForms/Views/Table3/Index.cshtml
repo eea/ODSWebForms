@@ -33,7 +33,7 @@
                 if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null) {
                     var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                        alert("@ODSForms.Resources.Resource.p_OtherTypeRequires_Msg");
+                        alert("@Html.Raw(ODSForms.Resources.Resource.p_OtherTypeRequires_Msg)");
                         return false;
                     }
                     else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
@@ -74,7 +74,7 @@
             }
 
             else {
-                alert('@ODSForms.Resources.Resource.p_OtherDescriptionDuplicated')
+                alert('@Html.Raw(ODSForms.Resources.Resource.p_OtherDescriptionDuplicated)')
             }
         });
     }
@@ -124,10 +124,10 @@
 
     function integrity() {
         if (document.getElementsByClassName("hiddenDescription").length > 0) {
-            var valueCurrentDescriptions = $("#otherType").val();
+            var valueCurrentDescriptions = $("#otherType").val().trim();
             var elementsDescription = document.getElementsByClassName("hiddenDescription");
             for (var i = 0; i < elementsDescription.length; i++) {
-                if (valueCurrentDescriptions != "" && elementsDescription.item(i).value == valueCurrentDescriptions) {
+                if (valueCurrentDescriptions != "" && elementsDescription.item(i).value.trim() == valueCurrentDescriptions) {
                     return false;
                 }
             }
@@ -159,7 +159,7 @@
         }
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
+            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo)");
             if (!btnRes) {
                 return false;
             }
@@ -194,6 +194,7 @@
                 <div class="col-lg-12">
                     @ODSForms.Resources.Resource.p3_formHelpText
                 </div>
+                @ODSForms.Resources.Resource.p_ConfirmToGo
             </div>
             <!--<div class="row">
                 <div class="col-lg-12">

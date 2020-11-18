@@ -601,6 +601,42 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Error in ajax form submission..
+        /// </summary>
+        public static string errMsg_ErrorInAJAX {
+            get {
+                return ResourceManager.GetString("errMsg_ErrorInAJAX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a An error has occurred in BDR and the file is not uploaded..
+        /// </summary>
+        public static string errMsg_ErrorinBDR {
+            get {
+                return ResourceManager.GetString("errMsg_ErrorinBDR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Error getting the XML archive..
+        /// </summary>
+        public static string errMsg_ErrorInXML {
+            get {
+                return ResourceManager.GetString("errMsg_ErrorInXML", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a An error has occurred while processing the request..
+        /// </summary>
+        public static string errMsg_ProcessRequest {
+            get {
+                return ResourceManager.GetString("errMsg_ProcessRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Please provide an explanation here in case of error.
         /// </summary>
         public static string explanation {
@@ -984,6 +1020,15 @@ namespace ODSForms.Resources {
         public static string msg_cannot_select_nil {
             get {
                 return ResourceManager.GetString("msg_cannot_select_nil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a File uploaded successfully..
+        /// </summary>
+        public static string msg_FileUploaded {
+            get {
+                return ResourceManager.GetString("msg_FileUploaded", resourceCulture);
             }
         }
         

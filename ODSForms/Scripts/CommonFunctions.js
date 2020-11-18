@@ -1,5 +1,5 @@
 ﻿function ReportError(error) {
-    alert("An error has occurred while processing the request.");
+    alert(errMsg_ProcessRequest);
     console.log(error.statusText);
     window.location.href = "/";
 }
@@ -124,15 +124,15 @@ function fncUploadXMLToBDR(pBlob, pName) {
         },
         success: function (data) {
             if (data.startsWith("1")) {
-                alert("File uploaded successfully");
+                alert(msg_FileUploaded);
             }
             else {
-                alert("An error has occurred in BDR and the file is not uploaded");
+                alert(errMsg_ErrorInBDR);
             }
             $('#overlay').css("display", "none");
         },
         error: function () {
-            alert("error in ajax form submission");
+            alert(errMsg_ErrorInAJAX);
             $('#overlay').css("display", "none");
         }
     });
@@ -147,12 +147,12 @@ function fncGetXMLFile() {
         dataType: "text",
         success: function (data) {
             var type = "application/xml";
-            var filename = "Ozone_Depleting_Substances.xml"
+            var filename = defaultFileName
             var blob = getFileFromBLOB([data], filename, type);
             fncUploadXMLToBDR(blob, filename);
         },
         error: function () {
-            alert("Error getting the XML archive");
+            alert(errMsg_ErrorInXML);
             $('#overlay').css("display", "none");
         }
     });
@@ -166,12 +166,12 @@ function fncGetXMLFileAndGo() {
         dataType: "text",
         success: function (data) {
             var type = "application/xml";
-            var filename = "Ozone_Depleting_Substances.xml"
+            var filename = defaultFileName
             var blob = getFileFromBLOB([data], filename, type);
             fncUploadXMLToBDRAndClose(blob, filename);
         },
         error: function () {
-            alert("Error getting the XML archive");
+            alert(errMsg_ErrorInXML);
             $('#overlay').css("display", "none");
         }
     });
@@ -193,16 +193,16 @@ function fncUploadXMLToBDRAndClose(pBlob, pName) {
         },
         success: function (data) {
             if (data.startsWith("1")) {
-                alert("File uploaded successfully");
+                alert(msg_FileUploaded);
                 window.location.href = urlEnvelope;
             }
             else {
-                alert("An error has occurred in BDR and the file is not uploaded");
+                alert(errMsg_ErrorInBDR);
             }
             $('#overlay').css("display", "none");
         },
         error: function () {
-            alert("error in ajax form submission");
+            alert(errMsg_ErrorInAJAX);
             $('#overlay').css("display", "none");
         }
     });
