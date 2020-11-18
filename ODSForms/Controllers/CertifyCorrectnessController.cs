@@ -20,7 +20,7 @@ namespace ODSForms.Controllers
             }
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
-            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == 4)
+            if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == Constants.cteSubmitted)
             {
                 return RedirectToAction("Index", "LockedScreen");
             }
