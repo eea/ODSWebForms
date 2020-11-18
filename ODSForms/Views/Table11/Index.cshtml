@@ -147,7 +147,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm(""@ODSForms.Resources.Resource.p_ConfirmToGo");
+            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
             if (!btnRes) {
                 return false;
             }
@@ -220,11 +220,11 @@
                 @ODSForms.Resources.Resource.p11_formHelpText
             </div>
         </div>
-        <div class="row">
+        <!--<div class="row">
             <div class="col-lg-12">
                 @ODSForms.Resources.Resource.p11_first_select_process
             </div>
-        </div>
+        </div>-->
         <br />
         <div class="row">
             <div class="col-lg-12">
@@ -301,35 +301,32 @@
              <div class="col-lg-12">
               <fieldset>
                <h2>@ODSForms.Resources.Resource.label_add_row</h2>
-               <div class="row">
-                <div class="col-lg-3">@ODSForms.Resources.Resource.usetype</div>
-                <div id="otherTypeLa" hidden="hidden" class="col-lg-2">@ODSForms.Resources.Resource.label_other</div>
-               </div>
-               <div class="row">
-                <div class="col-lg-3">
-                 <select id="selUseTypes" onchange="openOther();">
-                @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                {
-                    <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id">@usetype.usetype</option>
-                }
-                 </select>
-                </div>
-                <div class="col-lg-2">@Html.TextBox("otherType", "", new { @hidden = "true" })</div>
-               </div>
-               <div class="row">
-                <div class="col-lg-4">@ODSForms.Resources.Resource.country</div>
-               </div>
-               <div class="row">
-                <div class="col-lg-4">
-                 @Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"))
-                </div>
-               </div>
-               <div class="row">
-                   <div class="col-lg-2">
-                       <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.p_AddUseType" class="btn btn-success" />
+                   <div class="row">
+                       <div class="col-lg-6">
+                           <div class="row">
+                               <div class="col-lg-4">@ODSForms.Resources.Resource.usetype</div>
+                               <div class="col-lg-8">
+                                   <select id="selUseTypes" onchange="openOther();" style="width:100%">
+                                       @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                       {
+                                       <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id">@usetype.usetype</option>
+                                       }
+                                   </select>
+                               </div>
+                           </div>
+                           <div class="row" id="otherTypeLa" hidden="hidden">
+                               <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
+                               <div class="col-lg-8"> @Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
+                           </div>
+                           <div class="row">
+                               <div class="col-lg-4">@ODSForms.Resources.Resource.country:</div>
+                               <div class="col-lg-8">@Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"), new { @style = "width:100%;" })</div>
+                           </div>
+                       </div>
+                       <div class="col-lg-6">
+                           <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success" />
+                       </div>
                    </div>
-                   <div class="col-lg-5"></div>
-               </div>
               </fieldset>
              </div>
             </div>
