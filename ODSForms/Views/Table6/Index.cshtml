@@ -151,7 +151,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
+            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo)");
             if (!btnRes) {
                 return false;
             }
