@@ -209,11 +209,11 @@
                     @ODSForms.Resources.Resource.p13_formHelpText @ODSForms.Resources.Resource.p13_formHelpText2
                 </div>
             </div>
-            <div class="row">
+            <!--<div class="row">
                 <div class="col-lg-12">
                     @ODSForms.Resources.Resource.p14_first_select_use
                 </div>
-            </div>
+            </div>-->
             <hr style="border-color:transparent;">
             <div class="row">
                 <!--<div class="col-lg-1"></div>-->
@@ -291,24 +291,25 @@
                     <fieldset>
                         <h2>@ODSForms.Resources.Resource.label_add_row</h2>
                         <div class="row">
-                            <div class="col-lg-6">@ODSForms.Resources.Resource.p13_destruction</div>
-                            <div id="otherTypeLa" hidden="hidden" class="col-lg-2">@ODSForms.Resources.Resource.label_other</div>
-                            <div class="col-lg-4"></div>
-                        </div>
-                        <div class="row">
                             <div class="col-lg-6">
-                                <select id="selDesctTech" onchange="openOther();">
-                                    @foreach (ODSEntities.DestructionTechs desctruction in Model.Destruction)
-                                    {
-                                        <option id="optUT_@desctruction.id" value="@desctruction.id" @((Model.SelectedDestruction.Any(sut => sut.Code == desctruction.id) && desctruction.id != ODSForms.Objects.Constants.cteDestructionOther) ? " disabled=disabled" : "")>@desctruction.desc.Trim()</option>
-                                    }
-                                </select>
+                                <div class="row">
+                                    <div class="col-lg-4">@ODSForms.Resources.Resource.p13_destruction</div>
+                                    <div class="col-lg-8">
+                                        <select id="selDesctTech" onchange="openOther();" style="width:100%;">
+                                            @foreach (ODSEntities.DestructionTechs desctruction in Model.Destruction)
+                                            {
+                                                <option id="optUT_@desctruction.id" value="@desctruction.id" @((Model.SelectedDestruction.Any(sut => sut.Code == desctruction.id) && desctruction.id != ODSForms.Objects.Constants.cteDestructionOther) ? " disabled=disabled" : "")>@desctruction.desc.Trim()</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="otherTypeLa" hidden="hidden" class="row">
+                                    <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
+                                    <div class="col-lg-8">@Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
+                                </div>
                             </div>
-                            <div class="col-lg-2">
-                                @Html.TextBox("otherType", "", new { @hidden = "true" })
-                            </div>
-                            <div class="col-lg-4">
-                                <input type="button" id="addDesctTech" value="@ODSForms.Resources.Resource.Table14_Destruction_technology" class="btn btn-success" onclick="addDestrTech();" />
+                            <div class="col-lg-6">
+                                <input type="button" id="addDesctTech" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success" onclick="addDestrTech();" />
                             </div>
                         </div>
                     </fieldset>

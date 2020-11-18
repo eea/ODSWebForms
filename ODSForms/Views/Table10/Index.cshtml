@@ -226,11 +226,11 @@
                     @ODSForms.Resources.Resource.p10_formHelpText
                 </div>
             </div>
-            <div class="row">
+            <!--<div class="row">
                 <div class="col-lg-12">
                     @ODSForms.Resources.Resource.p10_first_select_use
                 </div>
-            </div>
+            </div>-->
             <hr style="border-color:transparent;">
             <div class="row">
                 <!--<div class="col-lg-1"></div>-->
@@ -297,50 +297,47 @@
                 <div class="col-lg-12">
                     <fieldset>
                         <h2>@ODSForms.Resources.Resource.label_add_row</h2>
-                        <ul style="float:left; margin:0px; list-style:none">
-                            <li style="padding: 5px">
-                                <span>@ODSForms.Resources.Resource.companyName:</span>
-                                <span style="margin-left:20px">@Html.TextBox("CompanyName", "")</span>
-                            </li>
-                            <li style="padding: 5px">
-                                <span>@ODSForms.Resources.Resource.companyAddress:</span>
-                                <span style="margin-left:5px">@Html.TextBox("CompanyAddress", "")</span>
-                            </li>
-                            <li style="padding: 5px">
-                                <span>@ODSForms.Resources.Resource.country:</span>
-                                <span style="margin-left:70px">
-                                    <select id="CompanyCountry" name="CompanyCountry">
-                                        @foreach (ODSEntities.Countries country in Model.Countries)
-                                        {
-                                            <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
-                                        }
-                                    </select>
-                                </span>
-                            </li>
-                        </ul>
-                        <ul style="float: left; margin:0px; margin-left: 50px; list-style:none">
-                            <li class="row">
-                                <div class="col-lg-6">@ODSForms.Resources.Resource.usetype</div>
-                                <div id="otherTypeLa" hidden="hidden" class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
-                            </li>
-                            <li class="row">
-                                <div class="col-lg-6">
-                                    <select id="selUseTypes" onchange="openOther();">
-                                        @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                        {
-                                            <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
-                                        }
-                                    </select>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="row">
+                                    <div class="col-lg-4">@ODSForms.Resources.Resource.usetype</div>
+                                    <div class="col-lg-8">
+                                        <select id="selUseTypes" onchange="openOther();" style="width:100%">
+                                            @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                            {
+                                                <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
+                                            }
+                                        </select>
+                                    </div>
                                 </div>
-                                <div class="col-lg-5">
-                                    @Html.TextBox("otherType", "", new { @hidden = "true" })
+                                <div class="row" id="otherTypeLa" hidden="hidden">
+                                    <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
+                                    <div class="col-lg-8"> @Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
                                 </div>
-                                <div class="col-lg-1">
-                                    <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.p_AddUseType" class="btn btn-success" onclick="fncAddNeW()" />
+                                <div class="row">
+                                    <div class="col-lg-4">@ODSForms.Resources.Resource.companyName:</div>
+                                    <div class="col-lg-8">@Html.TextBox("CompanyName", "", new { @style = "width:100%;" })</div>
                                 </div>
-
-                            </li>
-                        </ul>
+                                <div class="row">
+                                    <div class="col-lg-4">@ODSForms.Resources.Resource.companyAddress:</div>
+                                    <div class="col-lg-8">@Html.TextBox("CompanyAddress", "", new { @style = "width:100%;" })</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-4">@ODSForms.Resources.Resource.country:</div>
+                                    <div class="col-lg-8">
+                                        <select id="CompanyCountry" name="CompanyCountry" style="width:100%">
+                                            @foreach (ODSEntities.Countries country in Model.Countries)
+                                            {
+                                                <option value="@country.id.ToString()" data-code="@country.code">@country.name.Trim()</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success" onclick="fncAddNeW()" />
+                            </div>
+                        </div>
                     </fieldset>
                 </div>
             </div>
