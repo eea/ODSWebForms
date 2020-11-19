@@ -119,31 +119,20 @@
 
 
     function formIsValid() {
-
-        return true;
         $(".qtyError").css("display", "hidden");
-
-        $(".qtyError").css("display", "none");
-        $(".integerError").css("display", "none");
-
-        var rows = $("#dataTable tbody tr");
-
-        var validator = new RegExp(/^[0-9]\d*$/g);
+        var rows = $("#dataTable tbody tr input[type='number']");
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var inputs = $(rows[rowIndex]);
             var allEmpty = true;
-            allValidated = true;
+
             for (j = 0; j < inputs.length; j++) {
                 if (!inputs[j].disabled && inputs[j].value !== "") {
                     allEmpty = false;
-                }
-                if (!inputs[j].disabled && !validator.test(inputs[j].value))
-                {
-                    allValidated = false;
+                    break;
                 }
             }
-            if (allEmpty || !allValidated) {
+            if (allEmpty) {
                 $(rows[rowIndex]).css("border", "4px solid red");
             }
             else {
@@ -153,21 +142,17 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("@ODSForms.Resources.Resource.p_ConfirmToGo");
+            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo)");
             if (!btnRes) {
                 return false;
             }
             else
-                return true
+                return true;
         }
-        else if (!allValidated) {
-            $(".integerError").css("display", "block");
-            alert("@ODSForms.Resources.Resource.p_IntegerValues_Msg");
-        }
-        else
+        else {
             return true;
+        }
     }
-
 
     function refreshOptions(pThis) {
         var useType_id = $(pThis).closest('tr')[0].id.replace("row_", "");
