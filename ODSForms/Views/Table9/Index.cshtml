@@ -28,10 +28,10 @@
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
-        var rows = $("#dataTable tbody tr");
+        var rows = $("#dataTable tbody tr input[type='number']");
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var inputs = $(rows[rowIndex]);
             var allEmpty = true;
 
             for (j = 0; j < inputs.length; j++) {
@@ -57,8 +57,9 @@
             else
                 return true;
         }
-        else
+        else {
             return true;
+        }
     }
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
