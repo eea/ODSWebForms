@@ -4,12 +4,15 @@
         if ($("#contact_" + pId).prop('checked') || $("#contact_" + pId).prop('checked')) {
             $("#tlf_" + pId).prop('readonly', false);
             $("#fax_" + pId).prop('readonly', false);
+            $("#mail_" + pId).prop('readonly', false);
         }
         else {
             $("#tlf_" + pId).prop('readonly', true);
             $("#fax_" + pId).prop('readonly', true);
+            $("#mail_" + pId).prop('readonly', true);
             $("#tlf_" + pId).val("");
             $("#fax_" + pId).val("");
+            $("#mail_" + pId).val("");
         }
     }
 
@@ -77,7 +80,7 @@
             <h1><span>@ODSForms.Resources.Resource.contactPerson</span></h1>
             <div class="row">
                 <div class="col-lg-12">
-                    <div style="overflow-x:hidden;height:16em;max-height:initial;">
+                    <div style="height:16em;max-height:initial;">
                         @foreach (var contact in Model.allContacts)
                         {
                             <div class="row">
@@ -86,17 +89,17 @@
                                         <div class="row">
                                             <div class="col-lg-1"><span class="glyphicon glyphicon-user"></span></div>
                                             <div class="col-lg-8" onclick="showMoreInfo(@contact.idContactInfo);">@contact.ContactPerson</div>
-                                            <div class="col-lg-3"><input type="checkbox" id="contact_@contact.ContactPerson" name="contact_@contact.ContactPerson" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) != null) ? "checked='checked'" : "") onclick="fncOpenPhone('@contact.idContactInfo');"/></div>
+                                            <div class="col-lg-3"><input type="checkbox" id="contact_@contact.ContactPerson" name="contact_@contact.ContactPerson" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) != null) ? "checked='checked'" : "") onclick="fncOpenPhone('@contact.idContactInfo');" /></div>
                                         </div>
                                         <div id="info_@contact.idContactInfo" style="display:none;">
                                             <div class="row">
                                                 <div class="col-lg-1"></div>
                                                 <div class="col-lg-10">
-                                                    <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="tlf_@contact.idContactInfo" name="tlf_@contact.idContactInfo" value="@contact.Telephone" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "") /></div>
+                                                    <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="tlf_@contact.idContactInfo" name="tlf_@contact.idContactInfo" style="width:75%;" value="@contact.Telephone" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "") /></div>
                                                     <div style="width:100%;"></div>
-                                                    <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="fax_@contact.idContactInfo" name="fax_@contact.idContactInfo" value="@contact.FaxNumber" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "") /></div>
+                                                    <div style="width:100%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="fax_@contact.idContactInfo" name="fax_@contact.idContactInfo" style="width:75%;" value="@contact.FaxNumber" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "") /></div>
                                                     <div style="width:100%;"></div>
-                                                    <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> @contact.Email</div>
+                                                    <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> <input id="fax_@contact.idContactInfo" name="mail_@contact.idContactInfo" style="width:75%;" value="@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "") /></div>
                                                 </div>
                                                 <div class="col-lg-1"></div>
                                             </div>
@@ -108,11 +111,18 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="row">
             <div class="col-lg-7" style="text-align:center;padding:10px; max-width:500px; max-height:300px; background-color:lightgray;">
-                <b>@ODSForms.Resources.Resource.p1_ImportantNote:</b><br/><br/>
-                @ODSForms.Resources.Resource.p1_ImportantNoteText1 <br/><br/>
-                @ODSForms.Resources.Resource.p1_ImportantNoteText2 <a href="mailto:CLIMA-ODS@ec.europa.eu">CLIMA-ODS@ec.europa.eu</a><br/>
+                <b><span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span> @ODSForms.Resources.Resource.p1_ImportantNote:</b>
+                <p>
+                    @ODSForms.Resources.Resource.p1_ImportantNoteText1
+                </p>
+                <p>
+                    @ODSForms.Resources.Resource.p1_ImportantNoteText2 <a href="mailto:CLIMA-ODS@ec.europa.eu">CLIMA-ODS@ec.europa.eu</a>
+                </p>
             </div>
+            <div class="col-lg-5"></div>
         </div>
     </div>
     <div class="row">
