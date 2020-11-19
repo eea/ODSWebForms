@@ -481,7 +481,7 @@ namespace ODSForms.Controllers
                     myContact.ContactPerson = contactData[1].ToString();
                     myContact.Telephone = pForm["tlf_" + contactData[0].ToString()].ToString(); //contactData[2].ToString();
                     myContact.FaxNumber = pForm["fax_" + contactData[0].ToString()].ToString(); //contactData[3].ToString();
-                    myContact.Email = contactData[4].ToString();
+                    myContact.Email = pForm["mail_" + contactData[0].ToString()].ToString(); // contactData[4].ToString();
 
                     this.db.ContactInfo.Add(myContact);
                     Console.WriteLine("Contact added: " + pReportID.ToString() + "" + contactData[1].ToString());
