@@ -2347,6 +2347,24 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a At 01 January.
+        /// </summary>
+        public static string p8_At01January {
+            get {
+                return ResourceManager.GetString("p8_At01January", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a At 31 December.
+        /// </summary>
+        public static string p8_At31December {
+            get {
+                return ResourceManager.GetString("p8_At31December", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Click on the textbox to edit description..
         /// </summary>
         public static string p8_description_hint {

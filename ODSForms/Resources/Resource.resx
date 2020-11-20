@@ -1068,4 +1068,10 @@
   <data name="msg_FileUploaded" xml:space="preserve">
     <value>File uploaded successfully.</value>
   </data>
+  <data name="p8_At01January" xml:space="preserve">
+    <value>At 01 January</value>
+  </data>
+  <data name="p8_At31December" xml:space="preserve">
+    <value>At 31 December</value>
+  </data>
 </root>
