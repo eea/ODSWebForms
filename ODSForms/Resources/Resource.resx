@@ -961,7 +961,7 @@
     <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the blue field under your reported value.</value>
   </data>
   <data name="p1_CompanyValidated" xml:space="preserve">
-    <value>Company validated</value>
+    <value>Confirm</value>
   </data>
   <data name="p1_FormNotValidMsg" xml:space="preserve">
     <value>At least one contact and one transaction must be selected.</value>
@@ -988,7 +988,7 @@
     <value>Validate the company information</value>
   </data>
   <data name="p1_ValidateData" xml:space="preserve">
-    <value>Validate company data</value>
+    <value>Confirm</value>
   </data>
   <data name="p1_YearBeReported" xml:space="preserve">
     <value>Year to be reported</value>

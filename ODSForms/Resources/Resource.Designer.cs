@@ -1465,7 +1465,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Company validated.
+        ///   Busca una cadena traducida similar a Confirm.
         /// </summary>
         public static string p1_CompanyValidated {
             get {
@@ -1582,7 +1582,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Validate company data.
+        ///   Busca una cadena traducida similar a Confirm.
         /// </summary>
         public static string p1_ValidateData {
             get {
