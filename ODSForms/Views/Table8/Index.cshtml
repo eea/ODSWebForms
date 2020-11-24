@@ -174,7 +174,7 @@
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
-        var rows = $("#dataTable tbody tr input[type='number']");
+        var rows = $("#dataTable tbody tr input:not([readonly])[type='number']");
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]);//.find("input[type='number']");
@@ -313,6 +313,7 @@
             <!--<div class="col-lg-1"></div>-->
             <div class="col-lg-12">
                 <div style="min-width:100%;overflow-y:auto;padding:0;">
+                    <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                     <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
@@ -324,7 +325,6 @@
                                 <!--<th style="width:2%;">&nbsp;</th>-->
                             </tr>
                         </thead>
-                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">Quantities cannot be empty</label></p>
                         <tbody>
                             <!-- Stocks at 01-01 -->
                             @foreach (ODSEntities.UseTypes row in Model.UseTypes)

@@ -7,21 +7,39 @@
 <script>
 
     function formIsValid() {
-        anyRowEmpty = false;
-        submitted = document.activeElement.value;
-        var rows = $("#dataTable tbody tr");
+        $(".qtyError").css("display", "hidden");
+        var rows = $("#dataTable tbody tr input:not([readonly])[type='number']");
         //check if there are use-type rows without quantities
-
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
-            var rowEmpty = true;
+            var inputs = $(rows[rowIndex]);//.find("input[type='number']");
+            var allEmpty = true;
+
             for (j = 0; j < inputs.length; j++) {
                 if (!inputs[j].disabled && inputs[j].value !== "") {
-                    rowEmpty = false;
+                    allEmpty = false;
                     break;
                 }
             }
+            if (allEmpty) {
+                $(rows[rowIndex]).css("border", "4px solid red");
+            }
+            else {
+                $(rows[rowIndex]).css("border", "");
+            }
         }
+
+        if (allEmpty) {
+            $(".qtyError").css("display", "block");
+            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo)");
+            if (!btnRes) {
+                return false;
+            }
+            else
+                return true
+        }
+        else
+            return true;
+
         return true;
     }
 
@@ -54,6 +72,7 @@
                 <!--<div class="col-lg-1"></div>-->
                 <div class="col-lg-12">
                     <div style="min-width:100%;overflow-y:auto;padding:0;">
+                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">@ODSForms.Resources.Resource.p_QuantitiesNoEmpty</label></p>
                         <table id="dataTable" class="table" border="1" style="width:100%;">
                             <thead>
                                 <tr>
@@ -82,20 +101,20 @@
                                                     @ODSForms.Resources.Resource.p5_recycled;
                                                 }
 
-                                        } <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" />
-                                    </td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var value = ((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "");
-                                        if (value == "-1")
+                                            } <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="@row.usetype" />
+                                        </td>
+                                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                         {
-                                            value = "";
-                                        }
+                                            var value = ((Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()].ToString() : "");
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" /></td>
-                                    }
-                                </tr>
-                            }
+                                            <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        }
+                                    </tr>
+                                }
                             </tbody>
                             <tfoot>
                                 <tr>
@@ -113,7 +132,7 @@
                                 </tr>
                             </tfoot>
                         </table>
-                        </div>
+                    </div>
                     </div>
                 <!--<div class="col-lg-1"></div>-->
             </div>
