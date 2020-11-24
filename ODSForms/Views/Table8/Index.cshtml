@@ -331,7 +331,7 @@
                             {
                                 <tr>
                                     <td>
-                                        At 01 January @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
+                                        @ODSForms.Resources.Resource.p8_At01January @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
                                     </td>
 
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -357,7 +357,7 @@
 
                                 <tr>
 
-                                    <td>Comments<input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" /></td>
+                                    <td>@ODSForms.Resources.Resource.comments<input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var comment = "";
@@ -400,7 +400,7 @@
                             {
                                 <tr>
                                     <td>
-                                        At 31 December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
+                                        @ODSForms.Resources.Resource.p8_At31December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
                                     </td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {

@@ -1465,7 +1465,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Company validated.
+        ///   Busca una cadena traducida similar a Confirmed.
         /// </summary>
         public static string p1_CompanyValidated {
             get {
@@ -1582,7 +1582,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Validate company data.
+        ///   Busca una cadena traducida similar a Confirm.
         /// </summary>
         public static string p1_ValidateData {
             get {
@@ -2343,6 +2343,24 @@ namespace ODSForms.Resources {
         public static string p8_31December {
             get {
                 return ResourceManager.GetString("p8_31December", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a At 01 January.
+        /// </summary>
+        public static string p8_At01January {
+            get {
+                return ResourceManager.GetString("p8_At01January", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a At 31 December.
+        /// </summary>
+        public static string p8_At31December {
+            get {
+                return ResourceManager.GetString("p8_At31December", resourceCulture);
             }
         }
         

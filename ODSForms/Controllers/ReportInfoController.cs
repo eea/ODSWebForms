@@ -219,8 +219,10 @@ namespace ODSForms.Controllers
                         contact.idContactInfo = (long)new Random(i).Next();
                         contact.ContactPerson = ((string)contac["first_name"]) + " " + ((string)contac["last_name"]);
                         contact.Email = ((string)contac["email"]);
-                        contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
-                        contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
+                        //contact.Telephone = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
+                        //contact.FaxNumber = ((contac["faxnumber"] != null && ((string)contac["faxnumber"]) != "") ? (string)contac["faxnumber"] : "");
+                        contact.Telephone = (string)contac["telephone"];
+                        contact.FaxNumber = (string)contac["faxnumber"];
                         contact.idCompany = id;
                         //contact.idODSReporting = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                         //db.ContactInfo.Add(contact);
