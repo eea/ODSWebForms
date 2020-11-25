@@ -207,16 +207,29 @@ namespace ODSForms.Controllers
 
                 if (pForm["submit"].Contains("Next"))
                 {
-                    return Content(Url.Action("Index", "Table7"));
+                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                    var numTable = tables.IndexOf(6);
+                    if (tables[numTable + 1] == 15)
+                        return Content(Url.Action("Index", "CertifyCorrectness"));
+                    else
+                        return Content(Url.Action("Index", "Table" + tables[numTable + 1]));
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {
-                    return Content(Url.Action("Index", "Table5"));
+                    var tables = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).Select(k => k.Key).OrderBy(a => a).ToList();
+                    var numTable = tables.IndexOf(6);
+                    if (numTable > 0)
+                        return Content(Url.Action("Index", "Table" + tables[numTable - 1]));
+                    else
+                        return Content(Url.Action("Index", "SubstanceList")); //Just in case that previos page is the substances page
                 }
-                else
+                else if (pForm["submit"].Contains("Run QA"))
                 {
                     return Content(Url.Action("Index", "RunQA"));
                 }
+                else
+                    return Content(Url.Action("Index"));
+
             }
             catch (Exception ex)
             {

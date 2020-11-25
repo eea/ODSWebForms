@@ -63,7 +63,7 @@
         <div class="row">
             <div class="col-lg-1"></div>
             <div class="col-lg-4">@ODSForms.Resources.Resource.p_EoriCode</div>
-            <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.EoriCode)</div>
+            <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.EoriCode, new { @readonly = "readonly"})</div>
             <div class="col-lg-1"></div>
         </div>
         <div class="row" style="display:none;">
@@ -98,7 +98,6 @@
                                                     <div style="width:100%;"></div>
                                                     <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="fax_@contact.idContactInfo" name="fax_@contact.idContactInfo" value="@contact.FaxNumber" readonly @*@((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "")*@ /></div>
                                                     <div style="width:100%;"></div>
-                                                    @*<div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> @contact.Email</div>*@
                                                     <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> <input id="mail_@contact.idContactInfo" name="mail_@contact.idContactInfo" style="width:75%;" value="@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "") /></div>
                                                 </div>
                                                 <div class="col-lg-1"></div>

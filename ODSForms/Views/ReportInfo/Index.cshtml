@@ -93,14 +93,12 @@
             type: 'POST',
             data: $("form").serialize(),
             success: function (result) {
-                //$('#CompanyInfo').html(result);
                 $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                $("#Company_EoriCode").removeAttr("readonly");
                 //$("#Company_VatCode").removeAttr("readonly");
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                 $("#btnYearTransactions").val("@ODSForms.Resources.Resource.p_complete_company_info_btn");
-                $("#validateCompany").removeAttr("disabled")
-                //activateTY(false);
+                $("#validateCompany").removeAttr("disabled");
+                activateTY(true);
                 $("#reloadCompany").removeAttr("disabled");
                 $("#btnYearTransactions").attr("disabled", "disabled");
                 $("#validateCompany").val("@ODSForms.Resources.Resource.p1_ValidateData");
@@ -126,14 +124,12 @@
 
         if ($("#Company_EoriCode").val() != "") { 
             $("#Company_status").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
-            $("#Company_EoriCode").attr("readonly", "readonly");
             $("#validateCompany").val("@ODSForms.Resources.Resource.p1_CompanyValidated");
             $("#validateCompany").attr("disabled", "disabled")
             $("#btnYearTransactions").removeAttr("disabled");
         }
         else {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-            $("#Company_EoriCode").removeAttr("readonly");
             $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
             $("#validateCompany").val("Validate company data");
             alert("Eori code is required.");
@@ -147,22 +143,21 @@
                 if ($(".chk_action:checked").length > 0 && $("#Year option:selected").length > 0) {
                     $("#hdnYearTransactions").  val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
                     $("#btnYearTransactions").val("@ODSForms.Resources.Resource.label_edit_info");
-                    //activateTY(false);
+                    activateTY(false);
                     if (document.getElementById("Year").value != (new Date().getFullYear() - 1)) {
                         alert("@ODSForms.Resources.Resource.p1_YearValidationMsg");
                     }
                 }
                 else {
                     $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                    //$("#btnYearTransactions").val("Validate Year and transactions");
-                    //activateTY(true);
+                    activateTY(true);
                     alert("@ODSForms.Resources.Resource.msg_activity_or_nil");
                 }
             }
             else {
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                 $("#btnYearTransactions").val("@ODSForms.Resources.Resource.p_complete_company_info_btn");
-                //activateTY(true);
+                activateTY(true);
             }
             enableActionButtons();
         } else {
