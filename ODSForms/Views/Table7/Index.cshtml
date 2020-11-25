@@ -50,7 +50,7 @@
             $("#otherType").css("border", "");
         }
         if (!allFilled) {
-            alert("@ODSForms.Resources.Resource.msg_missing_value");
+            alert("@Html.Raw(ODSForms.Resources.Resource.msg_missing_value)");
         }
         return allFilled;
     }
@@ -75,7 +75,7 @@
                 && $(document.getElementById("hdnC_" + code)).val() ==  $("#CompanyCountry option:selected").val()
 
             ) {
-                alert("@ODSForms.Resources.Resource.p_CombinationExists_Msg");
+                alert("@Html.Raw(ODSForms.Resources.Resource.p7_CombinationExists)");
                 toReturn = false;
                 return false;
             }

@@ -1024,6 +1024,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a The combination of company, country and use type already exists in the data table..
+        /// </summary>
+        public static string msg_CombinationExists {
+            get {
+                return ResourceManager.GetString("msg_CombinationExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a File uploaded successfully..
         /// </summary>
         public static string msg_FileUploaded {
@@ -1128,6 +1137,15 @@ namespace ODSForms.Resources {
         public static string msg_table12_factor {
             get {
                 return ResourceManager.GetString("msg_table12_factor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a At least one substance has to be selected to proceed to the next table.
+        /// </summary>
+        public static string msgSelectSubstance {
+            get {
+                return ResourceManager.GetString("msgSelectSubstance", resourceCulture);
             }
         }
         
@@ -1474,7 +1492,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a At least one contact and one transaction must be selected..
+        ///   Busca una cadena traducida similar a At least one contact person must be selected to proceed to the next table..
         /// </summary>
         public static string p1_FormNotValidMsg {
             get {
@@ -1609,7 +1627,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a The selected transaction year is not the present reporting year (year X-1). Please make sure that you have selected the appropriate year.
+        ///   Busca una cadena traducida similar a The selected transaction year is not the present reporting year (year X-1). Please check if you have selected the appropriate year..
         /// </summary>
         public static string p1_YearValidationMsg {
             get {
@@ -1659,6 +1677,15 @@ namespace ODSForms.Resources {
         public static string p10_total_sales {
             get {
                 return ResourceManager.GetString("p10_total_sales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a The combination of country and use type already exists in the data table..
+        /// </summary>
+        public static string p11_CombinationExists {
+            get {
+                return ResourceManager.GetString("p11_CombinationExists", resourceCulture);
             }
         }
         
@@ -2176,6 +2203,24 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a The combination of company, country and use type already exists in the data table..
+        /// </summary>
+        public static string p4_CombinationExists {
+            get {
+                return ResourceManager.GetString("p4_CombinationExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a The combination of company, country, the use type &apos;Other&apos; and description already exits in the data table..
+        /// </summary>
+        public static string p4_CombinationOtherExists {
+            get {
+                return ResourceManager.GetString("p4_CombinationOtherExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces.).
         /// </summary>
         public static string p4_formHelpText {
@@ -2280,6 +2325,15 @@ namespace ODSForms.Resources {
         public static string p6_supplier {
             get {
                 return ResourceManager.GetString("p6_supplier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a The combination of customs procedure, country and use type already exists in the data table..
+        /// </summary>
+        public static string p7_CombinationExists {
+            get {
+                return ResourceManager.GetString("p7_CombinationExists", resourceCulture);
             }
         }
         
@@ -2410,6 +2464,16 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Please report on stocks at your undertaking. If you have no stocks, please report zero for the listed types of stocks.
+        ///Do you want to continue?.
+        /// </summary>
+        public static string p8_MsgContinue {
+            get {
+                return ResourceManager.GetString("p8_MsgContinue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a  should be equal to.
         /// </summary>
         public static string p8_prevyear_stocks_description1 {
@@ -2505,6 +2569,17 @@ namespace ODSForms.Resources {
         public static string p9_h2 {
             get {
                 return ResourceManager.GetString("p9_h2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Please report on stockpilings resulting from exceess prduction during the reporting year. If not applicable, please report zero for the listed types of stocks. 
+        ///
+        ///Do you want to continue?.
+        /// </summary>
+        public static string p9_MsgContinue {
+            get {
+                return ResourceManager.GetString("p9_MsgContinue", resourceCulture);
             }
         }
         

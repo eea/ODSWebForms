@@ -141,12 +141,13 @@
             if ($(element).val() != null) {
                
                 if ($(element).val().toLowerCase() == newRowCompany.toLowerCase() && newRowUseType != @ODSForms.Objects.Constants.cteUseTypeOther) {
-                    alert("The combination of company, country and use type already exits in the data table.");
+                    alert("@Html.Raw(ODSForms.Resources.Resource.msg_CombinationExists)");
                     response = false;
                     return false;
                 }
                 else if ($(element).val().toLowerCase() == newRowCompany.toLowerCase() && newRowUseType == @ODSForms.Objects.Constants.cteUseTypeOther && $(element2).val() == $("#otherType").val()) {
-                    alert("The combination of company, country, the use type 'Other' and it's description already exits in the data table.");
+                    alert("@Html.Raw(ODSForms.Resources.Resource.p4_CombinationOtherExists)");
+                    
                     response = false;
                     return false;
                 }
@@ -165,7 +166,7 @@
         var code = $("#selUseTypes option:selected").val()/* + "." + tr.id.replace("row_", "")*/;
         $("#dataTable > tbody > tr").each(function (index, tr) {
             if ($(document.getElementById("hdn_C_" + code)).length > 0 && $(document.getElementById("hdn_C_" + code)).val().toLowerCase().indexOf(company) > -1 ) {
-                alert("The combination of the selected values already exits in the data table");
+                alert("@Html.Raw(ODSForms.Resources.Resource.p4_CombinationExists)");
                 toReturn = false;
                 return false;
             }

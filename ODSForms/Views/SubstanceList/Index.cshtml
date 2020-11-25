@@ -28,7 +28,7 @@
     function formIsValid() {
         //Function to validate the form prior to sending to the backend
         if ($('#selectedSubstances li').length == 0 && !abortValidation) {
-            alert("At least select one substance to proceed to next table");
+            alert("@Html.Raw(ODSForms.Resources.Resource.msgSelectSubstance)");
             return false;
         }
         return true;

@@ -87,7 +87,7 @@
             $("#CompanyCountry").css("border", "");
         }
         if (!allFilled) {
-            alert("@ODSForms.Resources.Resource.msg_missing_value");
+            alert("@Html.Raw(ODSForms.Resources.Resource.msg_missing_value)");
         }
         return allFilled;
 
@@ -113,7 +113,7 @@
                 && useType == useTypeInTable
                 && $(document.getElementById("hdnC_" + code)).val() == country
             ) {
-                alert("@ODSForms.Resources.Resource.p_CombinationExists_Msg");
+                alert("@Html.Raw(ODSForms.Resources.Resource.p11_CombinationExists)");
                 toReturn = false;
                 return false;
             }
@@ -193,7 +193,7 @@
             updateQuantitiesTable("dataTable");
         }
         else {
-            alert("@ODSForms.Resources.Resource.err_removeRow");
+            alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
         }
     }
 

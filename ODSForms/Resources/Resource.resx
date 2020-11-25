@@ -964,7 +964,7 @@
     <value>Confirmed</value>
   </data>
   <data name="p1_FormNotValidMsg" xml:space="preserve">
-    <value>At least one contact and one transaction must be selected.</value>
+    <value>At least one contact person must be selected to proceed to the next table.</value>
   </data>
   <data name="p1_ImportantNote" xml:space="preserve">
     <value>Important note</value>
@@ -997,7 +997,7 @@
     <value>Year to which this report applies</value>
   </data>
   <data name="p1_YearValidationMsg" xml:space="preserve">
-    <value>The selected transaction year is not the present reporting year (year X-1). Please make sure that you have selected the appropriate year</value>
+    <value>The selected transaction year is not the present reporting year (year X-1). Please check if you have selected the appropriate year.</value>
   </data>
   <data name="p_ThisServiceReportNet" xml:space="preserve">
     <value>This service is part of Reportnet</value>
@@ -1073,5 +1073,32 @@
   </data>
   <data name="p8_At31December" xml:space="preserve">
     <value>At 31 December</value>
+  </data>
+  <data name="msgSelectSubstance" xml:space="preserve">
+    <value>At least one substance has to be selected to proceed to the next table</value>
+  </data>
+  <data name="msg_CombinationExists" xml:space="preserve">
+    <value>The combination of company, country and use type already exists in the data table.</value>
+  </data>
+  <data name="p11_CombinationExists" xml:space="preserve">
+    <value>The combination of country and use type already exists in the data table.</value>
+  </data>
+  <data name="p4_CombinationExists" xml:space="preserve">
+    <value>The combination of company, country and use type already exists in the data table.</value>
+  </data>
+  <data name="p4_CombinationOtherExists" xml:space="preserve">
+    <value>The combination of company, country, the use type 'Other' and description already exits in the data table.</value>
+  </data>
+  <data name="p7_CombinationExists" xml:space="preserve">
+    <value>The combination of customs procedure, country and use type already exists in the data table.</value>
+  </data>
+  <data name="p8_MsgContinue" xml:space="preserve">
+    <value>Please report on stocks at your undertaking. If you have no stocks, please report zero for the listed types of stocks.
+Do you want to continue?</value>
+  </data>
+  <data name="p9_MsgContinue" xml:space="preserve">
+    <value>Please report on stockpilings resulting from exceess prduction during the reporting year. If not applicable, please report zero for the listed types of stocks. 
+
+Do you want to continue?</value>
   </data>
 </root>

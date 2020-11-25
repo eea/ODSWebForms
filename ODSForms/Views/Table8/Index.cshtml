@@ -196,7 +196,7 @@
 
         if (allEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("There shouldn´t be use types without any quantity. Do you want to continue?");
+            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p8_MsgContinue)");
             if (!btnRes) {
                 return false;
             }

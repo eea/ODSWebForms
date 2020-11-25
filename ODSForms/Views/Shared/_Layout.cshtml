@@ -21,11 +21,11 @@
         urlGenXML = '@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })';
         urlEnvelope = '@Model.Envelope';
 
-        errMsg_ProcessRequest = "@ODSForms.Resources.Resource.errMsg_ProcessRequest"; //An error has occurred while processing the request."
-        msg_FileUploaded = "@ODSForms.Resources.Resource.msg_FileUploaded";
-        errMsg_ErrorInBDR = "@ODSForms.Resources.Resource.errMsg_ErrorinBDR";
-        errMsg_ErrorInAJAX = "@ODSForms.Resources.Resource.errMsg_ErrorInAJAX";
-        errMsg_ErrorInXML = "@ODSForms.Resources.Resource.errMsg_ErrorInXML";
+        errMsg_ProcessRequest = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ProcessRequest)"; //An error has occurred while processing the request."
+        msg_FileUploaded = "@Html.Raw(ODSForms.Resources.Resource.msg_FileUploaded)";
+        errMsg_ErrorInBDR = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorinBDR)";
+        errMsg_ErrorInAJAX = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorInAJAX)";
+        errMsg_ErrorInXML = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorInXML)";
         defaultFileName = "@System.Web.Configuration.WebConfigurationManager.AppSettings["DEFAULTFILENAME"]";
 
     </script>
