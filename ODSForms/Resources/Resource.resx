@@ -1101,4 +1101,10 @@ Do you want to continue?</value>
 
 Do you want to continue?</value>
   </data>
+  <data name="p_DeleteSubstance2" xml:space="preserve">
+    <value>\n(This action will remove all data for this substance)</value>
+  </data>
+  <data name="p_DeleteSusbstance" xml:space="preserve">
+    <value>Are you sure you want to delete the selected substance from all of the forms? Selected substance is: {0}</value>
+  </data>
 </root>

@@ -1258,6 +1258,24 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a \n(This action will remove all data for this substance).
+        /// </summary>
+        public static string p_DeleteSubstance2 {
+            get {
+                return ResourceManager.GetString("p_DeleteSubstance2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Are you sure you want to delete the selected substance from all of the forms? Selected substance is: {0}.
+        /// </summary>
+        public static string p_DeleteSusbstance {
+            get {
+                return ResourceManager.GetString("p_DeleteSusbstance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a EORI code:.
         /// </summary>
         public static string p_EoriCode {
@@ -1627,7 +1645,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a The selected transaction year is not the present reporting year (year X-1). Please check if you have selected the appropriate year..
+        ///   Busca una cadena traducida similar a The selected transaction year is not the present reporting year (year X-1). Please, check if you have selected the appropriate year..
         /// </summary>
         public static string p1_YearValidationMsg {
             get {

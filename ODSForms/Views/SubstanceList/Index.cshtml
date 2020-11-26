@@ -19,44 +19,48 @@
     }
 
     function remove(pLi) {
-
-        $("#li_" + pLi).remove();
-        var newId = pLi.replace("li_", "op_");
-        $("#op_" + newId).removeAttr("disabled");
-    }
-
-    function formIsValid() {
-        //Function to validate the form prior to sending to the backend
-        if ($('#selectedSubstances li').length == 0 && !abortValidation) {
-            alert("@Html.Raw(ODSForms.Resources.Resource.msgSelectSubstance)");
-            return false;
+        var elementExist = $("#op_" + pLi).text();
+        if (confirm("@Html.Raw(ODSForms.Resources.Resource.p_DeleteSusbstance) @Html.Raw(ODSForms.Resources.Resource.p_DeleteSubstance2)".replace("{0}", elementExist))){
+            $("#li_" + pLi).remove();
+            var newId = pLi.replace("li_", "op_");
+            $("#op_" + newId).removeAttr("disabled");
         }
-        return true;
-    }
 
-    var abortValidation = false;
+    }
+        
+
+        function formIsValid() {
+            //Function to validate the form prior to sending to the backend
+            if ($('#selectedSubstances li').length == 0 && !abortValidation) {
+                alert("@Html.Raw(ODSForms.Resources.Resource.msgSelectSubstance)");
+                return false;
+            }
+            return true;
+        }
+
+        var abortValidation = false;
 
     $(document).on("click", "#previousStepBtn", function (e) {
-        abortValidation = true;
-    })
+            abortValidation = true;
+        })
     
     $(document).on("click", "#tabSaveBtnCompanyInfo", function (e) {
-        abortValidation = true;
-    })
+            abortValidation = true;
+        })
 
     $(document).on("click", "#tabSaveBtn", function (e) {
-        if ($('#selectedSubstances li').length == 0) {
-            abortValidation = false;
-        }
-    })
+            if ($('#selectedSubstances li').length == 0) {
+                abortValidation = false;
+            }
+        })
 
     $(document).on("click", "a[data-returnurl='/SubstanceList']", function (e) {
-        abortValidation = true;
-    })
+            abortValidation = true;
+        })
 
     $(document).on("click", "a[data-returnurl='/ODSForms/SubstanceList']", function (e) {
-        abortValidation = true;
-    })
+            abortValidation = true;
+        })
     
 
 </script>
