@@ -153,36 +153,40 @@
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
-        var rows = $("#dataTable tbody tr input:not([readonly])[type='number']");
-        //check if there are use-type rows without quantities
+        var rows = $("#dataTable tbody tr"); //Select each row in the table
+        var anyRowEmpty = false;
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]);
-            var allEmpty = true;
-
-            for (j = 0; j < inputs.length; j++) {
-                if (!inputs[j].disabled && inputs[j].value !== "") {
-                    allEmpty = false;
-                    break;
+            var emptyRow = true; //We supouse it will be empty
+            $(rows[rowIndex]).find("td input:not([readonly])[type='number']").each(function () {
+                if (this.value != "") {
+                    emptyRow = false; //One of then has value, go to next row
+                    return emptyRow;
                 }
-            }
-            if (allEmpty) {
-                $(rows[rowIndex]).css("border", "4px solid red");
-            }
-            else {
-                $(rows[rowIndex]).css("border", "");
+            });
+            //Apply the normal style to all intputs
+            $(rows[rowIndex]).find("td input:not([readonly])").each(function () {
+                $(this).css("border", "");
+            });
+            if (emptyRow) { //Is the entire row empty?
+                anyRowEmpty = true; //Mark the error for the validation
+                //Search all the empty inputs to apply the error style
+                $(rows[rowIndex]).find("td input:not([readonly]):empty").each(function () {
+                    $(this).css("border", "4px solid red");
+                });
             }
         }
-
-        if (allEmpty) {
+        //If any of the rows is empty
+        if (anyRowEmpty) {
             $(".qtyError").css("display", "block");
             var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo)");
             if (!btnRes) {
                 return false;
             }
             else
-                return true;
+                return true
         }
         else {
+            //No rows empty
             return true;
         }
     }
