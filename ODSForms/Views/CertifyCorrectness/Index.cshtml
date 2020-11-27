@@ -6,19 +6,6 @@
 }
 
 <script>
-    function openOther(pStatus) {
-        if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
-            $("#otherType").removeAttr("readonly")
-        //    $("#addUseType").attr("enabled", "enabled");
-        }
-        else {
-            $("#otherType").attr("readonly", "readonly");
-            $("#otherType").val("");
-    //        $("#addUseType").attr("enabled", "enabled");
-        }
-    }
-
-    var substances =JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
 
     function formIsValid() {
         if (!$.trim($("#reason").val())) {
@@ -30,16 +17,9 @@
         }
     }
     function fncGoToFinishAndMakAsSubmitted() {
-
-        //if ($.trim($("#reason").val())) {
         document.getElementById('Status').value = @ODSForms.Objects.Constants.cteSubmitted;
-        let myForm = document.getElementById("reportForm");
-        // the following screen needs the state changed when the index of the following screen is loaded
-        this.SaveAjaxFormAndRedirection("CertifyCorrectness/Save", "Post", $(myForm).serialize(), "LockedScreen");
-        /*} else {
-            alert("The comments or explanation section can't be empty");
-        }*/
-
+        urlEnvelope = "LockedScreen"; //Go to the locked screen intead the envelope
+        SaveAjaxForm("CertifyCorrectness/Save", "POST", $("#reportForm").serialize(), fncGetXMLFileAndGo);
     }
 
 

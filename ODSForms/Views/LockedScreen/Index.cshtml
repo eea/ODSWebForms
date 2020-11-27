@@ -8,25 +8,15 @@
 <script>
 
     function fncGoToFinishAndMakAsNoSubmited() {
-        document.getElementById('Status').value = 3
-        let myForm = document.getElementById("reportForm");
-        // the following screen needs the state changed when the index of the following screen is loaded
-        this.SaveAjaxFormAndRedirection("LockedScreen/Save", "Post", $(myForm).serialize(),"ReportInfo")
+        document.getElementById('Status').value = @ODSForms.Objects.Constants.cteIncomplete;
+        urlEnvelope = "ReportInfo"; //Go to the locked screen intead the envelope
+        SaveAjaxForm("LockedScreen/Save", "POST", $("#reportForm").serialize(), fncGetXMLFileAndGo);
     }
 
     function formIsValid() {
         return true;
     }
 
-    function getDate() {
-        n = new Date();
-        y = n.getFullYear();
-        m = n.getMonth() + 1;
-        d = n.getDate();
-
-        var dateString = y + "/" + m + "/" + d;
-        document.w
-    }
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -57,7 +47,7 @@
             <div>
                 @Html.HiddenFor(x => x.Status)
                 <input type="button" id="continueWithBDR" value="@ODSForms.Resources.Resource.btn_backToEnvelope2" class="btn btn-primary" onclick="location.href='@Model.Envelope'" />
-                <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
+                <input type="button" id="btnReopen" name="save" value="@ODSForms.Resources.Resource.label_reopen_form" data-url="@Url.Action("Save")" class="btn btn-primary" onclick="fncGoToFinishAndMakAsNoSubmited()">
             </div>
         </fieldset>
         <hr style="border-color:transparent;">
