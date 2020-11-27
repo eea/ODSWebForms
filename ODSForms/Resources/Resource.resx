@@ -997,7 +997,7 @@
     <value>Year to which this report applies</value>
   </data>
   <data name="p1_YearValidationMsg" xml:space="preserve">
-    <value>The selected transaction year is not the present reporting year (year X-1). Please check if you have selected the appropriate year.</value>
+    <value>The selected transaction year is not the present reporting year (year X-1). Please, check if you have selected the appropriate year.</value>
   </data>
   <data name="p_ThisServiceReportNet" xml:space="preserve">
     <value>This service is part of Reportnet</value>
