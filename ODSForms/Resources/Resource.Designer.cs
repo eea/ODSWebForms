@@ -2482,8 +2482,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Please report on stocks at your undertaking. If you have no stocks, please report zero for the listed types of stocks.
-        ///Do you want to continue?.
+        ///   Busca una cadena traducida similar a Please report on stocks at your undertaking. If you have no stocks, please report zero for the listed types of stocks.\nDo you want to continue?.
         /// </summary>
         public static string p8_MsgContinue {
             get {

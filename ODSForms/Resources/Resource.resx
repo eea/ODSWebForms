@@ -1093,8 +1093,7 @@
     <value>The combination of customs procedure, country and use type already exists in the data table.</value>
   </data>
   <data name="p8_MsgContinue" xml:space="preserve">
-    <value>Please report on stocks at your undertaking. If you have no stocks, please report zero for the listed types of stocks.
-Do you want to continue?</value>
+    <value>Please report on stocks at your undertaking. If you have no stocks, please report zero for the listed types of stocks.\nDo you want to continue?</value>
   </data>
   <data name="p9_MsgContinue" xml:space="preserve">
     <value>Please report on stockpilings resulting from exceess prduction during the reporting year. If not applicable, please report zero for the listed types of stocks. 
