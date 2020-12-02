@@ -87,7 +87,7 @@
                     otherTypeInTable = otherTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
                 }
                 if (otherTypeInTable == otherType && $(element2).val().toLowerCase().indexOf(company) > -1) {
-                    alert("@Html.Raw(ODSForms.Resources.Resource.p_CombinationExists_Msg)");
+                    alert("@Html.Raw(ODSForms.Resources.Resource.msg_CombinationExists)");
                     toReturn = false;
                     return false;
                 } 
