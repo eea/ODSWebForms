@@ -97,7 +97,7 @@
             text = text.replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
             newRow = newRow.replace("[PROCESSDESC]", text + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
 
-            var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther");
+            var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field") || $("#selUseTypes option:selected").text().includes("FDST CTC - Aluminiumtrichloride"));
 
             if (isOther) {
                 newRow = newRow.replace("[DESC]", $("#txtComments").val());
@@ -107,6 +107,9 @@
                 newRow = newRow.replace("[DESC]", "");
                 newRow = newRow.replace("[CLASS]", "");
             }
+
+            isOther = false;
+            isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther");
 
             newRow = newRow.replace("[CONTAINMENT]", $("#txtContainment").val());
             var makeup = "";
@@ -240,7 +243,8 @@
             $(rows[rowIndex]).find("td input:not([readonly])").each(function () {
                 $(this).css("border", "");
             });
-            if (emptyRow && !($("#dataTable tbody tr td").text().trim().includes("PAU"))) { //Is the entire row empty?
+            var tempId = rows[rowIndex].id.replace("row2_", "row1_").replace("row3_", "row1_").replace("row4_", "row1_"); //replacement of all the row ids with the first one, row1_ which has the process name
+            if (emptyRow && !($("#"+tempId).text().trim().startsWith("PAU"))) { //Is the entire row empty?
                 //Search all the empty inputs to apply the error style
                 $(rows[rowIndex]).find("td input:not([readonly])[type='number']:empty").each(function () {
                     $(this).css("border", "4px solid red");
