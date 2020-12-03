@@ -70,6 +70,11 @@ namespace ODSForms.Controllers
                         myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] += (int)record.quantity.GetValueOrDefault();
                     }
 
+                    if (myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] < 0)
+                    {
+                        myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] = 0;
+                    }
+
                 }
             }
 

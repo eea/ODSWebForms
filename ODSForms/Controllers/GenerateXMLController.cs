@@ -746,7 +746,7 @@ namespace ODSForms.Controllers
 
                 reportingODSQuantitiesPauFdstProcessQuantity.Emissions = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity>();
 
-                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 4).ToList())
+                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 5).ToList())
                 {
                     ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity();
                     reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityEmissionsSubstanceCode();
@@ -785,7 +785,7 @@ namespace ODSForms.Controllers
                 }
 
                 reportingODSQuantitiesPauFdstProcessQuantity.MakeUp = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity>();
-                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 5).ToList())
+                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 4).ToList())
                 {
                     ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity();
                     reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityMakeUpSubstanceCode();
