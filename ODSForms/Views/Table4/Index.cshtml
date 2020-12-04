@@ -356,21 +356,6 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="row">
-                                <div class="col-lg-4">@ODSForms.Resources.Resource.usetype</div>
-                                <div class="col-lg-8">
-                                    <select id="selUseTypes" onchange="openOther();" style="width:100%">
-                                        @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                        {
-                                            <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
-                                        }
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="row" id="otherTypeLa" hidden="hidden">
-                                <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
-                                <div class="col-lg-8"> @Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
-                            </div>
-                            <div class="row">
                                 <div class="col-lg-4">@ODSForms.Resources.Resource.companyName:</div>
                                 <div class="col-lg-8">@Html.TextBox("CompanyName", "", new { @style = "width:100%;" })</div>
                             </div>
@@ -388,6 +373,21 @@
                                         }
                                     </select>
                                 </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-4">@ODSForms.Resources.Resource.usetype</div>
+                                <div class="col-lg-8">
+                                    <select id="selUseTypes" onchange="openOther();" style="width:100%">
+                                        @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                        {
+                                            <option id="optUT_@usetype.id" value="@usetype.id">@usetype.usetype</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row" id="otherTypeLa" hidden="hidden">
+                                <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
+                                <div class="col-lg-8"> @Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
                             </div>
                         </div>
                         <div class="col-lg-6">
