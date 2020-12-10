@@ -2590,9 +2590,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Please report on stockpilings resulting from exceess prduction during the reporting year. If not applicable, please report zero for the listed types of stocks. 
-        ///
-        ///Do you want to continue?.
+        ///   Busca una cadena traducida similar a Please report on stockpilings resulting from exceess production during the reporting year. If not applicable, please report zero for the listed types of stocks.\nDo you want to continue?.
         /// </summary>
         public static string p9_MsgContinue {
             get {

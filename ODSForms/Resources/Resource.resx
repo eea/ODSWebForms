@@ -1096,9 +1096,7 @@
     <value>Please report on stocks at your undertaking. If you have no stocks, please report zero for the listed types of stocks.\nDo you want to continue?</value>
   </data>
   <data name="p9_MsgContinue" xml:space="preserve">
-    <value>Please report on stockpilings resulting from exceess prduction during the reporting year. If not applicable, please report zero for the listed types of stocks. 
-
-Do you want to continue?</value>
+    <value>Please report on stockpilings resulting from exceess production during the reporting year. If not applicable, please report zero for the listed types of stocks.\nDo you want to continue?</value>
   </data>
   <data name="p_DeleteSubstance2" xml:space="preserve">
     <value>\n(This action will remove all data for this substance)</value>
