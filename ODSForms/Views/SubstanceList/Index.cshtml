@@ -61,6 +61,22 @@
     $(document).on("click", "a[data-returnurl='/ODSForms/SubstanceList']", function (e) {
             abortValidation = true;
         })
+
+    $(document).on("click", "a[data-returnurl='/CertifyCorrectness']", function (e) {
+        abortValidation = false;
+    })
+
+    $(document).on("click", "a[data-returnurl='/ODSForms/CertifyCorrectness']", function (e) {
+        abortValidation = false;
+    })
+
+    $(document).on("click", "a[data-returnurl='/RunQA']", function (e) {
+        abortValidation = false;
+    })
+
+    $(document).on("click", "a[data-returnurl='/ODSForms/RunQA']", function (e) {
+        abortValidation = false;
+    })
     
 
 </script>
