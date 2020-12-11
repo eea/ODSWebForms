@@ -1249,6 +1249,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a There shouldn’t be a destruction technology without any quantity. Do you want to continue?.
+        /// </summary>
+        public static string p_ConfirmToGo_t14 {
+            get {
+                return ResourceManager.GetString("p_ConfirmToGo_t14", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Before deleting the row you must delete the values already reported.
         /// </summary>
         public static string p_DeleteBeforeRemove {
