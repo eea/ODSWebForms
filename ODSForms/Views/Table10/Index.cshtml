@@ -62,7 +62,7 @@
             $("#otherType").css("border", "");
         }
         if (!allFilled) {
-            alert("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo)");
+            alert("@Html.Raw(ODSForms.Resources.Resource.msg_missing_value)");
         }
         return allFilled;
     }
