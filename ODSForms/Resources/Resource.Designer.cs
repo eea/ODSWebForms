@@ -1267,7 +1267,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a \n(This action will remove all data for this substance).
+        ///   Busca una cadena traducida similar a \n(This action will remove all data entered for this substance)\n\nConfirm selection?.
         /// </summary>
         public static string p_DeleteSubstance2 {
             get {
