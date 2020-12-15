@@ -221,7 +221,9 @@
         var pattern = elements[2] + "." + elements[3];
         var inputs = $("#dataTable tbody tr td input[name ^='val_'][name*='" + pattern + "']:not('[readonly]')");
         for (i = 0; i < inputs.length; i++) {
-            total += parseFloat( $(inputs[i]).val());
+            if ($(inputs[i]).val() != "") {
+                total += parseFloat($(inputs[i]).val());
+            }
         }
         //I don't know why but the usual formula $("#tot_" + pattern) doesn't return the element. So...
         $(document.getElementById("tot_" + pattern)).html(total);
