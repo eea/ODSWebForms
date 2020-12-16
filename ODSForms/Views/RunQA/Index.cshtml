@@ -216,9 +216,10 @@
                         {
                             foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
                             {
-                                switch (group.Key)
+                                if (group.Key != "15. Accounting Framework")
                                 {
-                                    case "7. Total imports from countries or territories outside EU":
+                                    if (group.Key != "12. PauFdst_Emissions")
+                                    {
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -231,8 +232,6 @@
                                                     <td><b>Substance</b></td>
                                                     <td><b>Use type</b></td>
                                                     <td><b>Quantity</b></td>
-                                                    <td><b>Source country</b></td>
-                                                    <td><b>Customs procedure</b></td>
                                                     <td><b>Error code</b></td>
                                                     <td class="messageQA"><b>Error message</b></td>
                                                 </tr>
@@ -244,8 +243,6 @@
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
                                                             <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
-                                                            <td>@row2</td>
-                                                            <td>@row2</td>
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
@@ -265,8 +262,9 @@
                                             </tbody>
                                         </table>
                                         <br />
-                                        break;
-                                    case "12. PauFdst_Emissions":
+                                    }
+                                    else
+                                    {
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -291,110 +289,6 @@
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel">Make-up = @row2.Quantity; Emissions = @row2.CorrectQuantity</td>
-                                                            @{if (row2.ErrLevel == "BLOCKER")
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Blocker)
-                                                                    </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Warning)
-                                                                    </td>}
-                                                            }
-                                                            <td>@row2.Message</td>
-                                                        </tr>
-                                                    }
-                                                }
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                    case "15. Accounting Framework":
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td class="totalQA"></td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var row2 in row)
-                                                        {
-                                                            <td>@row2.Substance</td>
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var row2 in row)
-                                                        {
-                                                            <td> @row2.Quantity</td>
-                                                        }
-
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table13 + Table14 + Table8 (at 31 Dec total)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var row2 in row)
-                                                        {
-                                                            <td> @row2.CorrectQuantity</td>
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Check sum (Total Available - Total Sales/Use/Destruction)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var row2 in row)
-                                                        {
-                                                            decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                                            <td class="@row2.ErrLevel">@a</td>
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td colspan="100"><b>Comment</b></td>
-                                                </tr>
-                                                <tr>
-                                                    <td colspan="100">@Model.Comment</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                    default:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
-                                                </tr>
-                                            </thead>
-
-                                            <tbody>
-                                                <tr>
-                                                    <td><b>Substance</b></td>
-                                                    <td><b>Use type</b></td>
-                                                    <td><b>Quantity</b></td>
-                                                    <td><b>Error code</b></td>
-                                                    <td class="messageQA"><b>Error message</b></td>
-                                                </tr>
-                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                {
-                                                    foreach (var row2 in row)
-                                                    {
-                                                        <tr>
-                                                            <td>@row2.Substance</td>
-                                                            <td> @row2.UseType</td>
                                                             <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
@@ -415,167 +309,69 @@
                                             </tbody>
                                         </table>
                                         <br />
-                                        break;
+                                    }
                                 }
-
-                                <region>
-                                    @*if (group.Key != "15. Accounting Framework")
-                        {
-                            if (group.Key != "12. PauFdst_Emissions")
-                            {
-                                <table id="dataTable" border="1" style="width:100%;">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align:center;" colspan="6">@group.Key</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                        <tr>
-                                            <td><b>Substance</b></td>
-                                            <td><b>Use type</b></td>
-                                            <td><b>Quantity</b></td>
-                                            <td><b>Error code</b></td>
-                                            <td class="messageQA"><b>Error message</b></td>
-                                        </tr>
-                                        @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                        {
-                                            foreach (var row2 in row)
-                                            {
-                                                <tr>
-                                                    <td>@row2.Substance</td>
-                                                    <td> @row2.UseType</td>
-                                                    <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
-                                                    @{if (row2.ErrLevel == "BLOCKER")
-                                                        {
-                                                            <td>
-                                                                @row2.ErrCode (Blocker)
-                                                            </td>
-                                                        }
-                                                        else
-                                                        {
-                                                            <td>
-                                                                @row2.ErrCode (Warning)
-                                                            </td>}
+                                else
+                                {
+                                    <table id="dataTable" border="1" style="width:100%;">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align:center;" colspan="6">@group.Key</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="totalQA"></td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        <td>@row2.Substance</td>
                                                     }
-                                                    <td>@row2.Message</td>
-                                                </tr>
-                                            }
-                                        }
-                                    </tbody>
-                                </table>
-                                <br />
-                            }
-                            else
-                            {
-                                <table id="dataTable" border="1" style="width:100%;">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align:center;" colspan="6">
-                                                12. Feedstock and process agent use within the reporting undertaking
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-
-                                            <td><b>Substance</b></td>
-                                            <td><b>Process</b></td>
-                                            <td><b>Quantity</b></td>
-                                            <td><b>Error code</b></td>
-                                            <td class="messageQA"><b>Error message</b></td>
-                                        </tr>
-                                        @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                        {
-                                            foreach (var row2 in row)
-                                            {
-                                                <tr>
-                                                    <td>@row2.Substance</td>
-                                                    <td> @row2.UseType</td>
-                                                    <td class="@row2.ErrLevel"> @row2.Quantity (@row2.CorrectQuantity)</td>
-                                                    @{if (row2.ErrLevel == "BLOCKER")
-                                                        {
-                                                            <td>
-                                                                @row2.ErrCode (Blocker)
-                                                            </td>
-                                                        }
-                                                        else
-                                                        {
-                                                            <td>
-                                                                @row2.ErrCode (Warning)
-                                                            </td>}
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        <td> @row2.Quantity</td>
                                                     }
-                                                    <td>@row2.Message</td>
-                                                </tr>
-                                            }
-                                        }
-                                    </tbody>
-                                </table>
-                                <br />
-                            }
-                        }
-                        else
-                        {
-                            <table id="dataTable" border="1" style="width:100%;">
-                                <thead>
-                                    <tr>
-                                        <th style="text-align:center;" colspan="6">@group.Key</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="totalQA"></td>
-                                        @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                        {
-                                            foreach (var row2 in row)
-                                            {
-                                                <td>@row2.Substance</td>
-                                            }
-                                        }
-                                    </tr>
-                                    <tr>
-                                        <td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>
-                                        @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                        {
-                                            foreach (var row2 in row)
-                                            {
-                                                <td> @row2.Quantity</td>
-                                            }
 
-                                        }
-                                    </tr>
-                                    <tr>
-                                        <td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table13 + Table14 + Table8 (at 31 Dec total)</td>
-                                        @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                        {
-                                            foreach (var row2 in row)
-                                            {
-                                                <td> @row2.CorrectQuantity</td>
-                                            }
-                                        }
-                                    </tr>
-                                    <tr>
-                                        <td>Check sum (Total Available - Total Sales/Use/Destruction)</td>
-                                        @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                        {
-                                            foreach (var row2 in row)
-                                            {
-                                                decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                                <td class="@row2.ErrLevel">@a</td>
-                                            }
-                                        }
-                                    </tr>
-                                    <tr>
-                                        <td colspan="100"><b>Comment</b></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="100">@Model.Comment</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <br />
-                        }*@
-                                </region>
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table13 + Table14 + Table8 (at 31 Dec total)</td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        <td> @row2.CorrectQuantity</td>
+                                                    }
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td>Check sum (Total Available - Total Sales/Use/Destruction)</td>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
+                                                        <td class="@row2.ErrLevel">@a</td>
+                                                    }
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td colspan="100"><b>Comment</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="100">@Model.Comment</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <br />
+                                }
                             }
                         }
                         else
