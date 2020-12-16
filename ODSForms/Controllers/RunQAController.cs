@@ -94,7 +94,7 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        substance = string.Format("{0} ({1})", db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().code, db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().virgin ? "Virgin" : "non-virgin");
+                        substance = string.Format("{0} ({1})", db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().code, db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().virgin ? "Virgin" : "no-virgin");
                     };
 
                     if (record.idSection == null)
@@ -108,10 +108,6 @@ namespace ODSForms.Controllers
                     if (record.idUsetype == null)
                     {
                         useType = "No use type";
-                    }
-                    if (record.idSection == 9)
-                    {
-                        useType = "At 31 December total";
                     }
                     else if (record.idSection == 121)
                     {
