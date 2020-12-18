@@ -1249,6 +1249,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a There shouldn´t be a process without any quantity for make-up and emissions. Do you want to continue?.
+        /// </summary>
+        public static string p_ConfirmToGo_t12 {
+            get {
+                return ResourceManager.GetString("p_ConfirmToGo_t12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a There shouldn’t be a destruction technology without any quantity. Do you want to continue?.
         /// </summary>
         public static string p_ConfirmToGo_t14 {

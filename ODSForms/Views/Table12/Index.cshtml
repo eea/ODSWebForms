@@ -246,7 +246,7 @@
                 $(this).css("border", "");
             });
             var tempId = rows[rowIndex].id.replace("row2_", "row1_").replace("row3_", "row1_").replace("row4_", "row1_"); //replacement of all the row ids with the first one, row1_ which has the process name
-            if (emptyRow && !($("#"+tempId).text().trim().startsWith("PAU"))) { //Is the entire row empty?
+            if (emptyRow && !($("#" + tempId).text().trim().startsWith("PAU")) && (rows[rowIndex].id.includes("row1_") || rows[rowIndex].id.includes("row3_")) ) { //Is the entire row empty?
                 //Search all the empty inputs to apply the error style
                 $(rows[rowIndex]).find("td input:not([readonly])[type='number']:empty").each(function () {
                     $(this).css("border", "4px solid red");
@@ -257,7 +257,7 @@
         //If any of the rows is empty
         if (anyRowEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo)");
+            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo_t12)");
             if (!btnRes) {
                 return false;
             }
