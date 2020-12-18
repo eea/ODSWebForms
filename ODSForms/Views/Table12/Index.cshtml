@@ -57,10 +57,10 @@
         } else if ((sel.text().includes("comments field") || sel.text().includes("FDST CTC - Aluminiumtrichloride")) && $("#txtComments").val() == "") {
             $("#txtComments").css("border", "1px solid red");
             allFilled = false;
-        } else if (sel.text().includes("CAS") && $("#txtContainment").val() == "") {
+        } /*else if (sel.text().includes("CAS") && $("#txtContainment").val() == "") {
             $("#txtContainment").css("border", "1px solid red");
             allFilled = false;
-        } else if (sel.text().includes("PAU") && $("#txtContainment").val() == "") {
+        }*/ else if (sel.text().includes("PAU") && $("#txtContainment").val() == "") {
             $("#txtContainment").css("border", "1px solid red");
             allFilled = false;
             type = "PAU";
