@@ -61,8 +61,13 @@ namespace ODSForms.Controllers
 
             pModel.SelectedRole = this.GetRoleNames(pModel.ReportId);
             var validation = db.Validation.Where(v => v.idODSReporting == pModel.ReportId).ToList().Last();
+
             //List<ValidationMessages> records = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).First().ValidationMessages.ToList();
             List<ValidationMessages> records = db.ValidationMessages.Where(vm => vm.idValidation == validation.id).ToList();
+
+            //Obtain ReportSubstances so we can get data to show when needed
+            ReportSubstances reportSubstance = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault();
+
             //Get all the records for this table (idSection)
             var comment = db.ODSReporting.Where(or => or.idODSReporting == pModel.ReportId).FirstOrDefault().comments;
             var blockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
@@ -86,7 +91,9 @@ namespace ODSForms.Controllers
                     var substance = "";
                     var sectionTitle = "";
                     var useType = "";
-
+                    var sourceCountry = "";
+                    var customsProcedure = "";
+                    var destinationCountry = "";
 
                     if (record.idSubstance == null)
                     {
@@ -94,7 +101,7 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        substance = string.Format("{0} ({1})", db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().code, db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().virgin ? "Virgin" : "no-virgin");
+                        substance = string.Format("{0} ({1})", db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().code, db.Substances.Where(sb => sb.id == record.idSubstance).FirstOrDefault().virgin ? "Virgin" : "non-virgin");
                     };
 
                     if (record.idSection == null)
@@ -108,6 +115,19 @@ namespace ODSForms.Controllers
                     if (record.idUsetype == null)
                     {
                         useType = "No use type";
+                    }
+                    else if (record.idSection == 7)
+                    {
+                        sourceCountry = reportSubstance.Countries.name;
+                        customsProcedure = reportSubstance.customProcedure;
+                    }
+                    else if (record.idSection == 9)
+                    {
+                        useType = "At 31 December total";
+                    }
+                    else if (record.idSection == 11)
+                    {
+                        destinationCountry = reportSubstance.Countries.name;
                     }
                     else if (record.idSection == 121)
                     {
@@ -130,9 +150,10 @@ namespace ODSForms.Controllers
                         CorrectQuantity = record.correctValue.Equals(null) ? "0" : record.correctValue.ToString(),
                         UseType = useType,
                         Comment = comment,
-                        Num = record.idSection.ToString()
-
-
+                        Num = record.idSection.ToString(),
+                        SourceCountry = sourceCountry,
+                        DestinationCountry = destinationCountry,
+                        CustomsProcedure = customsProcedure
                     };
 
                     pModel.Validation.Add(row);

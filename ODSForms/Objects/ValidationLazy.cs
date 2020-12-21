@@ -20,6 +20,9 @@ namespace ODSForms.Objects
         private string correctQuantity;
         private string comment;
         private string num;
+        private string sourceCountry;
+        private string destinationCountry;
+        private string customsProcedure;
 
         public string Message
         {
@@ -73,6 +76,24 @@ namespace ODSForms.Objects
         {
             get { return num; }
             set { num = value; }
+        }
+
+        public string SourceCountry
+        {
+            get { return sourceCountry; }
+            set { sourceCountry = value; }
+        }
+
+        public string DestinationCountry
+        {
+            get { return destinationCountry; }
+            set { destinationCountry = value; }
+        }
+
+        public string CustomsProcedure
+        {
+            get { return customsProcedure; }
+            set { customsProcedure = value; }
         }
     }
 }
