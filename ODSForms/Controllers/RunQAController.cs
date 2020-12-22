@@ -65,9 +65,6 @@ namespace ODSForms.Controllers
             //List<ValidationMessages> records = db.Validation.Where(v => v.idODSReporting == myModel.ReportId).First().ValidationMessages.ToList();
             List<ValidationMessages> records = db.ValidationMessages.Where(vm => vm.idValidation == validation.id).ToList();
 
-            //Obtain ReportSubstances so we can get data to show when needed
-            ReportSubstances reportSubstance = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault();
-
             //Get all the records for this table (idSection)
             var comment = db.ODSReporting.Where(or => or.idODSReporting == pModel.ReportId).FirstOrDefault().comments;
             var blockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
@@ -118,8 +115,8 @@ namespace ODSForms.Controllers
                     }
                     else if (record.idSection == 7)
                     {
-                        sourceCountry = reportSubstance.Countries.name;
-                        customsProcedure = reportSubstance.customProcedure;
+                        sourceCountry = record.sourceCountry;
+                        customsProcedure = record.customsProcedure;
                     }
                     else if (record.idSection == 9)
                     {
@@ -127,7 +124,7 @@ namespace ODSForms.Controllers
                     }
                     else if (record.idSection == 11)
                     {
-                        destinationCountry = reportSubstance.Countries.name;
+                        destinationCountry = record.destinationCountry;
                     }
                     else if (record.idSection == 121)
                     {

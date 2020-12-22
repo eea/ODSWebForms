@@ -279,6 +279,9 @@
           <Property Name="idUsetype" Type="int" />
           <Property Name="value" Type="decimal" Precision="15" Scale="5" />
           <Property Name="correctValue" Type="decimal" Precision="15" Scale="5" />
+          <Property Name="sourceCountry" Type="nvarchar" MaxLength="20" />
+          <Property Name="destinationCountry" Type="nvarchar" MaxLength="20" />
+          <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -929,6 +932,9 @@
           <Property Name="idUsetype" Type="Int32" />
           <Property Name="value" Type="Decimal" Precision="15" Scale="5" />
           <Property Name="correctValue" Type="Decimal" Precision="15" Scale="5" />
+          <Property Name="sourceCountry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="destinationCountry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -1644,6 +1650,9 @@
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="idValidation" ColumnName="idValidation" />
                 <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="sourceCountry" ColumnName="sourceCountry" />
+                <ScalarProperty Name="destinationCountry" ColumnName="destinationCountry" />
+                <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

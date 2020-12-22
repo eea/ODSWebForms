@@ -24,7 +24,10 @@ namespace ODSEntities
         public Nullable<int> idUsetype { get; set; }
         public Nullable<decimal> value { get; set; }
         public Nullable<decimal> correctValue { get; set; }
-    
+        public string sourceCountry { get; set; }
+        public string destinationCountry { get; set; }
+        public string customsProcedure { get; set; }
+
         public virtual Validation Validation { get; set; }
     }
 }
