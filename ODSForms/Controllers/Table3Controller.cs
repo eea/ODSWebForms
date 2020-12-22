@@ -141,7 +141,7 @@ namespace ODSForms.Controllers
                     ReportSubstances mySubstance = new ReportSubstances
                     {
                         idODSReporting = reportId,
-                        idSection = PageId, //To know in which section we should store
+                        idSection = 3, //To know in which section we should store
                         idSubstance = substance,
                         useType = useType,
                         subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType + "." + rowCode].ToString() : "")

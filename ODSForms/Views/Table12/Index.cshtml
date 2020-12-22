@@ -434,7 +434,21 @@
                                     <select id="selUseTypes" onchange="openOther();" style="width:100%;">
                                         @foreach (ODSEntities.Process process in Model.Processes)
                                         {
-                                            <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                            ODSEntities.ODSDB db = new ODSEntities.ODSDB();
+                                            ODSEntities.ODSReporting odsReporting = db.ODSReporting.Where(a => a.company == Model.CompanyId).ToList().FirstOrDefault();
+
+                                            if (odsReporting.actorFeedstock == true && odsReporting.actor_ProcessAgent == true)
+                                            {
+                                                <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                            }
+                                            else if (odsReporting.actorFeedstock == true && odsReporting.actor_ProcessAgent == false && process.type == "FDST")
+                                            {
+                                                <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                            }
+                                            else if (odsReporting.actorFeedstock == false && odsReporting.actor_ProcessAgent == true && process.type == "PAU")
+                                            {
+                                                <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                            }
                                         }
                                     </select>
                                 </div>

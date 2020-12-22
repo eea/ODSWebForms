@@ -409,6 +409,49 @@
                                                     }
                                                 </tr>
                                                 <tr>
+                                                    <td>Error code</td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var row2 in row)
+                                                        {
+                                                            {if (row2.ErrLevel == "BLOCKER")
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Blocker)
+                                                                    </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Warning)
+                                                                    </td>}
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                                <tr>
+                                                    <td>Error message</td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var row2 in row)
+                                                        {
+                                                            {if (row2.ErrLevel == "BLOCKER")
+                                                                {
+                                                                    <td>
+                                                                        Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin. Please provide an explanation in the comment box (on table 'finish').
+                                                                    </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>
+                                                                        Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.
+                                                                    </td>
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                                <tr>
                                                     <td colspan="100"><b>Comment</b></td>
                                                 </tr>
                                                 <tr>
