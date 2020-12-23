@@ -123,7 +123,7 @@ namespace ODSForms.Controllers
 
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
-                    mySubstance.idSection = 11; //To know in which section we should store
+                    mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." + +useType].ToString() : "");
