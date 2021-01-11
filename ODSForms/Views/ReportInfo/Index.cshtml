@@ -165,9 +165,42 @@
         }
     }
 
+    var abortValidation = false;
+    var message = "@ODSForms.Resources.Resource.p1_FormNotValidMsg";
+
+    $(document).on("click", "#saveBtnReportInfo", function (e) {
+        if ($("input[name^=contact_]:checked").length == 0) {
+            abortValidation = true;
+            message = "@ODSForms.Resources.Resource.p1_FormNotValidMsgSave";
+        }
+        else {
+            abortValidation = false;
+        }
+    });
+
+    $(document).on("click", "#saveAndCloseBtnReportInfo", function (e) {
+        if ($("input[name^=contact_]:checked").length == 0) {
+            abortValidation = true;
+            message = "@ODSForms.Resources.Resource.p1_FormNotValidMsgSave";
+        }
+        else {
+            abortValidation = false;
+        }
+    });
+
+    $(document).on("click", "#nextStepBtn", function (e) {
+        if ($("input[name^=contact_]:checked").length == 0) {
+            abortValidation = true;
+            message = "@ODSForms.Resources.Resource.p1_FormNotValidMsg";
+        }
+        else {
+            abortValidation = false;
+        }
+    });
+
     function formIsValid() {
-        if ($("input[name^=contact_]:checked").length == 0 || $("input[name^=chk_]:checked").length == 0) {
-            alert("@ODSForms.Resources.Resource.p1_FormNotValidMsg")
+        if ($("input[name^=chk_]:checked").length == 0 || abortValidation) {
+            alert(message);
             return false;
         }
 

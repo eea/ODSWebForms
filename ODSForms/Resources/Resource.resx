@@ -1110,4 +1110,7 @@
   <data name="p_ConfirmToGo_t12" xml:space="preserve">
     <value>There shouldn´t be a process without any quantity for make-up and emissions. Do you want to continue?</value>
   </data>
+  <data name="p1_FormNotValidMsgSave" xml:space="preserve">
+    <value>At least one contact person must be selected.</value>
+  </data>
 </root>

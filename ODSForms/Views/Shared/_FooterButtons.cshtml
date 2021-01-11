@@ -11,9 +11,17 @@
             {
                 <input type="button" name="nextStepBtn" value="@ODSForms.Resources.Resource.label_next_form &gt;&gt; " class="btn btn-default btn-primary btn-footer"  id="nextStepBtn" />
             }
-            <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
-            <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" class="btn btn-success btn-footer"/>
-            
+            if (ViewBag.CurrentPage < 15 && ViewBag.CurrentPage != 1)
+            {
+                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
+                <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" class="btn btn-success btn-footer" />
+            }
+            if (ViewBag.CurrentPage == 1)
+            {
+                <input type="button" id="saveAndCloseBtnReportInfo" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
+                <input type="button" id="saveBtnReportInfo" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" class="btn btn-success btn-footer" />
+            }
+
         }
         @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20)
         {

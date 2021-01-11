@@ -1537,6 +1537,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a At least one contact person must be selected..
+        /// </summary>
+        public static string p1_FormNotValidMsgSave {
+            get {
+                return ResourceManager.GetString("p1_FormNotValidMsgSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Company information.
         /// </summary>
         public static string p1_h2 {

@@ -20,6 +20,24 @@ function SaveAjaxForm(targetUrl, httpMethod, serializedForm, onSuccess) {
     });
 }
 
+function SaveAjaxFormReportInfo(targetUrl, httpMethod, serializedForm, onSuccess) {
+    if (formIsValid()) {
+        $.ajax({
+            type: httpMethod,
+            url: targetUrl,
+            data: serializedForm,
+            cache: false,
+            async: true,
+            success: function (data) {
+                onSuccess(data);
+            },
+            error: function (data) {
+                ReportError(data);
+            }
+        });
+    }
+}
+
 function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuccess) {
     if (formIsValid()) {
         $.ajax({
@@ -222,6 +240,12 @@ $(document).on("click", "#saveBtn", function (e) {
     SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFile);
 });
 
+$(document).on("click", "#saveBtnReportInfo", function (e) {
+    var url = $(this).data("url");
+    //SaveAjaxFormAndAlert(url, 'POST', $("form").serialize(), "Report saved successfully");
+    SaveAjaxFormReportInfo(url, 'POST', $("form").serialize(), fncGetXMLFile);
+});
+
 $(document).on("click", "#tabSaveBtn", function (e) {
     var url = $(this).data("url");
     var returnUrl = $(this).data("returnurl");
@@ -270,6 +294,12 @@ $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
     //urlEnvelope = $(this).data("return");
     SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
+});
+
+$(document).on("click", "#saveAndCloseBtnReportInfo", function (e) {
+    var url = $(this).data("url");
+    //urlEnvelope = $(this).data("return");
+    SaveAjaxFormReportInfo(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
 });
 
 $(document).on("click", "#nextStepBtn", function (e) {
