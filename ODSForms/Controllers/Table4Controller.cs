@@ -50,7 +50,7 @@ namespace ODSForms.Controllers
             myModel.UseTypes = db.UseTypes.Where(ut=> ut.production==true && ut.usetype != "emissions during production").ToList();
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
             Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
 
             //We create a key using the combination for each row (useType) and colunm (substance)
@@ -130,11 +130,19 @@ namespace ODSForms.Controllers
                 ViewBag.EmptyQty = false;
                 Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
 
+                Dictionary<string, int> order = new Dictionary<string, int>();
+                int i = 0;
+
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     int useType = int.Parse(key.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(key.Replace("val_", "").Split('.')[1]);
                     string rowCode = key.Replace("val_", "").Split('.')[2];
+                    if (!order.ContainsKey(rowCode))
+                    {
+                        order.Add(rowCode, i);
+                        i++;
+                    }
 
                     ReportSubstances mySubstance = new ReportSubstances
                     {
@@ -142,7 +150,8 @@ namespace ODSForms.Controllers
                         idSection = PageId, //To know in which section we should store
                         idSubstance = substance,
                         useType = useType,
-                        subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType + "." + rowCode].ToString() : "")
+                        subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType + "." + rowCode].ToString() : ""),
+                        col = order[rowCode]
                     };
 
                     if (string.IsNullOrEmpty(pForm[key].ToString()))

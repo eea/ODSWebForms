@@ -48,7 +48,7 @@ namespace ODSForms.Controllers
             myModel.UseTypes = db.UseTypes.Where(ut => ut.purchase == true && ut.usetype != "emissions during production").ToList();
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
 
             Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
 
@@ -128,18 +128,29 @@ namespace ODSForms.Controllers
 
                 //Get the usetypes selected
                 ViewBag.EmptyQty = false;
+
+                Dictionary<string, int> order = new Dictionary<string, int>();
+                int i = 0;
+
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     string sKey = key.Substring(key.IndexOf(".") + 1);
                     string code = key.Replace("val_", "").Replace("." + sKey, "");
                     int useType = int.Parse(sKey.Split('.')[0]);
                     int substance = int.Parse(sKey.Split('.')[1]);
+                    if (!order.ContainsKey(code))
+                    {
+                        order.Add(code, i);
+                        i++;
+                    }
+
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." +  useType].ToString() : "");
+                    mySubstance.col = order[code];
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         ViewBag.EmptyQty = true;

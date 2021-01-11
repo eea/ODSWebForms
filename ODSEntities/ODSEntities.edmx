@@ -170,6 +170,7 @@
           <Property Name="destructionCode" Type="int" />
           <Property Name="customProcedure" Type="nvarchar" MaxLength="50" />
           <Property Name="stocksDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="col" Type="int" />
         </EntityType>
         <EntityType Name="ReportSubstancesProcess">
           <Key>
@@ -222,16 +223,6 @@
           <Property Name="reportId" Type="bigint" Nullable="false" />
           <Property Name="substanceId" Type="bigint" Nullable="false" />
           <Property Name="col" Type="int" />
-        </EntityType>
-        <EntityType Name="sysdiagrams">
-          <Key>
-            <PropertyRef Name="diagram_id" />
-          </Key>
-          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
-          <Property Name="principal_id" Type="int" Nullable="false" />
-          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="version" Type="int" />
-          <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
         <EntityType Name="SystemLog">
           <Key>
@@ -599,7 +590,6 @@
           <EntitySet Name="StocksData" EntityType="Self.StocksData" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Substances" EntityType="Self.Substances" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubstancesInReport" EntityType="Self.SubstancesInReport" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SystemLog" EntityType="Self.SystemLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UseTypes" EntityType="Self.UseTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Validation" EntityType="Self.Validation" Schema="dbo" store:Type="Tables" />
@@ -858,6 +848,7 @@
           <NavigationProperty Name="UseTypes" Relationship="Self.FK_ReportSubstances_UseTypes" FromRole="ReportSubstances" ToRole="UseTypes" />
           <NavigationProperty Name="CompaniesLazy1" Relationship="ODSModel.FK_ReportSubstances_CompaniesLazy" FromRole="ReportSubstances" ToRole="CompaniesLazy" />
           <Property Name="stocksDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="col" Type="Int32" />
         </EntityType>
         <EntityType Name="sessions">
           <Key>
@@ -1209,7 +1200,6 @@
           </AssociationSet>
           <EntitySet Name="Process" EntityType="ODSModel.Process" />
           <EntitySet Name="ReportSubstancesProcess" EntityType="ODSModel.ReportSubstancesProcess" />
-          <EntitySet Name="sysdiagrams" EntityType="ODSModel.sysdiagrams" />
           <AssociationSet Name="FK_ProcessByQyt_ODSReporting" Association="ODSModel.FK_ProcessByQyt_ODSReporting">
             <End Role="ODSReporting" EntitySet="ODSReporting" />
             <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
@@ -1284,16 +1274,6 @@
           <NavigationProperty Name="ProcessByQyt" Relationship="ODSModel.FK_ReportSubstances_ProcessByQty" FromRole="ReportSubstancesProcess" ToRole="ProcessByQyt" />
           <NavigationProperty Name="ReportSections" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSubstancesProcess" ToRole="ReportSections" />
           <NavigationProperty Name="Substances" Relationship="ODSModel.FK_ReportSubstancesProcess_Substances" FromRole="ReportSubstancesProcess" ToRole="Substances" />
-        </EntityType>
-        <EntityType Name="sysdiagrams">
-          <Key>
-            <PropertyRef Name="diagram_id" />
-          </Key>
-          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
-          <Property Name="principal_id" Type="Int32" Nullable="false" />
-          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="version" Type="Int32" />
-          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
         <Association Name="FK_ProcessByQyt_ODSReporting">
           <End Type="ODSModel.ODSReporting" Role="ODSReporting" Multiplicity="0..1">
@@ -1563,6 +1543,7 @@
           <EntitySetMapping Name="ReportSubstances">
             <EntityTypeMapping TypeName="ODSModel.ReportSubstances">
               <MappingFragment StoreEntitySet="ReportSubstances">
+                <ScalarProperty Name="col" ColumnName="col" />
                 <ScalarProperty Name="stocksDate" ColumnName="stocksDate" />
                 <ScalarProperty Name="idQty" ColumnName="idQty" />
                 <ScalarProperty Name="idSection" ColumnName="idSection" />
@@ -1678,17 +1659,6 @@
                 <ScalarProperty Name="idSection" ColumnName="idSection" />
                 <ScalarProperty Name="idProcessByQty" ColumnName="idProcessByQty" />
                 <ScalarProperty Name="idQtyProcess" ColumnName="idQtyProcess" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="ODSModel.sysdiagrams">
-              <MappingFragment StoreEntitySet="sysdiagrams">
-                <ScalarProperty Name="definition" ColumnName="definition" />
-                <ScalarProperty Name="version" ColumnName="version" />
-                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
-                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
-                <ScalarProperty Name="name" ColumnName="name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

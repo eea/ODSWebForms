@@ -50,7 +50,7 @@ namespace ODSForms.Controllers
             Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
                 Objects.Table11Row row = new Objects.Table11Row();
@@ -114,12 +114,19 @@ namespace ODSForms.Controllers
                 }
 
                 //Get the usetypes selected
+                Dictionary<string, int> order = new Dictionary<string, int>();
+                int i = 0;
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     string sKey = key.Substring(key.IndexOf(".") + 1);
                     string code = key.Replace("val_", "").Replace("." + sKey, "");
                     int useType = int.Parse(sKey.Split('.')[0]);
                     int substance = int.Parse(sKey.Split('.')[1]);
+                    if (!order.ContainsKey(code))
+                    {
+                        order.Add(code, i);
+                        i++;
+                    }
 
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
@@ -127,6 +134,7 @@ namespace ODSForms.Controllers
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." + +useType].ToString() : "");
+                    mySubstance.col = order[code];
                     mySubstance.country = int.Parse(pForm["hdnC_" + code + "." + +useType]);
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {

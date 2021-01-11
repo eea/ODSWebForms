@@ -28,6 +28,7 @@ namespace ODSEntities
         public string customProcedure { get; set; }
         public Nullable<long> idODSReporting { get; set; }
         public string stocksDate { get; set; }
+        public Nullable<int> col { get; set; }
     
         public virtual Countries Countries { get; set; }
         public virtual DestructionTechs DestructionTechs { get; set; }

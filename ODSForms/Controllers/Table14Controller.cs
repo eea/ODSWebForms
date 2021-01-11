@@ -44,7 +44,7 @@ namespace ODSForms.Controllers
             myModel.Destruction.AddRange(db.DestructionTechs.ToList());
 
             //Get all the records for this table (idSection)
-            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).ToList();
+            List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
 
             Dictionary<string, string> rowsByDestructionTech = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
@@ -103,12 +103,19 @@ namespace ODSForms.Controllers
                 }
 
                 //Get the usetypes selected
+                Dictionary<string, int> order = new Dictionary<string, int>();
+                int i = 0;
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     string sKey = key.Substring(key.IndexOf(".") + 1);
                     string code = key.Replace("val_", "").Replace("." + sKey, "");
                     int destructionCode = int.Parse(sKey.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(sKey.Replace("val_", "").Split('.')[1]);
+                    if (!order.ContainsKey(code))
+                    {
+                        order.Add(code, i);
+                        i++;
+                    }
 
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
@@ -118,6 +125,7 @@ namespace ODSForms.Controllers
                     mySubstance.destructionCode = destructionCode;
                     //mySubstance.subject = pForm["hdnC_" + code + "." + destructionCode.ToString()];
                     mySubstance.subject = (destructionCode == Constants.cteDestructionOther) ? pForm["hdnOD_" + code + "." + destructionCode].ToString() : "";
+                    mySubstance.col = order[code];
                     if (string.IsNullOrEmpty(pForm[key]))
                     {
                         ViewBag.EmptyQty = true;

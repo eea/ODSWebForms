@@ -285,9 +285,13 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalProduction/ProductionQuantity.");
                     }
                 }
+
+                int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("ProductionQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    i++;
+
                     if (usetype > -1)
                     {
                         foreach (XmlNode quantity in element.SelectNodes("Quantity"))
@@ -303,6 +307,7 @@ namespace ODSForms.Objects
                                     myElement.useType = (int)usetype;
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
+                                    myElement.col = i; //order[element.SelectSingleNode("Subject").Attributes["usetype"].Value + element.SelectSingleNode("Subject").InnerText];
                                     //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
@@ -366,9 +371,11 @@ namespace ODSForms.Objects
                     }
                 }
 
+                int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("CompanyQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    i++;
                     if (usetype > -1)
                     {
                         //Search if the comany exists
@@ -403,6 +410,7 @@ namespace ODSForms.Objects
                                         myElement.useType = (int)usetype;
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
+                                        myElement.col = i;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
@@ -531,9 +539,11 @@ namespace ODSForms.Objects
                     }
                 }
 
+                int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("CompanyQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    i++;
                     if (usetype > -1)
                     {
                         //Search if the comany exists
@@ -568,6 +578,7 @@ namespace ODSForms.Objects
                                         myElement.useType = (int)usetype;
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
+                                        myElement.col = i;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
@@ -636,9 +647,11 @@ namespace ODSForms.Objects
                     }
                 }
 
+                int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("ImportQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    i++;
                     if (usetype > -1)
                     {
                         int country = getCountryId(element.SelectSingleNode("Country").InnerText);
@@ -657,6 +670,7 @@ namespace ODSForms.Objects
                                         myElement.useType = (int)usetype;
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
+                                        myElement.col = i;
                                         myElement.country = country;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
@@ -852,9 +866,11 @@ namespace ODSForms.Objects
                     }
                 }
 
+                int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("SaleEUQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    i++;
                     if (usetype > -1)
                     {
                         //Search if the comany exists
@@ -889,6 +905,7 @@ namespace ODSForms.Objects
                                         myElement.useType = (int)usetype;
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
+                                        myElement.col = i;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
@@ -956,9 +973,11 @@ namespace ODSForms.Objects
                     }
                 }
 
+                int i = 0; //order
                 foreach (XmlNode element in pNode.SelectNodes("ExportQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
+                    i++; //order
                     if (usetype > -1)
                     {
                         int country = getCountryId(element.SelectSingleNode("Country").InnerText);
@@ -976,6 +995,7 @@ namespace ODSForms.Objects
                                         myElement.idSection = getSectionId(Constants.cteScreen11);
                                         myElement.useType = (int)usetype;
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
+                                        myElement.col = i; //order
                                         myElement.idSubstance = substance;
                                         myElement.country = country;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
@@ -1149,9 +1169,11 @@ namespace ODSForms.Objects
                     }
                 }
 
+                int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))
                 {
                     int destruction = getDestructionId(element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value);
+                    i++;
                     if (destruction > -1)
                     {
                         foreach (XmlNode quantity in element.SelectNodes("Quantity"))
@@ -1168,6 +1190,7 @@ namespace ODSForms.Objects
                                     myElement.destructionCode = destruction;
                                     myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
                                     myElement.idSubstance = substance;
+                                    myElement.col = i;
                                     //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     //In order to store a logical "no value" in the database
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
