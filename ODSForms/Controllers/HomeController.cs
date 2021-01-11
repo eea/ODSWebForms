@@ -188,7 +188,7 @@ namespace ODSForms.Controllers
                     DialogResult result = MessageBox.Show(message, title, buttons);
                     if (result == DialogResult.OK)
                     {
-                        Response.Redirect("https://bdr-test.eionet.europa.eu/");
+                        Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                     }
                 }
             }

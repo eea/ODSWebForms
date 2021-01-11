@@ -323,52 +323,48 @@ namespace ODSForms.Controllers
 
         private void loadStores()
         {
-            /*
             string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"];
             Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
-            */
 
-            string xml = System.IO.File.ReadAllText(Server.MapPath("~/Content/ods-stocks.xml"));
-            xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + Environment.NewLine, "");
-            xml = xml.Replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n", "");
-            SqlParameter param1 = new SqlParameter("@CompanyId", ((Traveler)Session["TRAVELER"]).CompanyCode);
+            string myjson = "{\"message\": \"\",\"result\": \"Ok\",\"40643\": {\"2019\": [{\"is_virgin\": true,\"code\": \"ods56789\",\"type\": \"Type 1\",\"result\": 100,\"substance_name_form\": \"Substance name 1\" },{\"is_virgin\": true,\"code\": \"ods56790\",\"type\": \"Type 2\",\"result\": 100,\"substance_name_form\": \"Substance name 2\" }],\"2018\": [{\"is_virgin\": true,\"code\": \"ods56791\",\"type\": \"Type 3\",\"result\": 100,\"substance_name_form\": \"Substance name 3\"}]}}";
+            jObject = Newtonsoft.Json.Linq.JObject.Parse(myjson);
 
-            SqlParameter param2 = new SqlParameter("@XML", xml);
-            db.Database.ExecuteSqlCommand("ImportStocks @CompanyId, @XML", param1, param2);
-            /*
             StocksData newStock = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
             string year = (int.Parse(((Traveler)Session["TRAVELER"]).ReportYear) - 1).ToString();
-
             
             if (jObject["result"].ToString() == "Ok")
             {
-                //Remove previous licenses for the company and year
-                foreach (StocksData oldStock in db.StocksData.Where(l => l.code == companyCode && l.stockYear == year))
+                //There are data in the JSon
+                if (jObject[companyCode][year] != null)
                 {
-                    db.StocksData.Remove(oldStock);
+                    //Remove previous licenses for the company and year
+                    foreach (StocksData oldStock in db.StocksData.Where(l => l.code == companyCode && l.stockYear == year))
+                    {
+                        db.StocksData.Remove(oldStock);
+                    }
+
+                    foreach (var child in jObject[companyCode][year].Children())
+                    {
+                        newStock = new StocksData();
+                        newStock.is_virgin = (((string)child["is_virgin"]) == "true") ? true : false;
+                        newStock.result = (int)child["result"];
+                        newStock.stockYear = year; //country 
+                        newStock.substance_name_form = (string)child["substance_name_form"];
+                        newStock.code = companyCode;
+                        newStock.type = (string)child["type"];
+                        db.StocksData.Add(newStock);
+                    }
                 }
-                //Load the new ones
-                foreach (var stock in jObject["licences"])
-                {*/
-            /*How is the response?*/
-            /*newStock = new StocksData();
-            newStock.is_virgin = (((string)stock["substance"]) == "true") ? true : false;
-            newStock.result = (int)stock["company_id"];
-            newStock.stockYear = (string)stock["stockYear"]; //country 
-            newStock.substance_name_form = year;
-            newStock.code = companyCode;
-
-            db.StocksData.Add(newStock);
-
-        }
-        storeInDB();
-    }
-    else
-    {
-        //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
-
-    }*/
+                else {
+                    Log.warning("No stocks data in the JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope );
+                }
+                storeInDB();
+            }
+            else
+            {
+                Log.error("Error in the stocks JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope + ". " + jObject["message"]);
+            }
 
         }
 
