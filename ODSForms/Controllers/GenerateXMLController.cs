@@ -121,7 +121,7 @@ namespace ODSForms.Controllers
 
             xml.ODSQuantities.TotalProduction.ProductionQuantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantity>();
             
-            foreach (var useType in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 10).OrderBy(rs => rs.col).Select(rs => new { rs.useType, rs.subject}).Distinct().ToList())
+            foreach (var useType in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 10).Select(rs => new { rs.useType, rs.subject, rs.col}).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesTotalProductionProductionQuantity oDSReportingODSQuantitiesTotalProduction = new ODSReportingODSQuantitiesTotalProductionProductionQuantity();
                 oDSReportingODSQuantitiesTotalProduction.Subject = new ODSReportingODSQuantitiesTotalProductionProductionQuantitySubject();
