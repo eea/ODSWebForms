@@ -337,7 +337,7 @@
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel">Make-up = @row2.Quantity; Emissions = @row2.CorrectQuantity</td>
+                                                            <td class="@row2.ErrLevel">Make-up = @row2.CorrectQuantity; Emissions = @row2.Quantity</td>
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
@@ -433,20 +433,17 @@
                                                     <td>Error message</td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        foreach (var row2 in row)
-                                                        {
-                                                            {if (row2.ErrLevel == "BLOCKER")
-                                                                {
-                                                                    <td>
-                                                                        Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin. Please provide an explanation in the comment box (on table 'finish').
-                                                                    </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>
-                                                                        Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.
-                                                                    </td>
-                                                                }
+                                                        {if (row.FirstOrDefault().ErrLevel == "BLOCKER")
+                                                            {
+                                                                <td colspan="@row.ToList().Count()">
+                                                                    Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin. Please provide an explanation in the comment box (on table 'finish').
+                                                                </td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td colspan="@row.ToList().Count()">
+                                                                    Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.
+                                                                </td>
                                                             }
                                                         }
                                                     }
