@@ -326,9 +326,6 @@ namespace ODSForms.Controllers
             string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"];
             Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToSecureGet(url,getGingerSnap(),getBakerSesion());
 
-            string myjson = "{\"message\": \"\",\"result\": \"Ok\",\"40643\": {\"2019\": [{\"is_virgin\": true,\"code\": \"ods56789\",\"type\": \"Type 1\",\"result\": 100,\"substance_name_form\": \"Substance name 1\" },{\"is_virgin\": true,\"code\": \"ods56790\",\"type\": \"Type 2\",\"result\": 100,\"substance_name_form\": \"Substance name 2\" }],\"2018\": [{\"is_virgin\": true,\"code\": \"ods56791\",\"type\": \"Type 3\",\"result\": 100,\"substance_name_form\": \"Substance name 3\"}]}}";
-            jObject = Newtonsoft.Json.Linq.JObject.Parse(myjson);
-
             StocksData newStock = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
             string year = (int.Parse(((Traveler)Session["TRAVELER"]).ReportYear) - 1).ToString();

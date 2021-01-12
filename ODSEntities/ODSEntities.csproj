@@ -118,9 +118,6 @@
     <Compile Include="SubstancesInReport.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>ODSEntities.tt</DependentUpon>
-    </Compile>
     <Compile Include="SystemLog.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
