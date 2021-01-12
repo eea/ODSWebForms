@@ -982,7 +982,7 @@
     <value>Transactions to be reported</value>
   </data>
   <data name="p1_ValidateCampanyTitle" xml:space="preserve">
-    <value>You need to validate the company data in order to proceed.</value>
+    <value>You need to confirm the company information in order to proceed.</value>
   </data>
   <data name="p1_ValidateComInfo_Msg" xml:space="preserve">
     <value>Validate the company information</value>

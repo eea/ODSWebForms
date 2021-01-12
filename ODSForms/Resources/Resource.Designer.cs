@@ -1627,7 +1627,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a You need to validate the company data in order to proceed..
+        ///   Busca una cadena traducida similar a You need to confirm the company information in order to proceed..
         /// </summary>
         public static string p1_ValidateCampanyTitle {
             get {
