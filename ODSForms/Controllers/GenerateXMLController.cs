@@ -178,7 +178,7 @@ namespace ODSForms.Controllers
 
             //IndustrialRationalisation
 
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3).OrderBy(rs => rs.col).Select(rs => new { rs.useType, rs.company, rs.subject}).Distinct().ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 3).Select(rs => new { rs.useType, rs.company, rs.subject, rs.col}).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity();
                 //Company
@@ -306,7 +306,7 @@ namespace ODSForms.Controllers
 
             //TotalRecived
 
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 11).Select(rs => new { rs.useType, rs.company, rs.subject }).Distinct().ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 11).Select(rs => new { rs.useType, rs.company, rs.subject, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesTotalRecievedCompanyQuantity oDSReportingODSQuantitiesTotalRecievedCompanyQuantity = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantity();
                 //Company
@@ -379,7 +379,7 @@ namespace ODSForms.Controllers
 
             //TotalImports
             
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9).Select(rs => new { rs.useType, rs.country, rs.subject, rs.customProcedure }).Distinct().ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 9).Select(rs => new { rs.useType, rs.country, rs.subject, rs.customProcedure, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesTotalImportsImportQuantity oDSQuantitiesTotalImportsImportQuantity = new ODSReportingODSQuantitiesTotalImportsImportQuantity();
                 //Country
@@ -590,7 +590,7 @@ namespace ODSForms.Controllers
 
             //SaleEUMarquet
 
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.company, rs.subject }).Distinct().ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 8).Select(rs => new { rs.useType, rs.company, rs.subject, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity oDSQuantitiesSalesEUMarketSaleEUQuantity = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantity();
 
@@ -663,7 +663,7 @@ namespace ODSForms.Controllers
 
             //ExportFromEU
 
-            foreach (var country in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 2).Select(rs => new { rs.country, rs.subject, rs.useType}).Distinct().ToList())
+            foreach (var country in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 2).Select(rs => new { rs.country, rs.subject, rs.useType, rs.col}).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesExportFromEUExportQuantity oDSReportingODSQuantitiesExportFromEUExportQuantity = new ODSReportingODSQuantitiesExportFromEUExportQuantity();
 
@@ -831,7 +831,7 @@ namespace ODSForms.Controllers
 
             //Destruction
 
-            foreach (var destruction in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 1).Select(rs => new { rs.destructionCode, rs.subject }).Distinct().ToList())
+            foreach (var destruction in db.ReportSubstances.Where(rs => rs.idODSReporting == odsReporting.idODSReporting && rs.idSection == 1).Select(rs => new { rs.destructionCode, rs.subject, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesDestructionDestructionQuantity oDSReportingODSQuantitiesDestructionDestructionQuantity = new ODSReportingODSQuantitiesDestructionDestructionQuantity();
 
