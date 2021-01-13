@@ -1672,7 +1672,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a The selected transaction year is not the present reporting year (year X-1). Please, check if you have selected the appropriate year..
+        ///   Busca una cadena traducida similar a The selected transaction year is not the present reporting year (year X-1). Please check if you have selected the appropriate year..
         /// </summary>
         public static string p1_YearValidationMsg {
             get {
