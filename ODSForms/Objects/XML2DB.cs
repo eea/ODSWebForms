@@ -65,7 +65,7 @@ namespace ODSForms.Objects
                 Log.info("loadFromXML Init the load on Db");
                 int companyId = checkCompany(root.SelectSingleNode("GeneralReportData/Company"), pCompanyCode);
                 Log.info("loadFromXML companyId: " + companyId);
-                reportId = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId);
+                reportId = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId, root.SelectSingleNode("Comments"));
                 Log.info("loadFromXML reportId: " + reportId);
                 loadContacts(root.SelectNodes("GeneralReportData/Company/ContactInfo"), companyId, reportId);
                 Log.info("loadFromXML loadContacts done ");
@@ -107,7 +107,7 @@ namespace ODSForms.Objects
 
         }
 
-        private long loadGralInfo(XmlNode pNode, int pCompanyId)
+        private long loadGralInfo(XmlNode pNode, int pCompanyId, XmlNode pNodeFinishComments)
         {
 
             ODSEntities.ODSReporting myReport = new ODSEntities.ODSReporting();
@@ -141,6 +141,7 @@ namespace ODSForms.Objects
                 throw new XMLValidationException("Logical errror");
             }
 
+            myReport.comments = (pNodeFinishComments.InnerText != null) ? pNodeFinishComments.InnerText : "";
 
             int year = 0;
             if (pNode.SelectSingleNode("TransactionYear").InnerText == "" || !int.TryParse(pNode.SelectSingleNode("TransactionYear").InnerText, out year))
