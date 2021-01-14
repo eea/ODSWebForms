@@ -109,18 +109,36 @@ namespace ODSForms.Controllers
                     {
                         sectionTitle = db.ReportSections.Where(rs => rs.num == record.idSection).FirstOrDefault().title;
                     }
-                    if (record.idUsetype == null)
+
+                    if (record.idUsetype == null && record.idSection != 9)
                     {
                         useType = "No use type";
+                    }
+                    else if (record.idUsetype == null && record.idSection == 9)
+                    {
+                        useType = "At 31 December total";
                     }
                     else if (record.idSection == 7)
                     {
                         sourceCountry = record.sourceCountry;
                         customsProcedure = record.customsProcedure;
+                        useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
                     }
-                    else if (record.idSection == 9)
+                    else if (record.idSection == 9 && record.errCode != "090301")
                     {
                         useType = "At 31 December total";
+                    }
+                    else if (record.idSection == 9 && record.errCode == "090301" && record.idUsetype == 6)
+                    {
+                        useType = "At 31 December for feedstock use in EU";
+                    }
+                    else if (record.idSection == 9 && record.errCode == "090301" && record.idUsetype == 7)
+                    {
+                        useType = "At 31 December feedstock use outside EU";
+                    }
+                    else if (record.idSection == 9 && record.errCode == "090301" && record.idUsetype == 29)
+                    {
+                        useType = "At 31 December destruction";
                     }
                     else if (record.idSection == 11)
                     {
