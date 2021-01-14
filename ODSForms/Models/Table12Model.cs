@@ -142,7 +142,12 @@ namespace ODSForms.Models
 
         public string clearDescription(string pDesc)
         {
-            return pDesc.Replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
+            pDesc = pDesc.Replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
+            pDesc = pDesc.Replace(" (specify substance and use in comments field)", "");
+            pDesc = pDesc.Replace(" (chemical name and CAS number specified in the comments field)", "");
+            pDesc = pDesc.Replace(" (chemical name and CAS specified in the comments field)", "");
+            pDesc = pDesc.Replace("(chemical name and CAS specified in the comments field)", "");
+            return pDesc;
         }
     }
 }

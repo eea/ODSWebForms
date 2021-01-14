@@ -95,6 +95,8 @@
             text = text.replace(" (specify substance and use in comments field)", "");
             text = text.replace(" (chemical name and CAS number specified in the comments field)", "");
             text = text.replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
+            text = text.replace(" (chemical name and CAS specified in the comments field)", "");
+            text = text.replace("(chemical name and CAS specified in the comments field)", "");
             newRow = newRow.replace("[PROCESSDESC]", text + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
 
             var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field") || $("#selUseTypes option:selected").text().includes("FDST CTC - Aluminiumtrichloride"));
