@@ -170,22 +170,16 @@
 
     $(document).on("click", "#saveBtnReportInfo", function (e) {
         if ($("input[name^=contact_]:checked").length == 0) {
-            abortValidation = true;
             message = "@ODSForms.Resources.Resource.p1_FormNotValidMsgSave";
         }
-        else {
-            abortValidation = false;
-        }
+        abortValidation = false;
     });
 
     $(document).on("click", "#saveAndCloseBtnReportInfo", function (e) {
         if ($("input[name^=contact_]:checked").length == 0) {
-            abortValidation = true;
             message = "@ODSForms.Resources.Resource.p1_FormNotValidMsgSave";
         }
-        else {
-            abortValidation = false;
-        }
+        abortValidation = false;
     });
 
     $(document).on("click", "#nextStepBtn", function (e) {
@@ -199,9 +193,13 @@
     });
 
     function formIsValid() {
-        if ($("input[name^=chk_]:checked").length == 0 || abortValidation) {
+        if (abortValidation) {
             alert(message);
             return false;
+        }
+        if ($("input[name^=chk_]:checked").length == 0) {
+            //alert("@ODSForms.Resources.Resource.p1_FormNotValidMsg");
+            return true;
         }
 
         return true;
