@@ -112,21 +112,25 @@
                                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                         {
                                             var value = "";
-
-
-                                            if (Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
+                                            var disabled = "";
+                                            if (!substance.Virgin)
                                             {
+                                                disabled = " readonly style =color:graytext;background:buttonface; ";
+                                            }
+                                            else {
                                                 if (Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
                                                 {
-                                                    value = Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()]).ToString() : "";
-                                                    if (value == "-1")
+                                                    if (Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
                                                     {
-                                                        value = "";
+                                                        value = Model.DataTable.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + substance.Id.ToString()]).ToString() : "";
+                                                        if (value == "-1")
+                                                        {
+                                                            value = "";
+                                                        }
                                                     }
                                                 }
                                             }
-
-                                            <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
+                                            <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" @disabled name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
                                         }
 
                                     </tr>
