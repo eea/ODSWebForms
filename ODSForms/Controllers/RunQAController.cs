@@ -91,6 +91,8 @@ namespace ODSForms.Controllers
                     var sourceCountry = "";
                     var customsProcedure = "";
                     var destinationCountry = "";
+                    var containment = "";
+                    var table12section = "";
 
                     if (record.idSubstance == null)
                     {
@@ -147,6 +149,8 @@ namespace ODSForms.Controllers
                     else if (record.idSection == 121)
                     {
                         useType = db.Process.Where(p => p.id == record.idUsetype).FirstOrDefault().description;
+                        containment = db.ProcessByQyt.Where(pbq => pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
+                        table12section = record.table12section.ToString();
                     }
                     else
                     {
@@ -168,7 +172,9 @@ namespace ODSForms.Controllers
                         Num = record.idSection.ToString(),
                         SourceCountry = sourceCountry,
                         DestinationCountry = destinationCountry,
-                        CustomsProcedure = customsProcedure
+                        CustomsProcedure = customsProcedure,
+                        Containment = containment,
+                        Table12Section = table12section
                     };
 
                     pModel.Validation.Add(row);

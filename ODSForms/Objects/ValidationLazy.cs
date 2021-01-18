@@ -23,6 +23,8 @@ namespace ODSForms.Objects
         private string sourceCountry;
         private string destinationCountry;
         private string customsProcedure;
+        private string containment;
+        private string table12section;
 
         public string Message
         {
@@ -94,6 +96,18 @@ namespace ODSForms.Objects
         {
             get { return customsProcedure; }
             set { customsProcedure = value; }
+        }
+
+        public string Containment
+        {
+            get { return containment; }
+            set { containment = value; }
+        }
+
+        public string Table12Section
+        {
+            get { return table12section; }
+            set { table12section = value; }
         }
     }
 }

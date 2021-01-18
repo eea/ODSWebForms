@@ -273,6 +273,7 @@
           <Property Name="sourceCountry" Type="nvarchar" MaxLength="20" />
           <Property Name="destinationCountry" Type="nvarchar" MaxLength="20" />
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
+			<Property Name="table12section" Type="int" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -926,6 +927,7 @@
           <Property Name="sourceCountry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="destinationCountry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+	      <Property Name="table12section" Type="Int32" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -1634,6 +1636,7 @@
                 <ScalarProperty Name="sourceCountry" ColumnName="sourceCountry" />
                 <ScalarProperty Name="destinationCountry" ColumnName="destinationCountry" />
                 <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />
+				<ScalarProperty Name="table12section" ColumnName="table12section" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

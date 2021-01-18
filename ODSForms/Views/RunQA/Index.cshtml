@@ -398,6 +398,7 @@
                                                     <td><b>Quantity</b></td>
                                                     <td><b>Error code</b></td>
                                                     <td class="messageQA"><b>Error message</b></td>
+                                                    <td><b>Comments</b></td>
                                                 </tr>
                                                 @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                 {
@@ -408,7 +409,20 @@
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel">Make-up = @correctQuantity; Emissions = @quantity</td>
+
+                                                            @if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
+                                                            {
+                                                                <td class="@row2.ErrLevel">Make-up = @correctQuantity; Emissions = @quantity</td>
+                                                            }
+                                                            @if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("121")))
+                                                            {
+                                                                <td class="@row2.ErrLevel">Make-up: @quantity (@correctQuantity)</td>
+                                                            }
+                                                            else if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("122")))
+                                                            {
+                                                                <td class="@row2.ErrLevel">Emissions: @quantity (@correctQuantity)</td>
+                                                            }
+
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
@@ -422,6 +436,7 @@
                                                                     </td>}
                                                             }
                                                             <td>@row2.Message</td>
+                                                            <td>@row2.Containment</td>
                                                         </tr>
                                                     }
                                                 }
