@@ -822,10 +822,11 @@ namespace ODSForms.Controllers
 
 
                 xml.ODSQuantities.PauFdst.ProcessQuantity.Add(reportingODSQuantitiesPauFdstProcessQuantity);
-                xml.ODSQuantities.PauFdst.Comments = odsReporting.PauFdstcomments;
+                //xml.ODSQuantities.PauFdst.Comments = odsReporting.PauFdstcomments;
 
             }
 
+            xml.ODSQuantities.PauFdst.Comments = odsReporting.PauFdstcomments; //saving comments written in #txtPauFsdtComments with or without data on the table
 
             xml.ODSQuantities.UseWithinReporting = "";
 

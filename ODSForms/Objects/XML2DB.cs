@@ -1045,7 +1045,8 @@ namespace ODSForms.Objects
                     }
                 }
                 //Store in the field the coments for this element
-                db.ODSReporting.Find(pIdODSReporting).PauFdstcomments = pNode.SelectSingleNode("Comments").InnerText;
+                //db.ODSReporting.Find(pIdODSReporting).PauFdstcomments = pNode.SelectSingleNode("Comments").InnerText;
+                db.ODSReporting.Find(pIdODSReporting).PauFdstcomments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
                 foreach (XmlNode element in pNode.SelectNodes("ProcessQuantity"))
                 {
                     int process = getProccessIdByDesc(element.SelectSingleNode("Process").Attributes["code"].Value);
