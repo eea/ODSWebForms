@@ -157,7 +157,7 @@ namespace ODSForms.Controllers
                     storeInDB();
                 }
 
-                
+                storeInDB();
 
             }
             catch (Exception ex)
