@@ -79,6 +79,7 @@ namespace ODSForms.Controllers
             pModel.WarningCount = warningCount;
             pModel.Comment = comment;
             pModel.DateOfSubmission = dateSubmission;
+            pModel.CompanyAdress = db.Companies.Where(c => c.name == pModel.CompanyName).FirstOrDefault().address;
 
 
             if (records.Count > 0)

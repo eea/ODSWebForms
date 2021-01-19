@@ -103,7 +103,7 @@
                         <tbody>
                             <tr>
                                 <td> ODS Number</td>
-                                <td>@Model.ReportId</td>
+                                <td>@Model.CompanyCode</td>
                             </tr>
                             <tr>
                                 <td>Company Name</td>
@@ -111,7 +111,7 @@
                             </tr>
                             <tr>
                                 <td>Company Address</td>
-                                <td></td>
+                                <td>@Model.CompanyAdress</td>
                             </tr>
                             <tr>
                                 <td></td>
@@ -242,10 +242,13 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                        var quantityInt = quantity.Split('.')[0];
+
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel"> @quantity (@correctQuantity)</td>
+                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
                                                             <td>@row2.SourceCountry</td>
                                                             <td>@row2.CustomsProcedure</td>
                                                             @{if (row2.ErrLevel == "BLOCKER")
@@ -309,10 +312,20 @@
                                                             quantity = row2.Quantity;
                                                         }
 
+                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                        var quantityInt = quantity.Split('.')[0];
+
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel"> @correctQuantity (@quantity)</td>
+                                                            @if(row2.ErrCode.Equals("090801"))
+                                                            {
+                                                                <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td class="@row2.ErrLevel"> @correctQuantityInt (@quantityInt)</td>
+                                                            }
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
@@ -356,10 +369,13 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                        var quantityInt = quantity.Split('.')[0];
+
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel"> @quantity (@correctQuantity)</td>
+                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
                                                             <td>@row2.DestinationCountry</td>
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
@@ -406,21 +422,24 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                        var quantityInt = quantity.Split('.')[0];
+
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
 
                                                             @if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
                                                             {
-                                                                <td class="@row2.ErrLevel">Make-up = @correctQuantity; Emissions = @quantity</td>
+                                                                <td class="@row2.ErrLevel">Make-up = @correctQuantityInt; Emissions = @quantityInt</td>
                                                             }
                                                             @if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("121")))
                                                             {
-                                                                <td class="@row2.ErrLevel">Make-up: @quantity (@correctQuantity)</td>
+                                                                <td class="@row2.ErrLevel">Make-up: @quantityInt (@correctQuantityInt)</td>
                                                             }
                                                             else if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("122")))
                                                             {
-                                                                <td class="@row2.ErrLevel">Emissions: @quantity (@correctQuantity)</td>
+                                                                <td class="@row2.ErrLevel">Emissions: @quantityInt (@correctQuantityInt)</td>
                                                             }
 
                                                             @{if (row2.ErrLevel == "BLOCKER")
@@ -469,6 +488,7 @@
                                                         foreach (var row2 in row)
                                                         {
                                                             var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                            var quantityInt = quantity.Split('.')[0];
                                                             <td> @quantity</td>
                                                         }
 
@@ -481,7 +501,8 @@
                                                         foreach (var row2 in row)
                                                         {
                                                             var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                                            <td> @correctQuantity</td>
+                                                            var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                            <td> @correctQuantityInt</td>
                                                         }
                                                     }
                                                 </tr>
@@ -492,7 +513,8 @@
                                                         foreach (var row2 in row)
                                                         {
                                                             decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                                            <td class="@row2.ErrLevel">@a</td>
+                                                            var aInt = a.ToString().Split('.')[0];
+                                                            <td class="@row2.ErrLevel">@aInt</td>
                                                         }
                                                     }
                                                 </tr>
@@ -568,10 +590,13 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                        var quantityInt = quantity.Split('.')[0];
+
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel"> @quantity (@correctQuantity)</td>
+                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
