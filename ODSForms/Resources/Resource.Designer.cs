@@ -2410,6 +2410,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported..
+        /// </summary>
+        public static string p7_p11_halons_popup {
+            get {
+                return ResourceManager.GetString("p7_p11_halons_popup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Customs procedure.
         /// </summary>
         public static string p7_title1 {

@@ -1113,4 +1113,7 @@
   <data name="p1_FormNotValidMsgSave" xml:space="preserve">
     <value>At least one contact person must be selected.</value>
   </data>
+  <data name="p7_p11_halons_popup" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
 </root>

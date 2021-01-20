@@ -101,7 +101,7 @@
             var inputs = "";
             //Each substance
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>inputs += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\"></td>";</text>
+                <text>inputs += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\"></td>";</text>
             }
             newRow = newRow.replace("[INPUTS]", inputs);
 
@@ -195,6 +195,12 @@
         }
     }
 
+    function searchForHalon(substanceCode, value) {
+        if (substanceCode.startsWith("Halon") && value == "" || substanceCode.startsWith("Halon") && value == undefined) {
+            alert("@ODSForms.Resources.Resource.p7_p11_halons_popup");
+        }
+    }
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -274,7 +280,7 @@
                                                     }
                                                 }
                                             }
-                                            <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                            <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" /></td>
                                         }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
                                     </tr>
