@@ -146,6 +146,7 @@ namespace ODSForms.Controllers
                     else if (record.idSection == 11)
                     {
                         destinationCountry = record.destinationCountry;
+                        useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
                     }
                     else if (record.idSection == 121)
                     {
