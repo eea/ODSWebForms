@@ -15,7 +15,7 @@
                         {
                             if (i != 13)
                             {
-                                if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
+                                if (((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens.ContainsKey(i) && (((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
                                 {
                                     <li disabled style="cursor:pointer">
                                         <a disabled>@(ODSForms.Resources.Resource.btn_page3.Substring(0, ODSForms.Resources.Resource.btn_page3.Length - 1) + "" + i.ToString())</a>
