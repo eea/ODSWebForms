@@ -429,6 +429,11 @@
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
 
+                                                            @if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202") || row2.ErrCode.Equals("0012065") || row2.ErrCode.Equals("001206"))
+                                                            {
+                                                                <td class="@row2.ErrLevel">No quantity</td>
+                                                            }
+
                                                             @if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
                                                             {
                                                                 <td class="@row2.ErrLevel">Make-up = @correctQuantityInt; Emissions = @quantityInt</td>
