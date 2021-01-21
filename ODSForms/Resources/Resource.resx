@@ -1116,4 +1116,7 @@
   <data name="p7_p11_halons_popup" xml:space="preserve">
     <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
   </data>
+  <data name="label_back_to_report" xml:space="preserve">
+    <value>Back to report</value>
+  </data>
 </root>

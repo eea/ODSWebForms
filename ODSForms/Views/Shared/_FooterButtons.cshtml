@@ -27,6 +27,14 @@
         {
             <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="@ODSForms.Resources.Resource.label_run_qa" class="btn btn-success btn-footer"  id="runQABtn" />
         }
-        <input type="button" name="cancel" value="@ODSForms.Resources.Resource.label_cancle" class="btn btn-success btn-footer" onclick="location.href='@Model.Envelope'" />
+        @if (ViewBag.CurrentPage != 20)
+        {
+            <input type="button" name="cancel" value="@ODSForms.Resources.Resource.label_cancle" class="btn btn-success btn-footer" onclick="location.href='@Model.Envelope'" />
+        }
+        else
+        {
+            <input type="button" name="cancel" value="@ODSForms.Resources.Resource.label_back_to_report" class="btn btn-success btn-footer" onclick="location.href='@Model.Envelope'" />
+        }
+
     </div>
 </div>
