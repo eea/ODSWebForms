@@ -54,19 +54,29 @@
     }
 
     function compareSearch(oldValue, substance, useTypeName) {
-        if (oldValue.substance_name_form == substance && oldValue.type == useTypeName)
-            return oldValue;
+        oldValues = new Array();
+
+        for (var i = 0; i < oldValue.length; i++)
+        {
+            if (oldValue[i].substance_name_form == substance) {
+                oldValues.push(oldValue[i].result);
+            }
+        }
+
+        if (oldValues.length > 0)
+            return oldValues[0];
         else
             return 0;
     }
 
-    function checkTheOldValues(substance, useType, idSubstance, useTypeName,isClickedComment) {
+    function checkTheOldValues(substance, useType, idSubstance, useTypeName, isClickedComment) {
+        debugger;
         var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;        
         var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
 
         //var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
         var comparsion = compareSearch(oldValue, substance, useTypeName);
-        if (comparsion && newValue != "" ) {
+        if (comparsion != "" && newValue != "" ) {
             if (comparsion.result != newValue) {
                 var title = "";
                 title = '<b>' + substance + '</b> (' + useTypeName + ')';
@@ -80,7 +90,7 @@
                     keyboard: false
                 });
                 $('#newValue').text(newValue.toString());
-                $('#oldValue').text(comparsion.result.toString());
+                $('#oldValue').text(comparsion.toString());
                 $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
                 $("#okBtn").off("click");
                 $("#okBtn").on("click", function (e) {
@@ -109,7 +119,8 @@
                     backdrop: 'static',
                     keyboard: false
                 });
-                $('#oldValue').text('value (previous year) = no stocks');
+                //$('#oldValue').text('value (previous year) = no stocks');
+                comparsion == '0' ? $('#oldValue').text('value (reported) = no stocks') : $('#oldValue').text('value (reported) = ' + comparsion.toString());
                 newValue == '' ? $('#newValue').text('value (reported) = no stocks') : $('#newValue').text('value (reported) = ' + newValue.toString());
                 $("#okBtn").off("click");
                 $("#okBtn").on("click", function (e) {
@@ -140,7 +151,8 @@
                 backdrop: 'static',
                 keyboard: false
             });
-            $('#oldValue').text('value (previous year) = no stocks');
+            //$('#oldValue').text('value (previous year) = no stocks');
+            comparsion == '0' ? $('#oldValue').text('value (reported) = no stocks') : $('#oldValue').text('value (reported) = ' + comparsion.toString());
             newValue == '' ? $('#newValue').text('value (reported) = no stocks') : $('#newValue').text('value (reported) = ' + newValue.toString());
             $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
             $("#okBtn").off("click");

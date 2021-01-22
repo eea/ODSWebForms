@@ -271,6 +271,57 @@
                                         </table>
                                         <br />
                                         break;
+                                    case "8. Total Stocks":
+                                        <table id="dataTable" border="1" style="width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <tr>
+                                                    <td><b>Substance</b></td>
+                                                    <td><b>Use type</b></td>
+                                                    <td><b>Quantity</b></td>
+                                                    <td><b>Error code</b></td>
+                                                    <td class="messageQA"><b>Error message</b></td>
+                                                    <td><b>Comments</b></td>
+                                                </tr>
+                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                {
+                                                    foreach (var row2 in row)
+                                                    {
+                                                        var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
+                                                        var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                        var quantityInt = quantity.Split('.')[0];
+
+                                                        <tr>
+                                                            <td>@row2.Substance</td>
+                                                            <td> @row2.UseType</td>
+                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
+                                                            @{if (row2.ErrLevel == "BLOCKER")
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Blocker)
+                                                                    </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>
+                                                                        @row2.ErrCode (Warning)
+                                                                    </td>}
+                                                            }
+                                                            <td>@row2.Message</td>
+                                                            <td>@row2.Comment</td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                        <br />
+                                        break;
                                     case "9. Producer Stocks":
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
