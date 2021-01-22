@@ -1190,7 +1190,15 @@ namespace ODSForms.Objects
                                     myElement.idSection = getSectionId(Constants.cteScreen14);
                                     myElement.useType = 3; //destruction type
                                     myElement.destructionCode = destruction;
-                                    myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
+                                    //myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
+                                    if (element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value == "other")
+                                    {
+                                        myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText;
+                                    }
+                                    else
+                                    {
+                                        myElement.subject = element.SelectSingleNode("DestructionTechnology").InnerText = "";
+                                    }
                                     myElement.idSubstance = substance;
                                     myElement.col = i;
                                     //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
