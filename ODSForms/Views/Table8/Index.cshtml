@@ -70,7 +70,6 @@
     }
 
     function checkTheOldValues(substance, useType, idSubstance, useTypeName, isClickedComment) {
-        debugger;
         var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;        
         var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
 
