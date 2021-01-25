@@ -33,7 +33,7 @@
         }
         else
         {
-            <input type="button" name="cancel" value="@ODSForms.Resources.Resource.label_back_to_report" class="btn btn-success btn-footer" onclick="location.href='@Model.Envelope'" />
+            <a type="button" name="cancel" href='javascript:history.go(-1)' class="btn btn-success btn-footer" style="color: white;">@ODSForms.Resources.Resource.label_back_to_report</a>
         }
 
     </div>
