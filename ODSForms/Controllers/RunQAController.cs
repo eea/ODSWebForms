@@ -240,7 +240,7 @@ namespace ODSForms.Controllers
                     newLicense = new License();
                     newLicense.Sub_Name = (string)license["substance"];
                     newLicense.ODS_code = (string)license["company_id"];
-                    newLicense.country = (string)license["organization_country_name"]; //country 
+                    newLicense.country = (string)license["s_orig_country_name"]; //source country 
                     newLicense.useYear = (string)license["year"];
                     newLicense.Lic_Use_Kind = (string)license["use_kind"];
                     newLicense.Lic_Use_Desc = (string)license["use_desc"];
