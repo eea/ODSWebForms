@@ -159,6 +159,10 @@ namespace ODSForms.Controllers
                         useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
                     }
 
+                    if (record.errCode.Equals("000801") || record.errCode.Equals("000802"))
+                    {
+                        comment = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && rs.useType == record.idUsetype).FirstOrDefault().comment;
+                    }
 
                     Objects.ValidationLazy row = new Objects.ValidationLazy
                     {
