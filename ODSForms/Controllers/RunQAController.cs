@@ -286,7 +286,7 @@ namespace ODSForms.Controllers
                     foreach (var child in jObject[companyCode][year].Children())
                     {
                         newStock = new StocksData();
-                        newStock.is_virgin = (((string)child["is_virgin"]) == "true") ? true : false;
+                        newStock.is_virgin = ((Boolean)child["is_virgin"]) ? true : false;
                         newStock.result = (int)child["result"];
                         newStock.stockYear = year; //country 
                         newStock.substance_name_form = (string)child["substance_name_form"];
