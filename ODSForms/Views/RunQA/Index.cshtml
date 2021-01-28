@@ -476,48 +476,51 @@
                                                         var quantityInt = quantity.Split('.')[0];
 
                                                         <tr>
-                                                            @if (@row2.UseType.Contains(@row2.Substance.Substring(0, @row2.Substance.IndexOf('('))))
+                                                            @if (@row2.Substance.Substring(0, @row2.Substance.IndexOf('(')) != null)
                                                             {
-                                                                <td>@row2.Substance</td>
-                                                                <td> @row2.UseType</td>
+                                                                if (@row2.UseType.Contains(@row2.Substance.Substring(0, @row2.Substance.IndexOf('('))))
+                                                                {
+                                                                    <td>@row2.Substance</td>
+                                                                    <td> @row2.UseType</td>
 
-                                                                if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202") || row2.ErrCode.Equals("0012065") || row2.ErrCode.Equals("001206"))
-                                                                {
-                                                                    <td class="@row2.ErrLevel">No quantity</td>
-                                                                }
-
-                                                                if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
-                                                                {
-                                                                    <td class="@row2.ErrLevel">Make-up = @correctQuantityInt; Emissions = @quantityInt</td>
-                                                                }
-                                                                if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("121")))
-                                                                {
-                                                                    <td class="@row2.ErrLevel">Make-up: @quantityInt (@correctQuantityInt)</td>
-                                                                }
-                                                                else if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("122")))
-                                                                {
-                                                                    <td class="@row2.ErrLevel">Emissions: @quantityInt (@correctQuantityInt)</td>
-                                                                }
-
-                                                                {if (row2.ErrLevel == "BLOCKER")
+                                                                    if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202") || row2.ErrCode.Equals("0012065") || row2.ErrCode.Equals("001206"))
                                                                     {
-                                                                        <td>
-                                                                            @row2.ErrCode (Blocker)
-                                                                        </td>
+                                                                        <td class="@row2.ErrLevel">No quantity</td>
                                                                     }
-                                                                    else
+
+                                                                    if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
                                                                     {
-                                                                        <td>
-                                                                            @row2.ErrCode (Warning)
-                                                                        </td>}
+                                                                        <td class="@row2.ErrLevel">Make-up = @correctQuantityInt; Emissions = @quantityInt</td>
+                                                                    }
+                                                                    if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("121")))
+                                                                    {
+                                                                        <td class="@row2.ErrLevel">Make-up: @quantityInt (@correctQuantityInt)</td>
+                                                                    }
+                                                                    else if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("122")))
+                                                                    {
+                                                                        <td class="@row2.ErrLevel">Emissions: @quantityInt (@correctQuantityInt)</td>
+                                                                    }
+
+                                                                    {if (row2.ErrLevel == "BLOCKER")
+                                                                        {
+                                                                            <td>
+                                                                                @row2.ErrCode (Blocker)
+                                                                            </td>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <td>
+                                                                                @row2.ErrCode (Warning)
+                                                                            </td>}
+                                                                    }
+                                                                    <td>@row2.Message</td>
                                                                 }
-                                                                <td>@row2.Message</td>
-                                                            }
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="6"><b>Comments: </b>@row2.Comment</td>
+                                                             }
                                                         </tr>
                                                     }
+                                                    <tr>
+                                                        <td colspan="6"><b>Comments: </b>@row.FirstOrDefault().Comment</td>
+                                                    </tr>
                                                 }
                                             </tbody>
                                         </table>
