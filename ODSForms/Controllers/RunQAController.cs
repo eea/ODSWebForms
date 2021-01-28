@@ -153,6 +153,7 @@ namespace ODSForms.Controllers
                         useType = db.Process.Where(p => p.id == record.idUsetype).FirstOrDefault().description;
                         containment = db.ProcessByQyt.Where(pbq => pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
                         table12section = record.table12section.ToString();
+                        comment = db.ODSReporting.Where(odsr => odsr.idODSReporting == pModel.ReportId).FirstOrDefault().PauFdstcomments;
                     }
                     else
                     {

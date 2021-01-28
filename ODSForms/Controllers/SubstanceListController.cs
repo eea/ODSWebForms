@@ -199,7 +199,14 @@ namespace ODSForms.Controllers
                 if (pForm["submit"].Contains("Next"))
                 {
                     var numTable = ((Objects.Traveler)Session["TRAVELER"]).Screens.Where(sc => sc.Value == 1).FirstOrDefault().Key;
-                    return Content(Url.Action("Index", "Table" + numTable));
+                    if (numTable > 0)
+                    {
+                        return Content(Url.Action("Index", "Table" + numTable));
+                    }
+                    else
+                    {
+                        return Content(Url.Action("Index", "CertifyCorrectness"));
+                    }
                 }
                 else
                 {
