@@ -82,7 +82,7 @@ namespace ODSForms.Controllers
             pModel.CompanyAdress = db.Companies.Where(c => c.name == pModel.CompanyName).FirstOrDefault().address;
 
 
-            if (records.Count > 0)
+            if (records.Count > 0) { 
                 foreach (ValidationMessages record in records)
                 {
 
@@ -186,7 +186,7 @@ namespace ODSForms.Controllers
 
                     pModel.Validation.Add(row);
                 }
-
+            }
             List<ContactInfo> contactRecords = db.ContactInfo.Where(ci => ci.idCompany == pModel.CompanyId && ci.idODSReporting == pModel.ReportId).ToList();
             foreach (ContactInfo record in contactRecords)
             {
@@ -328,18 +328,21 @@ namespace ODSForms.Controllers
                 //Load the new ones
                 foreach (var license in jObject["licences"])
                 {
+
                     /*how is the response?*/
                     newLicense = new LicenseProcess();
-                    newLicense.Company = (string)license["substance"];
-                    newLicense.Member_State = (string)license["company_id"];
-                    newLicense.ODS_code = (string)license["organization_country_name"]; //country 
-                    newLicense.PAU_use = (string)license["year"];
-                    newLicense.Process_name_DG_Clima = (string)license["use_kind"];
-                    newLicense.Substance = (string)license["use_desc"];
+                    newLicense.ODS_code = (string)license["company_id"];
+                    newLicense.Company = (string)license["company_id"];
                     newLicense.Type = (string)license["type"];
+                    newLicense.Member_State = (string)license["s_orig_country_name"]; //source country 
+                    newLicense.Substance = (string)license["substance"];
+                    newLicense.PAU_use = (string)license["use_desc"];
                     newLicense.Value = (int)license["quantity"];
-                    newLicense.Year = (string)license["quantity"];
+                    newLicense.Process_name_DG_Clima = (string)license["use_kind"];
+                    newLicense.Year = (string)license["year"];
                     db.LicenseProcess.Add(newLicense);
+                
+                    
                 }
                 storeInDB();
             }
