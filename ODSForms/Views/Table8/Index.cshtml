@@ -58,7 +58,7 @@
 
         for (var i = 0; i < oldValue.length; i++)
         {
-            if (oldValue[i].substance_name_form == substance) {
+            if (oldValue[i].substance_name_form == substance && oldValue[i].type == useTypeName) {
                 oldValues.push(oldValue[i].result);
             }
         }
@@ -95,15 +95,14 @@
                 $("#okBtn").on("click", function (e) {
 
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
-                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "") {
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != comparsion) {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
                     } else {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
                     }
                 });
                 $("#closeBtn").on("click", function (e) {
-
-                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "") {
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "" && newValue != comparsion) {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
                     } else {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
@@ -125,7 +124,7 @@
                 $("#okBtn").on("click", function (e) {
 
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value = $('#comments').val();
-                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "") {
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != comparsion) {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
                     } else {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
@@ -133,8 +132,7 @@
                 });
                 $("#closeBtn").off("click");
                 $("#closeBtn").on("click", function (e) {
-
-                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "") {
+                    if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "" && newValue != comparsion) {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
                     } else {
                         document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
@@ -162,8 +160,7 @@
             });
             $("#closeBtn").off("click");
             $("#closeBtn").on("click", function (e) {
-
-                if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && comparsion && newValue != "") {
+                if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && comparsion && newValue != "" && newValue != comparsion) {
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
                 } else {
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
@@ -362,7 +359,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
+                                        <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" /></td>
                                     }
                                 </tr>
 
@@ -382,7 +379,7 @@
                                             }
                                         }
 
-                                        <td><input type="text" readonly="readonly" class="tab8comment" onclick="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(No virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',true)" id="valC_@row.id.ToString().01-01.@substance.Id.ToString()" name="valC_@row.id.ToString().01-01.@substance.Id.ToString()" value="@comment" /></td>
+                                        <td><input type="text" readonly="readonly" class="tab8comment" onclick="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',true)" id="valC_@row.id.ToString().01-01.@substance.Id.ToString()" name="valC_@row.id.ToString().01-01.@substance.Id.ToString()" value="@comment" /></td>
                                     }
 
                                     <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.id.ToString()" /></td>-->
