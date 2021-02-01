@@ -478,7 +478,7 @@
                                                         <tr>
                                                             @if (@row2.Substance.Substring(0, @row2.Substance.IndexOf('(')) != null)
                                                             {
-                                                                if (@row2.UseType.Contains(@row2.Substance.Substring(0, @row2.Substance.IndexOf('('))))
+                                                                if (@row2.UseType.Contains(@row2.Substance.Substring(0, @row2.Substance.IndexOf('('))) || @row2.UseType.Contains("FDST other"))
                                                                 {
                                                                     <td>@row2.Substance</td>
                                                                     <td> @row2.UseType</td>
