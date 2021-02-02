@@ -195,13 +195,27 @@
         }
     }
 
+    var halonInputNum = 0;
+    var isChecked = false; 
     function searchForHalon(substanceCode, value) {
-        if (substanceCode.startsWith("Halon") && value == "" || substanceCode.startsWith("Halon") && value == undefined) {
-            alert("@ODSForms.Resources.Resource.p7_p11_halons_popup");
+        var isChecked = $("#preventDialogs").prop('checked');
+        if (substanceCode.startsWith("Halon") && value == "" && halonInputNum == 0 || substanceCode.startsWith("Halon") && value == undefined && halonInputNum == 0) {
+            $("#myModal").modal();
+            halonInputNum++;
+        } else if (substanceCode.startsWith("Halon") && value == "" && halonInputNum > 0 && isChecked == false || substanceCode.startsWith("Halon") && value == undefined && halonInputNum > 0 && isChecked == false) {
+            $("#myModal2").modal();
         }
     }
 
 </script>
+
+<style>
+    .modal {
+        z-index: 2000;
+        background: rgba(255,255,255,.8);
+    }
+</style>
+
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
@@ -349,6 +363,43 @@
 </fieldset>
                 </div>
             </div>
+
+            <!-- Modal 1 -->
+            <div id="myModal" class="modal fade" role="dialog">
+                <div class="modal-dialog commentpopUp">
+
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <span>@ODSForms.Resources.Resource.p7_p11_halons_popup</span>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" id="okBtn">OK</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal 2 -->
+            <div id="myModal2" class="modal fade" role="dialog">
+                <div class="modal-dialog commentpopUp">
+
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <span>@ODSForms.Resources.Resource.p7_p11_halons_popup</span>
+                            <br /><br />
+                            <input type="checkbox" value="preventDialogs" name="preventDialogs" id="preventDialogs" /> @ODSForms.Resources.Resource.p7_p11_halons_popup_prevent_dialogs
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" id="okBtn">OK</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
         @Html.Partial("_FooterButtons")
     }

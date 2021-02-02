@@ -1119,4 +1119,7 @@
   <data name="label_back_to_report" xml:space="preserve">
     <value>Back to report</value>
   </data>
+  <data name="p7_p11_halons_popup_prevent_dialogs" xml:space="preserve">
+    <value>Prevent this page from creating additional dialogs.</value>
+  </data>
 </root>
