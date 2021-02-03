@@ -33,7 +33,7 @@
         }
         else
         {
-            <a type="button" name="cancel" href='javascript:history.go(-1)' class="btn btn-success btn-footer" style="color: white;">@ODSForms.Resources.Resource.label_back_to_report</a>
+            <a type="button" name="cancel" href="@Request.UrlReferrer.ToString()" class="btn btn-success btn-footer" style="color: white;">@ODSForms.Resources.Resource.label_back_to_report</a>
         }
 
     </div>
