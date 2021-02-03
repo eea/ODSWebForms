@@ -23,6 +23,7 @@ namespace ODSForms.Controllers
         // GET: RunQA
         public ActionResult Index()
         {
+            Log.info("Starting RQA");
             if (Session["TRAVELER"] == null)
                 return RedirectToAction("Index", "CompanyReports");
 
@@ -42,14 +43,16 @@ namespace ODSForms.Controllers
                 };
 
                 //Before to start to collect and check the data we should to load the data from the BDR (stock and licenses)
+                Log.info("RQA: loading extarnal files from BDR API");
                 loadExternalFiles();
-
+                Log.info("RQA: files loaded");
                 //Execute validation stored procedure wh
+                Log.info("RQA: Starting the RunQA by stored procedures in the Database");
                 SqlParameter param1 = new SqlParameter("@idODSreporting", myModel.ReportId);
                 db.Database.ExecuteSqlCommand("a_validation @idODSreporting", param1);
 
                 myModel = loadData(myModel);
-
+                Log.info("RQA: WorkComplete");
                 return View(myModel);
             }
         }
@@ -212,6 +215,7 @@ namespace ODSForms.Controllers
 
         private void loadLicenses()
         {
+            Log.info("loadLicenses: Calling the api from " + ((Traveler)Session["TRAVELER"]).Envelope);
             Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSESDATA"]);
 
             License newLicense = null;
@@ -220,28 +224,17 @@ namespace ODSForms.Controllers
 
             if (jObject["result"].ToString() == "Ok")
             {
+                Log.info("loadLicenses: Response ok: ");
                 //Remove previous licenses for the company and year
+                Log.info("loadLicenses: Remove previous licenses for the company("+ companyCode + ") and year("+ year + ")");
                 foreach (License oldLicense in db.License.Where(l => l.ODS_code == companyCode && l.useYear == year))
                 {
                     db.License.Remove(oldLicense);
                 }
                 //Load the new ones
+                Log.info("loadLicenses: Insert licenses ("+ jObject["licences"].Count()  + ") for the company(" + companyCode + ") and year(" + year + ")");
                 foreach (var license in jObject["licences"])
                 {
-                    /*{
-                        "licences": [
-                            {
-                                "substance": "HBFC-31 B1 (virgin)", 
-                                "company_id": 1023, 
-                                "organization_country_name": "IT", 
-                                "year": 2019, 
-                                "use_kind": "free circulation", 
-                                "use_desc": "feedstock", 
-                                "type": "import", 
-                                "quantity": 205
-                            }
-                        ]
-                    }*/
                     newLicense = new License();
                     newLicense.Sub_Name = (string)license["substance"];
                     newLicense.ODS_code = (string)license["company_id"];
@@ -250,8 +243,14 @@ namespace ODSForms.Controllers
                     newLicense.Lic_Use_Kind = (string)license["use_kind"];
                     newLicense.Lic_Use_Desc = (string)license["use_desc"];
                     newLicense.Lic_Type = (string)license["type"];
+                    try { 
                     newLicense.licences = (int)license["quantity"];
-
+                    }
+                        catch (Exception ex)
+                    {
+                        Log.error("loadStores: wrong value " + license["quantity"].ToString() + " for the company(" + companyCode + ") and year(" + year + ")");
+                        newLicense.licences = 0;
+                    }
                     db.License.Add(newLicense);
 
                 }
@@ -259,6 +258,7 @@ namespace ODSForms.Controllers
             }
             else
             {
+                Log.error("loadLicenses: Error in the stocks JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope + ". " + jObject["message"]);
                 //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
 
             }
@@ -266,6 +266,7 @@ namespace ODSForms.Controllers
 
         private void loadStores()
         {
+            Log.warning("loadStores: Calling the api from  " + ((Traveler)Session["TRAVELER"]).Envelope);
             string url = ((Traveler)Session["TRAVELER"]).Envelope + System.Configuration.ConfigurationManager.AppSettings["STOCKDATA"];
             Newtonsoft.Json.Linq.JObject jObject = Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(), getBakerSesion());
 
@@ -279,16 +280,24 @@ namespace ODSForms.Controllers
                 if (jObject[companyCode][year] != null)
                 {
                     //Remove previous licenses for the company and year
+                    Log.info("loadStores: Remove previous licenses for the company(" + companyCode + ") and year(" + year + ")");
                     foreach (StocksData oldStock in db.StocksData.Where(l => l.code == companyCode && l.stockYear == year))
                     {
                         db.StocksData.Remove(oldStock);
                     }
-
+                    Log.info("loadStores:  Insert licenses (" + jObject["licences"].Count() + ") for the company(" + companyCode + ") and year(" + year + ")");
                     foreach (var child in jObject[companyCode][year].Children())
                     {
                         newStock = new StocksData();
                         newStock.is_virgin = ((Boolean)child["is_virgin"]) ? true : false;
-                        newStock.result = (int)child["result"];
+                        try
+                        {
+                            newStock.result = (int)child["result"];
+                        }
+                        catch (Exception ex) {
+                            Log.error("loadStores: wrong value " + child["result"].ToString() + " for the company(" + companyCode + ") and year(" + year + ")");
+                            newStock.result = 0;
+                        }
                         newStock.stockYear = year; //country 
                         newStock.substance_name_form = (string)child["substance_name_form"];
                         newStock.code = companyCode;
@@ -298,13 +307,13 @@ namespace ODSForms.Controllers
                 }
                 else
                 {
-                    Log.warning("No stocks data in the JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope);
+                    Log.warning("loadStores No stocks data in the JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope);
                 }
                 storeInDB();
             }
             else
             {
-                Log.error("Error in the stocks JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope + ". " + jObject["message"]);
+                Log.error("loadStores Error in the stocks JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope + ". " + jObject["message"]);
             }
 
         }
@@ -312,6 +321,7 @@ namespace ODSForms.Controllers
         private void loadLicenseProcess()
         {
             //LINCESEPROCESSDATA
+            Log.warning("loadLicenseProcess: Calling the api from  " + ((Traveler)Session["TRAVELER"]).Envelope);
             Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LINCESEPROCESSDATA"]);
 
             LicenseProcess newLicense = null;
@@ -321,14 +331,15 @@ namespace ODSForms.Controllers
             if (jObject["result"].ToString() == "Ok")
             {
                 //Remove previous licenses for the company and year
+                Log.info("loadLicenseProcess: Remove previous licenses for the company(" + companyCode + ") and year(" + year + ")");
                 foreach (LicenseProcess oldLicense in db.LicenseProcess.Where(l => l.ODS_code == companyCode && l.Year == year))
                 {
                     db.LicenseProcess.Remove(oldLicense);
                 }
                 //Load the new ones
+                Log.info("loadLicenseProcess: Insert licenses (" + jObject["licences"].Count() + ") for the company(" + companyCode + ") and year(" + year + ")");
                 foreach (var license in jObject["licences"])
                 {
-
                     /*how is the response?*/
                     newLicense = new LicenseProcess();
                     newLicense.ODS_code = (string)license["company_id"];
@@ -337,19 +348,26 @@ namespace ODSForms.Controllers
                     newLicense.Member_State = (string)license["s_orig_country_name"]; //source country 
                     newLicense.Substance = (string)license["substance"];
                     newLicense.PAU_use = (string)license["use_desc"];
-                    newLicense.Value = (int)license["quantity"];
+                    try{
+                        newLicense.Value = (int)license["quantity"];
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.error("loadStores: wrong value " + license["quantity"].ToString() + " for the company(" + companyCode + ") and year(" + year + ")");
+                        newLicense.Value = 0;
+                    }
                     newLicense.Process_name_DG_Clima = (string)license["use_kind"];
                     newLicense.Year = (string)license["year"];
                     db.LicenseProcess.Add(newLicense);
-                
-                    
+
+
                 }
                 storeInDB();
             }
             else
             {
+                Log.error("loadLicenseProcess Error in the stocks JSon for the " + ((Traveler)Session["TRAVELER"]).Envelope + ". " + jObject["message"]);
                 //throw new Exception("No licenses loaded: " + ((jObject["message"].ToString()!="null")? jObject["message"].ToString():"No error description"));
-
             }
 
         }
@@ -357,6 +375,7 @@ namespace ODSForms.Controllers
         private Newtonsoft.Json.Linq.JObject callJson(string pAction)
         {
             string url = ((Traveler)Session["TRAVELER"]).Envelope + pAction;
+            Log.info("callJson: url: " + url);
             return Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(), getBakerSesion());
         }
 
@@ -462,20 +481,6 @@ namespace ODSForms.Controllers
                             {
                                 foreach (var row2 in row)
                                 {
-                                    /*
-                                    htmlpathernErrorTable11 += ConstantsQA.errorTableBody2.ToString().Replace("{row2Substance}", row2.Substance).Replace("{row2UseType}", row2.UseType);
-                                     
-                                    if (row2.ErrLevel == "BLOCKER")
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody3If.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString()).Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    } 
-                                    else
-                                    {
-                                        htmlpathernErrorTable11 += ConstantsQA.errorTableBody3Else.ToString().Replace("{row2Quantity}", row2.Quantity.ToString()).Replace("{row2CorrectQuantity}", row2.CorrectQuantity.ToString()).Replace("{row2ErrCode}", row2.ErrCode.ToString());
-                                    }
-                                    */
-
-                                    //////////////new///////////////
                                     htmlpathernErrorTable11 += ConstantsQA.errorTableBody2New.ToString().Replace("{row2Substance}", row2.Substance).Replace("{row2UseType}", row2.UseType);
 
                                     if (row2.ErrLevel == "BLOCKER")
@@ -495,8 +500,6 @@ namespace ODSForms.Controllers
                                     {
                                         htmlpathernErrorTable11 += ConstantsQA.errorTableBody3ElseNew.ToString().Replace("{row2ErrCode}", row2.ErrCode.ToString());
                                     }
-                                    //////////////new///////////////
-
                                     htmlpathernErrorTable11 += ConstantsQA.errorTableBody3Message.ToString().Replace("{row2Message}", row2.Message.ToString());
                                 }
                             }

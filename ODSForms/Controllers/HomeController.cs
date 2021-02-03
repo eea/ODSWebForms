@@ -48,7 +48,7 @@ namespace ODSForms.Controllers
 
                 }
                 catch (Exception ex) {
-                    Session.Add("COMEFROM", "No sesion, no params");
+                   
                     throw ex;
                 }
                 
@@ -66,7 +66,7 @@ namespace ODSForms.Controllers
                 }
                 catch (Exception ex)
                 {
-                    Session.Add("COMEFROM", "load from param companyId");
+                   
                     throw ex;
                 }
             }
@@ -84,7 +84,6 @@ namespace ODSForms.Controllers
                 }
                 catch (Exception ex)
                 {
-                    Session.Add("COMEFROM", "load from session");
                     throw ex;
                 }
             }
@@ -99,7 +98,7 @@ namespace ODSForms.Controllers
             _traveldata.ObligationUrl = obligation;
             _traveldata.Envelope = envelope;
             _traveldata.SchemaUrl = schema;
-            Log.info("Session regenerated.");
+            Log.info("Session for " + companyCode + " regenerated.");
 
             List<ODSEntities.Companies> companies = null;
 
@@ -109,8 +108,7 @@ namespace ODSForms.Controllers
             }
             catch (Exception ex)
             {
-                Log.error(ex.Message);
-                Session.Add("COMEFROM", "Company Where fails");
+                Log.error("HomeController:index Calling API COMPANYDATA (" + companyCode + ") Company Where fails: " + ex.Message);
                 throw ex;
             }
 
@@ -124,14 +122,14 @@ namespace ODSForms.Controllers
             }
             catch (Exception ex)
             {
-                Log.error(ex.Message);
-                Session.Add("COMEFROM", "HttpCaller fails");
+                Log.error("HomeController:index Calling API COMPANYDATA (" + companyCode + ") error " + ex.Message);
                 throw ex;
             }
 
             if (companies == null || companies.Count == 0)
             {
                 //Is not in our DB
+                    Log.info("HomeController:index Company (" + _traveldata.CompanyCode  + ") is not in db, creating.");
                 try { 
                     myCompany = new ODSEntities.Companies();
                     myCompany.id = db.Companies.Max(c => c.id) + 1;
@@ -147,20 +145,20 @@ namespace ODSForms.Controllers
                     myCompany.region = "";
                     myCompany.status = Objects.Constants.cteIncomplete;
                     myCompany.VatCode = "";
-
+                    
                     db.Companies.Add(myCompany);
                     Log.info("New company created.");
                 }
                 catch (Exception ex)
                 {
-                    Log.error(ex.Message);
-                    Session.Add("COMEFROM", "Company doesn't exist in DB");
+                    Log.error("Storing in DB: " + ex.Message);
                     throw ex;
                 }
 
             }
             else if (companies.Count > 0)
             {
+                Log.info("HomeController:index Company (" + _traveldata.CompanyCode + ") exists in DB ");
                 try { 
                     myCompany = companies[0];
                     myCompany.companyId = companyCode;
@@ -177,7 +175,7 @@ namespace ODSForms.Controllers
                 }
                 catch (Exception ex)
                 {
-                    Log.error(ex.Message);
+                    Log.error( "Company exists in DB " + ex.Message);
                     Session.Add("COMEFROM", "Company exists in DB");
                     //throw ex;
 
@@ -230,39 +228,37 @@ namespace ODSForms.Controllers
             {
                 string xml = "";
                 _traveldata.FileName = Request.Params["file_id"];
-                Log.info("XML file : " + _traveldata.Envelope + "/" + Request.Params["file_id"]);
+                Log.info("HomeCotroller:index exists XML file : " + _traveldata.Envelope + "/" + Request.Params["file_id"]);
                 //Obtain the xml in order to store it in DB
                 //call to the url of the file (envelope + filename)
                 try
                 {
                     var webRequest = System.Net.WebRequest.Create(_traveldata.Envelope + "/" + Request.Params["file_id"]);
-                    Log.info("Reading XML file online whith the following cookies (ginger/beaker) " + getGingerSnap() + " / " + getBakerSesion());
+                    Log.info("HomeCotroller:index Reading XML file online whith the following cookies (ginger/beaker) " + getGingerSnap() + " / " + getBakerSesion());
                     //Convert the file into a string
                     //xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
                     xml = HTTPCaller.callToSecureGet2(_traveldata.Envelope + "/" + Request.Params["file_id"], getGingerSnap(), getBakerSesion());
-                    Log.info("Readed: " + xml);
+                    Log.info("HomeCotroller:index Readed: " + xml);
                     xml = xml.Replace("http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd", "https://bdr-test.eionet.europa.eu/ODSForms/Content/ODSReport.xsd");
 
                     //And create the xml object
                     System.Xml.XmlDocument doc = new System.Xml.XmlDocument();
-                    Log.info("Generating the xml");
                     doc.LoadXml(xml);
-                    Log.info("Generated the xml");
+                    Log.info("HomeCotroller:index parshed the xml");
                     //with the xml-stream decompose the xml and insert it into db
                     Objects.XML2DB creator = new Objects.XML2DB();
 
                     //Obtain the id for the report
                     reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
-                    Log.info("XML stored.");
+                    Log.info("HomeCotroller:index  XML stored.");
                     report = db.ODSReporting.Find(reportId);
 
-                    Log.info("XML successfully obtained.");
+                    Log.info("HomeCotroller:index XML successfully obtained.");
                 }
                 catch (Exception ex)
                 {
-                    Log.error("Error in the getting of the report with the XML format: " + ex.Message);
-                    Log.info("A new one will be generated");
-                    Session.Add("COMEFROM", "Error obtaining the XML");
+                    Log.error("HomeCotroller:index Error in the getting of the report with the XML format: " + ex.Message);
+                    Log.info("HomeCotroller:index A new one will be generated");
                     createNew = true;
                     //throw ex;
                 }
@@ -271,7 +267,7 @@ namespace ODSForms.Controllers
             if(!Request.Params.AllKeys.Contains("file_id") || createNew)
             {
                 _traveldata.FileName = System.Configuration.ConfigurationManager.AppSettings["DEFAULTFILENAME"];
-
+                Log.info("HomeCotroller:index add new report.");
                 report = new ODSReporting
                 {
                     company = myCompany.id,
@@ -296,7 +292,7 @@ namespace ODSForms.Controllers
                 reportId = report.idODSReporting;
                 year = report.transactionYear.ToString();
 
-                Log.info("New report created.");
+                Log.info("HomeCotroller:index New report created.");
             }
            
             _traveldata.ReportId = reportId;
@@ -305,9 +301,5 @@ namespace ODSForms.Controllers
             //return RedirectToAction("Index", "ReportInfo");
             return RedirectToAction("Index", "CompanyReports");
         }
-
-
-
-
     }
 }
