@@ -39,7 +39,7 @@
         <div class="row">
             <div class="col-lg-1"></div>
             <div class="col-lg-4">@ODSForms.Resources.Resource.companyAddress</div>
-            <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.address, new { @readonly = "readonly" })</div>
+            <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.address, new { @readonly = "readonly", @style = "width:250px%;" }) - @Html.TextBoxFor(o => o.Company.city, new { @readonly = "readonly" , @style = "width:100px;" })</div>
             <div class="col-lg-1"></div>
         </div>
         <div class="row">
