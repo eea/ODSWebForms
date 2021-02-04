@@ -285,7 +285,7 @@ namespace ODSForms.Controllers
                     {
                         db.StocksData.Remove(oldStock);
                     }
-                    Log.info("loadStores:  Insert licenses (" + jObject["licences"].Count() + ") for the company(" + companyCode + ") and year(" + year + ")");
+                    Log.info("loadStores:  Insert licenses for the company(" + companyCode + ") and year(" + year + ")");
                     foreach (var child in jObject[companyCode][year].Children())
                     {
                         newStock = new StocksData();
