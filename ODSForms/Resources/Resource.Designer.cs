@@ -1366,6 +1366,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a European Environment Information and Observation Network.
+        /// </summary>
+        public static string p_EuropeanEnvironmentAndInformationObservationNetwork {
+            get {
+                return ResourceManager.GetString("p_EuropeanEnvironmentAndInformationObservationNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a To start select a destruction by clicking on the &quot;Add&quot; button below..
         /// </summary>
         public static string p_first_select_destruction {

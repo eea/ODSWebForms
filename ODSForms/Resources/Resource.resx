@@ -1122,4 +1122,7 @@
   <data name="p7_p11_halons_popup_prevent_dialogs" xml:space="preserve">
     <value>Prevent this page from creating additional dialogs.</value>
   </data>
+  <data name="p_EuropeanEnvironmentAndInformationObservationNetwork" xml:space="preserve">
+    <value>European Environment Information and Observation Network</value>
+  </data>
 </root>
