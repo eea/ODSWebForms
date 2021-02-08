@@ -160,7 +160,7 @@
             });
             $("#closeBtn").off("click");
             $("#closeBtn").on("click", function (e) {
-                if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && comparsion && newValue != "" && newValue != comparsion) {
+                if (document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value == "" && newValue != "" && newValue != comparsion) {
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "#FF5C6E"
                 } else {
                     document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
