@@ -232,7 +232,7 @@ namespace ODSForms.Controllers
                     db.License.Remove(oldLicense);
                 }
                 //Load the new ones
-                Log.info("loadLicenses: Insert licenses ("+ jObject["licences"].Count()  + ") for the company(" + companyCode + ") and year(" + year + ")");
+                Log.info("loadLicenses: Insert licenses ("+ jObject["licences"]  + ") for the company(" + companyCode + ") and year(" + year + ")");
                 foreach (var license in jObject["licences"])
                 {
                     newLicense = new License();
@@ -243,8 +243,10 @@ namespace ODSForms.Controllers
                     newLicense.Lic_Use_Kind = (string)license["use_kind"];
                     newLicense.Lic_Use_Desc = (string)license["use_desc"];
                     newLicense.Lic_Type = (string)license["type"];
+                    
+
                     try { 
-                    newLicense.licences = (int)license["quantity"];
+                        newLicense.licences = (int)license["quantity"];
                     }
                         catch (Exception ex)
                     {
@@ -322,7 +324,7 @@ namespace ODSForms.Controllers
         {
             //LINCESEPROCESSDATA
             Log.warning("loadLicenseProcess: Calling the api from  " + ((Traveler)Session["TRAVELER"]).Envelope);
-            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LINCESEPROCESSDATA"]);
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSEPROCESSDATA"]);
 
             LicenseProcess newLicense = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
@@ -337,30 +339,29 @@ namespace ODSForms.Controllers
                     db.LicenseProcess.Remove(oldLicense);
                 }
                 //Load the new ones
-                Log.info("loadLicenseProcess: Insert licenses (" + jObject["licences"].Count() + ") for the company(" + companyCode + ") and year(" + year + ")");
-                foreach (var license in jObject["licences"])
+                Log.info("loadLicenseProcess: Insert licenses for the company(" + companyCode + ") and year(" + year + ")");
+                foreach (var child in jObject[companyCode][year].Children())
                 {
-                    /*how is the response?*/
                     newLicense = new LicenseProcess();
-                    newLicense.ODS_code = (string)license["company_id"];
-                    newLicense.Company = (string)license["company_id"];
-                    newLicense.Type = (string)license["type"];
-                    newLicense.Member_State = (string)license["s_orig_country_name"]; //source country 
-                    newLicense.Substance = (string)license["substance"];
-                    newLicense.PAU_use = (string)license["use_desc"];
+                    newLicense.ODS_code = companyCode;
+                    newLicense.Company = companyCode;
+                    newLicense.Year = year;
+                    newLicense.Substance = (string)child["substance"];
+                    newLicense.Member_State = (string)child["member_state"]; //source country 
+                    newLicense.Process_name_DG_Clima =  (string)child["process_name"];
+                    newLicense.PAU_use = (string)child["pau_use"];
+                    
                     try{
-                        newLicense.Value = (int)license["quantity"];
+                        newLicense.Value = (int)child["value"];
                     }
                     catch (Exception ex)
                     {
-                        Log.error("loadStores: wrong value " + license["quantity"].ToString() + " for the company(" + companyCode + ") and year(" + year + ")");
+                        Log.error("loadLicenseProcess: wrong value " + child["value"].ToString() + " for the company(" + companyCode + ") and year(" + year + ")");
                         newLicense.Value = 0;
                     }
-                    newLicense.Process_name_DG_Clima = (string)license["use_kind"];
-                    newLicense.Year = (string)license["year"];
+                    newLicense.Type = (string)child["type"];
+
                     db.LicenseProcess.Add(newLicense);
-
-
                 }
                 storeInDB();
             }
