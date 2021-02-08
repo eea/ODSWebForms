@@ -10,16 +10,30 @@
     function formIsValid() {
         if (!$.trim($("#reason").val())) {
             allEmpty = true;
-            return true;
+            if (@ViewData["itIsNil"].ToString().ToLower() == false) {
+                return true; //not NIL actor type
+            } else {
+                return false; //NIL actor type
+            }
+            
         }
         else {
             return true;
         }
     }
     function fncGoToFinishAndMakAsSubmitted() {
-        document.getElementById('Status').value = @ODSForms.Objects.Constants.cteSubmitted;
+        @*document.getElementById('Status').value = @ODSForms.Objects.Constants.cteSubmitted;
         urlEnvelope = "LockedScreen"; //Go to the locked screen intead the envelope
-        SaveAjaxForm("CertifyCorrectness/Save", "POST", $("#reportForm").serialize(), fncGetXMLFileAndGo);
+        SaveAjaxForm("CertifyCorrectness/Save", "POST", $("#reportForm").serialize(), fncGetXMLFileAndGo);*@
+        if (formIsValid() == true) {
+            document.getElementById('Status').value = @ODSForms.Objects.Constants.cteSubmitted;
+            urlEnvelope = "LockedScreen"; //Go to the locked screen intead the envelope
+            SaveAjaxForm("CertifyCorrectness/Save", "POST", $("#reportForm").serialize(), fncGetXMLFileAndGo);
+        }
+        else {
+            alert("@ODSForms.Resources.Resource.p16_certify_correctness_msg_nil");
+            document.getElementById('reason').setAttribute("placeholder", "@ODSForms.Resources.Resource.p16_placeholder_msg_nil");
+        }
     }
 
 
@@ -27,6 +41,13 @@
 
 
 </script>
+
+<style>
+    ::placeholder {
+        color: red;
+    }
+</style>
+
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">

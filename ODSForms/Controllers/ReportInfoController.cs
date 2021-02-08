@@ -389,7 +389,14 @@ namespace ODSForms.Controllers
             {
                 this.StoreForm(pForm);
 
-                return Content(Url.Action("Index", "SubstanceList"));
+                long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                if (db.ODSReporting.Any(r => r.idODSReporting == reportId && !(bool)r.actor_NoReporting))
+                {
+                    return Content(Url.Action("Index", "SubstanceList"));
+                }
+                else {
+                    return Content(Url.Action("Index", "CertifyCorrectness"));
+                }
             }
             catch (Exception ex)
             {

@@ -1125,4 +1125,10 @@
   <data name="p_EuropeanEnvironmentAndInformationObservationNetwork" xml:space="preserve">
     <value>European Environment Information and Observation Network</value>
   </data>
+  <data name="p16_certify_correctness_msg_nil" xml:space="preserve">
+    <value>Please fix validation errors before certifying the data!</value>
+  </data>
+  <data name="p16_placeholder_msg_nil" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
 </root>

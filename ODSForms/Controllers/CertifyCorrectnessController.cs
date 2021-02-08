@@ -61,6 +61,10 @@ namespace ODSForms.Controllers
 
             myModel.UseTypes = db.UseTypes.Where(ut => ut.saleEU == true).ToList();
 
+            ViewData["itIsNil"] = false;
+            if (db.ODSReporting.Any(r => r.idODSReporting == id && (bool)r.actor_NoReporting)) {
+                ViewData["itIsNil"] = true;
+            }
 
             return View(myModel);
         }

@@ -2032,6 +2032,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Please fix validation errors before certifying the data!.
+        /// </summary>
+        public static string p16_certify_correctness_msg_nil {
+            get {
+                return ResourceManager.GetString("p16_certify_correctness_msg_nil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Provide here any further comments or explanations you wish to provide in relation to the reported data..
         /// </summary>
         public static string p16_comment {
@@ -2046,6 +2055,15 @@ namespace ODSForms.Resources {
         public static string p16_h2 {
             get {
                 return ResourceManager.GetString("p16_h2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Please provide a comment why your company submitted a NIL report and why you are not obliged to report..
+        /// </summary>
+        public static string p16_placeholder_msg_nil {
+            get {
+                return ResourceManager.GetString("p16_placeholder_msg_nil", resourceCulture);
             }
         }
         
