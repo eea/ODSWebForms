@@ -22,6 +22,7 @@ namespace ODSForms.Models
         private int warningCount = 0;
         private DateTime? _dateOfSubmission;
         private string _companyAdress = "";
+        private string _companyCity = "";
 
         public List<ReportSubstances> SelectedSubstances
         {
@@ -106,6 +107,11 @@ namespace ODSForms.Models
         {
             get { return _companyAdress; }
             set { _companyAdress = value; }
+        }
+        public string CompanyCity
+        {
+            get { return _companyCity; }
+            set { _companyCity = value; }
         }
     }
 }

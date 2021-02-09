@@ -83,6 +83,7 @@ namespace ODSForms.Controllers
             pModel.Comment = comment;
             pModel.DateOfSubmission = dateSubmission;
             pModel.CompanyAdress = db.Companies.Where(c => c.name == pModel.CompanyName).FirstOrDefault().address;
+            pModel.CompanyCity = db.Companies.Where(c => c.name == pModel.CompanyName).FirstOrDefault().city;
 
 
             if (records.Count > 0) { 
