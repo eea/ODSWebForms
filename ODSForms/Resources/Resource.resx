@@ -1131,4 +1131,10 @@
   <data name="p16_placeholder_msg_nil" xml:space="preserve">
     <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
   </data>
+  <data name="EoriCodeRequired" xml:space="preserve">
+    <value>Eori code is required.</value>
+  </data>
+  <data name="ValidateCompanyData" xml:space="preserve">
+    <value>Validate company data</value>
+  </data>
 </root>
