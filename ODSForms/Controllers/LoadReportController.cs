@@ -1712,6 +1712,13 @@ namespace ODSForms.Controllers
         /// <param name="pCode"></param>
         /// <returns></returns>
         private int getCountryId(string pCode) {
+
+            //We replace obsolete and unused United Kingdom code 'GB' with the currently used code 'UK'
+            if (pCode.Equals("GB"))
+            {
+                pCode = "UK";
+            }
+
             var result = db.Countries.Where(c => c.code == pCode);
             if (result == null || result.ToList().Count == 0)
             {
