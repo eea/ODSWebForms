@@ -50,7 +50,7 @@
                     newRow += "</td>";
 
                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\"/></td>";</text>
+                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\"/></td>";</text>
                     }
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" ></span></td>";
 
@@ -64,7 +64,7 @@
                     $("#otherType").attr("hidden", "true");
                     $("#otherTypeLa").attr("hidden", "true");
 
-                    updateQuantitiesTable($("dataTable"));
+                    updateQuantitiesTable3($("datatable"));//updateQuantitiesTable($("dataTable"));
                     refreshPattern();
                 }
                 else {
@@ -114,7 +114,7 @@
             $(document.getElementById(pThis)).remove();
             $(document.getElementById("row_" + pThis)).remove();
             $(document.getElementById("row_" + pCode)).remove();
-            updateQuantitiesTable("dataTable");
+            updateQuantitiesTable3('datatable');//updateQuantitiesTable("dataTable");
         }
         else {
             alert("@ODSForms.Resources.Resource.p_DeleteBeforeRemove");
@@ -174,6 +174,30 @@
         else {
             //No rows empty
             return true;
+        }
+    }
+
+    function updateQuantitiesTable3(table) {
+        var totals = [];
+        var rows = $("#dataTable tbody tr");
+        //check if there are use-type rows without quantities
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var emissionsUsetypeNewRow = $(rows[rowIndex]).find("td:contains(emissions during production)");
+
+            for (j = 0; j < inputs.length; j++) {
+                if (rowIndex === 0) {
+                    totals.push(0);
+                }
+                if (!inputs[j].disabled && inputs[j].value !== "" && emissionsUsetypeNewRow.length != 1 ) {
+                    totals[j] += parseFloat(inputs[j].value);
+                }
+            }
+        }
+
+        var ths = $("#dataTable tfoot th");
+        for (var i = 0; i < ths.length; i++) {
+            $(ths[i]).html(totals[i]);
         }
     }
 
@@ -253,7 +277,7 @@
                                                     value = "";
                                                 }
                                             }
-                                            <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" /></td>
+                                            <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')"/></td>
                                         }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
                                     </tr>

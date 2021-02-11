@@ -76,7 +76,7 @@ namespace ODSForms.Controllers
                     }
 
                     //Add to the total of the susbtance
-                    if (record.quantity != null && record.quantity != -1)
+                    if (record.quantity != null && record.quantity != -1 && record.useType != 4) //the usetype "emissions during production" has id=4
                     {
                         myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
                     }
@@ -204,7 +204,10 @@ namespace ODSForms.Controllers
                         myModel.TotalRow.Add(record.idSubstance.ToString(), 0);
                     }
 
-                    myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
+                    if (record.useType != 4) //the usetype "emissions during production" has id=4
+                    { 
+                        myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
+                    }
                 }
             }
             catch (Exception ex)
