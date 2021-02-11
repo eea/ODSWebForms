@@ -71,18 +71,6 @@
         else {
             $("#info_" + pID).hide();
         }
-
-        //make contact info textboxes readonly depending on if the contact is checked or not
-        if (document.getElementById("contact_" + pID).checked) {
-            document.getElementById('tlf_' + pID).removeAttribute('readonly');
-            document.getElementById('fax_' + pID).removeAttribute('readonly');
-            document.getElementById('mail_' + pID).removeAttribute('readonly');
-        }
-        else {
-            document.getElementById('tlf_' + pID).setAttribute('readonly', true);
-            document.getElementById('fax_' + pID).setAttribute('readonly', true);
-            document.getElementById('mail_' + pID).setAttribute('readonly', true);
-        }
     }
 
     function reloadCompanyInfo() {
@@ -122,7 +110,7 @@
 
     function validateCompanyData() {
 
-        if ($("#Company_EoriCode").val() != "") { 
+        if ($("#Company_EoriCode").val() != "") {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteConfirmed.ToString()");
             $("#validateCompany").val("@ODSForms.Resources.Resource.p1_CompanyValidated");
             $("#validateCompany").attr("disabled", "disabled")
@@ -131,8 +119,8 @@
         else {
             $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
             $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-            $("#validateCompany").val("Validate company data");
-            alert("Eori code is required.");
+            $("#validateCompany").val("@ODSForms.Resources.Resource.ValidateCompanyData");
+            alert("@ODSForms.Resources.Resource.EoriCodeRequired");
         }
         enableActionButtons();
     }
@@ -165,43 +153,7 @@
         }
     }
 
-    var abortValidation = false;
-    var message = "@ODSForms.Resources.Resource.p1_FormNotValidMsg";
-
-    $(document).on("click", "#saveBtnReportInfo", function (e) {
-        if ($("input[name^=contact_]:checked").length == 0) {
-            message = "@ODSForms.Resources.Resource.p1_FormNotValidMsgSave";
-        }
-        abortValidation = false;
-    });
-
-    $(document).on("click", "#saveAndCloseBtnReportInfo", function (e) {
-        if ($("input[name^=contact_]:checked").length == 0) {
-            message = "@ODSForms.Resources.Resource.p1_FormNotValidMsgSave";
-        }
-        abortValidation = false;
-    });
-
-    $(document).on("click", "#nextStepBtn", function (e) {
-        if ($("input[name^=contact_]:checked").length == 0) {
-            abortValidation = true;
-            message = "@ODSForms.Resources.Resource.p1_FormNotValidMsg";
-        }
-        else {
-            abortValidation = false;
-        }
-    });
-
     function formIsValid() {
-        if (abortValidation) {
-            alert(message);
-            return false;
-        }
-        if ($("input[name^=chk_]:checked").length == 0) {
-            //alert("@ODSForms.Resources.Resource.p1_FormNotValidMsg");
-            return true;
-        }
-
         return true;
     }
 </script>

@@ -19,7 +19,7 @@ namespace ODSForms.Resources {
     // a través de una herramienta como ResGen o Visual Studio.
     // Para agregar o quitar un miembro, edite el archivo .ResX y, a continuación, vuelva a ejecutar ResGen
     // con la opción /str o recompile su proyecto de VS.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -570,6 +570,15 @@ namespace ODSForms.Resources {
         public static string emailAddress {
             get {
                 return ResourceManager.GetString("emailAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Eori code is required..
+        /// </summary>
+        public static string EoriCodeRequired {
+            get {
+                return ResourceManager.GetString("EoriCodeRequired", resourceCulture);
             }
         }
         
@@ -2964,6 +2973,15 @@ namespace ODSForms.Resources {
         public static string usetype_value_table_6 {
             get {
                 return ResourceManager.GetString("usetype_value_table_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Validate company data.
+        /// </summary>
+        public static string ValidateCompanyData {
+            get {
+                return ResourceManager.GetString("ValidateCompanyData", resourceCulture);
             }
         }
         

@@ -1,21 +1,5 @@
 ﻿@model ODSForms.Models.ReportInfo
-<script>
-    function fncOpenPhone(pId) {
-        if (document.getElementById("contact_" + pId).checked) {
-            document.getElementById('tlf_' + pId).removeAttribute('readonly');
-            document.getElementById('fax_' + pId).removeAttribute('readonly');
-            document.getElementById('mail_' + pId).removeAttribute('readonly');
-        }
-        else {
-            document.getElementById('tlf_' + pId).setAttribute('readonly', true);
-            document.getElementById('fax_' + pId).setAttribute('readonly', true);
-            document.getElementById('mail_' + pId).setAttribute('readonly', true);
-            //$("#tlf_" + pId).val("");
-            //$("#fax_" + pId).val("");
-        }
-    }
 
-</script>
 <div class="row" id="CompanyInfo">
     <div class="col-lg-6">
         <div class="row">
@@ -87,18 +71,19 @@
                                     <div class="divcontact" style="border-bottom:1px solid #000000;cursor:pointer;">
                                         <div class="row">
                                             <div class="col-lg-1"><span class="glyphicon glyphicon-user"></span></div>
-                                            <div class="col-lg-8" onclick="showMoreInfo(@contact.idContactInfo);">@contact.ContactPerson</div>
-                                            <div class="col-lg-3"><input type="checkbox" id="contact_@contact.idContactInfo" name="contact_@contact.idContactInfo" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) != null) ? "checked='checked'" : "") onclick="fncOpenPhone('@contact.idContactInfo');" /></div>
+                                            <div class="col-lg-11" onclick="showMoreInfo(@contact.idContactInfo);">@contact.ContactPerson
+                                                <input id="contact_@contact.idContactInfo" name="contact_@contact.idContactInfo" type="hidden" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email"/>
+                                            </div>
                                         </div>
                                         <div id="info_@contact.idContactInfo" style="display:none;">
                                             <div class="row">
                                                 <div class="col-lg-1"></div>
                                                 <div class="col-lg-10">
-                                                    <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="tlf_@contact.idContactInfo" name="tlf_@contact.idContactInfo" value="@contact.Telephone" readonly @*@((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "")*@ /></div>
+                                                    <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="tlf_@contact.idContactInfo" name="tlf_@contact.idContactInfo" value="@contact.Telephone" /></div>
                                                     <div style="width:100%;"></div>
-                                                    <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="fax_@contact.idContactInfo" name="fax_@contact.idContactInfo" value="@contact.FaxNumber" readonly @*@((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "")*@ /></div>
+                                                    <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="fax_@contact.idContactInfo" name="fax_@contact.idContactInfo" value="@contact.FaxNumber"  /></div>
                                                     <div style="width:100%;"></div>
-                                                    <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> <input id="mail_@contact.idContactInfo" name="mail_@contact.idContactInfo" style="width:75%;" value="@contact.Email" @((Model.Contacts.Find(c => c.ContactPerson == @contact.ContactPerson) == null) ? "readonly=readonly" : "") /></div>
+                                                    <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> <input id="mail_@contact.idContactInfo" name="mail_@contact.idContactInfo" style="width:75%;" value="@contact.Email" /></div>
                                                 </div>
                                                 <div class="col-lg-1"></div>
                                             </div>
