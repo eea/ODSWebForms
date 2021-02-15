@@ -496,7 +496,7 @@
                                                                 else if (row2.UseType.Contains(pureSubstance) || row2.UseType.Contains("FDST other"))
                                                                 {
                                                                     <td>@row2.Substance</td>
-                                                                    <td> @row2.UseType</td>
+                                                                    <td> @Model.clearDescription(row2.UseType.Trim()) <br /> @row2.T12processComment </td>
 
                                                                     if (row2.ErrCode.Equals("001205") || row2.ErrCode.Equals("001206"))
                                                                     {

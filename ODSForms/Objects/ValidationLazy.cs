@@ -25,6 +25,7 @@ namespace ODSForms.Objects
         private string customsProcedure;
         private string containment;
         private string table12section;
+        private string t12processComment;
 
         public string Message
         {
@@ -108,6 +109,12 @@ namespace ODSForms.Objects
         {
             get { return table12section; }
             set { table12section = value; }
+        }
+
+        public string T12processComment
+        {
+            get { return t12processComment; }
+            set { t12processComment = value; }
         }
     }
 }

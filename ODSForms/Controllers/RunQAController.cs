@@ -98,6 +98,7 @@ namespace ODSForms.Controllers
                     var destinationCountry = "";
                     var containment = "";
                     var table12section = "";
+                    var t12processComment = "";
 
                     if (record.idSubstance == null)
                     {
@@ -158,6 +159,17 @@ namespace ODSForms.Controllers
                         containment = db.ProcessByQyt.Where(pbq => pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
                         table12section = record.table12section.ToString();
                         comment = db.ODSReporting.Where(odsr => odsr.idODSReporting == pModel.ReportId).FirstOrDefault().PauFdstcomments;
+                        /*t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().comment;
+                        t12processComment += ((t12processComment != "") ? "\n" : "") + db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().containment ;*/ //original
+                        if (record.errCode != "001203" && record.errCode != "001204")
+                        {
+                            t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().comment;
+                            t12processComment += ((t12processComment != "") ? "\n" : "") + db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().containment;
+                        }
+                        else
+                        {
+                            t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId /*&& pbq.id == record.table12section*/ && pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
+                        }
                     }
                     else
                     {
@@ -185,7 +197,8 @@ namespace ODSForms.Controllers
                         DestinationCountry = destinationCountry,
                         CustomsProcedure = customsProcedure,
                         Containment = containment,
-                        Table12Section = table12section
+                        Table12Section = table12section,
+                        T12processComment = t12processComment
                     };
 
                     pModel.Validation.Add(row);
