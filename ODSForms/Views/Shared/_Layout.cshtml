@@ -23,16 +23,49 @@
 
         errMsg_ProcessRequest = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ProcessRequest)"; //An error has occurred while processing the request."
         msg_FileUploaded = "@Html.Raw(ODSForms.Resources.Resource.msg_FileUploaded)";
+        msg_FileSaved = "@Html.Raw(ODSForms.Resources.Resource.msg_FileSaved)";
         errMsg_ErrorInBDR = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorinBDR)";
         errMsg_ErrorInAJAX = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorInAJAX)";
         errMsg_ErrorInXML = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorInXML)";
         defaultFileName = "@System.Web.Configuration.WebConfigurationManager.AppSettings["DEFAULTFILENAME"]";
+
+        var hideTimeout = 1000; //how many ms to wait before hiding after displaying
+
+        function customAlert() {
+
+            //display the box
+            var customAlert = document.getElementById("customAlertSave");
+            customAlert.style.visibility = 'visible';
+
+            //set up a timer to hide it, setTimeout()
+            setTimeout(function () {
+                customAlert.style.visibility = 'hidden';
+            }, hideTimeout)
+        }
 
     </script>
 
     <style>
         .right_buttons div button {
             color: #2a6495;
+        }
+        .customAlertClass {
+            display: inline-block;
+            visibility: hidden;
+            text-align: center;
+            margin: auto;
+            padding: 6px 12px;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 1.428571429;
+            color: #ffffff;
+            background-color: #5cb85c;
+            border-color: #4cae4c;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            width: auto;
+            min-width: 131px;
+            margin-left: 10rem;
         }
     </style>
 

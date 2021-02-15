@@ -1137,4 +1137,7 @@
   <data name="ValidateCompanyData" xml:space="preserve">
     <value>Validate company data</value>
   </data>
+  <data name="msg_FileSaved" xml:space="preserve">
+    <value>Data is saved successfully.</value>
+  </data>
 </root>

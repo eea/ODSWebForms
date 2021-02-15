@@ -30,6 +30,7 @@
         @if (ViewBag.CurrentPage != 20)
         {
             <input type="button" name="cancel" value="@ODSForms.Resources.Resource.label_cancle" class="btn btn-success btn-footer" onclick="location.href='@Model.Envelope'" />
+            <div id="customAlertSave" class="customAlertClass">@Html.Raw(ODSForms.Resources.Resource.msg_FileSaved)</div>
         }
         else
         {
