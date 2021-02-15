@@ -75,8 +75,8 @@
 
         //var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
         var comparsion = compareSearch(oldValue, substance, useTypeName);
-        if (comparsion != "" && newValue != "" ) {
-            if (comparsion.result != newValue) {
+        if (/*comparsion != "" &&*/ newValue != "") {
+            if (comparsion != newValue) {
                 var title = "";
                 title = '<b>' + substance + '</b> (' + useTypeName + ')';
                 if (newValue == null || newValue == undefined || newValue == '') {
@@ -88,8 +88,10 @@
                     backdrop: 'static',
                     keyboard: false
                 });
-                $('#newValue').text(newValue.toString());
-                $('#oldValue').text(comparsion.toString());
+                //$('#newValue').text(newValue.toString());
+                //$('#oldValue').text(comparsion.toString());
+                comparsion == '0' ? $('#oldValue').text('value (reported) = no stocks') : $('#oldValue').text('value (reported) = ' + comparsion.toString());
+                newValue == '' ? $('#newValue').text('value (reported) = no stocks') : $('#newValue').text('value (reported) = ' + newValue.toString());
                 $('#comments').val(document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).value);
                 $("#okBtn").off("click");
                 $("#okBtn").on("click", function (e) {
