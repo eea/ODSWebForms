@@ -44,6 +44,8 @@ namespace ODSForms.Objects
 
         private MemoryStream _file = new MemoryStream();
 
+        private bool _itIsNil = false;
+
         public void resetReport() {
             _reportId = -1;
             _reportYear = "";
@@ -298,6 +300,18 @@ namespace ODSForms.Objects
             set
             {
                 _substances = value;
+            }
+        }
+
+        public bool ItIsNil
+        {
+            get
+            {
+                return _itIsNil;
+            }
+            set
+            {
+                _itIsNil = value;
             }
         }
         #endregion
