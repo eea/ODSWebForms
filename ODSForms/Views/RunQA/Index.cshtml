@@ -194,7 +194,7 @@
                                     <tr>
                                         @if (record.Virgin)
                                         {
-                                            <td>@record.Code (virgin) </td>
+                                            <td>@record.Code @record. (virgin) </td>
                                         }
                                         else
                                         {
@@ -555,9 +555,9 @@
                                                     <td class="totalQA"></td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        foreach (var row2 in row)
+                                                        foreach (var substances in Model.Substances)
                                                         {
-                                                            <td>@row2.Substance</td>
+                                                            <td>@substances.Code</td>
                                                         }
                                                     }
                                                 </tr>
@@ -565,8 +565,10 @@
                                                     <td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        foreach (var row2 in row)
+                                                        foreach (var substance in Model.Substances)
                                                         {
+
+                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
                                                             var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
                                                             var quantityInt = quantity.Split('.')[0];
                                                             <td> @quantityInt</td>
@@ -578,8 +580,10 @@
                                                     <td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table13 + Table14 + Table8 (at 31 Dec total)</td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        foreach (var row2 in row)
+                                                        foreach (var substance in Model.Substances)
                                                         {
+
+                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
                                                             var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
                                                             var correctQuantityInt = correctQuantity.Split('.')[0];
                                                             <td> @correctQuantityInt</td>
@@ -590,8 +594,10 @@
                                                     <td>Check sum (Total Available - Total Sales/Use/Destruction)</td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        foreach (var row2 in row)
+                                                        foreach (var substance in Model.Substances)
                                                         {
+
+                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
                                                             decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
                                                             var aInt = a.ToString().Split('.')[0];
                                                             <td class="@row2.ErrLevel">@aInt</td>
@@ -602,9 +608,12 @@
                                                     <td>Error code</td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        foreach (var row2 in row)
+                                                        foreach (var substance in Model.Substances)
                                                         {
-                                                            {if (row2.ErrLevel == "BLOCKER")
+
+                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                            {
+                                                                if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
                                                                         @row2.ErrCode (Blocker)
