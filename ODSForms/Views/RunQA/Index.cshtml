@@ -194,7 +194,7 @@
                                     <tr>
                                         @if (record.Virgin)
                                         {
-                                            <td>@record.Code @record. (virgin) </td>
+                                            <td>@record.Code (virgin) </td>
                                         }
                                         else
                                         {
@@ -326,7 +326,7 @@
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                    <th style="text-align:center;" colspan="6">@ODSForms.Resources.Resource.p9_h2</th>
                                                 </tr>
                                             </thead>
 
@@ -369,7 +369,7 @@
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            @if(row2.ErrCode.Equals("090801"))
+                                                            @if(row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
                                                             {
                                                                 <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
                                                             }

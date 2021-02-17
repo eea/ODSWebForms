@@ -117,9 +117,17 @@ namespace ODSForms.Controllers
                     {
                         useType = "No use type";
                     }
-                    else if (record.idUsetype == null && record.idSection == 9)
+                    else if (record.idUsetype == null && record.idSection == 9 && record.errCode != "090802")
                     {
                         useType = "At 31 December total";
+                    }
+                    else if (record.idUsetype == 3 && record.idSection == 9 && record.errCode == "090802")
+                    {
+                        useType = "At 31 December destruction";
+                    }
+                    else if (record.idUsetype == 33 && record.idSection == 9 && record.errCode == "090802")
+                    {
+                        useType = "At 31 December for feedstock use in EU";
                     }
                     else if (record.idSection == 7)
                     {
