@@ -7,7 +7,7 @@
                 </li>
                 @{ if (ViewBag.CurrentPage > 1)
                     {
-                        if (((ODSForms.Objects.Traveler)Session["TRAVELER"]).ItIsNil == false)
+                        if (((ODSForms.Objects.Traveler)Session["TRAVELER"]).ItIsNil == false && (bool)ViewData["itIsNil"] == false)
                         {
                             <li disabled style="cursor:pointer">
                                 <a disabled>@ODSForms.Resources.Resource.btn_page2</a>
@@ -31,10 +31,10 @@
                         {
                             <li class="@(ViewBag.CurrentPage == 20 ? "active" : "")">@Html.ActionLink(ODSForms.Resources.Resource.btn_page16, "Index", "CertifyCorrectness", new { onclick = "javascript:return false;" })</li>
                         }
-                        if (ViewBag.CurrentPage > 2 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
+                        @*if (ViewBag.CurrentPage > 2 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
                         {
                             <li class="@(ViewBag.CurrentPage == 20 ? "active" : "")">@Html.ActionLink(ODSForms.Resources.Resource.label_run_qa, "Index", "RunQA")</li>
-                        }
+                        }*@
                     }
                 }
             </ul>
