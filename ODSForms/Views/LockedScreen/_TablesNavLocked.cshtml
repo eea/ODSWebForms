@@ -7,7 +7,7 @@
                 </li>
                 @{ if (ViewBag.CurrentPage > 1)
                     {
-                        if (((ODSForms.Objects.Traveler)Session["TRAVELER"]).ItIsNil == false)
+                        if (((ODSForms.Objects.Traveler)Session["TRAVELER"]).ItIsNil == false && (bool)ViewData["itIsNil"] == false)
                         {
                             <li disabled style="cursor:pointer">
                                 <a disabled>@ODSForms.Resources.Resource.btn_page2</a>
