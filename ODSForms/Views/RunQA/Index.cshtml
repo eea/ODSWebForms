@@ -17,9 +17,9 @@
 
     });
     function formIsValid() {
-       
+
             return true;
-        
+
     }
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
@@ -154,7 +154,7 @@
                             </tr>
                             <tr>
                                 <td>Date of submision</td>
-                                <td><b>@((@Model.DateOfSubmission.HasValue) ? @Model.DateOfSubmission.Value.ToShortDateString(): "")</b></td>
+                                <td><b>@((@Model.DateOfSubmission.HasValue) ? @Model.DateOfSubmission.Value.ToShortDateString() : "")</b></td>
                             </tr>
                         </tbody>
                     </table>
@@ -369,7 +369,7 @@
                                                         <tr>
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
-                                                            @if(row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
+                                                            @if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
                                                             {
                                                                 <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
                                                             }
@@ -477,15 +477,16 @@
 
                                                         var substanceLength = row2.Substance.Length - (row2.Substance.IndexOf('(') - 1);
                                                         var pureSubstance = row2.Substance;
-                                                        if (row2.Substance.IndexOf('(') > -1) {
+                                                        if (row2.Substance.IndexOf('(') > -1)
+                                                        {
                                                             pureSubstance = row2.Substance.Substring(0, (row2.Substance.IndexOf('(') - 1));
                                                         }
-                                                        
+
                                                         if (row2.UseType != null && substanceLength > 0)
                                                         {
                                                             <tr>
-                                                                @if(row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202") )
-                                                                            {
+                                                                @if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202"))
+                                                                {
                                                                     <td>None</td>
                                                                     <td>@row2.UseType</td>
 
@@ -516,30 +517,31 @@
                                                                         <td class="@row2.ErrLevel">Emissions: @quantityInt (@correctQuantityInt)</td>
                                                                     }
 
-                                                                    {if (row2.ErrLevel == "BLOCKER")
                                                                     {
-                                                                        <td>
-                                                                            @row2.ErrCode (Blocker)
-                                                                        </td>
+                                                                        if (row2.ErrLevel == "BLOCKER")
+                                                                        {
+                                                                            <td>
+                                                                                @row2.ErrCode (Blocker)
+                                                                            </td>
                                                                         }
-                                                                    else
-                                                                    {
-                                                                        <td>
-                                                                            @row2.ErrCode (Warning)
-                                                                        </td>
-                                                                    }
+                                                                        else
+                                                                        {
+                                                                            <td>
+                                                                                @row2.ErrCode (Warning)
+                                                                            </td>
+                                                                        }
                                                                     }
                                                                     <td>@row2.Message</td>
                                                                 }
-                                                                
+
                                                             </tr>
-                                                            }
                                                         }
                                                     }
-                                                    <tr>
-                                                        <td colspan="6"><b>Comments: </b>@group.FirstOrDefault().Comment</td>
-                                                    </tr>
-                                                </tbody>
+                                                }
+                                                <tr>
+                                                    <td colspan="6"><b>Comments: </b>@group.FirstOrDefault().Comment</td>
+                                                </tr>
+                                            </tbody>
                                         </table>
                                         <br />
                                         break;
@@ -547,7 +549,7 @@
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="1000">@group.Key</th>
+                                                    <th style="text-align:center;" colspan="@(group.GroupBy(g => g.ErrCode).Max().Count()+1)">@group.Key</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -555,9 +557,12 @@
                                                     <td class="totalQA"></td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        foreach (var substances in Model.Substances)
+                                                        foreach (var substance in Model.Substances)
                                                         {
-                                                            <td>@substances.Code</td>
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            { 
+                                                                <td>@substance.Code</td>
+                                                            }
                                                         }
                                                     }
                                                 </tr>
@@ -567,11 +572,15 @@
                                                     {
                                                         foreach (var substance in Model.Substances)
                                                         {
+                                                            var quantityInt = "0";
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                                quantityInt = quantity.Split('.')[0];
 
-                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                            var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
-                                                            var quantityInt = quantity.Split('.')[0];
-                                                            <td> @quantityInt</td>
+                                                                <td> @quantityInt</td>
+                                                            }
                                                         }
 
                                                     }
@@ -582,11 +591,14 @@
                                                     {
                                                         foreach (var substance in Model.Substances)
                                                         {
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
+                                                                var correctQuantityInt = correctQuantity.Split('.')[0];
 
-                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                            var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                                            var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                            <td> @correctQuantityInt</td>
+                                                                <td> @correctQuantityInt</td>
+                                                            }
                                                         }
                                                     }
                                                 </tr>
@@ -596,11 +608,15 @@
                                                     {
                                                         foreach (var substance in Model.Substances)
                                                         {
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                var errorLevel = row2.ErrLevel;
+                                                                decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
+                                                                var aInt = a.ToString().Split('.')[0];
 
-                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                            decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                                            var aInt = a.ToString().Split('.')[0];
-                                                            <td class="@row2.ErrLevel">@aInt</td>
+                                                                <td class="@errorLevel">@aInt</td>
+                                                            }
                                                         }
                                                     }
                                                 </tr>
@@ -610,20 +626,16 @@
                                                     {
                                                         foreach (var substance in Model.Substances)
                                                         {
-
-                                                            var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                            
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
                                                             {
-                                                                if (row2.ErrLevel == "BLOCKER")
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Blocker)
-                                                                    </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Warning)
-                                                                    </td>}
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                var errorLevel = row2.ErrLevel;
+                                                                var errorCode = row2.ErrCode;
+                                                                <td>
+                                                                    @errorCode (@errorLevel.ToLower())
+                                                                </td>
+
                                                             }
                                                         }
                                                     }
@@ -632,7 +644,8 @@
                                                     <td>Error message</td>
                                                     @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                     {
-                                                        {if (row.FirstOrDefault().ErrLevel == "BLOCKER")
+                                                        {
+                                                            if (row.FirstOrDefault().ErrLevel == "BLOCKER")
                                                             {
                                                                 <td colspan="@row.ToList().Count()">
                                                                     Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin. Please provide an explanation in the comment box (on table 'finish').
