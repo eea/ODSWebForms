@@ -560,8 +560,15 @@
                                                         foreach (var substance in Model.Substances)
                                                         {
                                                             if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            { 
-                                                                <td>@substance.Code</td>
+                                                            {
+                                                                if (substance.Virgin)
+                                                                {
+                                                                    <td>@substance.Code (virgin) </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>@substance.Code (non-virgin) </td>
+                                                                }
                                                             }
                                                         }
                                                     }
