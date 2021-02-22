@@ -44,7 +44,7 @@ namespace ODSForms
             if (System.Configuration.ConfigurationManager.AppSettings["ISLOCAL"] == "Y")
             {
 
-                Uri url = new Uri("https://bdr-test.eionet.europa.eu/acl_users/cookie_auth/login?came_from=/&__ac_name=carraand&__ac_password=Argalario514");
+                Uri url = new Uri(System.Configuration.ConfigurationManager.AppSettings["LOGINURL"]);
                 System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3
                    | System.Net.SecurityProtocolType.Tls
                    | System.Net.SecurityProtocolType.Tls11
@@ -66,9 +66,8 @@ namespace ODSForms
             }
             else if (Request.Cookies.Get("__ginger_snap") == null && Request.Cookies.Get("beaker.session") == null)
             {
-                //Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
-
-                Response.Redirect("~/Checker");
+                Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+                //Response.Redirect("~/Checker");
 
             }
             else

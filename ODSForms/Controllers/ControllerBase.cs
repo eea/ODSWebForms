@@ -35,13 +35,13 @@ namespace ODSForms.Controllers
         protected ActionResult checkSession() {
             if (Session["TRAVELER"] == null)
             {
-                if (System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"] == "")
+                if (System.Configuration.ConfigurationManager.AppSettings["LOGIN"] == "")
                 {
                     return RedirectToAction("Index", "Home");
                 }
                 else
                 {
-                    return Redirect(System.Configuration.ConfigurationManager.AppSettings["SESSIONOUT"]);
+                    return Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                 }
             }
             else {  

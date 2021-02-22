@@ -11,6 +11,7 @@ using System.Data.Entity;
 using System.IO;
 using System.Xml.Serialization;
 using System.Text;
+using System.Configuration;
 
 namespace ODSForms.Controllers
 {
@@ -27,8 +28,11 @@ namespace ODSForms.Controllers
             Models.ODSReporting xml = new Models.ODSReporting();
             XmlSerializer serializer = new XmlSerializer(typeof(Models.ODSReporting));
 
-            // Create GeneralReportData
+            //
+            xml.NoNamespaceSchemaLocation = ((bool)odsReporting.actor_NoReporting)? ConfigurationManager.AppSettings["NILXSD"]: ConfigurationManager.AppSettings["ODSXSD"];
 
+
+            // Create GeneralReportData
             xml.GeneralReportData = new Models.ODSReportingGeneralReportData();
 
             xml.GeneralReportData.status = odsReporting.M_Status.status;
@@ -912,7 +916,7 @@ namespace ODSForms.Controllers
             serializer.Serialize(stream, xml);
 
             stream.Position = 0;
-            return File(stream, "application/xml", "Ozone_Depleting_Substances.xml");
+            return File(stream, "application/xml", ((bool)odsReporting.actor_NoReporting) ? "Ozone_Depleting_Substances_NIL.xml" : "Ozone_Depleting_Substances.xml");
 
         }
     }
