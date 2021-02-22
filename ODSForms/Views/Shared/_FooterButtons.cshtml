@@ -23,7 +23,7 @@
             }
 
         }
-        @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20)
+        @if (ViewBag.CurrentPage > 2 && ViewBag.CurrentPage != 20 && ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ItIsNil == false)
         {
             <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="@ODSForms.Resources.Resource.label_run_qa" class="btn btn-success btn-footer"  id="runQABtn" />
         }

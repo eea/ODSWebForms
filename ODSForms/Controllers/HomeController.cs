@@ -252,7 +252,7 @@ namespace ODSForms.Controllers
                     reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
                     Log.info("HomeCotroller:index  XML stored.");
                     report = db.ODSReporting.Find(reportId);
-
+                    year = report.transactionYear.ToString();
                     Log.info("HomeCotroller:index XML successfully obtained.");
                 }
                 catch (Exception ex)

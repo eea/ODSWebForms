@@ -121,7 +121,8 @@ namespace ODSForms.Controllers
                     if (numTable > 0)
                         return Content(Url.Action("Index", "Table" + tables[numTable -1]));
                     else
-                        return Content(Url.Action("Index", "SubstanceList")); //Just in case that previos page is the substances page
+                        //return Content(Url.Action("Index", "SubstanceList")); //Just in case that previos page is the substances page
+                        return Content(Url.Action("Index", "ReportInfo")); //If the actor type is NIL, the previos page will be the ReportInfo page
                 }
                 else if (pForm["submit"].Contains("Run QA"))
                 {

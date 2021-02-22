@@ -59,6 +59,8 @@ namespace ODSForms.Controllers
                 myModel.Year = report.transactionYear.ToString();
                 myModel.Roles = getRoles(report, false);
 
+                ((Objects.Traveler)Session["TRAVELER"]).ItIsNil = myModel.Roles.Contains(Constants.cteNILer); //loaded
+
                 //Load the tabs for the given report
                 this.ResetActorScreens(report);
             }
@@ -247,6 +249,8 @@ namespace ODSForms.Controllers
                         List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
                         if (records != null) db.ReportSubstances.RemoveRange(records);
                     }
+
+                    ((Objects.Traveler)Session["TRAVELER"]).ItIsNil = false; //loaded no nil
                 }
                 else
                 {
@@ -256,6 +260,8 @@ namespace ODSForms.Controllers
                         var tt = uu.Where(a => a.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();
                         db.ReportSubstances.RemoveRange(tt);
                     }
+
+                    ((Objects.Traveler)Session["TRAVELER"]).ItIsNil = true; //loaded nil
 
                     //Prepare to delete all records in the Reportsbstances and block/hidde all screens in the workflow. Set the all the screen hits  to zero
                     //List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId).ToList();

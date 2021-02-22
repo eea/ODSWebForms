@@ -7,22 +7,26 @@
                 </li>
                 @{ if (ViewBag.CurrentPage > 1)
                     {
-                        <li class="@(ViewBag.CurrentPage == 2 ? "active" : "")" style="cursor:pointer">
-                            <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "SubstanceList")" id="tabSaveBtn">@ODSForms.Resources.Resource.btn_page2</a>
-                        </li>
-
-                        for (var i = 3; i < 15; i++)
+                        if (((ODSForms.Objects.Traveler)Session["TRAVELER"]).ItIsNil == false)
                         {
-                            if (i != 13)
+                            <li class="@(ViewBag.CurrentPage == 2 ? "active" : "")" style="cursor:pointer">
+                                <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "SubstanceList")" id="tabSaveBtn">@ODSForms.Resources.Resource.btn_page2</a>
+                            </li>
+
+                            for (var i = 3; i < 15; i++)
                             {
-                                if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
+                                if (i != 13)
                                 {
-                                    <li class="@(ViewBag.CurrentPage == i ? "active" : "")" style="cursor:pointer">
-                                        <a data-url="@(ViewBag.CurrentPage ==20 ? Url.Action("Index"): Url.Action("Save"))" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@(ODSForms.Resources.Resource.btn_page999.Replace("|-|", i.ToString()))</a>
-                                    </li>
+                                    if ((((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).Screens[i] == 1))
+                                    {
+                                        <li class="@(ViewBag.CurrentPage == i ? "active" : "")" style="cursor:pointer">
+                                            <a data-url="@(ViewBag.CurrentPage ==20 ? Url.Action("Index"): Url.Action("Save"))" data-returnurl="@Url.Action("Index", "Table" + i.ToString())" id="tabSaveBtn">@(ODSForms.Resources.Resource.btn_page999.Replace("|-|", i.ToString()))</a>
+                                        </li>
+                                    }
                                 }
                             }
                         }
+
                         if (ViewBag.CurrentPage > 1 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
                         {
                             /*<li class="@(ViewBag.CurrentPage == 15 ? "active" : "")">@Html.ActionLink(ODSForms.Resources.Resource.btn_page16, "Index", "CertifyCorrectness")</li>*/
@@ -30,7 +34,7 @@
                                 <a data-url="@Url.Action("Save")" data-returnurl="@Url.Action("Index", "CertifyCorrectness")" id="tabSaveBtn">@ODSForms.Resources.Resource.btn_page16</a>
                             </li>
                         }
-                        if (ViewBag.CurrentPage > 2 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1)
+                        if ((ViewBag.CurrentPage > 2 || ((ODSForms.Objects.Traveler)Context.Session["TRAVELER"]).ReportId != -1) && ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ItIsNil == false)
                         {
                             /*<li class="@(ViewBag.CurrentPage == 20 ? "active" : "")">@Html.ActionLink(ODSForms.Resources.Resource.label_run_qa, "Index", "RunQA")</li>*/
                             <li class="@(ViewBag.CurrentPage == 20 ? "active" : "")" style="cursor:pointer">
