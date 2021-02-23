@@ -313,7 +313,14 @@
                                                                         @row2.ErrCode (Warning)
                                                                     </td>}
                                                             }
-                                                            <td>@row2.Message</td>
+                                                            @if (row2.ErrCode.Equals("000806"))//WARNING
+                                                            {
+                                                                <td>@row2.Message @Model.Comment</td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td>@row2.Message</td>
+                                                            }
                                                             <td>@row2.Comment</td>
                                                         </tr>
                                                     }
