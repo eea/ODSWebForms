@@ -1,134 +1,64 @@
-﻿<body><h2>
-  <span>QA result</span>
-</h2>
-<div class="row">
-  <div class="col-lg-12">
-    Results from the QA/QC validations
-  </div>
-</div>
-<hr style="border-color:transparent;"/>
-  <div class="row">
-    <div class="col-lg-2"></div>
-    <div class="col-lg-8">
-      {blockerdesc}
-      <ul>
-        <li>
-          <span>
-            {blockercount}
-          </span>
-        </li>
-        <li>
-          <span>
-            {warningcount}
-          </span>
-        </li>
-      </ul>
+﻿<html>
+ <head>
+  <link type="text/css" rel="stylesheet" href="https://www.eionet.europa.eu/styles/eionet2007/screen.css" media="screen"/>
+  <link type="text/css" rel="stylesheet" href="https://www.eionet.europa.eu/styles/eionet2007/print.css" media="print" />
+  <link rel="stylesheet" type="text/css" href="https://www.eionet.europa.eu/styles/eionet2007/handheld.css" media="handheld" />
+  <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+  <link rel="stylesheet" href="~/Content/style.css">
+  <link rel="stylesheet" href="~/Content/site.css">
+  <style>
+   table{width:100%;}
+   .dataTable{margin-top:10px;}
+   tr { page-break-inside: auto; }
+   .head { font-weight:bold; }
+   td { page-break-inside: auto; }
+   ul {list-style-type: none;padding: 0;margin: 0;}
+   .tdNumeric {padding-right:5px;text-align: right;}
+   .spanMessage{font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center;}
+  </style>
+ </head>
+ <body>
+  <div class="container">
+   <!--div id="toolribbon">
+    <div id="lefttools"><!--https://www.eionet.europa.eu/styles/eionet2007/eealogo-1.gif-->
+     <div id="eealink" style="background: url(data:image/gif;base64,R0lGODlhEAAQAMQAAORHHOVSKudfOulrSOp3WOyDZu6QdvCchPGolfO0o/XBs/fNwfjZ0frl3/zy7////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAkAABAALAAAAAAQABAAAAVVICSOZGlCQAosJ6mu7fiyZeKqNKToQGDsM8hBADgUXoGAiqhSvp5QAnQKGIgUhwFUYLCVDFCrKUE1lBavAViFIDlTImbKC5Gm2hB0SlBCBMQiB0UjIQA7)">EEA</div>
     </div>
+   </div>
+   <div id="pagehead">
+    <img src="https://www.eionet.europa.eu/styles/eionet2007/top_graphic.gif" alt="Logo" id="logo"/>
+    <div id="networktitle">Eionet</div>
+    <div id="sitetitle">European Environment Information and Observation Network</div>
+    <div id="sitetagline">This service is part of Reportnet</div>
+   </div-->
+   <h2><span>QA result</span></h2>
+   <div class="row">
+    <div class="col-lg-12">Results from the QA/QC validations</div>
+   </div>
+   <hr style="border-color:transparent;"/>
+   <div class="row"><!-- Place for the result of the RunQA-->
     <div class="col-lg-2"></div>
+    <div class="col-lg-8">{Result}</div>
+    <div class="col-lg-2"></div>
+   </div>
+   <hr style="border-color:transparent;"/>
+   <div class="row"><!-- Place for report info-->
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">{TableReport}</div>
+    <div class="col-lg-2"></div>
+   </div>
+   <hr style="border-color:transparent;"/>
+   <div class="row"><!-- Place for substance list-->
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">{TableSubstance}</div>
+    <div class="col-lg-2"></div>
+   </div>
+   <hr style="border-color:transparent;"/>
+   <div class="row"><!-- Place for report description-->
+    <div class="col-lg-2"></div>
+    <div class="col-lg-8">{errorTableBody}</div>
+    <div class="col-lg-2"></div>
+   </div>
+   <hr style="border-color:transparent;"/>
   </div>
-  <div class="row">
-    <div class="col-lg-2"></div>
-    <div class="col-lg-8">
-      <table id="dataTable" border="1" style="width:100%;">
-        <thead class="thead-light">
-          <tr>
-            <th colspan="2" style="text-align:center;">1. Reporting undertaking</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td> ODS Number</td>
-            <td>{reportID}</td>
-          </tr>
-          <tr>
-            <td>Company Name</td>
-            <td>{CompanyName}</td>
-          </tr>
-          <tr>
-            <td>Company Address</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-          </tr>
-          {contactInfo}
-          <tr>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td> Report Status</td>
-            <td id="status" style="font-weight:bold;">
-              {status}
-            </td>
-          </tr>
-          <tr>
-            <td>Report Activities</td>
-            <td style="font-weight:bold;">
-              {selectedRole}
-            </td>
-          </tr>
-          <tr>
-            <td>Transaction Year</td>
-            <td style="font-weight:bold;">
-              {year}
-            </td>
-          </tr>
-          <tr>
-            <td>Date of submision</td>
-            <td style="font-weight:bold;">
-              {submissionDate}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="col-lg-2"></div>
-  </div>
-  <div class="col-lg-2"></div>
-
-  <div class="row" id="explanation" hidden="">
-    <br />
-    <div class="col-lg-2"></div>
-    <div class="col-lg-8">
-      <table id="dataTable" border="1" style="width:100%;">
-        <tbody>
-          <tr>
-            <td style="font-size: 75%;color:blue">
-              <sup style="color:black">1</sup> Please make sure that you press the 'certify correctness' button in the finish page of the webform, before submitting the report.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="col-lg-2"></div>
-  </div>
-  <br />
-  <div class="row">
-    <div class="col-lg-2"></div>
-    <div class="col-lg-8">
-      <table id="dataTable" border="1" style="width:100%;">
-        <thead class="thead-light">
-          <tr>
-            <th style="text-align:center;">2. Definition of substances</th>
-          </tr>
-        </thead>
-        <tbody>
-          {substances}
-        </tbody>
-      </table>
-    </div>
-    <div class="col-lg-2"></div>
-  </div>
-  <br />
-  <div class="row">
-    <div class="col-lg-2"></div>
-    <div class="col-lg-8">
-      {errorTableBody}
-    </div>
-    <div class="col-lg-2"></div>
-  </div>
-  <hr style="border-color:transparent;"/>
-    </body>
+ </body>
+</html>

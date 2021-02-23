@@ -237,6 +237,7 @@ namespace ODSForms.Controllers
 
                 //If the rol selected is Niler
                 var uu = db.ReportSubstances.ToList();
+
                 if (!(bool)report.actor_NoReporting)
                 {
                     //Get the new roles. use the same order to insert the roles as in the previousRoles list
@@ -245,9 +246,32 @@ namespace ODSForms.Controllers
                     List<int> notInTheNew = previousRoles.Where(p => !newRoles.Any(p2 => p2 == p)).ToList();
                     foreach (int rolId in notInTheNew)
                     {
-                        //Remove all records of this rol for the tables (sections)
-                        List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
-                        if (records != null) db.ReportSubstances.RemoveRange(records);
+                        long? repId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                        if (rolId == Constants.cteFeedstocker)
+                        {
+
+                            List<ProcessByQyt> records = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == repId && pbq.Process.type == "FDST").ToList();
+                            if (records != null)
+                            {
+                                db.ProcessByQyt.RemoveRange(records);
+                            }
+                        }
+                        else if (rolId == Constants.cteProcessUserAgent) {
+                            List<ProcessByQyt> records = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == repId && pbq.Process.type=="PAU").ToList();
+                            if (records != null)
+                            {
+                                db.ProcessByQyt.RemoveRange(records);
+                            }
+                        }
+                        else
+                        {
+                            //Remove all records of this rol for the tables (sections)
+                            List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
+                            if (records != null)
+                            {
+                                db.ReportSubstances.RemoveRange(records);
+                            }
+                        }
                     }
 
                     ((Objects.Traveler)Session["TRAVELER"]).ItIsNil = false; //loaded no nil

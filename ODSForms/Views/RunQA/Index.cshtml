@@ -216,9 +216,9 @@
                         {
                             foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
                             {
-                                switch (group.Key)
+                                switch (group.Key.Split('.')[0])
                                 {
-                                    case "7. Total imports from countries or territories outside EU":
+                                    case "7":
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -271,7 +271,7 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "8. Total Stocks":
+                                    case "8":
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -322,7 +322,7 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "9. Producer Stocks":
+                                    case "9":
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -397,7 +397,7 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "11. Exports to countries and territories outside EU":
+                                    case "11":
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -448,7 +448,7 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "12. PauFdst_Emissions":
+                                    case "12":
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -545,7 +545,7 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "15. Accounting Framework":
+                                    case "15":
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>

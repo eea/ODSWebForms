@@ -8,13 +8,13 @@ namespace ODSForms.Objects
     public class ConstantsQA
     {
 
-        public const string countOk = @"<span style=""background-color: green;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center"">OK</span><span><b>1. Blocking errors:</b> No potential errors have been found.</span>";
-        public const string blockerCount = @"<span style=""background-color: red;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center""> {count} </span><span><b>1. Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</ span >";
+        public const string countOk = @"<span style='background-color:green;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align:center'>OK</span><span><b>1. Blocking errors:</b> No potential errors have been found.</span>";
+        public const string blockerCount = @"<span style=""background-color:red;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align:center'> {count} </span><span><b>1. Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
 
-        public const string blockerdesc = @"<p><span style=""color: red; display: block"">Your delivery did not pass some important checks.In the following sections you will find more information on these errors.</span><span style=""color: red; font-weight: bold; display: block"">It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span></p>";
+        public const string blockerdesc = @"<p><span style='color: red;display: block'>Your delivery did not pass some important checks.In the following sections you will find more information on these errors.</span><span style='color: red;font-weight: bold;'>It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span></p>";
 
-        public const string countOkWarning = @"<span style=""background-color: green;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center"">OK</span><span><b>2. Potential errors:</b> No potential errors have been found.</span>";
-        public const string warningcount = @"<span style=""background-color: orange;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center""> {count} </span><span><b>2. Potential errors</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
+        public const string countOkWarning = @"<span style='background-color:green;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center'>OK</span><span><b>2. Potential errors:</b> No potential errors have been found.</span>";
+        public const string warningcount = @"<span style='background-color:orange;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center' class='spanMessage'> {count} </span><span><b>2. Potential errors</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
 
         public const string reportID = @"{reportid}";
         public const string companyName = @"{companyname}";
@@ -46,6 +46,9 @@ namespace ODSForms.Objects
         public const string errorTableBody2 = @"<tr><td>{row2Substance}</td><td>{row2UseType}</td>";
         public const string errorTableBody3If = @"<td style=""color: #FF0000""> {row2Quantity} ({row2CorrectQuantity})</td><td>{row2ErrCode} (Blocker)</td>";
         public const string errorTableBody3Else = @"<td style=""color: #FFA500""> {row2Quantity} ({row2CorrectQuantity})</td><td>{row2ErrCode} (Warning) </td>";
+
+        public const string errorCorrectQuantity = @"<td style=""color: #{Color}"">{row2Quantity}</td>";
+
         public const string errorTableBody3Message = @"<td>{row2Message}</td></tr>";
         public const string errorTableBody4 = @"</tbody></table><br/>";
 
@@ -65,8 +68,8 @@ namespace ODSForms.Objects
                                                     </tr>";
 
         //errorTable15:
-        public const string errorTableBody6TotalQA1 = @"<table id=""dataTable"" border=""1"" style=""width:100%"">
-                                                        <thead><tr><th style = ""text-align:center"" colspan='{colspanTH}'>{groupKey}</th></tr></thead><tbody>
+        public const string errorTableBody6TotalQA1 = @"<table id=""dataTable"" border=""1"" style='width:100%'>
+                                                        <thead><tr><th style ='text-align:center' colspan='{colspanTH}'>{groupKey}</th></tr></thead><tbody>
 <tr><td style=""width: 34%""></td>";
         public const string errorTableBody6TotalQA2 = @"<td>{row2Substance}</td>";
         public const string errorTableBody6TotalQA3 = @"</tr><tr><td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>";
@@ -76,6 +79,9 @@ namespace ODSForms.Objects
         public const string errorTableBody6TotalQA7 = @"</tr><tr><td>Check sum (Total Available - Total Sales/Use/Destruction)</td>";
         public const string errorTableBody6TotalQA8If = @"<td style=""color: #FF0000""> {a} </td>";
         public const string errorTableBody6TotalQA8Else = @"<td style=""color: #FFA500""> {a} </td>";
+
+        public const string tdQuantity = @"<td style='color: #{color};'> {a} </td>";
+
         public const string errorTableBody6TotalQA9 = @"</tr></tbody></table>";
         public const string commentsSection = @"<table id='dataTable' border='1' style='width:100%'><thead><tr><td style='font-weight:bold'>Comments</td></tr><tr><td>{modelComment}</td></tr></tbody></table>";
         public const string errorTableBody6TotalQA10 = @"<p style=""font-size:24px"">Reporting without errors</p>";
@@ -96,6 +102,56 @@ namespace ODSForms.Objects
         public const string errorTableBody2NewWarning = @"<td style=""color: #FFA500"">{row2Quantity} ({row2CorrectQuantity})</td>";
         public const string errorTableBody3IfNew = @"<td>{row2ErrCode} (Blocker)</td>";
         public const string errorTableBody3ElseNew = @"<td>{row2ErrCode} (Warning)</td>";
+
+        /// <summary>
+        /// New pattern
+        /// </summary>
+
+        public const string cteErrorsPart1="<span class='red block'>Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>";
+        public const string cteErrorsPart2="<span class='red-bold block'>It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>";
+
+        public const string cteNoBlocks = "<span><b>1. Blocking errors:</b> <span class='okCount'>OK</span>. No potential errors have been found.</span>";
+        public const string cteNoWarnings = "<span><b>2. Potential errors: </b><span class='okCount'>OK</span>. No potential errors have been found.</span>";
+        public const string cteBlockFounds = "<span><b>1. Blocking errors (<span class='blockerCount'>{BlockerCount}</span>):</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
+        public const string cteWarningsFounds = "<span><b>2. Potential errors (<span class='warningCount'>{WarningCount}</span>):</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
+        public const string cteSeparator = "<hr style='border-color:transparent;'/>";
+        public const string cteTable = "<table id='dataTable' border='1' style='width:100%;'>";
+        public const string cteHeadGroupKey = "<thead><tr><th style='text-align:center;' colspan='{Cols}'>{groupKey}</th></tr></thead>";
+        public const string cteHeadSubstances = "<thead class='thead-light'><tr><th style='text-align:center;'>2. Definition of substances</th></tr></thead>";
+        public const string cteHeadReport = "<thead class='thead-light'><tr><th colspan='2' style='text-align:center;'>1. Reporting undertaking</th></tr></thead>";
+        public const string cteTBody = "<tbody>";
+        public const string cteColsT7 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Source country</td><td>Customs procedure</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT8 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td><td>Comments</td></tr>";
+        public const string cteColsT9 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT11 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Destination Country</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT12 = "<tr class='head'><td>Substance</td><td>Process</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsCommon = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT15 = "";
+
+
+        public const string cteTR = "<tr>";
+        public const string cteTDClassed = "<td class='{Class}'>";
+        public const string cteTDSpan = "<td colspan='{Span}'>";
+        public const string cteTD = "<td>";
+        public const string cteTDFin = "</td>";
+        public const string cteTRFin = "</tr>";
+        public const string cteTBodyFin = "</tbody>";
+        public const string cteTableFin = "</table>";
+
+        public const string cteTRComments = "<tr><td colspan='{Cols}'><b>Comments: </b>{Comment}</td></tr>";
+
+
+        public const string cte15CabTD = "<td class='totalQA'></td>";
+        public const string cte15CabATD = "<td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>";
+        public const string cte15CabBTD = "<td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table14 + Table8 (at 31 Dec total)</td>";
+        public const string cte15CabTotalTD = "<td>Check sum (Total Available - Total Sales/Use/Destruction)</td>";
+        public const string cte15CabErrorTD = "<td>Error</td>";
+        public const string cte15CabErrorMTD = "<td>Error message</td>";
+        public const string cte15TRCommnets = "<td>Error message</td>";
+
+        public const string cteT15ErrorMessage = "Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.";
+        public const string cteT15ErrorMessageExtend = " Please provide an explanation in the comment box (on table 'finish').";
+
 
     }
 }
