@@ -7,29 +7,16 @@
   <link rel="stylesheet" href="~/Content/style.css">
   <link rel="stylesheet" href="~/Content/site.css">
   <style>
-   table{width:100%;}
-   .dataTable{margin-top:10px;}
-   tr { page-break-inside: auto; }
-   .head { font-weight:bold; }
-   td { page-break-inside: auto; }
+   table{page-break-inside: avoid;width:100%;border:1px solid #000000;border-spacing: 0px;border-collapse: collapse;}
+   tr {page-break-inside: avoid;border:1px solid #000000;page-break-before:auto;}
+   td { page-break-inside: avoid;  border:1px solid #000000;padding: 3px;}
+   th { page-break-inside: avoid;  border:1px solid #000000;padding: 3px;}
    ul {list-style-type: none;padding: 0;margin: 0;}
-   .tdNumeric {padding-right:5px;text-align: right;}
    .spanMessage{font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center;}
   </style>
  </head>
- <body>
+ <body style=' page-break-inside: auto; '>
   <div class="container">
-   <!--div id="toolribbon">
-    <div id="lefttools"><!--https://www.eionet.europa.eu/styles/eionet2007/eealogo-1.gif-->
-     <div id="eealink" style="background: url(data:image/gif;base64,R0lGODlhEAAQAMQAAORHHOVSKudfOulrSOp3WOyDZu6QdvCchPGolfO0o/XBs/fNwfjZ0frl3/zy7////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAkAABAALAAAAAAQABAAAAVVICSOZGlCQAosJ6mu7fiyZeKqNKToQGDsM8hBADgUXoGAiqhSvp5QAnQKGIgUhwFUYLCVDFCrKUE1lBavAViFIDlTImbKC5Gm2hB0SlBCBMQiB0UjIQA7)">EEA</div>
-    </div>
-   </div>
-   <div id="pagehead">
-    <img src="https://www.eionet.europa.eu/styles/eionet2007/top_graphic.gif" alt="Logo" id="logo"/>
-    <div id="networktitle">Eionet</div>
-    <div id="sitetitle">European Environment Information and Observation Network</div>
-    <div id="sitetagline">This service is part of Reportnet</div>
-   </div-->
    <h2><span>QA result</span></h2>
    <div class="row">
     <div class="col-lg-12">Results from the QA/QC validations</div>

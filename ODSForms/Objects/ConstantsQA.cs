@@ -68,7 +68,7 @@ namespace ODSForms.Objects
                                                     </tr>";
 
         //errorTable15:
-        public const string errorTableBody6TotalQA1 = @"<table id=""dataTable"" border=""1"" style='width:100%'>
+        public const string errorTableBody6TotalQA1 = @"<table id=""dataTable"" style='width:100%'>
                                                         <thead><tr><th style ='text-align:center' colspan='{colspanTH}'>{groupKey}</th></tr></thead><tbody>
 <tr><td style=""width: 34%""></td>";
         public const string errorTableBody6TotalQA2 = @"<td>{row2Substance}</td>";
@@ -110,22 +110,22 @@ namespace ODSForms.Objects
         public const string cteErrorsPart1="<span class='red block'>Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>";
         public const string cteErrorsPart2="<span class='red-bold block'>It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>";
 
-        public const string cteNoBlocks = "<span><b>1. Blocking errors:</b> <span class='okCount'>OK</span>. No potential errors have been found.</span>";
-        public const string cteNoWarnings = "<span><b>2. Potential errors: </b><span class='okCount'>OK</span>. No potential errors have been found.</span>";
-        public const string cteBlockFounds = "<span><b>1. Blocking errors (<span class='blockerCount'>{BlockerCount}</span>):</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
-        public const string cteWarningsFounds = "<span><b>2. Potential errors (<span class='warningCount'>{WarningCount}</span>):</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
+        public const string cteNoBlocks = "<span style='font-weight:bold;'>1. Blocking errors:</span> <span class='okCount'>OK</span>. <span>No potential errors have been found.</span>";
+        public const string cteNoWarnings = "<span style='font-weight:bold;'>2. Potential errors: </span><span class='okCount'>OK</span>. <span>No potential errors have been found.</span>";
+        public const string cteBlockFounds = "<span style='font-weight:bold;'>1. Blocking errors (<span class='blockerCount'>{BlockerCount}</span>):</span> <span>The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
+        public const string cteWarningsFounds = "<span style='font-weight:bold;'>2. Potential errors (<span class='warningCount'>{WarningCount}</span>):</span> <span>The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
         public const string cteSeparator = "<hr style='border-color:transparent;'/>";
-        public const string cteTable = "<table id='dataTable' border='1' style='width:100%;'>";
-        public const string cteHeadGroupKey = "<thead><tr><th style='text-align:center;' colspan='{Cols}'>{groupKey}</th></tr></thead>";
-        public const string cteHeadSubstances = "<thead class='thead-light'><tr><th style='text-align:center;'>2. Definition of substances</th></tr></thead>";
-        public const string cteHeadReport = "<thead class='thead-light'><tr><th colspan='2' style='text-align:center;'>1. Reporting undertaking</th></tr></thead>";
+        public const string cteTable = "<table id='dataTable' border='1' style='width:100%;margin-top:10px;'>";
+        public const string cteHeadGroupKey = "<thead><tr><th style='text-align:center;font-weight:bold;' colspan='{Cols}'>{groupKey}</th></tr></thead>";
+        public const string cteHeadSubstances = "<thead class='thead-light'><tr><th style='text-align:center;font-weight:bold;'>2. Definition of substances</th></tr></thead>";
+        public const string cteHeadReport = "<thead class='thead-light'><tr><th colspan='2' style='text-align:center;font-weight:bold;'>1. Reporting undertaking</th></tr></thead>";
         public const string cteTBody = "<tbody>";
-        public const string cteColsT7 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Source country</td><td>Customs procedure</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
-        public const string cteColsT8 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td><td>Comments</td></tr>";
-        public const string cteColsT9 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
-        public const string cteColsT11 = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Destination Country</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
-        public const string cteColsT12 = "<tr class='head'><td>Substance</td><td>Process</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
-        public const string cteColsCommon = "<tr class='head'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT7 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Source country</td><td>Customs procedure</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT8 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td><td>Comments</td></tr>";
+        public const string cteColsT9 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT11 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Destination Country</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT12 = "<tr style='font-weight:bold;'><td>Substance</td><td>Process</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsCommon = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
         public const string cteColsT15 = "";
 
 
@@ -133,6 +133,7 @@ namespace ODSForms.Objects
         public const string cteTDClassed = "<td class='{Class}'>";
         public const string cteTDSpan = "<td colspan='{Span}'>";
         public const string cteTD = "<td>";
+        public const string cteTDNumeric = "<td style='padding-right:5px;text-align: right;'>";
         public const string cteTDFin = "</td>";
         public const string cteTRFin = "</tr>";
         public const string cteTBodyFin = "</tbody>";

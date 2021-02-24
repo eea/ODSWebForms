@@ -162,7 +162,7 @@ namespace ODSForms.Controllers
                         table12section = record.table12section.ToString();
                         comment = db.ODSReporting.Where(odsr => odsr.idODSReporting == pModel.ReportId).FirstOrDefault().PauFdstcomments;
 
-                        if (record.errCode != "001203" && record.errCode != "001204")
+                        if (record.errCode != "001203" && record.errCode != "001204" && record.errCode != "001206" && record.errCode != "001207")
                         {
                             t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().comment;
                             t12processComment += ((t12processComment != "") ? "\n" : "") + db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().containment;
@@ -426,141 +426,7 @@ namespace ODSForms.Controllers
             myModel = loadData(myModel);
 
             string htmlpathern = System.IO.File.ReadAllText(Server.MapPath("~/Content/pathernQA.txt"));
-            /*
-            if (myModel.BlockerCount != 0)
-            {
-                htmlpathern = htmlpathern.Replace("{blockerdesc}", ((myModel.BlockerCount != 0) ? ConstantsQA.blockerdesc : ""));
-                htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.blockerCount.Replace("{count}", myModel.BlockerCount.ToString()));
-            }
-            else
-            {
-                htmlpathern = htmlpathern.Replace("{blockerdesc}", "");
-                htmlpathern = htmlpathern.Replace("{blockercount}", ConstantsQA.countOk);
-            }
-
-            htmlpathern = htmlpathern.Replace("{warningcount}", ((myModel.WarningCount == 0) ? ConstantsQA.countOkWarning : ConstantsQA.warningcount.Replace("{count}", myModel.WarningCount.ToString())));
-            htmlpathern = htmlpathern.Replace("{reportID}", myModel.CompanyCode);
-            htmlpathern = htmlpathern.Replace("{CompanyName}", myModel.CompanyName);
-
-            //Contact info
-            var contactinfo = "";
-            foreach (var contact in myModel.ContanctInfo)
-            {
-                contactinfo += ConstantsQA.contactInfo.Replace("{person}", contact.ContactPerson).Replace("{telephone}", contact.Telephone).Replace("{faxNumber}", contact.FaxNumber).Replace("{contactEmail}", contact.Email);
-            }
-            htmlpathern = htmlpathern.Replace("{contactInfo}", contactinfo);
-
-            //Report info
-            htmlpathern = htmlpathern.Replace("{status}", myModel.Status);
-            htmlpathern = htmlpathern.Replace("{selectedRole}", myModel.SelectedRole);
-            htmlpathern = htmlpathern.Replace("{year}", myModel.Year);
-            htmlpathern = htmlpathern.Replace("{submissionDate}", ((myModel.DateOfSubmission.HasValue) ? myModel.DateOfSubmission.Value.ToShortDateString() : ""));
-
-            //substances
-            var substancesAux = "";
-            foreach (var record in myModel.Substances)
-            {
-                substancesAux += ConstantsQA.substanceLine.Replace("{recordCode}", record.Code + ((record.Virgin) ? " (virgin)" : " (non - virgin)"));
-            }
-            htmlpathern = htmlpathern.Replace("{substances}", substancesAux);
-
-            //errorTableBody:
-            var htmlpathernErrorTable11 = "";
-            var htmlpathernErrorTable12 = "";
-            var htmlpathernErrorTable15 = "";
-
-            if (myModel.Validation.Count() != 0)
-            {
-                foreach (var group in myModel.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
-                {
-                    if (group.Key != "15. Accounting Framework")
-                    {
-                        if (group.Key != "12. PauFdst_Emissions")
-                        {
-                            htmlpathernErrorTable11 += ConstantsQA.errorTableBody1.Replace("{groupKey}", group.Key);
-                            foreach (var row in group.GroupBy(g => g.ErrCode))
-                            {
-                                foreach (var substance in myModel.Substances)
-                                {
-                                    var row2 = row.Where(r => r.Substance.ToLower() == (substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).ToLower()).First();
-                                    htmlpathernErrorTable11 += ConstantsQA.errorTableBody2New.Replace("{row2Substance}", row2.Substance).Replace("{row2UseType}", row2.UseType);
-                                    string color = ConstantsQA.warningColor;
-                                    string errLevel = " (Warning)";
-                                    if (row2.ErrLevel == "BLOCKER")
-                                    {
-                                        color = ConstantsQA.blockerColor;
-                                        errLevel = " (Blocker)";
-                                    }
-
-                                    htmlpathernErrorTable11 += ConstantsQA.tdQuantityFail.Replace("{Color}", color).Replace("{row2Quantity}", getFormatedString(row2.Quantity)).Replace("{row2CorrectQuantity}", getFormatedString(row2.CorrectQuantity));
-                                    htmlpathernErrorTable11 += ConstantsQA.tdErrorCode.Replace("{row2ErrCode}", row2.ErrCode + errLevel);
-                                    htmlpathernErrorTable11 += ConstantsQA.errorTableBody3Message.Replace("{row2Message}", row2.Message);
-                                }
-                            }
-                            htmlpathernErrorTable11 += ConstantsQA.errorTableBody4;
-                        } //end if(group.Key != "12. PauFdst_Emissions")
-                        else /////table 12. Feedstock and process agent use within the reporting undertaking/////
-                        {
-                            htmlpathernErrorTable12 += ConstantsQA.errorTableBody5;
-                            foreach (var row in group.GroupBy(g => g.ErrCode))
-                            {
-                                foreach (var substance in myModel.Substances)
-                                {
-                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
-                                    if (row.Select(r => r.Substance.ToLower()).Contains(fullName))
-                                    {
-                                        var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
-                                        htmlpathernErrorTable12 += ConstantsQA.errorTableBody2.Replace("{row2Substance}", row2.Substance).Replace("{row2UseType}", row2.UseType);
-                                        htmlpathernErrorTable12 += ConstantsQA.errorCorrectQuantity.Replace("{Color}", ((row2.ErrLevel == "BLOCKER") ? ConstantsQA.blockerColor : ConstantsQA.warningColor)).Replace("{row2Quantity}", getFormatedString(row2.Quantity) + "(" + getFormatedString(row2.CorrectQuantity) + ")");
-                                        htmlpathernErrorTable12 += ConstantsQA.tdErrorCode.Replace("{row2ErrCode}", row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)"));
-                                        htmlpathernErrorTable12 += ConstantsQA.errorTableBody3Message.Replace("{row2Message}", row2.Message);
-                                    }
-                                }
-                            }
-                            htmlpathernErrorTable12 += ConstantsQA.errorTableBody4.ToString();
-                        }
-                    }
-                    else //////////////////table 15. Accounting Framework//////////////////////
-                    {
-
-                        var rowGrouped = group.GroupBy(g => g.ErrCode);
-                        string a2 = "";
-                        string a4 = "";
-                        string a6 = "";
-                        string a8 = "";
-                        int colspanN = group.GroupBy(g => g.ErrCode).Max().Count() + 1;
-                        foreach (var row in rowGrouped)
-                        {
-                            //colspanN = row.Count();
-                            foreach (var substance in myModel.Substances)
-                            {
-                                string fullName =(substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
-                                if (row.Select(r => r.Substance.ToLower()).Contains(fullName)) {
-                                    var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
-                                    a2 += ConstantsQA.errorTableBody6TotalQA2.Replace("{row2Substance}", row2.Substance);
-                                    a4 += ConstantsQA.errorTableBody6TotalQA4.Replace("{row2Quantity}", getFormatedString(row2.Quantity));
-                                    a6 += ConstantsQA.errorTableBody6TotalQA6.Replace("{row2CorrectQuantity}", getFormatedString(row2.CorrectQuantity));
-                                    decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                    a8 += ConstantsQA.tdQuantity.Replace("{Color}", ((row2.ErrLevel == "BLOCKER") ? ConstantsQA.blockerColor : ConstantsQA.warningColor)).Replace("{a}", a.ToString("#.##"));
-                                }
-                            }
-                        }
-                        htmlpathernErrorTable15 = ConstantsQA.errorTableBody6TotalQA1.Replace("{groupKey}", group.Key).Replace("{colspanTH}", (colspanN).ToString()) + a2;
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA3 + a4;
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA5 + a6;
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA7 + a8;
-                        htmlpathernErrorTable15 += ConstantsQA.errorTableBody6TotalQA9;
-                        htmlpathernErrorTable15 += ConstantsQA.separator;
-                        htmlpathernErrorTable15 += ConstantsQA.commentsSection.Replace("{modelComment}", myModel.Comment);
-
-                    } //end if (group.Key != "15. Accounting Framework")
-
-                } //end foreach
-            }
-            else
-            {
-                htmlpathernErrorTable11 += ConstantsQA.errorTableBody6TotalQA10;
-            }*/
+        
             string html = "";
             string section = "";
             string sectionRows = "";
@@ -650,7 +516,7 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantityInt + "(" + correctQuantityInt + ")" + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Comment + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTD + ((row2.ErrCode == "000805" || row2.ErrCode == "000806") ? myModel.Comment : row2.Comment) + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTRFin;
                             }
                         }
@@ -665,7 +531,7 @@ namespace ODSForms.Controllers
                                 var quantity = "";
 
                                 correctQuantity = ((row2.CorrectQuantity.StartsWith("-")) ? "0" : row2.CorrectQuantity).Split('.')[0];
-                                quantity = ((row2.CorrectQuantity.StartsWith("-")) ? "0" : row2.CorrectQuantity).Split('.')[0];
+                                quantity = ((row2.Quantity.StartsWith("-")) ? "0" : row2.Quantity).Split('.')[0];
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
@@ -718,7 +584,7 @@ namespace ODSForms.Controllers
                                 }
                                 else {
                                     sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                    sectionRows += ConstantsQA.cteTD + myModel.clearDescription(row2.UseType.Trim()) + "<br/>" + row2.T12processComment + ConstantsQA.cteTDFin;
+                                    sectionRows += ConstantsQA.cteTD + myModel.clearDescription(row2.UseType.Trim()) + ": " + row2.T12processComment +  ConstantsQA.cteTDFin;
                                 }
                                 if (row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) {
                                     if (row2.Table12Section.Equals("121"))
@@ -741,7 +607,8 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTRFin;
                             }
                         }
-                        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "<b>Comments: </b>" + group.FirstOrDefault().Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+                        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + "Comments: " + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+                        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + group.FirstOrDefault().Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
                     case "15":
