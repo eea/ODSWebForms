@@ -516,7 +516,7 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantityInt + "(" + correctQuantityInt + ")" + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + ((row2.ErrCode == "000805" || row2.ErrCode == "000806") ? myModel.Comment : row2.Comment) + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTD + ((row2.ErrCode == "000805" || row2.ErrCode == "000806") ? "" : row2.Comment) + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTRFin;
                             }
                         }
