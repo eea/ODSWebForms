@@ -216,6 +216,7 @@
                         {
                             foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
                             {
+                                bool providedCommentaries = false; 
                                 switch (group.Key.Split('.')[0])
                                 {
                                     case "7":
@@ -236,6 +237,7 @@
                                                     <td><b>Error code</b></td>
                                                     <td class="messageQA"><b>Error message</b></td>
                                                 </tr>
+
                                                 @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                 {
                                                     foreach (var row2 in row)
@@ -264,8 +266,18 @@
                                                                     </td>}
                                                             }
                                                             <td>@row2.Message</td>
+                                                            @if (row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703"))
+                                                            {
+                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
+                                                            }
                                                         </tr>
                                                     }
+                                                }
+                                                @if (providedCommentaries)
+                                                {
+                                                    <tr>
+                                                        <td colspan="7"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
+                                                    </tr>
                                                 }
                                             </tbody>
                                         </table>
@@ -288,6 +300,7 @@
                                                     <td class="messageQA"><b>Error message</b></td>
                                                     <td><b>Comments</b></td>
                                                 </tr>
+                                                
                                                 @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                 {
                                                     foreach (var row2 in row)
@@ -318,14 +331,27 @@
 
                                                             @if (row2.ErrCode.Equals("000805") || row2.ErrCode.Equals("000806"))
                                                             {
+                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
                                                                 <td></td>
+                                                            } else if(row2.ErrCode.Equals("000801") || row2.ErrCode.Equals("000802"))
+                                                            {
+                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
+                                                                <td>@row2.Comment</td>
                                                             }
-                                                            else {
+                                                            else
+                                                            {
                                                                 <td>@row2.Comment</td>
                                                             }
                                                         </tr>
                                                     }
                                                 }
+                                                
+                                                @if ( providedCommentaries )
+                                                {
+                                                    <tr>
+                                                        <td colspan="6"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
+                                                    </tr>
+                                                }          
                                             </tbody>
                                         </table>
                                         <br />
@@ -449,8 +475,18 @@
                                                                     </td>}
                                                             }
                                                             <td>@row2.Message</td>
+                                                            @if (row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103"))
+                                                            {
+                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
+                                                            }
                                                         </tr>
                                                     }
+                                                }
+                                                @if (providedCommentaries)
+                                                {
+                                                    <tr>
+                                                        <td colspan="7"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
+                                                    </tr>
                                                 }
                                             </tbody>
                                         </table>
@@ -675,12 +711,12 @@
                                                         }
                                                     }
                                                 </tr>
-                                                <tr>
+                                                <!--<tr>
                                                     <td colspan="100"><b>Comment</b></td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="100">@Model.Comment</td>
-                                                </tr>
+                                                </tr>-->
                                             </tbody>
                                         </table>
                                         <br />
@@ -742,6 +778,19 @@
                         {
                             <p class="h3">Reporting without errors</p>
                         }
+
+                        <table id="dataTable" border="1" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:center;" colspan="8"><b>@ODSForms.Resources.Resource.prqa_finishComment</b></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>@Model.Comment</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     }
                 </div>
                 <div class="col-lg-2"></div>

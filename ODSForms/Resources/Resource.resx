@@ -1140,4 +1140,10 @@
   <data name="msg_FileSaved" xml:space="preserve">
     <value>Data is saved successfully.</value>
   </data>
+  <data name="prqa_checkFinalCommentaries" xml:space="preserve">
+    <value>There is a lack of information which requires a justification in the Comments field of the table Finish</value>
+  </data>
+  <data name="prqa_finishComment" xml:space="preserve">
+    <value>Comment of the Finish table</value>
+  </data>
 </root>

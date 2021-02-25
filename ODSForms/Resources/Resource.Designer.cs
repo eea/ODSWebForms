@@ -2761,6 +2761,24 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a There is a lack of information which requires a justification in the Comments field of the table Finish.
+        /// </summary>
+        public static string prqa_checkFinalCommentaries {
+            get {
+                return ResourceManager.GetString("prqa_checkFinalCommentaries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comment of the Finish table.
+        /// </summary>
+        public static string prqa_finishComment {
+            get {
+                return ResourceManager.GetString("prqa_finishComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Incomplete.
         /// </summary>
         public static string prqa_Incomplete {
