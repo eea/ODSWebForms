@@ -27,7 +27,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <StartPageUrl>?language=En&amp;envelope=https://bdr-test.eionet.europa.eu/ods/de/40643/envx65hqw&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=40643&amp;file_id=Ozone_Depleting_Substances.xml</StartPageUrl>
+          <StartPageUrl>?language=En&amp;envelope=https://bdr-test.eionet.europa.eu/ods/de/1049/envydeo2w&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=1049&amp;file_id=Ozone_Depleting_Substances__1.xml</StartPageUrl>
           <StartAction>SpecificPage</StartAction>
           <AspNetDebugging>True</AspNetDebugging>
           <SilverlightDebugging>False</SilverlightDebugging>

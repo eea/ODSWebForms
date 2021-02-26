@@ -14,7 +14,7 @@ namespace ODSForms.Objects
     {
         protected ODSDB db = new ODSDB();
 
-        private List<string> _errors;
+        private List<string> _errors = new List<string>();
 
         private bool storeInDB()
         {
@@ -100,6 +100,10 @@ namespace ODSForms.Objects
             catch (Exception ex)
             {
                 Log.error("loadFromXML error on load " + ex.Message + "(" + ex.Source + ")");
+
+                foreach (string message in _errors) {
+                    Log.error("-> Associated error:" + message);
+                }
                 throw ex;
             }
 

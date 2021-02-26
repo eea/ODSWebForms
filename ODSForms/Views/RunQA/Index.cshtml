@@ -266,9 +266,9 @@
                                                                     </td>}
                                                             }
                                                             <td>@row2.Message</td>
-                                                            @if (row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703"))
+                                                            @if ((row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703")) && (Model.Comment == null || Model.Comment == ""))
                                                             {
-                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
+                                                                providedCommentaries = true;
                                                             }
                                                         </tr>
                                                     }
@@ -475,17 +475,17 @@
                                                                     </td>}
                                                             }
                                                             <td>@row2.Message</td>
-                                                            @if (row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103"))
+                                                            @if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (Model.Comment == null || Model.Comment == ""))
                                                             {
-                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
+                                                                providedCommentaries = true;
                                                             }
                                                         </tr>
-                                                    }
-                                                }
+                                                                    }
+                                                                }
                                                 @if (providedCommentaries)
                                                 {
                                                     <tr>
-                                                        <td colspan="7"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
+                                                        <td colspan="6"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
                                                     </tr>
                                                 }
                                             </tbody>

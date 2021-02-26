@@ -480,6 +480,7 @@ namespace ODSForms.Controllers
             {
                 section = "";
                 sectionRows = "";
+                bool providedCommentaries = false;
                 switch (group.Key.Split('.')[0])
                 {
                     case "7":
@@ -496,7 +497,15 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER")? " (Blocker)":" (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTRFin;
+                                if((row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703")) && (myModel.Comment == null || myModel.Comment == ""))
+                                {
+                                    providedCommentaries = true; 
+                                }
                             }
+                        }
+                        if (providedCommentaries)
+                        {
+                            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         }
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT7 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
@@ -516,9 +525,27 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantityInt + "(" + correctQuantityInt + ")" + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + ((row2.ErrCode == "000805" || row2.ErrCode == "000806") ? "" : row2.Comment) + ConstantsQA.cteTDFin;
+                                
+                                sectionRows += ConstantsQA.cteTD;
+                                if (row2.ErrCode == "000805" || row2.ErrCode == "000806")
+                                {
+                                    providedCommentaries = true;
+                                    
+                                }
+                                else if ((row2.ErrCode == "000801" || row2.ErrCode == "000802") && (myModel.Comment == null || myModel.Comment == ""))
+                                {
+                                    providedCommentaries = true;
+                                    sectionRows += row2.Comment;
+                                }
+                                else {
+                                    sectionRows += row2.Comment;
+                                }
+                                sectionRows += ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTRFin;
                             }
+                        }
+                        if (providedCommentaries) {
+                            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}","6") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         }
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT8 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
@@ -565,6 +592,10 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTRFin;
+                                if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (myModel.Comment == null || myModel.Comment == ""))
+                                {
+                                    providedCommentaries = true;
+                                }
                             }
                         }
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;

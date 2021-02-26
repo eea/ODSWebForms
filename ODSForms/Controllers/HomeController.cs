@@ -257,8 +257,8 @@ namespace ODSForms.Controllers
                 }
                 catch (Exception ex)
                 {
-                    Log.error("HomeCotroller:index Error in the getting of the report with the XML format: " + ex.Message);
-                    Log.info("HomeCotroller:index A new one will be generated");
+                    Log.error("HomeCotroller: index Error creating the report with the XML format: " + ex.Message);
+                    Log.info("HomeCotroller: index A new one will be generated");
                     createNew = true;
                     //throw ex;
                 }
