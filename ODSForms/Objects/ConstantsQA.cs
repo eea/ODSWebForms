@@ -119,6 +119,7 @@ namespace ODSForms.Objects
         public const string cteHeadGroupKey = "<thead><tr><th style='text-align:center;font-weight:bold;' colspan='{Cols}'>{groupKey}</th></tr></thead>";
         public const string cteHeadSubstances = "<thead class='thead-light'><tr><th style='text-align:center;font-weight:bold;'>2. Definition of substances</th></tr></thead>";
         public const string cteHeadReport = "<thead class='thead-light'><tr><th colspan='2' style='text-align:center;font-weight:bold;'>1. Reporting undertaking</th></tr></thead>";
+        public const string cteHeadComments = "<thead class='thead-light'><tr><th style='text-align:center;font-weight:bold;'>Comments of the Finish table</th></tr></thead>";
         public const string cteTBody = "<tbody>";
         public const string cteColsT7 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Source country</td><td>Customs procedure</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
         public const string cteColsT8 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td><td>Comments</td></tr>";

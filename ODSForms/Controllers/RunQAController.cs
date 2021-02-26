@@ -674,9 +674,8 @@ namespace ODSForms.Controllers
                             rowError = ConstantsQA.cteTR + ConstantsQA.cte15CabErrorTD + rowError + ConstantsQA.cteTRFin;
                             string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend: "");
                             rowErrorM =ConstantsQA.cteTR + ConstantsQA.cteTD + ConstantsQA.cteTDFin + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                            string rowComment = ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", (colspanN + 1).ToString()) + "Comments" + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                            rowComment += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", (colspanN+1).ToString()) + myModel.Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                            sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM + rowComment;
+                            
+                            sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM;
                         }
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN+1).ToString()).Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT15 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
@@ -701,10 +700,10 @@ namespace ODSForms.Controllers
                 }
                 html += section;
             }
-
-
+            string rowComment = ConstantsQA.cteTable + ConstantsQA.cteHeadComments;
+            rowComment += ConstantsQA.cteTBody + ConstantsQA.cteTR + ConstantsQA.cteTD + myModel.Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+            html += rowComment;
             htmlpathern = htmlpathern.Replace("{errorTableBody}", html);
-            // htmlpathern = htmlpathern.Replace("{errorTableBody}", htmlpathernErrorTable11 + htmlpathernErrorTable12 + htmlpathernErrorTable15);
 
             PdfDocument pdfDocument = new PdfDocument();
             PdfDocument pdf = PdfGenerator.GeneratePdf(htmlpathern, PageSize.A4, 70);
