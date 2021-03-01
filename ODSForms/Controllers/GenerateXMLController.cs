@@ -916,7 +916,7 @@ namespace ODSForms.Controllers
             serializer.Serialize(stream, xml);
 
             stream.Position = 0;
-            return File(stream, "application/xml", ((bool)odsReporting.actor_NoReporting) ? "Ozone_Depleting_Substances_NIL.xml" : "Ozone_Depleting_Substances.xml");
+            return File(stream, "application/xml", ((Traveler)Session["TRAVELER"]).FileName);
 
         }
     }

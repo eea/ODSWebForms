@@ -27,7 +27,7 @@
         errMsg_ErrorInBDR = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorinBDR)";
         errMsg_ErrorInAJAX = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorInAJAX)";
         errMsg_ErrorInXML = "@Html.Raw(ODSForms.Resources.Resource.errMsg_ErrorInXML)";
-        defaultFileName = "@System.Web.Configuration.WebConfigurationManager.AppSettings["DEFAULTFILENAME"]";
+        defaultFileName = "@Html.Raw(((ODSForms.Objects.Traveler)Session["TRAVELER"]).FileName)";
 
         var hideTimeout = 1000; //how many ms to wait before hiding after displaying
 
