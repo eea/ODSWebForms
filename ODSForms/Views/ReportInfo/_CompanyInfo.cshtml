@@ -1,63 +1,51 @@
 ﻿@model ODSForms.Models.ReportInfo
 
 <div class="row" id="CompanyInfo">
-    <div class="col-lg-6">
+    <div class="col-lg-7">
         <div class="row">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-10"><i>@ODSForms.Resources.Resource.p1_usertext2</i></div>
+            <div class="col-lg-11"><i>@ODSForms.Resources.Resource.p1_usertext2</i></div>
             <div class="col-lg-1"></div>
         </div>
         <div class="row" style="display:none">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">@ODSForms.Resources.Resource.companyId</div>
-            <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.code, new { @readonly = "readonly" })</div>
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">@ODSForms.Resources.Resource.companyId</div>
+            <div class="col-lg-7">@Html.TextBoxFor(o => o.Company.code, new { @readonly = "readonly" })</div>
+            <div class="col-lg-2"></div>
         </div>
         <div class="row">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">@ODSForms.Resources.Resource.companyName</div>
-            <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.name, new { @readonly = "readonly" })</div>
-
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">@ODSForms.Resources.Resource.companyName</div>
+            <div class="col-lg-9"> @Html.TextBoxFor(o => o.Company.name, new { @readonly = "readonly", @size = 75 })</div>
         </div>
         <div class="row">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">@ODSForms.Resources.Resource.companyAddress</div>
-            <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.address, new { @readonly = "readonly", @style = "width:250px%;" }) - @Html.TextBoxFor(o => o.Company.city, new { @readonly = "readonly" , @style = "width:100px;" })</div>
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">@ODSForms.Resources.Resource.companyAddress</div>
+            <div class="col-lg-9"> @Html.TextBoxFor(o => o.Company.address, new { @readonly = "readonly", @style = "width:250px%;", @size = 75 }) - @Html.TextBoxFor(o => o.Company.city, new { @readonly = "readonly", @style = "width:100px;" })</div>
         </div>
         <div class="row">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">@ODSForms.Resources.Resource.postalCode</div>
-            <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.postalCode, new { @readonly = "readonly" })</div>
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">@ODSForms.Resources.Resource.postalCode</div>
+            <div class="col-lg-7">@Html.TextBoxFor(o => o.Company.postalCode, new { @readonly = "readonly" })</div>
+            <div class="col-lg-2"></div>
         </div>
         <div class="row" style="display:none;">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">Region</div>
-            <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.region, new { @readonly = "readonly" })</div>
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">Region</div>
+            <div class="col-lg-7">@Html.TextBoxFor(o => o.Company.region, new { @readonly = "readonly" })</div>
+            <div class="col-lg-2"></div>
         </div>
         <div class="row">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">@ODSForms.Resources.Resource.country</div>
-            <div class="col-lg-6"> @Html.TextBoxFor(o => o.Company.country, new { @readonly = "readonly", @style = "width:25px;" }) - @Html.TextBoxFor(o => o.Company.Countries.name, new { @readonly = "readonly", @style = "width:135px;" }) </div>
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">@ODSForms.Resources.Resource.country</div>
+            <div class="col-lg-7"> @Html.TextBoxFor(o => o.Company.country, new { @readonly = "readonly", @style = "width:25px;" }) - @Html.TextBoxFor(o => o.Company.Countries.name, new { @readonly = "readonly", @style = "width:135px;" }) </div>
+            <div class="col-lg-2"></div>
         </div>
         <div class="row">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">@ODSForms.Resources.Resource.p_EoriCode</div>
-            <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.EoriCode, new { @readonly = "readonly"})</div>
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">@ODSForms.Resources.Resource.p_EoriCode</div>
+            <div class="col-lg-7">@Html.TextBoxFor(o => o.Company.EoriCode, new { @readonly = "readonly"})</div>
+            <div class="col-lg-2"></div>
         </div>
         <div class="row" style="display:none;">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-4">@ODSForms.Resources.Resource.p_VatCode</div>
-            <div class="col-lg-6">@Html.TextBoxFor(o => o.Company.VatCode)</div>
-            <div class="col-lg-1"></div>
+            <div class="col-lg-3">@ODSForms.Resources.Resource.p_VatCode</div>
+            <div class="col-lg-7">@Html.TextBoxFor(o => o.Company.VatCode)</div>
+            <div class="col-lg-2"></div>
         </div>
     </div>
-    <div class="col-lg-6" id="CompanyInfo">
+    <div class="col-lg-5" id="CompanyInfo">
         <!--Contacts-->
         <div>
             <h1><span>@ODSForms.Resources.Resource.contactPerson</span></h1>
