@@ -31,7 +31,7 @@ namespace ODSForms.Models
         {
             get
             {
-                return "http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd";
+                return this.noNamespaceSchemaLocationField;
             }
             set
             {
