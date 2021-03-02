@@ -11,6 +11,8 @@ namespace ODSForms.Models
     {
         private string _selectedRole = "";
         private string _status = "";
+        private int _codStatus = "";
+
         private List<ODSEntities.ReportSubstances> _selectedSubstances = new List<ODSEntities.ReportSubstances>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         private List<ODSEntities.ValidationMessages> _validationMessages = new List<ValidationMessages>();
@@ -46,6 +48,12 @@ namespace ODSForms.Models
         {
             get { return _status; }
             set { _status = value; }
+        }
+
+        public int CodStatus
+        {
+            get { return _codStatus; }
+            set { _codStatus = value; }
         }
 
 

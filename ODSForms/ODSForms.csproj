@@ -240,6 +240,7 @@
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
     <Compile Include="Models\Checker.cs" />
+    <Compile Include="Models\GenerateNILXMLModel.cs" />
     <Compile Include="Models\JSONResponseModel.cs" />
     <Compile Include="Models\LoadReportModel.cs" />
     <Compile Include="Models\GenerateXMLModel.cs" />

@@ -63,6 +63,7 @@ namespace ODSForms.Controllers
             ODSReporting myReport = db.ODSReporting.Find(pModel.ReportId);
             var statusID = myReport.status;
             pModel.Status = myReport.M_Status.status;
+            pModel.CodStatus = myReport.status;
             pModel.SelectedRole = this.GetRoleNames(pModel.ReportId);
             
             Validation validation = myReport.Validation.ToList().Last();
@@ -459,7 +460,11 @@ namespace ODSForms.Controllers
             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Status" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Status + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Activities" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.SelectedRole + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Transaction Year" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Year + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Date of submision" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + ((myModel.DateOfSubmission.HasValue) ? myModel.DateOfSubmission.Value.ToShortDateString() : "") + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+            if (myModel.CodStatus == Constants.cteSubmitted)
+            {
+                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Date of submision" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + ((myModel.DateOfSubmission.HasValue) ? myModel.DateOfSubmission.Value.ToShortDateString() : "") + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+            }
+            
             section = ConstantsQA.cteTable + ConstantsQA.cteHeadReport + ConstantsQA.cteTBody + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
             htmlpathern = htmlpathern.Replace("{TableReport}", section);
 
@@ -527,10 +532,9 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 
                                 sectionRows += ConstantsQA.cteTD;
-                                if (row2.ErrCode == "000805" || row2.ErrCode == "000806")
+                                if ((row2.ErrCode == "000805" || row2.ErrCode == "000806") && (row2.Comment == null || row2.Comment == "") && (myModel.Comment == null || myModel.Comment == ""))
                                 {
                                     providedCommentaries = true;
-                                    
                                 }
                                 else if ((row2.ErrCode == "000801" || row2.ErrCode == "000802") && (myModel.Comment == null || myModel.Comment == ""))
                                 {
@@ -640,7 +644,7 @@ namespace ODSForms.Controllers
                         }
                         sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + "Comments: " + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + group.FirstOrDefault().Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", ConstantsQA.cteNewlabelT12) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
                     case "15":
                         int colspanN = group.GroupBy(g => g.ErrCode).Max().Count();

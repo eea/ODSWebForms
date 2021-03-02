@@ -129,7 +129,7 @@ namespace ODSForms.Objects
         public const string cteColsCommon = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
         public const string cteColsT15 = "";
 
-
+        public const string cteNewlabelT12 = "12. Feedstock and process agent use within the reporting undertaking";
         public const string cteTR = "<tr>";
         public const string cteTDClassed = "<td class='{Class}'>";
         public const string cteTDSpan = "<td colspan='{Span}'>";
