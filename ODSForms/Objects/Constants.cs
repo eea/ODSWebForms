@@ -64,5 +64,10 @@ namespace ODSForms.Objects
         //For the TolatStocks, the codes of the for feedstock use in EU, and feedstock use outside EU
         //Those literals come from the old app
         public static List<int> arrTSuseType = ConfigurationManager.AppSettings["TSUSETYPE"].ToString().Split(',').Select(Int32.Parse).ToList();
+
+
+        public const string cteMakeUp = "4";
+        public const string cteEmmisions = "5";
+
     }
 }

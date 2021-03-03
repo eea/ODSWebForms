@@ -11,7 +11,7 @@ namespace ODSForms.Models
     {
         private string _selectedRole = "";
         private string _status = "";
-        private int _codStatus = "";
+        private int _codStatus = 0;
 
         private List<ODSEntities.ReportSubstances> _selectedSubstances = new List<ODSEntities.ReportSubstances>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
