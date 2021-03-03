@@ -162,7 +162,7 @@ namespace ODSForms.Controllers
                         table12section = record.table12section.ToString();
                         comment = db.ODSReporting.Where(odsr => odsr.idODSReporting == pModel.ReportId).FirstOrDefault().PauFdstcomments;
 
-                        if (record.errCode != "001203" && record.errCode != "001204" && record.errCode != "001206" && record.errCode != "001207")
+                        if (record.errCode != "001203" && record.errCode != "001204")
                         {
                             t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().comment;
                             t12processComment += ((t12processComment != "") ? "\n" : "") + db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().containment;
@@ -527,7 +527,7 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 
                                 sectionRows += ConstantsQA.cteTD;
-                                if (row2.ErrCode == "000805" || row2.ErrCode == "000806")
+                                if ((row2.ErrCode == "000805" || row2.ErrCode == "000806") && (myModel.Comment == null || myModel.Comment == ""))
                                 {
                                     providedCommentaries = true;
                                     
@@ -598,6 +598,10 @@ namespace ODSForms.Controllers
                                 }
                             }
                         }
+                        if (providedCommentaries)
+                        {
+                            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "6") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+                        }
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
                     case "12":
@@ -640,7 +644,7 @@ namespace ODSForms.Controllers
                         }
                         sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + "Comments: " + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + group.FirstOrDefault().Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", Resources.Resource.p12_h2) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
                     case "15":
                         int colspanN = group.GroupBy(g => g.ErrCode).Max().Count();
