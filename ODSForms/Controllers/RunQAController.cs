@@ -363,7 +363,7 @@ namespace ODSForms.Controllers
                     db.LicenseProcess.Remove(oldLicense);
                 }
                 //Load the new ones
-                if (jObject[companyCode].Count() > 0 && jObject[companyCode][year].Count() > 0)
+                if (jObject[companyCode].Count() > 0 && jObject[companyCode][year] !=null &&  jObject[companyCode][year].Count() > 0)
                 {
                     Log.info("loadLicenseProcess: Insert licenses for the company(" + companyCode + ") and year(" + year + ")");
                     foreach (var child in jObject[companyCode][year].Children())
