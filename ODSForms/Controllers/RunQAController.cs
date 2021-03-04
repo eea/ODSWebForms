@@ -163,7 +163,7 @@ namespace ODSForms.Controllers
                         table12section = record.table12section.ToString();
                         comment = db.ODSReporting.Where(odsr => odsr.idODSReporting == pModel.ReportId).FirstOrDefault().PauFdstcomments;
 
-                        if (record.errCode != "001203" && record.errCode != "001204")
+                        if (record.errCode != "001203" && record.errCode != "001204" && record.errCode != "001205")
                         {
                             t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().comment;
                             t12processComment += ((t12processComment != "") ? "\n" : "") + db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().containment;
