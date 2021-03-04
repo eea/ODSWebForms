@@ -66,6 +66,12 @@ namespace ODSForms.Controllers
                 ViewData["itIsNil"] = true;
             }
 
+            ViewData["reportSubmitted"] = false;
+            if (db.ODSReporting.First(x => x.idODSReporting == id).status == Constants.cteSubmitted) //cteSubmitted = 4
+            {
+                ViewData["reportSubmitted"] = true;
+            }
+
             return View(myModel);
         }
 
@@ -78,7 +84,10 @@ namespace ODSForms.Controllers
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 db.ODSReporting.First(x => x.idODSReporting == reportId).comments = pForm["Comment"].ToString();
                 db.ODSReporting.First(x => x.idODSReporting == reportId).status = Int32.Parse(pForm["Status"]);
-                db.ODSReporting.First(x => x.idODSReporting == reportId).submissionDate = DateTime.Today;
+                if (db.ODSReporting.First(x => x.idODSReporting == reportId).status == Constants.cteSubmitted) //cteSubmitted = 4
+                {
+                    db.ODSReporting.First(x => x.idODSReporting == reportId).submissionDate = DateTime.Today;
+                }
                 storeInDB();
             }
             catch (Exception ex)

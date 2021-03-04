@@ -71,7 +71,9 @@
                 <strong>
                     <script>
                         var f = new Date();
-                        document.write('@ODSForms.Resources.Resource.dateOfSubmission ' + f.getFullYear() + '-' + (f.getMonth()+1)  + "-" + f.getDate());
+                        if (@ViewData["reportSubmitted"].ToString().ToLower() == true) {
+                            document.write('@ODSForms.Resources.Resource.dateOfSubmission ' + f.getFullYear() + '-' + (f.getMonth() + 1) + "-" + f.getDate());
+                        }
                     </script>
                 </strong>
             </div>
