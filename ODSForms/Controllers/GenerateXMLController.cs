@@ -957,7 +957,7 @@ namespace ODSForms.Controllers
             xml.GeneralReportData.Company.NoReporting = ((bool)pODSReporting.actor_NoReporting);
 
             string submissionDate = "";
-            if (((DateTime?)pODSReporting.submissionDate).ToString() != null)
+            if (((DateTime?)pODSReporting.submissionDate).ToString() != null && ((DateTime?)pODSReporting.submissionDate).ToString() != "")
             {
                 submissionDate = ((DateTime)pODSReporting.submissionDate).ToString("yyyy-MM-dd");
             }
