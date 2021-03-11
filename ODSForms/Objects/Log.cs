@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Web.Configuration;
-
+using System.Web.SessionState;
 
 namespace ODSForms.Objects
 {
@@ -17,7 +19,7 @@ namespace ODSForms.Objects
     /// 5-Info mode
     /// 6-Debug mode
     /// </summary>
-    public static class Log
+    public static class Log 
     {
 
         private static int getLevel()
@@ -47,8 +49,14 @@ namespace ODSForms.Objects
         /// </summary>
         /// <param name="pMessage">Info to store</param>
         public static void info(String pMessage)
+
         {
-            if (Int32.Parse(WebConfigurationManager.AppSettings["LOGLEVEL"]) <= 5) write("INFO", pMessage);
+            MethodBase method = new StackFrame(2, false).GetMethod();
+            string name = "[" + System.Web.HttpContext.Current.Session["INFOCCODE"] + "]";
+            if (method.Name != "lambda_method") { 
+                name += ((method.DeclaringType != null) ? "[" + method.DeclaringType.Name + "]" : "") + "[" + method.Name + "]";
+            }
+            if (getLevel() <= 5) write("INFO", name + "  " + pMessage);
 
         }
         /// <summary>
@@ -57,7 +65,13 @@ namespace ODSForms.Objects
         /// <param name="pMessage">Warning to store</param>
         public static void warning(String pMessage)
         {
-            if (Int32.Parse(WebConfigurationManager.AppSettings["LOGLEVEL"]) <= 4) write("WARNING", pMessage);
+            MethodBase method = new StackFrame(2, false).GetMethod();
+            string name = "[" + System.Web.HttpContext.Current.Session["INFOCCODE"] + "]";
+            if (method.Name != "lambda_method")
+            {
+                name += ((method.DeclaringType != null) ? "[" + method.DeclaringType.Name + "]" : "") + "[" + method.Name + "]";
+            }
+            if (getLevel() <= 4) write("WARNING",  name + pMessage);
 
         }
         /// <summary>
@@ -66,7 +80,13 @@ namespace ODSForms.Objects
         /// <param name="pMessage">Error to store</param>
         public static void error(String pMessage)
         {
-            if (Int32.Parse(WebConfigurationManager.AppSettings["LOGLEVEL"]) <= 3) write("ERROR", pMessage);
+            MethodBase method = new StackFrame(2, false).GetMethod();
+            string name = "[" + System.Web.HttpContext.Current.Session["INFOCCODE"] + "]";
+            if (method.Name != "lambda_method")
+            {
+                name += ((method.DeclaringType != null) ? "[" + method.DeclaringType.Name + "]" : "") + "[" + method.Name + "]";
+            }
+            if (getLevel() <= 3) write("ERROR",  name + pMessage);
 
         }
         /// <summary>
@@ -75,7 +95,13 @@ namespace ODSForms.Objects
         /// <param name="pMessage">Error to store</param>
         public static void critical(String pMessage)
         {
-            if (Int32.Parse(WebConfigurationManager.AppSettings["LOGLEVEL"]) <= 2) write("CRITICAL", pMessage);
+            MethodBase method = new StackFrame(2, false).GetMethod();
+            string name = "[" + System.Web.HttpContext.Current.Session["INFOCCODE"] + "]";
+            if (method.Name != "lambda_method")
+            {
+                name += ((method.DeclaringType != null) ? "[" + method.DeclaringType.Name + "]" : "") + "[" + method.Name + "]";
+            }
+            if (getLevel() <= 2) write("CRITICAL",  name +pMessage);
 
         }
         /// <summary>
@@ -84,7 +110,13 @@ namespace ODSForms.Objects
         /// <param name="pMessage">Error to store</param>
         public static void panic(String pMessage)
         {
-            if (Int32.Parse(WebConfigurationManager.AppSettings["LOGLEVEL"]) <= 1) write("PANIC", pMessage);
+            MethodBase method = new StackFrame(2, false).GetMethod();
+            string name = "[" + System.Web.HttpContext.Current.Session["INFOCCODE"] + "]";
+            if (method.Name != "lambda_method")
+            {
+                name += ((method.DeclaringType != null) ? "[" + method.DeclaringType.Name + "]" : "") + "[" + method.Name + "]";
+            }
+            if (getLevel() <= 1) write("PANIC",   name +pMessage);
 
         }
 

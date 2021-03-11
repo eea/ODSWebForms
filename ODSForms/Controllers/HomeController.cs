@@ -87,7 +87,7 @@ namespace ODSForms.Controllers
                     throw ex;
                 }
             }
-            
+            Session["INFOCCODE"] = companyCode; //Just to show in the log
             //Eliminate previous session to regenerate it
             if (Session["TRAVELER"] != null) Session.Remove("TRAVELER");
             Objects.Traveler _traveldata = new Objects.Traveler();
