@@ -127,7 +127,7 @@
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
 
-    <script>
+<script>
         var languageArray = ["BG", "CS", "DA", "DE", "EL", "EN", "ES", "ET", "FI", "FR", "GA", "HR", "HU", "IT", "LT", "LV", "MT", "NL", "PL", "PT", "RO", "SK", "SL", "SV"];
 
         //This function adds the xfReadOnly class to the div element with the chosen language
@@ -159,7 +159,7 @@
             }
         }
 
-        function readCookie(name) {
+        /*function readCookie(name) {
 
             var nameEQ = name + "=";
             var cookieArray = document.cookie.split(';');
@@ -176,16 +176,17 @@
 
             return "en";
 
-        }
+        }*/
 
-        var languageCookie = readCookie("Language");
+        //var languageCookie = readCookie("Language");
+        var languageCookie = "@Html.Raw(((ODSForms.Objects.Traveler)Session["TRAVELER"]).Language.ToLower())";
 
         var idDiv = "lan_div_" + languageCookie;
         selectLanguageXfReadOnly(idDiv);
         var idBtn = "lan_div_" + languageCookie + "-value";
         selectLanguageBtnDisabled(idBtn);
 
-    </script>
+</script>
 
     <!--<div id="pagefoot" style="max-width: none;">
         <p><a href="mailto:helpdesk@eionet.europa.eu">E-mail</a> | <a href="mailto:helpdesk@eionet.europa.eu?subject=Feedback%20from%20the%20WebQ2%20website">Feedback</a></p>

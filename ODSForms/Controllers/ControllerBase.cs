@@ -56,6 +56,7 @@ namespace ODSForms.Controllers
             {
                 Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(language);
                 Thread.CurrentThread.CurrentUICulture = new CultureInfo(language);
+                ((Traveler)Session["TRAVELER"]).Language = language;
             }
             HttpCookie cookie = new HttpCookie("Language");
             cookie.Value = language;
