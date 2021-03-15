@@ -27,7 +27,7 @@
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="name" Type="nvarchar" MaxLength="50" />
+          <Property Name="name" Type="nvarchar" MaxLength="250" />
           <Property Name="country" Type="int" />
           <Property Name="address" Type="nvarchar" MaxLength="250" />
         </EntityType>
@@ -119,6 +119,7 @@
           <Property Name="useWithinReporting" Type="nvarchar(max)" />
           <Property Name="PauFdstcomments" Type="nvarchar" MaxLength="2000" />
           <Property Name="creationDate" Type="date" />
+          <Property Name="envelope" Type="nvarchar" MaxLength="25" />
         </EntityType>
         <EntityType Name="Process">
           <Key>
@@ -140,7 +141,7 @@
           <Property Name="idODSReporting" Type="bigint" />
           <Property Name="idProcessCode" Type="int" />
           <Property Name="code" Type="nvarchar" MaxLength="15" />
-          <Property Name="comment" Type="nvarchar" MaxLength="250" />
+          <Property Name="comment" Type="nvarchar" MaxLength="500" />
           <Property Name="containment" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="ReportSections">
@@ -230,7 +231,7 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="level" Type="nvarchar" MaxLength="10" />
-          <Property Name="date" Type="date" />
+          <Property Name="date" Type="datetime" />
           <Property Name="message" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="UseTypes">
@@ -270,10 +271,10 @@
           <Property Name="idUsetype" Type="int" />
           <Property Name="value" Type="decimal" Precision="15" Scale="5" />
           <Property Name="correctValue" Type="decimal" Precision="15" Scale="5" />
-          <Property Name="sourceCountry" Type="nvarchar" MaxLength="20" />
+          <Property Name="sourceCountry" Type="nvarchar" MaxLength="50" />
+          <Property Name="customsProcedure" Type="nvarchar" MaxLength="50" />
+          <Property Name="table12section" Type="int" />
           <Property Name="destinationCountry" Type="nvarchar" MaxLength="20" />
-          <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
-			<Property Name="table12section" Type="int" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -718,7 +719,7 @@
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="country" Type="Int32" />
           <Property Name="address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Countries" Relationship="Self.FK_CompaniesLazy_Countries" FromRole="CompaniesLazy" ToRole="Countries" />
@@ -798,6 +799,7 @@
           <NavigationProperty Name="SubstancesInReport" Relationship="ODSModel.FK_SubstancesInReport_ODSReporting" FromRole="ODSReporting" ToRole="SubstancesInReport" />
           <Property Name="PauFdstcomments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
           <Property Name="creationDate" Type="DateTime" Precision="0" />
+          <Property Name="envelope" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
@@ -805,7 +807,7 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="code" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
-          <Property Name="comment" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="containment" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="idODSReporting" Type="Int64" />
           <Property Name="idProcessCode" Type="Int32" />
@@ -880,7 +882,7 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="level" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="date" Type="DateTime" Precision="0" />
+          <Property Name="date" Type="DateTime" Precision="3" />
           <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="UseTypes">
@@ -924,9 +926,9 @@
           <Property Name="idUsetype" Type="Int32" />
           <Property Name="value" Type="Decimal" Precision="15" Scale="5" />
           <Property Name="correctValue" Type="Decimal" Precision="15" Scale="5" />
-          <Property Name="sourceCountry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="sourceCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="destinationCountry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="customsProcedure" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
 	      <Property Name="table12section" Type="Int32" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
@@ -1499,6 +1501,7 @@
           <EntitySetMapping Name="ODSReporting">
             <EntityTypeMapping TypeName="ODSModel.ODSReporting">
               <MappingFragment StoreEntitySet="ODSReporting">
+                <ScalarProperty Name="envelope" ColumnName="envelope" />
                 <ScalarProperty Name="creationDate" ColumnName="creationDate" />
                 <ScalarProperty Name="PauFdstcomments" ColumnName="PauFdstcomments" />
                 <ScalarProperty Name="idODSReporting" ColumnName="idODSReporting" />
