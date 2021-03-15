@@ -41,6 +41,7 @@ namespace ODSEntities
         public string useWithinReporting { get; set; }
         public string PauFdstcomments { get; set; }
         public Nullable<System.DateTime> creationDate { get; set; }
+        public string envelope { get; set; }
     
         public virtual Companies Companies { get; set; }
         public virtual ICollection<ContactInfo> ContactInfo { get; set; }
