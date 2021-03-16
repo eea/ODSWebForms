@@ -58,7 +58,8 @@ namespace ODSForms.Controllers
                 { 
                     companyCode = Request.Params["companyId"];
                     countryCode = ((Request.Params.AllKeys.Contains("country")) ? Request.Params["country"] : "it");
-                    language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN");
+                    //language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN");
+                    language = Session["TRAVELER"] != null ? ((Objects.Traveler)Session["TRAVELER"]).Language : "EN";
                     obligation = ((Request.Params.AllKeys.Contains("obligation")) ? Request.Params["obligation"] : "");
                     envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
                     schema = ((Request.Params.AllKeys.Contains("schema")) ? Request.Params["schema"] : "");
@@ -272,7 +273,7 @@ namespace ODSForms.Controllers
                 {
                     company = myCompany.id,
                     useWithinReporting = "",
-                    xml_lang = "EN",
+                    xml_lang = Session["TRAVELER"] != null ? ((Objects.Traveler)Session["TRAVELER"]).Language : "EN",
                     status = 3, //At this point the report is no complete
                     creationDate = DateTime.Now,
                     actorFeedstock = false,
