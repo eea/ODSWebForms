@@ -36,14 +36,8 @@ namespace ODSForms.Controllers
                         Response.Redirect("~/?language=En&amp;envelope=https://bdr.eionet.europa.eu/ods/be/23/envxmlvg&amp;obligation=http://rod.eionet.europa.eu/obligations/213&amp;schema=http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd&amp;companyId=23");
                     else
                     {
-                        if (Session["DOOMREQUEST"] != null)
-                            Session["DOOMREQUEST"] += "/Home: " + Request.Url.ToString() + " (" + Request.QueryString + ")";
-                        else
-                            Session.Add("DOOMREQUEST", "Home: " + Request.Url.ToString() + " (" + Request.QueryString + ")");
-                        Response.Redirect("~/Checker");
-                        //Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+                        Response.Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                     }
-
                     Response.Close();
 
                 }
@@ -57,17 +51,35 @@ namespace ODSForms.Controllers
                 try
                 { 
                     companyCode = Request.Params["companyId"];
-                    countryCode = ((Request.Params.AllKeys.Contains("country")) ? Request.Params["country"] : "it");
-                    //language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN");
-                    language = Session["TRAVELER"] != null ? ((Objects.Traveler)Session["TRAVELER"]).Language : "EN";
-                    obligation = ((Request.Params.AllKeys.Contains("obligation")) ? Request.Params["obligation"] : "");
+                    Log.info("companyId in request " + companyCode);
+                    language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN").Substring(0,2);
+                    
+                    Log.info("Languaje in request " + language);
+                    //Set the lenguaje in this step.
+                    System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.CreateSpecificCulture(language);
+                    System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(language);
+
                     envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
+                    Log.info("Envelope in request " + envelope);
+                    if (envelope != "" && envelope.Replace("//", "/").Split('/').Length >= 3) {
+                        if (db.Countries.Where(c => c.code == envelope.Replace("//", "/").Split('/')[3]) != null)
+                        {
+                            countryCode = envelope.Replace("//", "/").Split('/')[3];
+                        }
+                        else {
+                            countryCode = "";
+                        }
+                    }
+                    else {
+                        countryCode = "";
+                    }
+                    Log.info("CountryCode in request " + countryCode);
+                    obligation = ((Request.Params.AllKeys.Contains("obligation")) ? Request.Params["obligation"] : "");
                     schema = ((Request.Params.AllKeys.Contains("schema")) ? Request.Params["schema"] : "");
                     originalRequest = Request.ServerVariables["URL"] + "?" + Request.ServerVariables["QUERY_STRING"];
                 }
                 catch (Exception ex)
                 {
-                   
                     throw ex;
                 }
             }
