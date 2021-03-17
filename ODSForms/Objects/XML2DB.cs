@@ -365,7 +365,7 @@ namespace ODSForms.Objects
                             string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
                             Log.info("loadIndustrialRationalisation Company: " + country + "/" + company + "/" + address);
                             //Should we check the subject description value when it is "other"??
-                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + escape(company) + "' and Company/CompanyAddress='" + escape(address) + "']");
                             Log.info("loadIndustrialRationalisation selectedCompanies.Count: " + selectedCompanies.Count.ToString());
                             if (selectedCompanies.Count > 1)
                             {
@@ -533,7 +533,7 @@ namespace ODSForms.Objects
                             string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
                             Log.info("loadTotalRecieved Company: " + country + "/" + company + "/" + address);
                             //Should we check the subject description value when it is "other"??
-                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country.Replace("'", "&apos;") + "' and Company/CompanyName='" + escape(company) + "' and Company/CompanyAddress='" + escape(address) + "']");
                             Log.info("loadTotalRecieved selectedCompanies.Count: " + selectedCompanies.Count.ToString());
                             if (selectedCompanies.Count > 1)
                             {
@@ -860,7 +860,7 @@ namespace ODSForms.Objects
                             string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
                             Log.info("loadSalesEUMarket Company: " + country + "/" + company + "/" + address);
                             //Should we check the subject description value when it is "other"??
-                            XmlNodeList selectedCompanies = pNode.SelectNodes("SaleEUQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + company + "' and Company/CompanyAddress='" + address + "']");
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("SaleEUQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + escape(company) + "' and Company/CompanyAddress='" + escape(address) + "']");
                             Log.info("loadSalesEUMarket selectedCompanies.Count: " + selectedCompanies.Count.ToString());
                             if (selectedCompanies.Count > 1)
                             {
@@ -1387,6 +1387,17 @@ namespace ODSForms.Objects
         {
             return db.ReportSections.Where(rs => rs.num == pNum).First().id;
         }
+
+        /// <summary>
+        /// XPath doesn't support some characters, they must be escaped.
+        /// </summary>
+        /// <param name="pText"></param>
+        /// <returns></returns>
+        private string escape(String pText) {
+            String cleantext = pText.Replace("'","&apos;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&quot;");
+            return cleantext;
+        }
+
     }
 
     public class XMLValidationException : Exception
