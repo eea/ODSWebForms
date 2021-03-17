@@ -1394,7 +1394,7 @@ namespace ODSForms.Objects
         /// <param name="pText"></param>
         /// <returns></returns>
         private string escape(String pText) {
-            String cleantext = pText.Replace("'","&apos;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&quot;");
+            String cleantext = pText.Replace("'","&apos;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("""", "&quot;");
             return cleantext;
         }
 
