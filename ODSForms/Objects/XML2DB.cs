@@ -533,7 +533,7 @@ namespace ODSForms.Objects
                             string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
                             Log.info("loadTotalRecieved Company: " + country + "/" + company + "/" + address);
                             //Should we check the subject description value when it is "other"??
-                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country.Replace("'", "&apos;") + "' and Company/CompanyName='" + escape(company) + "' and Company/CompanyAddress='" + escape(address) + "']");
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("CompanyQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + escape(company) + "' and Company/CompanyAddress='" + escape(address) + "']");
                             Log.info("loadTotalRecieved selectedCompanies.Count: " + selectedCompanies.Count.ToString());
                             if (selectedCompanies.Count > 1)
                             {
