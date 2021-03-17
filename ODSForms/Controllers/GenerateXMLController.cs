@@ -497,11 +497,11 @@ namespace ODSForms.Controllers
                     var substanceCode = "";
                     if (reportSubstance.Substances.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + " (virgin)";
+                        substanceCode = reportSubstance.Substances.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + " (non-virgin)";
+                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
                     }
 
                     oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode.Value = substanceCode;
