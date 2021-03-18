@@ -52,12 +52,14 @@ namespace ODSForms.Controllers
                 { 
                     companyCode = Request.Params["companyId"];
                     Log.info("companyId in request " + companyCode);
-                    language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN").Substring(0,2);
+                    language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN").Substring(0,2).ToLower();
                     
                     Log.info("Languaje in request " + language);
                     //Set the lenguaje in this step.
-                    System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.CreateSpecificCulture(language);
-                    System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(language);
+                    System.Globalization.CultureInfo cultureInfo = System.Globalization.CultureInfo.GetCultureInfo(language);
+                    System.Threading.Thread.CurrentThread.CurrentUICulture = cultureInfo;
+                    System.Threading.Thread.CurrentThread.CurrentCulture = cultureInfo;
+                    base.Initialize(HttpContext.Request.RequestContext);
 
                     envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
                     Log.info("Envelope in request " + envelope);
