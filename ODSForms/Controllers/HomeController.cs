@@ -52,9 +52,10 @@ namespace ODSForms.Controllers
                 { 
                     companyCode = Request.Params["companyId"];
                     Log.info("companyId in request " + companyCode);
-                    language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN").Substring(0,2).ToLower();
+                    language = ((Request.Params.AllKeys.Contains("language")) ? Request.Params["language"] : "EN").ToLower();
                     
                     Log.info("Languaje in request " + language);
+                    language = ((language.Length > 2) ? language.Substring(0, 2) : language);
                     //Set the lenguaje in this step.
                     System.Globalization.CultureInfo cultureInfo = System.Globalization.CultureInfo.GetCultureInfo(language);
                     System.Threading.Thread.CurrentThread.CurrentUICulture = cultureInfo;
@@ -63,17 +64,12 @@ namespace ODSForms.Controllers
 
                     envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
                     Log.info("Envelope in request " + envelope);
+                    countryCode = "";
                     if (envelope != "" && envelope.Replace("//", "/").Split('/').Length >= 3) {
                         if (db.Countries.Where(c => c.code == envelope.Replace("//", "/").Split('/')[3]) != null)
                         {
                             countryCode = envelope.Replace("//", "/").Split('/')[3];
                         }
-                        else {
-                            countryCode = "";
-                        }
-                    }
-                    else {
-                        countryCode = "";
                     }
                     Log.info("CountryCode in request " + countryCode);
                     obligation = ((Request.Params.AllKeys.Contains("obligation")) ? Request.Params["obligation"] : "");

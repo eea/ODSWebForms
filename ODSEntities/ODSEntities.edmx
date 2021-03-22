@@ -141,8 +141,8 @@
           <Property Name="idODSReporting" Type="bigint" />
           <Property Name="idProcessCode" Type="int" />
           <Property Name="code" Type="nvarchar" MaxLength="15" />
-          <Property Name="comment" Type="nvarchar" MaxLength="500" />
-          <Property Name="containment" Type="nvarchar" MaxLength="250" />
+          <Property Name="comment" Type="nvarchar" MaxLength="2000" />
+          <Property Name="containment" Type="nvarchar" MaxLength="2000" />
         </EntityType>
         <EntityType Name="ReportSections">
           <Key>
@@ -807,8 +807,8 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="code" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
-          <Property Name="comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="containment" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="comment" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="containment" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
           <Property Name="idODSReporting" Type="Int64" />
           <Property Name="idProcessCode" Type="Int32" />
           <NavigationProperty Name="ODSReporting" Relationship="ODSModel.FK_ProcessByQyt_ODSReporting" FromRole="ProcessByQyt" ToRole="ODSReporting" />
