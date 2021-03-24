@@ -166,8 +166,19 @@ function fncGetXMLFile() {
         success: function (data) {
             var type = "application/xml";
             var filename = defaultFileName
-            var blob = getFileFromBLOB([data], filename, type);
-            fncUploadXMLToBDR(blob, filename);
+            if (data.startsWith("<?xml")) {
+                var blob = getFileFromBLOB([data], filename, type);
+                fncUploadXMLToBDR(blob, filename);
+            }
+            else if (data.startsWith("<html")) {
+                alert("ODS session is lost. The data will be not uploaded in BDR.");
+                $('#overlay').css("display", "none");
+                window.location.href = urlEnvelope;
+            }
+            else {
+                alert(errMsg_ErrorInXML);
+                $('#overlay').css("display", "none");
+            }
         },
         error: function () {
             alert(errMsg_ErrorInXML);
@@ -185,8 +196,19 @@ function fncGetXMLFileAndGo() {
         success: function (data) {
             var type = "application/xml";
             var filename = defaultFileName
-            var blob = getFileFromBLOB([data], filename, type);
-            fncUploadXMLToBDRAndClose(blob, filename);
+            if (data.startsWith("<?xml")) {
+                var blob = getFileFromBLOB([data], filename, type);
+                fncUploadXMLToBDRAndClose(blob, filename);
+            }
+            else if (data.startsWith("<html")) {
+                alert("ODS session is lost. The data will be not uploaded in BDR.");
+                $('#overlay').css("display", "none");
+                window.location.href = urlEnvelope;
+            }
+            else {
+                alert(errMsg_ErrorInXML);
+                $('#overlay').css("display", "none");
+            }
         },
         error: function () {
             alert(errMsg_ErrorInXML);

@@ -263,6 +263,8 @@ namespace ODSForms.Controllers
                     reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
                     Log.info("HomeCotroller:index  XML stored.");
                     report = db.ODSReporting.Find(reportId);
+                    report.envelope = _traveldata.Envelope;
+                    storeInDB();
                     year = report.transactionYear.ToString();
                     Log.info("HomeCotroller:index XML successfully obtained.");
                 }
@@ -294,7 +296,8 @@ namespace ODSForms.Controllers
                     actor_ProcessAgent = false,
                     actor_Producer = false,
                     transactionYear = DateTime.Now.Year - 1,
-                    transactionYear_valid = true
+                    transactionYear_valid = true,
+                    envelope = _traveldata.Envelope
                 };
 
                 this.db.ODSReporting.Add(report);

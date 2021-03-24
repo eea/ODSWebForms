@@ -799,7 +799,7 @@
           <NavigationProperty Name="SubstancesInReport" Relationship="ODSModel.FK_SubstancesInReport_ODSReporting" FromRole="ODSReporting" ToRole="SubstancesInReport" />
           <Property Name="PauFdstcomments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
           <Property Name="creationDate" Type="DateTime" Precision="0" />
-          <Property Name="envelope" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="envelope" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
