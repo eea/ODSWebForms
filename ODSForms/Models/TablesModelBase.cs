@@ -16,7 +16,7 @@ namespace ODSForms.Models
 
         public string getHash(bool pCreate)
         {
-            if (pCreate) {
+            /*if (pCreate) {
                 Random random = new Random(DateTime.Now.Millisecond);
                 
                 string newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
@@ -26,6 +26,10 @@ namespace ODSForms.Models
                 }
                 _hash = newHash;
             }
+            return _hash;*/
+
+            string _hash = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss:fffffff").GetHashCode().ToString();
+
             return _hash;
         }
 
