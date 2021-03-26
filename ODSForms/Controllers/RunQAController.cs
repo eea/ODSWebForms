@@ -567,14 +567,15 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
+                                /*if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
                                 {
                                     sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
                                 }
                                 else
                                 {
                                     sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + correctQuantity + " (" + quantity + ")" + ConstantsQA.cteTDFin;
-                                }
+                                }*/
+                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTRFin;
