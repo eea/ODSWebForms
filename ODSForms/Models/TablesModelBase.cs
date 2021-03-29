@@ -28,7 +28,8 @@ namespace ODSForms.Models
             }
             return _hash;*/
 
-            string _hash = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss:fffffff").GetHashCode().ToString();
+            //string _hash = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss:fffffff").GetHashCode().ToString();
+            string _hash = DateTime.Now.ToString("yyyyMMddHHmmssfffffff");
 
             return _hash;
         }
