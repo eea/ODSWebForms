@@ -26,10 +26,10 @@ namespace ODSForms.Models
                     newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
                 }
                 _hash = newHash;
-
             }
             return _hash;
         }
+
 
         public string getHash(bool pCreate, int pRound)
         {
