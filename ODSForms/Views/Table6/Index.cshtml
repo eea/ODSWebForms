@@ -268,7 +268,7 @@
                                             }
                                             <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
                                         }
-                                        <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
+                                        <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions('@row.RowCode', @row.Id, @row.UseType)" /></td>
                                     </tr>
                                 }
                             </tbody>

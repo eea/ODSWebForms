@@ -16,20 +16,35 @@ namespace ODSForms.Models
 
         public string getHash(bool pCreate)
         {
-            /*if (pCreate) {
-                Random random = new Random(DateTime.Now.Millisecond);
-                
+            if (pCreate) {
+                int seed = DateTime.Now.Year + DateTime.Now.Month + DateTime.Now.Day + DateTime.Now.Second + DateTime.Now.Millisecond;
+                Random random = new Random(seed);
                 string newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
-                while (_hash == newHash) {
-                    random = new Random(DateTime.Now.Millisecond);
+                while (_hash == newHash)
+                {
+                    random = new Random(seed+1);
+                    newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
+                }
+                _hash = newHash;
+
+            }
+            return _hash;
+        }
+
+        public string getHash(bool pCreate, int pRound)
+        {
+            if (pCreate)
+            {
+                int seed = DateTime.Now.Year + DateTime.Now.Month + DateTime.Now.Day + DateTime.Now.Second + DateTime.Now.Millisecond + pRound;
+                Random random = new Random(seed);
+                string newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
+                while (_hash == newHash)
+                {
+                    random = new Random(seed + 1);
                     newHash = random.Next(111, 999).ToString() + random.Next(111, 999).ToString() + random.Next(111, 999).ToString();
                 }
                 _hash = newHash;
             }
-            return _hash;*/
-
-            string _hash = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss:fffffff").GetHashCode().ToString();
-
             return _hash;
         }
 

@@ -788,7 +788,7 @@
           <Property Name="submissionDate" Type="DateTime" Precision="0" />
           <Property Name="transactionYear" Type="Int32" Nullable="false" />
           <Property Name="transactionYear_valid" Type="Boolean" />
-          <Property Name="comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="comments" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="useWithinReporting" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Companies" Relationship="Self.FK_ODSReporting_Companies" FromRole="ODSReporting" ToRole="Companies" />
           <NavigationProperty Name="ContactInfo" Relationship="Self.FK_ReportContactInfo" FromRole="ODSReporting" ToRole="ContactInfo" />

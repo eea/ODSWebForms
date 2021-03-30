@@ -65,7 +65,8 @@ namespace ODSForms.Controllers
                 row.CompanyCountryId = (int)record.CompaniesLazy1.country;
                 row.CompanyCountryCode = record.CompaniesLazy1.Countries.code;
                 row.CompanyCountry = record.CompaniesLazy1.Countries.name;
-                row.RowCode = myModel.getHash(true);
+                row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                Log.info("Table10 generated hascode: " + row.RowCode);
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Company, Country. 
                 //The goal is add it, no doesn't matter if the use type is repeated
@@ -82,7 +83,9 @@ namespace ODSForms.Controllers
                 }
 
                 //Store the value under the proper combination (line, UseType, Substance )
+                Log.info("Table10 DataTable key: " + row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString());
                 myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(), ((int)record.quantity.GetValueOrDefault()));
+                
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }

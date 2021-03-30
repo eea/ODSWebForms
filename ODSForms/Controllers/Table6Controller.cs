@@ -64,8 +64,8 @@ namespace ODSForms.Controllers
                 
                 //Generate a new row code for each line in order to identify the each line
                 //Notice thata in each iteration a new code will generate. It doesn't be real, beacuse this code identificates the row. See some lines bellow
-                row.RowCode = myModel.getHash(true);
-
+                row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                Log.info("Table6 generated hascode: " + row.RowCode);
                 row.CompanyId = (int)record.company;
                 row.CompanyName = record.CompaniesLazy1.name;
                 row.CompanyAddress = record.CompaniesLazy1.address;
