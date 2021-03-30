@@ -63,7 +63,11 @@ namespace ODSForms.Controllers
                 row.OtherDescription = record.subject;
                 //Generate a new row code for each line in order to identify the each line
                 //Notice thata in each iteration a new code will generate. It doesn't be real, beacuse this code identificates the row. See some lines bellow
-                row.RowCode = myModel.getHash(true); 
+                do
+                {
+                    row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                } while (rowsByUseType.ContainsValue(row.RowCode));
+                
                 //specific info of this table
                 row.CustomProcess = record.customProcedure;
                 row.CustomProcessCode = (Constants.cteCustomProcedures.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;

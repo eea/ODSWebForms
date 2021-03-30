@@ -385,9 +385,9 @@ namespace ODSForms.Objects
                     {
                         //Search if the comany exists
                         int company = -1;
-                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
-                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
-                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
+                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText.Replace(";","");
+                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText.Replace(";", "");
+                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText.Replace(";", ""));
                         if (country > -1)
                         {
                             company = getCompanyId(companyName, companyAddress, country);
@@ -553,9 +553,9 @@ namespace ODSForms.Objects
                     {
                         //Search if the comany exists
                         int company = -1;
-                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
-                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
-                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
+                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText.Replace(";", "");
+                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText.Replace(";", "");
+                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText.Replace(";", ""));
                         if (country > -1)
                         {
                             company = getCompanyId(companyName, companyAddress, country);
@@ -880,9 +880,9 @@ namespace ODSForms.Objects
                     {
                         //Search if the comany exists
                         int company = -1;
-                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText;
-                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText;
-                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText);
+                        string companyName = element.SelectSingleNode("Company/CompanyName").InnerText.Replace(";", "");
+                        string companyAddress = element.SelectSingleNode("Company/CompanyAddress").InnerText.Replace(";", "");
+                        int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText.Replace(";", ""));
                         if (country > -1)
                         {
                             company = getCompanyId(companyName, companyAddress, country);

@@ -65,7 +65,10 @@ namespace ODSForms.Controllers
                 row.CompanyCountryId = (int)record.CompaniesLazy1.country;
                 row.CompanyCountryCode = record.CompaniesLazy1.Countries.code;
                 row.CompanyCountry = record.CompaniesLazy1.Countries.name;
-                row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                do {
+                    row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                } while (rowsByUseType.ContainsValue(row.RowCode));
+                
                 Log.info("Table10 generated hascode: " + row.RowCode);
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Company, Country. 

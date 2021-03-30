@@ -68,9 +68,12 @@ namespace ODSForms.Controllers
                     CompanyAddress = record.CompaniesLazy1.address,
                     CompanyCountryId = (int)record.CompaniesLazy1.country,
                     CompanyCountryCode = record.CompaniesLazy1.Countries.code,
-                    CompanyCountry = record.CompaniesLazy1.Countries.name,
-                    RowCode = myModel.getHash(true)
+                    CompanyCountry = record.CompaniesLazy1.Countries.name
                 };
+                do
+                {
+                    row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                } while (rowsByUseType.ContainsValue(row.RowCode));
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Substance, and Other Description exists.
                 //The goal is add it, it doesn't matter if the use type is repeated

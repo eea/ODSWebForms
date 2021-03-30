@@ -61,10 +61,14 @@ namespace ODSForms.Controllers
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
                 //Specific info in this screen
-                
+
                 //Generate a new row code for each line in order to identify the each line
                 //Notice thata in each iteration a new code will generate. It doesn't be real, beacuse this code identificates the row. See some lines bellow
-                row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                do
+                {
+                    row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                } while (rowsByUseType.ContainsValue(row.RowCode));
+                
                 Log.info("Table6 generated hascode: " + row.RowCode);
                 row.CompanyId = (int)record.company;
                 row.CompanyName = record.CompaniesLazy1.name;

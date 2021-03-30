@@ -60,7 +60,11 @@ namespace ODSForms.Controllers
                 row.OtherDescription = record.subject;
                 row.Country = (int)record.country;
                 row.CountryDesc = record.Countries.name;
-                row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                
+                do
+                {
+                    row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                } while (rowsByUseType.ContainsValue(row.RowCode));
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType and Country. 
                 //The goal is add it, no doesn't matter if the use type is repeated
