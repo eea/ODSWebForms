@@ -84,7 +84,7 @@
                 $("#Company_status").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
                 //$("#Company_VatCode").removeAttr("readonly");
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                $("#btnYearTransactions").val("@ODSForms.Resources.Resource.p_complete_company_info_btn");
+                $("#btnYearTransactions").val("@Html.Raw(ODSForms.Resources.Resource.p_complete_company_info_btn)");
                 $("#validateCompany").removeAttr("disabled");
                 activateTY(true);
                 $("#reloadCompany").removeAttr("disabled");
@@ -144,7 +144,7 @@
             }
             else {
                 $("#hdnYearTransactions").val("@ODSForms.Objects.Constants.cteIncomplete.ToString()");
-                $("#btnYearTransactions").val("@ODSForms.Resources.Resource.p_complete_company_info_btn");
+                $("#btnYearTransactions").val("@Html.Raw(ODSForms.Resources.Resource.p_complete_company_info_btn)");
                 activateTY(true);
             }
             enableActionButtons();
@@ -240,7 +240,7 @@
                             <div class="col-lg-1"></div>
                             <div class="col-lg-5">
                                 <input type="hidden" id="hdnYearTransactions" value="@ODSForms.Objects.Constants.cteIncomplete.ToString()" />
-                                <input type="button" id="btnYearTransactions" disabled="disabled" onclick="validateYearTransactions();" value="@ODSForms.Resources.Resource.p_complete_company_info_btn" class="btn btn-primary" />
+                                <input type="button" id="btnYearTransactions" disabled="disabled" onclick="validateYearTransactions();" value="@Html.Raw(ODSForms.Resources.Resource.p_complete_company_info_btn)" class="btn btn-primary" />
                             </div>
                             <div class="col-lg-6"></div>
                         </div>
