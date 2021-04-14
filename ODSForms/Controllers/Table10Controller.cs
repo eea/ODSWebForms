@@ -110,6 +110,7 @@ namespace ODSForms.Controllers
 
         public void StoreForm(FormCollection pForm)
         {
+            Log.info("StoreForm start");
             try
             {
                 PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen10).First().id;
@@ -161,17 +162,20 @@ namespace ODSForms.Controllers
                     string companyName = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
                     string companyAddress = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
                     int companyCountry = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
+                    Log.info("Company doesn't exist: " + companyName + "; " + companyAddress + "; " + companyCountry);
                     //First check if it has an id
                     ODSEntities.CompaniesLazy myCompany = null;
                     if (pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0] != "")
                     {
                         companyId = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0]);
                         myCompany = db.CompaniesLazy.Find(companyId);
+                        Log.info("First check if it has an id: " + companyId + "; " + companyName);
                     }
                     else if (db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).Count() > 0)
                     {
                         //If not, check if it has the same name in the same address in the same country
                         myCompany = db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).First();
+                        Log.info("If not, check if it has the same name in the same address in the same country: " + myCompany.name + "; " + myCompany.address + "; " + myCompany.country);
                     }
                     else
                     {
@@ -183,11 +187,13 @@ namespace ODSForms.Controllers
                         myCompany.country = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
                         db.CompaniesLazy.Add(myCompany);
                         storeInDB(); //The company must exist
+                        Log.info("New company stored: " + myCompany.id + "; " + myCompany.name + "; " + myCompany.address + "; " + myCompany.country);
                     }
                     mySubstance.company = myCompany.id;
 
                     db.ReportSubstances.Add(mySubstance);
                 }
+                Log.info("StoreForm end, storeInDB begins");
                 storeInDB();
             }
             catch (Exception ex)
@@ -199,14 +205,17 @@ namespace ODSForms.Controllers
         [HttpPost]
         public ActionResult Save(FormCollection pForm)
         {
+            Log.info("Save start");
             try
             {
                 this.StoreForm(pForm);
 
+                Log.info("Save end - OK");
                 return new HttpStatusCodeResult((int)HttpStatusCode.OK);
             }
             catch (Exception ex)
             {
+                Log.info("Save end - ERROR");
                 return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
             }
         }
@@ -214,6 +223,7 @@ namespace ODSForms.Controllers
         [HttpPost]
         public ActionResult navigate(FormCollection pForm)
         {
+            Log.info("navigate start");
             try
             {
                 this.StoreForm(pForm);
@@ -246,6 +256,7 @@ namespace ODSForms.Controllers
             }
             catch (Exception ex)
             {
+                Log.info("navigate end - ERROR");
                 return new HttpStatusCodeResult((int)HttpStatusCode.InternalServerError, ex.Message);
             }
         }
