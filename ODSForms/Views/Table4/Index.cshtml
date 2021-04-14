@@ -250,7 +250,7 @@
             updateQuantitiesTable("dataTable");
         }
         else {
-            alert("Before deleting the row you must delete the values already reported");
+            alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
         }
     }
 
