@@ -398,7 +398,7 @@ namespace ODSForms.Objects
                                 newCompany.address = companyAddress;
                                 newCompany.country = country;
                                 db.CompaniesLazy.Add(newCompany);
-                                Log.info("Added from XML to CompaniesLazy: " + newCompany.id + "; " + newCompany.name + "; " + newCompany.address + "; " + newCompany.country);
+                                Log.info("Industrial Rationalisation - Added from XML to CompaniesLazy: " + newCompany.id + "; " + newCompany.name + "; " + newCompany.address + "; " + newCompany.country);
                                 storeInDB();
                                 company = newCompany.id;
                             }
@@ -567,6 +567,7 @@ namespace ODSForms.Objects
                                 newCompany.address = companyAddress;
                                 newCompany.country = country;
                                 db.CompaniesLazy.Add(newCompany);
+                                Log.info("Total received - Added from XML to CompaniesLazy: " + newCompany.id + "; " + newCompany.name + "; " + newCompany.address + "; " + newCompany.country);
                                 storeInDB();
                                 company = newCompany.id;
                             }
@@ -894,6 +895,7 @@ namespace ODSForms.Objects
                                 newCompany.address = companyAddress;
                                 newCompany.country = country;
                                 db.CompaniesLazy.Add(newCompany);
+                                Log.info("SalesEUMarket - Added from XML to CompaniesLazy: " + newCompany.id + "; " + newCompany.name + "; " + newCompany.address + "; " + newCompany.country);
                                 storeInDB();
                                 company = newCompany.id;
                             }
