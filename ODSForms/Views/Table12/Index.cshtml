@@ -47,7 +47,7 @@
         var type = "";
 
         sel = $("#selUseTypes option:selected");
-        
+
         if ($("#selUseTypes").val() == null) {
             $("#selUseTypes").css("border", "1px solid red");
             allFilled = false;
@@ -78,7 +78,7 @@
         }
 
         return allFilled;
-        
+
     }
 
     function fncAddNeW() {
@@ -199,7 +199,7 @@
             $("#dataTable tbody #row4_" + pThis).remove();
         }
         else {
-            alert("@ODSForms.Resources.Resource.err_removeRow");
+            alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
         }
     }
 
