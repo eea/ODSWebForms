@@ -162,7 +162,6 @@ namespace ODSForms.Controllers
                     string companyName = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
                     string companyAddress = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
                     int companyCountry = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
-                    Log.info("Company doesn't exist: " + companyName + "; " + companyAddress + "; " + companyCountry);
                     //First check if it has an id
                     ODSEntities.CompaniesLazy myCompany = null;
                     if (pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0] != "")
