@@ -209,6 +209,29 @@ namespace ODSForms.Controllers
             }
 
             storeInDB();
+
+            if (!_traveldata.Envelope.Contains("/" + companyCode + "/"))
+            {
+                //If they are not the same, we must to know if there is correlation between both, the new and the old id
+                string oldcode = envelope.Split('/')[5];
+                string option = System.Configuration.ConfigurationManager.AppSettings["OLDNEWID"].Replace("{0}", companyCode).Replace("{1}", oldcode);
+                jObject = Objects.HTTPCaller.callToSecureGet(_traveldata.Envelope + option, getGingerSnap(), getBakerSesion());
+                if (jObject != null && jObject["match"] != null && jObject["match"].ToString() == "1")
+                {
+                    Log.warning("HomeController:index The company has an old company code (" + oldcode + ")");
+                    _traveldata.OldCompanyCode = oldcode;
+                }
+                else
+                {
+                    Log.error("HomeController:index The company code (" + companyCode + ") doesn't match with the old company code (" + oldcode + ")");
+                    return Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
+                }
+            }
+            else
+            {
+                Log.info("HomeController:index The company company code is the same in the param and in the envelope param");
+            }
+
             //Session["TRAVELER"] = new Objects.Traveler();
             _traveldata.CompanyId = myCompany.id;
             _traveldata.CompanyName = myCompany.name;

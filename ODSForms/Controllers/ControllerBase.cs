@@ -25,6 +25,7 @@ namespace ODSForms.Controllers
         {
             if (Session["TRAVELER"] == null && context.ActionDescriptor.ControllerDescriptor.ControllerName!="Home")
             {
+                if (context.ActionDescriptor.ActionName != "KeepIt") Log.error("Session is lost in " + context.ActionDescriptor.ControllerDescriptor.ControllerName + "/" + context.ActionDescriptor.ActionName);
                 context.Result = Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
             }
             base.OnActionExecuting(context);
@@ -37,10 +38,12 @@ namespace ODSForms.Controllers
             {
                 if (System.Configuration.ConfigurationManager.AppSettings["LOGIN"] == "")
                 {
+                    Log.error("checkSession: Session is lost and not configured");
                     return RedirectToAction("Index", "Home");
                 }
                 else
                 {
+                    Log.error("checkSession: Session is lost ");
                     return Redirect(System.Configuration.ConfigurationManager.AppSettings["LOGIN"]);
                 }
             }
@@ -95,17 +98,17 @@ namespace ODSForms.Controllers
             {
                 foreach (var eve in e.EntityValidationErrors)
                 {
-                    Log.error(String.Format("Entity of type \"{0}\" in state \"{1}\" has the following validation errors:", eve.Entry.Entity.GetType().Name, eve.Entry.State));
+                    Log.error(String.Format("Validation errors Entity of type \"{0}\" in state \"{1}\" has the following validation errors:", eve.Entry.Entity.GetType().Name, eve.Entry.State));
                     foreach (var ve in eve.ValidationErrors)
                     {
-                        Log.error(String.Format("- Property: \"{0}\", Error: \"{1}\"", ve.PropertyName, ve.ErrorMessage));
+                        Log.error(String.Format("Inner Error - Property: \"{0}\", Error: \"{1}\"", ve.PropertyName, ve.ErrorMessage));
                     }
                 }
                 return false;
             }
             catch (System.Data.EntityException ex)
             {
-                Log.critical(String.Format("Error in the Entity framework: \"{0}\". ", ex.Message));
+                Log.critical(String.Format("Entity Error in the Entity framework: \"{0}\". ", ex.Message));
                 return false;
             }
             catch (Exception ex)
@@ -114,7 +117,7 @@ namespace ODSForms.Controllers
                 Exception ie = ex.InnerException;
                 while (ie != null)
                 {
-                    Log.error(String.Format("Error: \"{0}\" in \"{1}\".", ie.Message, ie.Source));
+                    Log.error(String.Format("Inner Error Error: \"{0}\" in \"{1}\".", ie.Message, ie.Source));
                     ie = ie.InnerException;
                 }
                 return false;
@@ -193,6 +196,7 @@ namespace ODSForms.Controllers
         public string getEnvelope() {
             if (((Traveler)Session["TRAVELER"]).Envelope == "")
             {
+                Log.error("getEnvelope: No envelope in the session ");
                 return System.Configuration.ConfigurationManager.AppSettings["LOGIN"];
             }
             else {
@@ -237,6 +241,20 @@ namespace ODSForms.Controllers
                 Log.error(ex.Message);
                 throw ex;
             }
+        }
+
+        // GET: KeepIt
+        public ActionResult KeepIt()
+        {
+            if (Session["TRAVELER"] != null)
+            {
+                return Content("Ok");
+            }
+            else
+            {
+                return Content("Fail");
+            }
+
         }
 
     }

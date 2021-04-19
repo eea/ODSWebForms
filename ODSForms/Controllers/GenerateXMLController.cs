@@ -20,7 +20,7 @@ namespace ODSForms.Controllers
         // GET: GenerateXML
         public ActionResult Index(long? pid)
         {
-            
+            Log.info("Starting the XML file generation");
             ODSEntities.ODSReporting odsReporting = db.ODSReporting.Find(pid);
             MemoryStream stream;
             if ((bool)odsReporting.actor_NoReporting)

@@ -45,7 +45,7 @@ function SaveAjaxFormAndRedirection(targetUrl, httpMethod, serializedForm, onSuc
             url: targetUrl,
             data: serializedForm,
             cache: false,
-            async: true,
+            async: false,
             success: function (data) {
                 location.href = ("Index", "ReportInfo");
             },
@@ -63,7 +63,7 @@ function SaveAjaxFormAndGoTo(targetUrl, httpMethod, serializedForm, pURL) {
             url: targetUrl,
             data: serializedForm,
             cache: false,
-            async: true,
+            async: false,
             success: function (data) {
                 location.href = pURL;
             },
@@ -99,7 +99,7 @@ function SaveAjaxFormAndContinueTo(targetUrl, httpMethod, serializedForm) {
             url: targetUrl,
             data: serializedForm,
             cache: false,
-            async: true,
+            async: false,
             success: function (data) {
                 window.location.href = data;
             },
@@ -116,7 +116,7 @@ function SaveAjaxFormAndGoToPrevious(targetUrl, httpMethod, serializedForm) {
         url: targetUrl,
         data: serializedForm,
         cache: false,
-        async: true,
+        async: false,
         success: function (data) {
             window.location.href = data;
         },
@@ -126,49 +126,19 @@ function SaveAjaxFormAndGoToPrevious(targetUrl, httpMethod, serializedForm) {
     });
 }
 
-function fncUploadXMLToBDR(pBlob, pName) {
-    var form_data = new FormData();
-    form_data.append('file', pBlob);
-    form_data.append('file_id', pName);
-    $.ajax({
-        url: urlSaveXML,// "@Model.EnvelopeSaveXML",
-        type: "POST",
-        data: form_data,
-        contentType: false,
-        cache: false,
-        processData: false,
-        xhrFields: {
-            withCredentials: true
-        },
-        success: function (data) {
-            if (data.startsWith("1")) {
-                customAlert();//alert(msg_FileSaved);
-            }
-            else {
-                alert(errMsg_ErrorInBDR);
-            }
-            $('#overlay').css("display", "none");
-        },
-        error: function () {
-            alert(errMsg_ErrorInAJAX);
-            $('#overlay').css("display", "none");
-        }
-    });
-
-}
-
 function fncGetXMLFile() {
     $('#overlay').css("display", "block");
     $.ajax({
         url: urlGenXML, //'@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
         type: "GET",
         dataType: "text",
+        async: false,
         success: function (data) {
             var type = "application/xml";
             var filename = defaultFileName
             if (data.startsWith("<?xml")) {
                 var blob = getFileFromBLOB([data], filename, type);
-                fncUploadXMLToBDR(blob, filename);
+                fncUploadXMLToBDR(getFileFromBLOB([data], filename, type), filename);
             }
             else if (data.startsWith("<html")) {
                 alert("ODS session is lost. The data will be not uploaded in BDR.");
@@ -193,6 +163,7 @@ function fncGetXMLFileAndGo() {
         url: urlGenXML, //'@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
         type: "GET",
         dataType: "text",
+        async: false,
         success: function (data) {
             var type = "application/xml";
             var filename = defaultFileName
@@ -217,7 +188,7 @@ function fncGetXMLFileAndGo() {
     });
 }
 
-function fncUploadXMLToBDRAndClose(pBlob, pName) {
+function fncUploadXMLToBDR(pBlob, pName) {
     var form_data = new FormData();
     form_data.append('file', pBlob);
     form_data.append('file_id', pName);
@@ -227,6 +198,7 @@ function fncUploadXMLToBDRAndClose(pBlob, pName) {
         data: form_data,
         contentType: false,
         cache: false,
+        async: false,
         processData: false,
         xhrFields: {
             withCredentials: true
@@ -234,7 +206,6 @@ function fncUploadXMLToBDRAndClose(pBlob, pName) {
         success: function (data) {
             if (data.startsWith("1")) {
                 customAlert();//alert(msg_FileSaved);
-                window.location.href = urlEnvelope;
             }
             else {
                 alert(errMsg_ErrorInBDR);
@@ -248,6 +219,37 @@ function fncUploadXMLToBDRAndClose(pBlob, pName) {
     });
 }
 
+function fncUploadXMLToBDRAndClose(pBlob, pName) {
+    var form_data = new FormData();
+    form_data.append('file', pBlob);
+    form_data.append('file_id', pName);
+    $.ajax({
+        url: urlSaveXML,// "@Model.EnvelopeSaveXML",
+        type: "POST",
+        data: form_data,
+        contentType: false,
+        cache: false,
+        async: false,
+        processData: false,
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function (data) {
+            if (data.startsWith("1")) {
+                customAlert();//alert(msg_FileSaved);
+                window.location.href = urlEnvelope;
+            }
+            else {
+                alert(errMsg_ErrorInBDR);
+                $('#overlay').css("display", "none");
+            }
+        },
+        error: function () {
+            alert(errMsg_ErrorInAJAX);
+            $('#overlay').css("display", "none");
+        }
+    });
+}
 
 
 //Validate that every input has its value greter or equal to their minimum value

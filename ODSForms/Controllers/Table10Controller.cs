@@ -69,7 +69,7 @@ namespace ODSForms.Controllers
                     row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
                 } while (rowsByUseType.ContainsValue(row.RowCode));
                 
-                Log.info("Table10 generated hascode: " + row.RowCode);
+                //Log.info("Table10 generated hascode: " + row.RowCode);
 
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Company, Country. 
                 //The goal is add it, no doesn't matter if the use type is repeated
@@ -86,7 +86,7 @@ namespace ODSForms.Controllers
                 }
 
                 //Store the value under the proper combination (line, UseType, Substance )
-                Log.info("Table10 DataTable key: " + row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString());
+                //Log.info("Table10 DataTable key: " + row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString());
                 myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(), ((int)record.quantity.GetValueOrDefault()));
                 
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
@@ -117,18 +117,16 @@ namespace ODSForms.Controllers
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
-                foreach (ReportSubstances substance in records)
-                {
-                    //Why?
-                    //Maybe the useType has been delete or maybe the quantity changed. In order to no search firts the deleted, then the changes
-                    //we propose to delete all of then and create them from the new list
-                    db.ReportSubstances.Remove(substance);
-                }
+                if (records != null && records.Count > 0) db.ReportSubstances.RemoveRange(records);
 
                 //Get the usetypes selected
                 Dictionary<string, int> order = new Dictionary<string, int>();
                 int i = 0;
+                Log.info("Storing the data : ");
+
+                //Store each company in order to not travel to the db
+                Dictionary<string, int> companiesUsed = new Dictionary<string, int>();
+                List<ODSEntities.ReportSubstances> lstSubstances = new List<ReportSubstances>();
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     string sKey = key.Substring(key.IndexOf(".") + 1);
@@ -146,7 +144,7 @@ namespace ODSForms.Controllers
                     mySubstance.idSection = PageId; //To know in which section we should store
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
-                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." + + useType].ToString() : "");
+                    mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdnOD_" + code + "." + +useType].ToString() : "");
                     mySubstance.col = order[code];
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
@@ -162,37 +160,45 @@ namespace ODSForms.Controllers
                     string companyName = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
                     string companyAddress = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
                     int companyCountry = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
-                    //First check if it has an id
-                    ODSEntities.CompaniesLazy myCompany = null;
-                    if (pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0] != "")
-                    {
-                        companyId = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0]);
-                        myCompany = db.CompaniesLazy.Find(companyId);
-                        Log.info("First check if it has an id: " + companyId + "; " + companyName);
-                    }
-                    else if (db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).Count() > 0)
-                    {
-                        //If not, check if it has the same name in the same address in the same country
-                        myCompany = db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).First();
-                        Log.info("If not, check if it has the same name in the same address in the same country: " + myCompany.name + "; " + myCompany.address + "; " + myCompany.country);
-                    }
-                    else
-                    {
-                        //If not create it
-                        myCompany = new ODSEntities.CompaniesLazy();
-                        //[0] is the id
-                        myCompany.name = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
-                        myCompany.address = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
-                        myCompany.country = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
-                        db.CompaniesLazy.Add(myCompany);
-                        storeInDB(); //The company must exist
-                        Log.info("New company stored: " + myCompany.id + "; " + myCompany.name + "; " + myCompany.address + "; " + myCompany.country);
-                    }
-                    mySubstance.company = myCompany.id;
 
-                    db.ReportSubstances.Add(mySubstance);
+                    if (!companiesUsed.ContainsKey(companyName + companyAddress + companyCountry.ToString()))
+                    {
+                        Log.info("The company: " + companyName + " " + companyAddress + " " + companyCountry);
+                        if (pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0] != "")
+                        {
+                            companyId = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[0]);
+                            //myCompany = db.CompaniesLazy.Find(companyId);
+                            //Log.info("The company was defined in the DB, option 1 " + myCompany.id.ToString() + " " + companyName);
+                        }
+                        else if (db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).Count() > 0)
+                        {
+                            //If not, check if it has the same name in the same address in the same country
+                            companyId = db.CompaniesLazy.Where(cl => cl.name == companyName && cl.address == companyAddress && cl.country == companyCountry).First().id;
+                            //Log.info("The company was defined in the DB, option 2 " + myCompany.id.ToString() + " " + companyName);
+                        }
+                        else
+                        {
+                            //If not create it
+                            ODSEntities.CompaniesLazy myCompany = null;
+                            myCompany = new ODSEntities.CompaniesLazy();
+                            //[0] is the id
+                            myCompany.name = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[1];
+                            myCompany.address = pForm["hdnC_" + code + "." + useType].ToString().Split(';')[2];
+                            myCompany.country = int.Parse(pForm["hdnC_" + code + "." + useType].ToString().Split(';')[3]);
+                            db.CompaniesLazy.Add(myCompany);
+                            storeInDB(); //The company must exist
+                            companyId = myCompany.id;
+                            Log.info("The company was inserted in the DB: " + myCompany.id.ToString() + " " + myCompany.name);
+                        }
+                        companiesUsed.Add(companyName + companyAddress + companyCountry.ToString(), companyId);
+                    }
+
+                    mySubstance.company = companiesUsed[companyName + companyAddress + companyCountry.ToString()];
+                    lstSubstances.Add(mySubstance);
+                    //db.ReportSubstances.Add(mySubstance);
                 }
-                Log.info("StoreForm end, storeInDB begins");
+                Log.info(" General store command for " + lstSubstances.Count.ToString() + " elements");
+                db.ReportSubstances.AddRange(lstSubstances);
                 storeInDB();
             }
             catch (Exception ex)

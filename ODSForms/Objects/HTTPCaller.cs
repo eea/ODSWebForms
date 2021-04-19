@@ -119,6 +119,7 @@ namespace ODSForms.Objects
             var handler = new HttpClientHandler() { CookieContainer = cookieContainer };
            
             client = new HttpClient(handler) { BaseAddress = baseAddress };
+            client.Timeout = TimeSpan.FromMinutes(10);
             if (pGingerSnap != "")
             {
                 cookieContainer.Add(baseAddress, new Cookie("__ginger_snap", pGingerSnap));
@@ -131,6 +132,7 @@ namespace ODSForms.Objects
             Newtonsoft.Json.Linq.JObject jObject = null;
             //MOC looks like the caller is a navigator
             client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
+            Log.info("HTTPCaller callToSecureGet starting " + pAction + " (" + DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString() + ")");
             var resp = client.GetAsync(pAction).Result;
 
             if (resp.IsSuccessStatusCode)
@@ -144,6 +146,7 @@ namespace ODSForms.Objects
             {
 
             }
+            Log.info("HTTPCaller callToSecureGet returning the data for " + pAction + " (" + DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString() + ")");
             return jObject;
         }
 
@@ -160,6 +163,7 @@ namespace ODSForms.Objects
             var handler = new HttpClientHandler() { CookieContainer = cookieContainer };
 
             client = new HttpClient(handler) { BaseAddress = baseAddress };
+            client.Timeout = TimeSpan.FromMinutes(10);
             if (pGingerSnap != "")
             {
                 cookieContainer.Add(baseAddress, new Cookie("__ginger_snap", pGingerSnap));
@@ -172,6 +176,7 @@ namespace ODSForms.Objects
             //Newtonsoft.Json.Linq.JObject jObject = null;
             //MOC looks like the caller is a navigator
             client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36");
+            Log.info("HTTPCaller callToSecureGet2 starting " + pAction + " (" + DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString() + ")");
             var resp = client.GetAsync(pAction).Result;
 
             if (resp.IsSuccessStatusCode)
@@ -185,6 +190,7 @@ namespace ODSForms.Objects
             {
 
             }
+            Log.info("HTTPCaller callToSecureGet2 returning the data for " + pAction + " (" + DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString() + ")");
             return json;
         }
 

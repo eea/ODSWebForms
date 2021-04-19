@@ -79,14 +79,16 @@ namespace ODSForms.Controllers
         {
             try
             {
+                Log.info(" Certify Correctness pressed");
                 PageId = Constants.cteScreenFinish;
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                db.ODSReporting.First(x => x.idODSReporting == reportId).comments = pForm["Comment"].ToString();
-                db.ODSReporting.First(x => x.idODSReporting == reportId).status = Int32.Parse(pForm["Status"]);
-                if (db.ODSReporting.First(x => x.idODSReporting == reportId).status == Constants.cteSubmitted) //cteSubmitted = 4
+                ODSReporting report = db.ODSReporting.Find(reportId);
+                report.comments = pForm["Comment"].ToString();
+                report.status = Int32.Parse(pForm["Status"]);
+                if (report.status == Constants.cteSubmitted) //cteSubmitted = 4
                 {
-                    db.ODSReporting.First(x => x.idODSReporting == reportId).submissionDate = DateTime.Today;
+                    report.submissionDate = DateTime.Today;
                 }
                 storeInDB();
             }

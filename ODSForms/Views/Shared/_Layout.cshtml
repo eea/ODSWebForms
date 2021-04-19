@@ -43,6 +43,23 @@
             }, hideTimeout)
         }
 
+        var sessionCheker = setInterval(function () {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("KeepIt")',
+                cache: false,
+                async: true,
+                success: function (data) {
+                    if (data != "Ok") {
+                        clearTimeout(sessionCheker);
+                    }
+                },
+                error: function (data) {
+                    clearTimeout(sessionCheker);
+                }
+            });
+        }, 280000);
+
     </script>
 
     <style>

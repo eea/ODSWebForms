@@ -20,6 +20,7 @@ namespace ODSForms.Objects
         {
             try
             {
+                this.db.Configuration.AutoDetectChangesEnabled = false;
                 this.db.SaveChanges();
                 return true;
             }
@@ -30,7 +31,7 @@ namespace ODSForms.Objects
                     Log.error(String.Format("Entity of type \"{0}\" in state \"{1}\" has the following validation errors:", eve.Entry.Entity.GetType().Name, eve.Entry.State));
                     foreach (var ve in eve.ValidationErrors)
                     {
-                        Log.error(String.Format("- Property: \"{0}\", Error: \"{1}\"", ve.PropertyName, ve.ErrorMessage));
+                        Log.error(String.Format("Inner Error - Property: \"{0}\", Error: \"{1}\"", ve.PropertyName, ve.ErrorMessage));
                     }
                 }
                 return false;
@@ -46,26 +47,32 @@ namespace ODSForms.Objects
                 Exception ie = ex.InnerException;
                 while (ie != null)
                 {
-                    Log.error(String.Format("Error: \"{0}\" in \"{1}\".", ie.Message, ie.Source));
+                    Log.error(String.Format("Inner Error: \"{0}\" in \"{1}\".", ie.Message, ie.Source));
                     ie = ie.InnerException;
                 }
                 return false;
             }
+            finally
+            {
+                this.db.Configuration.AutoDetectChangesEnabled = true;
+            }
         }
 
 
-        public long loadFromXML(XmlDocument pDoc, string pCompanyCode)
+        public ODSEntities.ODSReporting loadFromXML(XmlDocument pDoc, string pCompanyCode, string pCompanyOldCode, string pEnvelope)
         {
             XmlElement root = pDoc.DocumentElement;
             List<string> _errors = new List<string>();
+            ODSEntities.ODSReporting myReport = null;
             long reportId = -1;
             int nSubstances = 0;
             try
             {
                 Log.info("loadFromXML Init the load on Db");
-                int companyId = checkCompany(root.SelectSingleNode("GeneralReportData/Company"), pCompanyCode);
+                int companyId = checkCompany(root.SelectSingleNode("GeneralReportData/Company"), pCompanyCode, pCompanyOldCode);
                 Log.info("loadFromXML companyId: " + companyId);
-                reportId = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId, root.SelectSingleNode("Comments"));
+                myReport = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId, root.SelectSingleNode("Comments"), pEnvelope);
+                reportId = myReport.idODSReporting;
                 Log.info("loadFromXML reportId: " + reportId);
                 loadContacts(root.SelectNodes("GeneralReportData/Company/ContactInfo"), companyId, reportId);
                 Log.info("loadFromXML loadContacts done ");
@@ -107,11 +114,11 @@ namespace ODSForms.Objects
                 throw ex;
             }
 
-            return reportId;
+            return myReport;
 
         }
 
-        private long loadGralInfo(XmlNode pNode, int pCompanyId, XmlNode pNodeFinishComments)
+        private ODSEntities.ODSReporting loadGralInfo(XmlNode pNode, int pCompanyId, XmlNode pNodeFinishComments, String pEnvelope)
         {
 
             ODSEntities.ODSReporting myReport = new ODSEntities.ODSReporting();
@@ -176,10 +183,11 @@ namespace ODSForms.Objects
             myReport.actorFeedstock = ((pNode.SelectSingleNode("Company/Actor/Feedstock").InnerText == "true") ? true : false);
             myReport.actor_Destruction = ((pNode.SelectSingleNode("Company/Actor/Destruction").InnerText == "true") ? true : false);
             myReport.company = pCompanyId;
+            myReport.envelope = pEnvelope;
 
             db.ODSReporting.Add(myReport);
             storeInDB();
-            return myReport.idODSReporting;
+            return myReport;
 
         }
 
@@ -189,7 +197,7 @@ namespace ODSForms.Objects
         /// </summary>
         /// <param name="pNode">The GeneralReportData/Company node in the XML</param>
         /// <param name="pIdODSReporting">Id of the new report</param>
-        private int checkCompany(XmlNode pNode, string pCompanyCode)
+        private int checkCompany(XmlNode pNode, string pCompanyCode, string pCompanyOldCode)
         {
             string companyId = pNode.SelectSingleNode("CompanyId").InnerText;
             if (companyId != pCompanyCode)
@@ -197,7 +205,7 @@ namespace ODSForms.Objects
                 //The company code reported in the XML doesn't exist. FATAL
                 throw new Exception("Error. Company reported in the XML is not the same than the current company");
             }
-            var result = db.Companies.Where(c => c.companyId == companyId);
+            var result = db.Companies.Where(c => c.companyId == pCompanyCode); //in order to return the id from a well known code
             if (result == null || result.ToList().Count == 0)
             {
                 //The company code reported in the XML doesn't exist. FATAL
@@ -858,10 +866,10 @@ namespace ODSForms.Objects
                             string country = parent.SelectSingleNode("Company/Country").InnerText;
                             string company = parent.SelectSingleNode("Company/CompanyName").InnerText;
                             string address = parent.SelectSingleNode("Company/CompanyAddress").InnerText;
-                            Log.info("loadSalesEUMarket Company: " + country + "/" + company + "/" + address);
+                            //Log.info("loadSalesEUMarket Company: " + country + "/" + company + "/" + address);
                             //Should we check the subject description value when it is "other"??
                             XmlNodeList selectedCompanies = pNode.SelectNodes("SaleEUQuantity[Subject/@usetype='" + value + "' and Company/Country='" + country + "' and Company/CompanyName='" + escape(company) + "' and Company/CompanyAddress='" + escape(address) + "']");
-                            Log.info("loadSalesEUMarket selectedCompanies.Count: " + selectedCompanies.Count.ToString());
+                            //Log.info("loadSalesEUMarket selectedCompanies.Count: " + selectedCompanies.Count.ToString());
                             if (selectedCompanies.Count > 1)
                             {
                                 throw new XMLValidationException("The usetype " + value + " for " + company + "(" + address + ") / " + country + " appears more than one time in SalesEUMarket/SaleEUQuantity.");
@@ -872,6 +880,9 @@ namespace ODSForms.Objects
                 }
 
                 int i = 0;
+                Dictionary<string, int> companiesUsed = new Dictionary<string, int>();
+                List<ODSEntities.ReportSubstances> lstSubstances = new List<ReportSubstances>();
+
                 foreach (XmlNode element in pNode.SelectNodes("SaleEUQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -885,18 +896,23 @@ namespace ODSForms.Objects
                         int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText.Replace(";", ""));
                         if (country > -1)
                         {
-                            company = getCompanyId(companyName, companyAddress, country);
-                            if (company < 0)
+                            if (!companiesUsed.ContainsKey(companyName + companyAddress + country.ToString()))
                             {
-                                CompaniesLazy newCompany = new CompaniesLazy();
-                                newCompany.name = companyName;
-                                newCompany.address = companyAddress;
-                                newCompany.country = country;
-                                db.CompaniesLazy.Add(newCompany);
-                                storeInDB();
-                                Log.info("SalesEUMarket - Added from XML to CompaniesLazy: " + newCompany.id + "; " + newCompany.name + "; " + newCompany.address + "; " + newCompany.country);
-                                company = newCompany.id;
+                                company = getCompanyId(companyName, companyAddress, country);
+                                if (company < 0)
+                                {
+                                    CompaniesLazy newCompany = new CompaniesLazy();
+                                    newCompany.name = companyName;
+                                    newCompany.address = companyAddress;
+                                    newCompany.country = country;
+                                    db.CompaniesLazy.Add(newCompany);
+                                    storeInDB();
+                                    company = newCompany.id;
+                                }
+                                companiesUsed.Add(companyName + companyAddress + country.ToString(), company);
                             }
+
+                            company = companiesUsed[companyName + companyAddress + country.ToString()];
 
                             foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                             {
@@ -914,7 +930,8 @@ namespace ODSForms.Objects
                                         myElement.col = i;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
-                                        db.ReportSubstances.Add(myElement);
+                                        //db.ReportSubstances.Add(myElement);
+                                        lstSubstances.Add(myElement);
                                     }
                                     else
                                     {
@@ -926,8 +943,7 @@ namespace ODSForms.Objects
                                     _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-
-
+                            if (lstSubstances.Count > 0) db.ReportSubstances.AddRange(lstSubstances);
                         }
                         else
                         {

@@ -18,6 +18,7 @@ namespace ODSForms.Objects
         private int _companyId = -1;
         private string _companyCode = "";
         private string _companyName = "";
+        private string _oldCode = "";
         private string _companyCountryCode = "";
 
 
@@ -105,6 +106,19 @@ namespace ODSForms.Objects
             set
             {
                 _companyName = value;
+            }
+        }
+
+        public string OldCompanyCode
+        {
+            get
+            {
+                return _oldCode;
+            }
+
+            set
+            {
+                _oldCode = value;
             }
         }
 

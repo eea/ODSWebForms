@@ -121,55 +121,6 @@ namespace ODSForms.Controllers
                     }
                 }
                 storeInDB();
-
-                PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen5).First().id;
-                ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
-                ViewBag.EmptyQty = false;
-
-                var myModel = new Models.Table5Model();
-                myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
-                myModel.CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
-                myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
-                myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
-                myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
-                myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
-
-                myModel.UseTypes = db.UseTypes.Where(ut => ut.reclaim == true).ToList();
-
-                //Get all the records for this table (idSection)
-                records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-                //We create a key using the combination for each row (useType) and colunm (substance)
-                foreach (ReportSubstances record in records)
-                {
-                    Objects.UsesLazy row = new Objects.UsesLazy();
-                    row.Id = record.idQty;
-                    row.UseType = record.useType;
-                    row.Name = record.UseTypes.usetype;
-                    row.OtherDescription = record.subject;
-                    //If doesn't exist in the relation of usetypes add row
-                    if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
-                    {
-                        myModel.SelectedUseTypes.Add(row);
-                    }
-                    //Value
-                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(), record.quantity.GetValueOrDefault());
-                    //Total
-                    if (!myModel.TotalRow.ContainsKey(record.idSubstance))
-                    {
-                        myModel.TotalRow.Add(record.idSubstance, 0);
-                    }
-                    myModel.TotalRow[record.idSubstance] += record.quantity.GetValueOrDefault();
-                }
-                if (myModel.SelectedUseTypes.Count == 0)
-                {
-                    foreach (UseTypes record in myModel.UseTypes)
-                    {
-                        Objects.UsesLazy row = new Objects.UsesLazy();
-                        row.UseType = record.id;
-                        row.Name = record.usetype;
-                        myModel.SelectedUseTypes.Add(row);
-                    }
-                }
             }
             catch (Exception ex)
             {

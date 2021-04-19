@@ -170,49 +170,6 @@ namespace ODSForms.Controllers
                     db.ReportSubstances.Add(mySubstance);
                 }
                 storeInDB();
-
-                myModel.UseTypes = db.UseTypes.Where(ut => ut.production == true).ToList();
-                records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
-                //Get all the records for this table (idSection)
-                records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
-                //We create a key using the combination for each row (useType) and column (substance)
-                foreach (ReportSubstances record in records)
-                {
-                    Table3Row row = new Table3Row
-                    {
-                        Id = record.idQty,
-                        UseType = record.useType,
-                        Name = record.UseTypes.usetype,
-                        OtherDescription = record.subject,
-                        RowCode = myModel.getHash(true)
-                    };
-
-                    //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType, Substance, and Other Description exists.
-                    //The goal is add it, it doesn't matter if the use type is repeated
-                    if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription))
-                    {
-                        myModel.SelectedUseTypes.Add(row);
-                        rowsByUseType.Add(record.useType.ToString() + row.OtherDescription, row.RowCode);
-                    }
-                    else
-                    {
-                        row.RowCode = rowsByUseType[record.useType.ToString() + row.OtherDescription];
-                    }
-
-                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
-
-                    if (!myModel.TotalRow.ContainsKey(record.idSubstance.ToString()))
-                    {
-                        myModel.TotalRow.Add(record.idSubstance.ToString(), 0);
-                    }
-
-                    if (record.useType != 4) //the usetype "emissions during production" has id=4
-                    { 
-                        myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
-                    }
-                }
             }
             catch (Exception ex)
             {
