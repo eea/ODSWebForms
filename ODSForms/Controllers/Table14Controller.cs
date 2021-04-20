@@ -93,16 +93,9 @@ namespace ODSForms.Controllers
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.destructionCode).ToList();
-
-                foreach (ReportSubstances substance in records)
-                {
-                    //Why?
-                    //Maybe the useType has been delete or maybe the quantity changed. In order to no search firts the deleted, then the changes
-                    //we propose to delete all of then and create them from the new list
-                    db.ReportSubstances.Remove(substance);
-                }
-
+                db.ReportSubstances.RemoveRange(records);
                 //Get the usetypes selected
+                List<ReportSubstances> newSubstances = new List<ReportSubstances>();
                 Dictionary<string, int> order = new Dictionary<string, int>();
                 int i = 0;
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
@@ -135,9 +128,9 @@ namespace ODSForms.Controllers
                     {
                         mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(), CultureInfo.InvariantCulture);
                     }
-                    
-                    db.ReportSubstances.Add(mySubstance);
+                    newSubstances.Add(mySubstance);
                 }
+                db.ReportSubstances.AddRange(newSubstances);
                 storeInDB();
             }
             catch (Exception ex)

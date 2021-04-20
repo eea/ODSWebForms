@@ -273,7 +273,7 @@ namespace ODSForms.Controllers
                     //xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
                     xml = HTTPCaller.callToSecureGet2(_traveldata.Envelope + "/" + Request.Params["file_id"], getGingerSnap(), getBakerSesion());
                     Log.info("HomeCotroller:index Readed: " + xml);
-                    xml = xml.Replace("http://dd.eionet.europa.eu/schemas/ods/ODSReport.xsd", "https://bdr-test.eionet.europa.eu/ODSForms/Content/ODSReport.xsd");
+                    xml = xml.Replace(System.Configuration.ConfigurationManager.AppSettings["ODSXSD"], System.Configuration.ConfigurationManager.AppSettings["LOCALODSXSD"]);
 
                     //And create the xml object
                     System.Xml.XmlDocument doc = new System.Xml.XmlDocument();
@@ -283,11 +283,9 @@ namespace ODSForms.Controllers
                     Objects.XML2DB creator = new Objects.XML2DB();
 
                     //Obtain the id for the report
-                    reportId = creator.loadFromXML(doc, _traveldata.CompanyCode);
+                    report = creator.loadFromXML(doc, _traveldata.CompanyCode, _traveldata.OldCompanyCode, _traveldata.Envelope);
                     Log.info("HomeCotroller:index  XML stored.");
-                    report = db.ODSReporting.Find(reportId);
-                    report.envelope = _traveldata.Envelope;
-                    storeInDB();
+                    reportId = report.idODSReporting;
                     year = report.transactionYear.ToString();
                     Log.info("HomeCotroller:index XML successfully obtained.");
                 }

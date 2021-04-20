@@ -131,32 +131,27 @@ namespace ODSForms.Controllers
                     db.SubstancesInReport.RemoveRange(ListOfSubatancesInReport);
                     storeInDB();
                 }
-                
+
                 //Add new substances to the reportsubstances collection
+                List<SubstancesInReport> lstSubstancesInReport = new List<SubstancesInReport>();
                 foreach (int substanceId in actualSubstances)
                 {
                     if (previousSubstances.Any(previousSubstanceId => previousSubstanceId == substanceId))
                     {
                         continue;
                     }
-                    ReportSubstances reportSubstance = new ReportSubstances();
                     SubstancesInReport Substances = new SubstancesInReport();
                     Substances.reportId = reportId;
                     Substances.substanceId = substanceId;
                     Substances.col = actualSubstances.IndexOf(substanceId);
-                    db.SubstancesInReport.Add(Substances);
-                    storeInDB();
-                    //db.SubstancesInReport.Add(Substances);
-                    /*
-                    List<myParam> parameters = new List<myParam>();
-                    parameters.Add(new myParam("reportId", System.Data.SqlDbType.BigInt, reportId));
-                    parameters.Add(new myParam("substanceId", System.Data.SqlDbType.Int, substanceId));
-                    parameters.Add(new myParam("col", System.Data.SqlDbType.Int, actualSubstances.IndexOf(substanceId)));
-                    TraditionalDB tdb = new TraditionalDB();
-                    tdb.traditionalInsert("SubstancesInReport", parameters);
-                    */
-
+                    lstSubstancesInReport.Add(Substances);
                 }
+                if (lstSubstancesInReport.Count > 0)
+                {
+                    db.SubstancesInReport.AddRange(lstSubstancesInReport);
+                    storeInDB();
+                }
+                
 
 
                 List<long> notInTheNew = previousSubstances.Where(p => !actualSubstances.Any(p2 => p2 == p)).ToList();

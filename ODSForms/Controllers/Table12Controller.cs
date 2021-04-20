@@ -89,18 +89,11 @@ namespace ODSForms.Controllers
 
                 //Get the previous usetype for this secction
                 long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
-                List<ProcessByQyt> records = db.ProcessByQyt.Where(rs => rs.idODSReporting == reportId).ToList();
                 db.ODSReporting.Find(reportId).PauFdstcomments = pForm["txtPauFsdtComments"];
 
-                foreach (ProcessByQyt process in records)
-                {
-                    //Why?
-                    //Maybe the useType has been delete or maybe the quantity changed. In order to no search firts the deleted, then the changes
-                    //we propose to delete all of then and create them from the new list
-                    db.ProcessByQyt.Remove(process);
-                    storeInDB();
-                }
-
+                List<ProcessByQyt> records = db.ProcessByQyt.Where(rs => rs.idODSReporting == reportId).ToList();
+                db.ProcessByQyt.RemoveRange(records); //we propose to delete all of then and create them from the new list
+                storeInDB();
                 //Get the usetypes selected
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
@@ -153,12 +146,8 @@ namespace ODSForms.Controllers
                         newSubstance.estimatedQuantity = decimal.Parse(pForm[key.Replace("val_", "valE_")]);
                     }
                     db.ReportSubstancesProcess.Add(newSubstance);
-
                     storeInDB();
                 }
-
-                storeInDB();
-
             }
             catch (Exception ex)
             {

@@ -108,18 +108,13 @@ namespace ODSForms.Controllers
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
-                foreach (ReportSubstances substance in records)
-                {
-                    //Why?
-                    //Maybe the useType has been delete or maybe the quantity changed. In order to no search firts the deleted, then the changes
-                    //we propose to delete all of then and create them from the new list
-                    db.ReportSubstances.Remove(substance);
-                }
+                if (records != null && records.Count > 0) db.ReportSubstances.RemoveRange(records);
 
                 //Get the usetypes selected
                 Dictionary<string, int> order = new Dictionary<string, int>();
                 int i = 0;
+                List<ReportSubstances> lstSubstances = new List<ReportSubstances>();
+
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     string sKey = key.Substring(key.IndexOf(".") + 1);
@@ -131,7 +126,6 @@ namespace ODSForms.Controllers
                         order.Add(code, i);
                         i++;
                     }
-
                     ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
                     mySubstance.idODSReporting = reportId;
                     mySubstance.idSection = PageId; //To know in which section we should store
@@ -149,8 +143,10 @@ namespace ODSForms.Controllers
                     {
                         mySubstance.quantity = decimal.Parse(pForm[key].ToString());
                     }
-                    db.ReportSubstances.Add(mySubstance);
+                    lstSubstances.Add(mySubstance);
+                    
                 }
+                db.ReportSubstances.AddRange(lstSubstances);
                 storeInDB();
             }
             catch (Exception ex)

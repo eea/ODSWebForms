@@ -226,6 +226,7 @@ namespace ODSForms.Objects
         /// <param name="pIdODSReporting">Id of the new report</param>
         private void loadContacts(XmlNodeList pNodes, int pCompanyId, long pIdODSReporting)
         {
+            List<ContactInfo> records = new List<ContactInfo>();
             foreach (XmlNode contact in pNodes)
             {
                 string _contact = contact.SelectSingleNode("ContactPerson").InnerText;
@@ -240,13 +241,18 @@ namespace ODSForms.Objects
                     myContact.Email = contact.SelectSingleNode("Email").InnerText;
                     myContact.FaxNumber = contact.SelectSingleNode("FaxNumber").InnerText;
                     myContact.Telephone = contact.SelectSingleNode("Telephone").InnerText;
-                    db.ContactInfo.Add(myContact);
+                    records.Add(myContact);
+                    //db.ContactInfo.Add(myContact);
                 }
                 else
                 {
                     //If the name exists do nothing
                 }
 
+
+            }
+            if (records.Count > 0) {
+                db.ContactInfo.AddRange(records);
             }
         }
 
@@ -258,6 +264,7 @@ namespace ODSForms.Objects
         private int loadSubstances(XmlNodeList pNodes, long pIdODSReporting)
         {
             int i = 0; //To grant the order
+            List<SubstancesInReport> records = new List<SubstancesInReport>();
             foreach (XmlNode substance in pNodes)
             {
                 long code = getSubstanceId(substance.SelectSingleNode("Code").InnerText, ((substance.Attributes["virgin"].Value == "true") ? true : false));
@@ -267,7 +274,8 @@ namespace ODSForms.Objects
                     mySubstance.substanceId = code;
                     mySubstance.reportId = pIdODSReporting;
                     mySubstance.col = i;
-                    db.SubstancesInReport.Add(mySubstance);
+                    records.Add(mySubstance);
+                    
                     i++;
                 }
                 else
@@ -275,7 +283,12 @@ namespace ODSForms.Objects
                     _errors.Add("The substance " + substance.SelectSingleNode("code").InnerText + " (" + ((substance.Attributes["virgin"].Value == "true") ? "virgin" : "no virgin") + ") in the substances list in the XML doesn't exist in the database");
                     throw new Exception("Error loading the substance list");
                 }
-                storeInDB(); //We must store the list of the substances, because we will use to compare then following substances.
+                //We must store the list of the substances, because we will use to compare then following substances.
+            }
+            if (records.Count > 0)
+            {
+                db.SubstancesInReport.AddRange(records);
+                storeInDB();
             }
             return pNodes.Count;
         }
@@ -300,6 +313,7 @@ namespace ODSForms.Objects
                 }
 
                 int i = 0;
+                List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ProductionQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -312,6 +326,7 @@ namespace ODSForms.Objects
                             long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
                             if (substance > -1)
                             {
+                                //Substance is in the declared list
                                 if (isInSubstanceList(pIdODSReporting, substance))
                                 {
                                     ReportSubstances myElement = new ReportSubstances();
@@ -320,10 +335,10 @@ namespace ODSForms.Objects
                                     myElement.useType = (int)usetype;
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
-                                    myElement.col = i; //order[element.SelectSingleNode("Subject").Attributes["usetype"].Value + element.SelectSingleNode("Subject").InnerText];
-                                    //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.col = i; 
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    db.ReportSubstances.Add(myElement);
+                                    records.Add(myElement);
+                                    //db.ReportSubstances.Add(myElement);
                                 }
                                 else
                                 {
@@ -342,6 +357,7 @@ namespace ODSForms.Objects
                         _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
                 }
+                db.ReportSubstances.AddRange(records);
             }
         }
 
@@ -385,6 +401,9 @@ namespace ODSForms.Objects
                 }
 
                 int i = 0;
+                Dictionary<string, int> companiesUsed = new Dictionary<string, int>();
+                List<ReportSubstances> records = new List<ReportSubstances>();
+
                 foreach (XmlNode element in pNode.SelectNodes("CompanyQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -398,17 +417,25 @@ namespace ODSForms.Objects
                         int country = getCountryId(element.SelectSingleNode("Company/Country").InnerText.Replace(";", ""));
                         if (country > -1)
                         {
-                            company = getCompanyId(companyName, companyAddress, country);
-                            if (company < 0)
+                            if (!companiesUsed.ContainsKey(companyName + companyAddress + country.ToString()))
                             {
-                                CompaniesLazy newCompany = new CompaniesLazy();
-                                newCompany.name = companyName;
-                                newCompany.address = companyAddress;
-                                newCompany.country = country;
-                                db.CompaniesLazy.Add(newCompany);
-                                storeInDB();
-                                company = newCompany.id;
+                                company = getCompanyId(companyName, companyAddress, country);
+                                if (company < 0)
+                                {
+                                    CompaniesLazy newCompany = new CompaniesLazy();
+                                    newCompany.name = companyName;
+                                    newCompany.address = companyAddress;
+                                    newCompany.country = country;
+                                    db.CompaniesLazy.Add(newCompany);
+                                    storeInDB();
+                                    company = newCompany.id;
+                                }
+                                companiesUsed.Add(companyName + companyAddress + country.ToString(), company);
                             }
+
+                            company = companiesUsed[companyName + companyAddress + country.ToString()];
+
+
 
                             foreach (XmlNode quantity in element.SelectNodes("Quantity"))
                             {
@@ -426,7 +453,7 @@ namespace ODSForms.Objects
                                         myElement.col = i;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
-                                        db.ReportSubstances.Add(myElement);
+                                        records.Add(myElement);
                                     }
                                     else
                                     {
@@ -438,8 +465,7 @@ namespace ODSForms.Objects
                                     _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-
-
+                            if (records.Count > 0) db.ReportSubstances.AddRange(records);
                         }
                         else
                         {
@@ -471,7 +497,7 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in RecycledReclaimed/RecycledReclaimedQuantity.");
                     }
                 }
-
+                List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("RecycledReclaimedQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -491,7 +517,8 @@ namespace ODSForms.Objects
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    db.ReportSubstances.Add(myElement);
+                                    records.Add(myElement);
+                                   
                                 }
                                 else
                                 {
@@ -509,6 +536,10 @@ namespace ODSForms.Objects
                         //Usetype doesn't exists, markit as error
                         _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
+                }
+                if (records.Count > 0)
+                {
+                    db.ReportSubstances.AddRange(records);
                 }
             }
         }
@@ -661,6 +692,7 @@ namespace ODSForms.Objects
                 }
 
                 int i = 0;
+                List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ImportQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -687,7 +719,8 @@ namespace ODSForms.Objects
                                         myElement.country = country;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
-                                        db.ReportSubstances.Add(myElement);
+                                        records.Add(myElement);
+                                        
                                     }
                                     else
                                     {
@@ -711,6 +744,9 @@ namespace ODSForms.Objects
                         _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
                 }
+                if (records.Count > 0) {
+                    db.ReportSubstances.AddRange(records);
+                }
             }
         }
 
@@ -731,7 +767,7 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalStocks/StockQuantity.");
                     }
                 }
-
+                List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -757,7 +793,8 @@ namespace ODSForms.Objects
                                     {
                                         myElement.comment = (quantity.SelectSingleNode("Description").InnerText != null) ? quantity.SelectSingleNode("Description").InnerText : "";
                                     }
-                                    db.ReportSubstances.Add(myElement);
+                                    records.Add(myElement);
+                                    
                                 }
                                 else
                                 {
@@ -775,6 +812,9 @@ namespace ODSForms.Objects
                         //Usetype doesn't exists, markit as error
                         _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
+                }
+                if (records.Count > 0) {
+                    db.ReportSubstances.AddRange(records);
                 }
             }
         }
@@ -796,7 +836,7 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in ProducerStocks/StockQuantity.");
                     }
                 }
-
+                List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -818,7 +858,8 @@ namespace ODSForms.Objects
                                     //myElement.estimatedQuantity = int.Parse(quantity.Attributes["stocksPrevYear"].Value);
                                     myElement.stocksDate = element.Attributes["date"].Value;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    db.ReportSubstances.Add(myElement);
+                                    records.Add(myElement);
+                                    
                                 }
                                 else
                                 {
@@ -836,6 +877,9 @@ namespace ODSForms.Objects
                         //Usetype doesn't exists, markit as error
                         _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
+                }
+                if (records.Count > 0) {
+                    db.ReportSubstances.AddRange(records);
                 }
             }
         }
@@ -881,7 +925,7 @@ namespace ODSForms.Objects
 
                 int i = 0;
                 Dictionary<string, int> companiesUsed = new Dictionary<string, int>();
-                List<ODSEntities.ReportSubstances> lstSubstances = new List<ReportSubstances>();
+                List<ReportSubstances> records = new List<ReportSubstances>();
 
                 foreach (XmlNode element in pNode.SelectNodes("SaleEUQuantity"))
                 {
@@ -931,7 +975,7 @@ namespace ODSForms.Objects
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         myElement.company = company;
                                         //db.ReportSubstances.Add(myElement);
-                                        lstSubstances.Add(myElement);
+                                        records.Add(myElement);
                                     }
                                     else
                                     {
@@ -943,7 +987,7 @@ namespace ODSForms.Objects
                                     _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                                 }
                             }
-                            if (lstSubstances.Count > 0) db.ReportSubstances.AddRange(lstSubstances);
+                            if (records.Count > 0) db.ReportSubstances.AddRange(records);
                         }
                         else
                         {
@@ -996,6 +1040,7 @@ namespace ODSForms.Objects
                 }
 
                 int i = 0; //order
+                List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ExportQuantity"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
@@ -1021,7 +1066,8 @@ namespace ODSForms.Objects
                                         myElement.idSubstance = substance;
                                         myElement.country = country;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                        db.ReportSubstances.Add(myElement);
+                                        records.Add(myElement);
+                                        
                                     }
                                     else
                                     {
@@ -1044,6 +1090,9 @@ namespace ODSForms.Objects
                         //Usetype doesn't exists, markit as error
                         _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
+                }
+                if (records.Count > 0) {
+                    db.ReportSubstances.AddRange(records);
                 }
             }
         }
@@ -1082,6 +1131,7 @@ namespace ODSForms.Objects
                         myElement.code = db.Process.Find(process).code;
                         db.ProcessByQyt.Add(myElement);
                         storeInDB();
+                        List<ReportSubstancesProcess> records = new List<ReportSubstancesProcess>();
                         foreach (XmlNode quantity in element.SelectNodes("MakeUp/Quantity"))
                         {
                             long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
@@ -1109,7 +1159,8 @@ namespace ODSForms.Objects
                                     {
                                         myElementChild.estimatedQuantity = -1;
                                     }
-                                    db.ReportSubstancesProcess.Add(myElementChild);
+                                    records.Add(myElementChild);
+                                    //db.ReportSubstancesProcess.Add(myElementChild);
                                 }
                                 else
                                 {
@@ -1121,6 +1172,7 @@ namespace ODSForms.Objects
                                 _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
+                        
                         foreach (XmlNode quantity in element.SelectNodes("Emissions/Quantity"))
                         {
                             long substance = getSubstanceId(quantity.SelectSingleNode("SubstanceCode").InnerText, ((quantity.SelectSingleNode("SubstanceCode").Attributes["virgin"].Value == "true") ? true : false));
@@ -1148,7 +1200,8 @@ namespace ODSForms.Objects
                                     {
                                         myElementChild.estimatedQuantity = -1;
                                     }
-                                    db.ReportSubstancesProcess.Add(myElementChild);
+                                    records.Add(myElementChild);
+                                    
                                 }
                                 else
                                 {
@@ -1160,7 +1213,7 @@ namespace ODSForms.Objects
                                 _errors.Add("The substance " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the substance list");
                             }
                         }
-
+                        db.ReportSubstancesProcess.AddRange(records);
 
                         storeInDB();
                     }
@@ -1192,6 +1245,7 @@ namespace ODSForms.Objects
                     }
                 }
 
+                List<ReportSubstances> records = new List<ReportSubstances>();
                 int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))
                 {
@@ -1225,7 +1279,8 @@ namespace ODSForms.Objects
                                     //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     //In order to store a logical "no value" in the database
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
-                                    db.ReportSubstances.Add(myElement);
+                                    records.Add(myElement);
+                                    
                                 }
                                 else
                                 {
@@ -1243,6 +1298,9 @@ namespace ODSForms.Objects
                         //Usetype doesn't exists, markit as error
                         _errors.Add("The destruction " + element.SelectSingleNode("DestructionTechnology").Attributes["code"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
+                }
+                if (records.Count>0) {
+                    db.ReportSubstances.AddRange(records);
                 }
             }
         }
