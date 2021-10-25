@@ -457,7 +457,7 @@ namespace ODSForms.Controllers
             }
             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "2") + "&nbsp;" + ConstantsQA.cteTDFin  + ConstantsQA.cteTRFin;
             //Report
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Status" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Status + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+            //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Status" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Status + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Activities" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.SelectedRole + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Transaction Year" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Year + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
             if (myModel.CodStatus == Constants.cteSubmitted)
