@@ -65,11 +65,11 @@
                             <span>
                                 @{if (Model.BlockerCount == 0)
                                     {
-                                        <span class="okCount">OK</span><span><b>1. Blocking errors:</b> No potential errors have been found.</span>
+                                        <span class="okCount">OK</span><span><b>Blocking errors:</b> No blocking errors have been found.</span>
                                     }
                                     else
                                     {
-                                        <span class="blockerCount">@Model.BlockerCount  </span><span><b>1. Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>
+                                        <span class="blockerCount">@Model.BlockerCount  </span><span><b>Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>
                                     }
                                 }
                             </span>
@@ -78,11 +78,11 @@
                             <span>
                                 @{if (Model.WarningCount == 0)
                                     {
-                                        <span class="okCount">OK</span><span><b>2. Potential errors</b> No potential errors have been found.</span>
+                                        <span class="okCount">OK</span><span><b>Potential errors:</b> No potential errors have been found.</span>
                                     }
                                     else
                                     {
-                                        <span class="warningCount">@Model.WarningCount  </span><span><b>2. Potential errors</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>
+                                        <span class="warningCount">@Model.WarningCount  </span><span><b>Potential errors:</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>
                                     }
                                 }
                             </span>

@@ -110,10 +110,10 @@ namespace ODSForms.Objects
         public const string cteErrorsPart1="<span class='red block'>Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>";
         public const string cteErrorsPart2="<span class='red-bold block'>It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>";
 
-        public const string cteNoBlocks = "<span style='font-weight:bold;'>1. Blocking errors:</span> <span class='okCount'>OK</span>. <span>No potential errors have been found.</span>";
-        public const string cteNoWarnings = "<span style='font-weight:bold;'>2. Potential errors: </span><span class='okCount'>OK</span>. <span>No potential errors have been found.</span>";
-        public const string cteBlockFounds = "<span style='font-weight:bold;'>1. Blocking errors (<span class='blockerCount'>{BlockerCount}</span>):</span> <span>The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
-        public const string cteWarningsFounds = "<span style='font-weight:bold;'>2. Potential errors (<span class='warningCount'>{WarningCount}</span>):</span> <span>The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
+        public const string cteNoBlocks = "<span style='font-weight:bold;'>Blocking errors:</span> <span class='okCount'>OK</span>. <span>No blocking errors have been found.</span>";
+        public const string cteNoWarnings = "<span style='font-weight:bold;'>Potential errors: </span><span class='okCount'>OK</span>. <span>No potential errors have been found.</span>";
+        public const string cteBlockFounds = "<span style='font-weight:bold;'>Blocking errors (<span class='blockerCount'>{BlockerCount}</span>):</span> <span>The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
+        public const string cteWarningsFounds = "<span style='font-weight:bold;'>Potential errors (<span class='warningCount'>{WarningCount}</span>):</span> <span>The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
         public const string cteSeparator = "<hr style='border-color:transparent;'/>";
         public const string cteTable = "<table id='dataTable' border='1' style='width:100%;margin-top:10px;'>";
         public const string cteHeadGroupKey = "<thead><tr><th style='text-align:center;font-weight:bold;' colspan='{Cols}'>{groupKey}</th></tr></thead>";
