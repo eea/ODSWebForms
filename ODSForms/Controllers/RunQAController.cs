@@ -527,19 +527,21 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantityInt + "(" + correctQuantityInt + ")" + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantityInt + " (" + correctQuantityInt + ")" + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 
                                 sectionRows += ConstantsQA.cteTD;
                                 //if ((row2.ErrCode == "000805" || row2.ErrCode == "000806") && (row2.Comment == null || row2.Comment == "") && (myModel.Comment == null || myModel.Comment == ""))
-                                if ((row2.ErrCode == "000805" || row2.ErrCode == "000806") && (myModel.Comment == null || myModel.Comment == ""))
-                                {
-                                    providedCommentaries = true;
+                                if ((row2.ErrCode == "000805" || row2.ErrCode == "000806")) {
+                                    if (myModel.Comment == null || myModel.Comment == "") {
+                                        providedCommentaries = true;
+                                    }
                                 }
-                                else if ((row2.ErrCode == "000801" || row2.ErrCode == "000802") && (myModel.Comment == null || myModel.Comment == ""))
-                                {
-                                    providedCommentaries = true;
+                                else if ((row2.ErrCode == "000801" || row2.ErrCode == "000802")) {
+                                    if (myModel.Comment == null || myModel.Comment == "") {
+                                        providedCommentaries = true;
+                                    }
                                     sectionRows += row2.Comment;
                                 }
                                 else {
