@@ -36,7 +36,7 @@
         </div>
         <div class="row">
             <div class="col-lg-3">@ODSForms.Resources.Resource.p_EoriCode</div>
-            <div class="col-lg-7">@Html.TextBoxFor(o => o.Company.EoriCode, new { @readonly = "readonly"})</div>
+            <div class="col-lg-7">@Html.TextBoxFor(o => o.Company.EoriCode, new { @readonly = "readonly" })</div>
             <div class="col-lg-2"></div>
         </div>
         <div class="row" style="display:none;">
@@ -59,34 +59,35 @@
                                     <div class="divcontact" style="border-bottom:1px solid #000000;cursor:pointer;">
                                         <div class="row">
                                             <div class="col-lg-1"><span class="glyphicon glyphicon-user"></span></div>
-                                            <div class="col-lg-11" onclick="showMoreInfo(@contact.idContactInfo);">@contact.ContactPerson
-                                                <input id="contact_@contact.idContactInfo" name="contact_@contact.idContactInfo" type="hidden" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email"/>
-                                            </div>
+                                            <div class="col-lg-11" onclick="showMoreInfo(@contact.idContactInfo);">
+                                                @contact.ContactPerson
+                                            <input id="contact_@contact.idContactInfo" name="contact_@contact.idContactInfo" type="hidden" value="@contact.idContactInfo|@contact.ContactPerson|@contact.Telephone|@contact.FaxNumber|@contact.Email" />
                                         </div>
-                                        <div id="info_@contact.idContactInfo" style="display:none;">
-                                            <div class="row">
-                                                <div class="col-lg-1"></div>
-                                                <div class="col-lg-10">
-                                                    <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="tlf_@contact.idContactInfo" name="tlf_@contact.idContactInfo" value="@contact.Telephone" /></div>
-                                                    <div style="width:100%;"></div>
-                                                    <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="fax_@contact.idContactInfo" name="fax_@contact.idContactInfo" value="@contact.FaxNumber"  /></div>
-                                                    <div style="width:100%;"></div>
-                                                    <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> <input id="mail_@contact.idContactInfo" name="mail_@contact.idContactInfo" style="width:75%;" value="@contact.Email" readonly/></div>
-                                                </div>
-                                                <div class="col-lg-1"></div>
+                                    </div>
+                                    <div id="info_@contact.idContactInfo" style="display:none;">
+                                        <div class="row">
+                                            <div class="col-lg-1"></div>
+                                            <div class="col-lg-10">
+                                                <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="tlf_@contact.idContactInfo" name="tlf_@contact.idContactInfo" value="@contact.Telephone" /></div>
+                                                <div style="width:100%;"></div>
+                                                <div style="width:75%;"><span class="glyphicon glyphicon-phone-alt"></span> <input id="fax_@contact.idContactInfo" name="fax_@contact.idContactInfo" value="@contact.FaxNumber" /></div>
+                                                <div style="width:100%;"></div>
+                                                <div style="width:100%;"><span class="glyphicon glyphicon-envelope"></span> <input id="mail_@contact.idContactInfo" name="mail_@contact.idContactInfo" style="width:75%;" value="@contact.Email" readonly /></div>
                                             </div>
+                                            <div class="col-lg-1"></div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                        </div>
                         }
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="row" style="display:flex;flex-direction:column">
-        <div class="col-lg-7" style="text-align:center;padding:10px; max-width:500px; max-height:300px; background-color:lightgray;left:25px;">
+    <div class="row">
+        <div class="col-lg-7" style="text-align:center;padding:10px; max-width:500px; max-height:300px; background-color:lightgray; left:30px; margin-top: 15px;">
             <b><span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span> @ODSForms.Resources.Resource.p_note1</b>
             <p>
                 @ODSForms.Resources.Resource.p1_ImportantNoteText1
@@ -95,12 +96,12 @@
                 @ODSForms.Resources.Resource.p1_ImportantNoteText2 <a href="mailto:CLIMA-ODS@ec.europa.eu">CLIMA-ODS@ec.europa.eu</a>
             </p>
         </div>
-        <div class="row">
-            <div class="col-lg-7" style="text-align:left;padding:10px;left:30px;">
-                @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
-                <input type="button" id="validateCompany" value="@ODSForms.Resources.Resource.p1_ValidateData" onclick="validateCompanyData();" title="@ODSForms.Resources.Resource.p1_ValidateCampanyTitle" class="btn btn-success" />
-                <input type="button" id="reloadCompany" value="@ODSForms.Resources.Resource.p1_ReloadCompanyInfo" onclick="reloadCompanyInfo();" class="btn btn-primary" />
-            </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-7" style="text-align:left;padding:10px; left:20px">
+            @Html.HiddenFor(o => o.Company.status) <!--Company_status-->
+            <input type="button" id="validateCompany" value="@ODSForms.Resources.Resource.p1_ValidateData" onclick="validateCompanyData();" title="@ODSForms.Resources.Resource.p1_ValidateCampanyTitle" class="btn btn-success" />
+            <input type="button" id="reloadCompany" value="@ODSForms.Resources.Resource.p1_ReloadCompanyInfo" onclick="reloadCompanyInfo();" class="btn btn-primary" />
         </div>
     </div>
 </div>
