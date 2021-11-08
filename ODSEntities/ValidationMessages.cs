@@ -17,7 +17,7 @@ namespace ODSEntities
         public long id { get; set; }
         public Nullable<long> idValidation { get; set; }
         public string message { get; set; }
-        public string errorlevel { get; set; }
+        public string errorLevel { get; set; }
         public string errCode { get; set; }
         public Nullable<long> idSubstance { get; set; }
         public Nullable<int> idSection { get; set; }

@@ -24,6 +24,7 @@ namespace ODSEntities
         public int num { get; set; }
         public string name { get; set; }
         public string title { get; set; }
+        public Nullable<int> orderInReport { get; set; }
     
         public virtual ICollection<ReportSubstances> ReportSubstances { get; set; }
         public virtual ICollection<ReportSubstancesProcess> ReportSubstancesProcess { get; set; }
