@@ -32,7 +32,8 @@ namespace ODSForms.Controllers
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
-
+            var comments = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == 14).OrderBy(rs => rs.col).FirstOrDefault();
+            myModel.Comments = comments == null ? string.Empty :comments.comment;
             myModel.Destruction = new List<DestructionTechs>();
             myModel.Destruction.Add(new DestructionTechs()
             {
@@ -98,12 +99,14 @@ namespace ODSForms.Controllers
                 List<ReportSubstances> newSubstances = new List<ReportSubstances>();
                 Dictionary<string, int> order = new Dictionary<string, int>();
                 int i = 0;
+                string comment = pForm["txtDestructionComments"];
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
                     string sKey = key.Substring(key.IndexOf(".") + 1);
                     string code = key.Replace("val_", "").Replace("." + sKey, "");
                     int destructionCode = int.Parse(sKey.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(sKey.Replace("val_", "").Split('.')[1]);
+                    
                     if (!order.ContainsKey(code))
                     {
                         order.Add(code, i);
@@ -119,6 +122,7 @@ namespace ODSForms.Controllers
                     //mySubstance.subject = pForm["hdnC_" + code + "." + destructionCode.ToString()];
                     mySubstance.subject = (destructionCode == Constants.cteDestructionOther) ? pForm["hdnOD_" + code + "." + destructionCode].ToString() : "";
                     mySubstance.col = order[code];
+                    mySubstance.comment = comment;
                     if (string.IsNullOrEmpty(pForm[key]))
                     {
                         ViewBag.EmptyQty = true;

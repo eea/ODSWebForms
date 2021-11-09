@@ -72,8 +72,8 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             pModel.Comment = (myReport.comments == null) ? "no comment" : myReport.comments;
-            pModel.BlockerCount = records.Where(vm => vm.errorlevel == "BLOCKER").Count();
-            pModel.WarningCount = records.Where(vm => vm.errorlevel == "WARNING").Count();
+            pModel.BlockerCount = records.Where(vm => vm.errorLevel == "BLOCKER").Count();
+            pModel.WarningCount = records.Where(vm => vm.errorLevel == "WARNING").Count();
             pModel.DateOfSubmission = myReport.submissionDate;
             pModel.CompanyAdress = myReport.Companies.address;
             pModel.CompanyCity = myReport.Companies.city;
@@ -87,6 +87,7 @@ namespace ODSForms.Controllers
 
                     var substance = "";
                     var sectionTitle = "";
+                    var sectionOrder = 0;
                     var useType = "";
                     var sourceCountry = "";
                     var customsProcedure = "";
@@ -111,6 +112,7 @@ namespace ODSForms.Controllers
                     else
                     {
                         sectionTitle = db.ReportSections.Where(rs => rs.num == record.idSection).FirstOrDefault().title;
+                        sectionOrder = db.ReportSections.Where(rs => rs.num == record.idSection).FirstOrDefault().orderInReport.Value;
                     }
 
                     if (record.idUsetype == null && record.idSection != 9)
@@ -183,9 +185,17 @@ namespace ODSForms.Controllers
                         comment = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && rs.useType == record.idUsetype).FirstOrDefault().comment;
                     }
 
+                    int idSectionNbr3 = db.ReportSections.Where(rs => rs.num == 3).FirstOrDefault().id;
+
+                    int idSectionNbr14 = db.ReportSections.Where(rs => rs.num == 14).FirstOrDefault().id;
+                    if (record.errCode.Equals("000007") || record.errCode.Equals("000008"))
+                    {
+                        comment = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && (rs.idSection == idSectionNbr3 || rs.idSection == idSectionNbr14)).FirstOrDefault().comment;
+                    }
+
                     Objects.ValidationLazy row = new Objects.ValidationLazy
                     {
-                        ErrLevel = record.errorlevel,
+                        ErrLevel = record.errorLevel,
                         ErrCode = record.errCode,
                         Substance = substance,
                         SectionTitle = sectionTitle,
@@ -200,7 +210,9 @@ namespace ODSForms.Controllers
                         CustomsProcedure = customsProcedure,
                         Containment = containment,
                         Table12Section = table12section,
-                        T12processComment = t12processComment
+                        T12processComment = t12processComment,
+                        OrderInReport= sectionOrder
+
                     };
 
                     pModel.Validation.Add(row);
@@ -481,14 +493,14 @@ namespace ODSForms.Controllers
             //blocker & warnings
             section = "";
             sectionRows = "";
-            foreach (var group in myModel.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
+            foreach (var group in myModel.Validation.GroupBy(c => new { c.OrderInReport, c.SectionTitle }).OrderBy(o => o.Key.OrderInReport))//.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
             {
                 section = "";
                 sectionRows = "";
                 bool providedCommentaries = false;
-                switch (group.Key.Split('.')[0])
+                switch (group.Key.OrderInReport)
                 {
-                    case "7":
+                    case 7:
                         foreach(var row in group.GroupBy(g => g.ErrCode)){
                             foreach (var row2 in row) {
                                 var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity.Split('.')[0];
@@ -512,9 +524,9 @@ namespace ODSForms.Controllers
                         {
                             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT7 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT7 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
-                    case "8":
+                    case 8:
                         foreach (var row in group.GroupBy(g => g.ErrCode))
                         {
                             foreach (var row2 in row)
@@ -554,9 +566,9 @@ namespace ODSForms.Controllers
                         if (providedCommentaries) {
                             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}","6") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT8 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT8 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
-                    case "9":
+                    case 9:
                         foreach (var row in group.GroupBy(g => g.ErrCode))
                         {
                             foreach (var row2 in row)
@@ -583,9 +595,9 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTRFin;
                             }
                         }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT9 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT9 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
-                    case "11":
+                    case 11:
                         foreach (var row in group.GroupBy(g => g.ErrCode))
                         {
                             foreach (var row2 in row)
@@ -610,9 +622,9 @@ namespace ODSForms.Controllers
                         {
                             sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "6") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                         }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
-                    case "12":
+                    case 12:
                         foreach (var row in group.GroupBy(g => g.ErrCode))
                         {
                             foreach (var row2 in row)
@@ -656,7 +668,44 @@ namespace ODSForms.Controllers
                         //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", Resources.Resource.p12_h2) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
 
                         break;
-                    case "15":
+                    case 15:
+                        int colspanN2 = group.GroupBy(g => g.ErrCode).Max().Count();
+                        foreach (var row in group.GroupBy(g => g.ErrCode))
+                        {
+                            string rowCabecera = "";
+                            string rowSumA = "";
+                            string rowSumB = "";
+                            string rowTotal = "";
+                            string rowError = "";
+
+                            foreach (var substance in myModel.Substances)
+                            {
+                                //string sectionRowsTitle = "";
+                                string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
+                                if (row.Select(r => r.Substance.ToLower()).Contains(fullName))
+                                {
+                                    var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
+                                    rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+                                    rowSumA += ConstantsQA.cteTD + row2.Quantity + ConstantsQA.cteTDFin;
+                                    rowSumB += ConstantsQA.cteTD + row2.CorrectQuantity + ConstantsQA.cteTDFin;
+                                    rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)).ToString() + ConstantsQA.cteTDFin;
+                                    rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")" + ConstantsQA.cteTDFin;
+                                }
+                            }
+
+                            rowCabecera = ConstantsQA.cteTR + ConstantsQA.cte15CabTD + rowCabecera + ConstantsQA.cteTRFin;
+                            rowSumA = ConstantsQA.cteTR + ConstantsQA.cte15CabATD + rowSumA + ConstantsQA.cteTRFin;
+                            rowSumB = ConstantsQA.cteTR + ConstantsQA.cte15CabBTD + rowSumB + ConstantsQA.cteTRFin;
+                            rowTotal = ConstantsQA.cteTR + ConstantsQA.cte15CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
+                            rowError = ConstantsQA.cteTR + ConstantsQA.cte15CabErrorTD + rowError + ConstantsQA.cteTRFin;
+                            string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
+                            rowErrorM = ConstantsQA.cteTR + ConstantsQA.cteTD + ConstantsQA.cteTDFin + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN2.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+
+                            sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM;
+                        }
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN2 + 1).ToString()).Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT15 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        break;
+                    case 16:
                         int colspanN = group.GroupBy(g => g.ErrCode).Max().Count();
                         foreach (var row in group.GroupBy(g => g.ErrCode))
                         {
@@ -681,17 +730,17 @@ namespace ODSForms.Controllers
                                 }
                             }
 
-                            rowCabecera = ConstantsQA.cteTR + ConstantsQA.cte15CabTD + rowCabecera + ConstantsQA.cteTRFin;
-                            rowSumA =  ConstantsQA.cteTR + ConstantsQA.cte15CabATD + rowSumA + ConstantsQA.cteTRFin;
-                            rowSumB =  ConstantsQA.cteTR + ConstantsQA.cte15CabBTD + rowSumB + ConstantsQA.cteTRFin;
-                            rowTotal = ConstantsQA.cteTR + ConstantsQA.cte15CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
-                            rowError = ConstantsQA.cteTR + ConstantsQA.cte15CabErrorTD + rowError + ConstantsQA.cteTRFin;
-                            string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend: "");
+                            rowCabecera = ConstantsQA.cteTR + ConstantsQA.cte16CabTD + rowCabecera + ConstantsQA.cteTRFin;
+                            rowSumA =  ConstantsQA.cteTR + ConstantsQA.cte16CabATD + rowSumA + ConstantsQA.cteTRFin;
+                            rowSumB =  ConstantsQA.cteTR + ConstantsQA.cte16CabBTD + rowSumB + ConstantsQA.cteTRFin;
+                            rowTotal = ConstantsQA.cteTR + ConstantsQA.cte16CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
+                            rowError = ConstantsQA.cteTR + ConstantsQA.cte16CabErrorTD + rowError + ConstantsQA.cteTRFin;
+                            string rowErrorM = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend: "");
                             rowErrorM =ConstantsQA.cteTR + ConstantsQA.cteTD + ConstantsQA.cteTDFin + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                             
                             sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM;
                         }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN+1).ToString()).Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsT15 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN+1).ToString()).Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT16 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
                     default:
                         foreach (var row in group.GroupBy(g => g.ErrCode))
@@ -709,7 +758,7 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTRFin;
                             }
                         }
-                        section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
                 }
                 html += section;
