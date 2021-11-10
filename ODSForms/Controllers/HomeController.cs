@@ -316,7 +316,7 @@ namespace ODSForms.Controllers
                     actor_NoReporting = false,
                     actor_ProcessAgent = false,
                     actor_Producer = false,
-                    transactionYear = DateTime.Now.Year - 1,
+                    transactionYear = DateTime.Now.Year /*- 1*/, /*this commented -1 will require a rollback at the beginning of 2022. See 140813#note-7*/
                     transactionYear_valid = true,
                     envelope = _traveldata.Envelope
                 };

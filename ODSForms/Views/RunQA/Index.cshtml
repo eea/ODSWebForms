@@ -228,19 +228,16 @@
                 <div class="col-lg-8">
                     @{ if (Model.Validation.Count() != 0)
                         {
-                            //foreach (var group in Model.Validation.GroupBy(g => g.Num))//.OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
-                            //{
-
-                            foreach (var group in Model.Validation.GroupBy(c => new { c.OrderInReport, c.SectionTitle }).OrderBy(o => o.Key.OrderInReport))
+                            foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
                             {
                                 bool providedCommentaries = false;
-                                switch (group.Key.OrderInReport)
+                                switch (group.Key.Split('.')[0])
                                 {
-                                    case 7:
-                                        <table id="dataTable" border="1" style="width:100%;">
+                                    case "7":
+                                        <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="8">@group.Key.SectionTitle</th>
+                                                    <th style="text-align:center;" colspan="8">@group.Key</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -286,8 +283,8 @@
                                                                 providedCommentaries = true;
                                                             }
                                                         </tr>
-                                                    }
-                                                }
+                                                                    }
+                                                                }
                                                 @if (providedCommentaries)
                                                 {
                                                     <tr>
@@ -297,659 +294,508 @@
                                             </tbody>
                                         </table>
                                         <br />
-                                        break;
-                                    case 8:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key.SectionTitle</th>
-                                                </tr>
-                                            </thead>
+                                                                    break;
+                                                                case "8":
+                                                                    <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td><b>Substance</b></td>
+                                                                                <td><b>Use type</b></td>
+                                                                                <td><b>Quantity</b></td>
+                                                                                <td><b>Error code</b></td>
+                                                                                <td class="messageQA"><b>Error message</b></td>
+                                                                                <td><b>Comments</b></td>
+                                                                            </tr>
 
-                                            <tbody>
-                                                <tr>
-                                                    <td><b>Substance</b></td>
-                                                    <td><b>Use type</b></td>
-                                                    <td><b>Quantity</b></td>
-                                                    <td><b>Error code</b></td>
-                                                    <td class="messageQA"><b>Error message</b></td>
-                                                    <td><b>Comments</b></td>
-                                                </tr>
+                                                                            @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                            {
+                                                                                foreach (var row2 in row)
+                                                                                {
+                                                                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
+                                                                                    var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                                                    var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                                                    var quantityInt = quantity.Split('.')[0];
 
-                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                {
-                                                    foreach (var row2 in row)
-                                                    {
-                                                        var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                                        var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                                                    <tr>
+                                                                                        <td>@row2.Substance</td>
+                                                                                        <td> @row2.UseType</td>
+                                                                                        <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
+                                                                                        @{if (row2.ErrLevel == "BLOCKER")
+                                                                                            {
+                                                                                                <td>
+                                                                                                    @row2.ErrCode (Blocker)
+                                                                                                </td>
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <td>
+                                                                                                    @row2.ErrCode (Warning)
+                                                                                                </td>}
+                                                                                        }
+                                                                                        <td>@row2.Message</td>
+                                                                                        @if (row2.ErrCode.Equals("000805") || row2.ErrCode.Equals("000806"))
+                                                                                        {
+                                                                                            if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
+                                                                                            <td></td>
+                                                                                        }
+                                                                                        else if (row2.ErrCode.Equals("000801") || row2.ErrCode.Equals("000802"))
+                                                                                        {
+                                                                                            if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
+                                                                                            <td>@row2.Comment</td>
+                                                                                        }
+                                                                                        else
+                                                                                        {
+                                                                                            <td>@row2.Comment</td>
+                                                                                        }
+                                                                                    </tr>
+                                                                                                }
+                                                                                            }
 
-                                                        <tr>
-                                                            <td>@row2.Substance</td>
-                                                            <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
-                                                            @{if (row2.ErrLevel == "BLOCKER")
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Blocker)
-                                                                    </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Warning)
-                                                                    </td>}
-                                                            }
+                                                                            @if (providedCommentaries)
+                                                                            {
+                                                                                <tr>
+                                                                                    <td colspan="6"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
+                                                                                </tr>
+                                                                            }
+                                                                        </tbody>
+                                                                    </table>
+                                                                    <br />
+                                                                                                break;
+                                                                                            case "9":
+                                                                                                <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
+                                                                                                    <thead>
+                                                                                                        <tr>
+                                                                                                            <th style="text-align:center;" colspan="6">@ODSForms.Resources.Resource.p9_h2</th>
+                                                                                                        </tr>
+                                                                                                    </thead>
+                                                                                                    <tbody>
+                                                                                                        <tr>
+                                                                                                            <td><b>Substance</b></td>
+                                                                                                            <td><b>Use type</b></td>
+                                                                                                            <td><b>Quantity</b></td>
+                                                                                                            <td><b>Error code</b></td>
+                                                                                                            <td class="messageQA"><b>Error message</b></td>
+                                                                                                        </tr>
+                                                                                                        @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                        {
+                                                                                                            foreach (var row2 in row)
+                                                                                                            {
+                                                                                                                var correctQuantity = "";
+                                                                                                                var quantity = "";
 
-                                                            <td>@row2.Message</td>
+                                                                                                                if (row2.CorrectQuantity.Equals("-1.00000") || row2.CorrectQuantity.Equals("-3.00000"))
+                                                                                                                {
+                                                                                                                    correctQuantity = "0";
+                                                                                                                }
+                                                                                                                else
+                                                                                                                {
+                                                                                                                    correctQuantity = row2.CorrectQuantity;
+                                                                                                                }
 
-                                                            @if (row2.ErrCode.Equals("000805") || row2.ErrCode.Equals("000806"))
-                                                            {
-                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
-                                                                <td></td>
-                                                            }
-                                                            else if (row2.ErrCode.Equals("000801") || row2.ErrCode.Equals("000802"))
-                                                            {
-                                                                if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
-                                                                <td>@row2.Comment</td>
-                                                            }
-                                                            else
-                                                            {
-                                                                <td>@row2.Comment</td>
-                                                            }
-                                                        </tr>
-                                                    }
-                                                }
+                                                                                                                if (row2.Quantity.Equals("-1.00000") || row2.Quantity.Equals("-3.00000"))
+                                                                                                                {
+                                                                                                                    quantity = "0";
+                                                                                                                }
+                                                                                                                else
+                                                                                                                {
+                                                                                                                    quantity = row2.Quantity;
+                                                                                                                }
 
-                                                @if (providedCommentaries)
-                                                {
-                                                    <tr>
-                                                        <td colspan="6"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
-                                                    </tr>
-                                                }
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                    case 9:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="6">@ODSForms.Resources.Resource.p9_h2</th>
-                                                </tr>
-                                            </thead>
+                                                                                                                var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                                                                                var quantityInt = quantity.Split('.')[0];
 
-                                            <tbody>
-                                                <tr>
-                                                    <td><b>Substance</b></td>
-                                                    <td><b>Use type</b></td>
-                                                    <td><b>Quantity</b></td>
-                                                    <td><b>Error code</b></td>
-                                                    <td class="messageQA"><b>Error message</b></td>
-                                                </tr>
-                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                {
-                                                    foreach (var row2 in row)
-                                                    {
-                                                        var correctQuantity = "";
-                                                        var quantity = "";
+                                                                                                                <tr>
+                                                                                                                    <td>@row2.Substance</td>
+                                                                                                                    <td> @row2.UseType</td>
+                                                                                                                    @*@if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
+                                                                                                                        {*@
+                                                                                                                    <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
+                                                                                                                    @*}
+                                                                                                                        else
+                                                                                                                        {
+                                                                                                                            <td class="@row2.ErrLevel"> @correctQuantityInt (@quantityInt)</td>
+                                                                                                                        }*@
+                                                                                                                    @{if (row2.ErrLevel == "BLOCKER")
+                                                                                                                        {
+                                                                                                                            <td>
+                                                                                                                                @row2.ErrCode (Blocker)
+                                                                                                                            </td>
+                                                                                                                        }
+                                                                                                                        else
+                                                                                                                        {
+                                                                                                                            <td>
+                                                                                                                                @row2.ErrCode (Warning)
+                                                                                                                            </td>}
+                                                                                                                    }
+                                                                                                                    <td>@row2.Message</td>
+                                                                                                                </tr>
+                                                                                                                            }
+                                                                                                                        }
+                                                                                                    </tbody>
+                                                                                                </table>
+                                                                                                <br />
+                                                                                                                            break;
+                                                                                                                        case "11":
+                                                                                                                            <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
+                                                                                                                                <thead>
+                                                                                                                                    <tr>
+                                                                                                                                        <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                                                                                                    </tr>
+                                                                                                                                </thead>
+                                                                                                                                <tbody>
+                                                                                                                                    <tr>
+                                                                                                                                        <td><b>Substance</b></td>
+                                                                                                                                        <td><b>Use type</b></td>
+                                                                                                                                        <td><b>Quantity</b></td>
+                                                                                                                                        <td><b>Destination Country</b></td>
+                                                                                                                                        <td><b>Error code</b></td>
+                                                                                                                                        <td class="messageQA"><b>Error message</b></td>
+                                                                                                                                    </tr>
+                                                                                                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                    {
+                                                                                                                                        foreach (var row2 in row)
+                                                                                                                                        {
+                                                                                                                                            var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
+                                                                                                                                            var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                                                                                                            var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                                                                                                            var quantityInt = quantity.Split('.')[0];
 
-                                                        if (row2.CorrectQuantity.Equals("-1.00000") || row2.CorrectQuantity.Equals("-3.00000"))
-                                                        {
-                                                            correctQuantity = "0";
-                                                        }
-                                                        else
-                                                        {
-                                                            correctQuantity = row2.CorrectQuantity;
-                                                        }
+                                                                                                                                            <tr>
+                                                                                                                                                <td>@row2.Substance</td>
+                                                                                                                                                <td> @row2.UseType</td>
+                                                                                                                                                <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
+                                                                                                                                                <td>@row2.DestinationCountry</td>
+                                                                                                                                                @{if (row2.ErrLevel == "BLOCKER")
+                                                                                                                                                    {
+                                                                                                                                                        <td>
+                                                                                                                                                            @row2.ErrCode (Blocker)
+                                                                                                                                                        </td>
+                                                                                                                                                    }
+                                                                                                                                                    else
+                                                                                                                                                    {
+                                                                                                                                                        <td>
+                                                                                                                                                            @row2.ErrCode (Warning)
+                                                                                                                                                        </td>}
+                                                                                                                                                }
+                                                                                                                                                <td>@row2.Message</td>
+                                                                                                                                                @if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (Model.Comment == null || Model.Comment == ""))
+                                                                                                                                                {
+                                                                                                                                                    providedCommentaries = true;
+                                                                                                                                                }
+                                                                                                                                            </tr>
+                                                                                                                                                        }
+                                                                                                                                                    }
+                                                                                                                                    @if (providedCommentaries)
+                                                                                                                                    {
+                                                                                                                                        <tr>
+                                                                                                                                            <td colspan="6"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
+                                                                                                                                        </tr>
+                                                                                                                                    }
+                                                                                                                                </tbody>
+                                                                                                                            </table>
+                                                                                                                            <br />
+                                                                                                                                                        break;
+                                                                                                                                                    case "12":
+                                                                                                                                                        <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
+                                                                                                                                                            <thead>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <th style="text-align:center;" colspan="6">
+                                                                                                                                                                        12. Feedstock and process agent use within the reporting undertaking
+                                                                                                                                                                    </th>
+                                                                                                                                                                </tr>
+                                                                                                                                                            </thead>
+                                                                                                                                                            <tbody>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td><b>Substance</b></td>
+                                                                                                                                                                    <td><b>Process</b></td>
+                                                                                                                                                                    <td><b>Quantity</b></td>
+                                                                                                                                                                    <td><b>Error code</b></td>
+                                                                                                                                                                    <td class="messageQA"><b>Error message</b></td>
+                                                                                                                                                                </tr>
+                                                                                                                                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                {
+                                                                                                                                                                    foreach (var row2 in row)
+                                                                                                                                                                    {
+                                                                                                                                                                        var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
+                                                                                                                                                                        var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                                                                                                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                                                                                                                                        var quantityInt = quantity.Split('.')[0];
 
-                                                        if (row2.Quantity.Equals("-1.00000") || row2.Quantity.Equals("-3.00000"))
-                                                        {
-                                                            quantity = "0";
-                                                        }
-                                                        else
-                                                        {
-                                                            quantity = row2.Quantity;
-                                                        }
+                                                                                                                                                                        var substanceLength = row2.Substance.Length - (row2.Substance.IndexOf('(') - 1);
+                                                                                                                                                                        var pureSubstance = row2.Substance;
+                                                                                                                                                                        if (row2.Substance.IndexOf('(') > -1)
+                                                                                                                                                                        {
+                                                                                                                                                                            pureSubstance = row2.Substance.Substring(0, (row2.Substance.IndexOf('(') - 1));
+                                                                                                                                                                        }
 
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                                                                                                                                        if (row2.UseType != null && substanceLength > 0)
+                                                                                                                                                                        {
+                                                                                                                                                                            <tr>
+                                                                                                                                                                                @if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202"))
+                                                                                                                                                                                {
+                                                                                                                                                                                    <td>None</td>
+                                                                                                                                                                                    <td>@row2.UseType</td>
 
-                                                        <tr>
-                                                            <td>@row2.Substance</td>
-                                                            <td> @row2.UseType</td>
-                                                            @*@if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
-                                                                {*@
-                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
-                                                            @*}
-                                                                else
-                                                                {
-                                                                    <td class="@row2.ErrLevel"> @correctQuantityInt (@quantityInt)</td>
-                                                                }*@
-                                                            @{if (row2.ErrLevel == "BLOCKER")
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Blocker)
-                                                                    </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Warning)
-                                                                    </td>}
-                                                            }
-                                                            <td>@row2.Message</td>
-                                                        </tr>
-                                                    }
-                                                }
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                    case 11:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key.SectionTitle</th>
-                                                </tr>
-                                            </thead>
+                                                                                                                                                                                    <td class="@row2.ErrLevel">No quantity</td>
+                                                                                                                                                                                    <td>@row2.ErrCode (Blocker)</td>
+                                                                                                                                                                                    <td>@row2.Message</td>
+                                                                                                                                                                                }
+                                                                                                                                                                                else if (row2.UseType.Contains(pureSubstance) || row2.UseType.Contains("FDST other"))
+                                                                                                                                                                                {
+                                                                                                                                                                                    <td>@row2.Substance</td>
+                                                                                                                                                                                    <td> @Model.clearDescription(row2.UseType.Trim()) <br /> @row2.T12processComment </td>
 
-                                            <tbody>
-                                                <tr>
-                                                    <td><b>Substance</b></td>
-                                                    <td><b>Use type</b></td>
-                                                    <td><b>Quantity</b></td>
-                                                    <td><b>Destination Country</b></td>
-                                                    <td><b>Error code</b></td>
-                                                    <td class="messageQA"><b>Error message</b></td>
-                                                </tr>
-                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                {
-                                                    foreach (var row2 in row)
-                                                    {
-                                                        var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                                        var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                                                                                                                                                    if (row2.ErrCode.Equals("001205") || row2.ErrCode.Equals("001206"))
+                                                                                                                                                                                    {
+                                                                                                                                                                                        <td class="@row2.ErrLevel">No quantity</td>
+                                                                                                                                                                                    }
 
-                                                        <tr>
-                                                            <td>@row2.Substance</td>
-                                                            <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
-                                                            <td>@row2.DestinationCountry</td>
-                                                            @{if (row2.ErrLevel == "BLOCKER")
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Blocker)
-                                                                    </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Warning)
-                                                                    </td>}
-                                                            }
-                                                            <td>@row2.Message</td>
-                                                            @if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (Model.Comment == null || Model.Comment == ""))
-                                                            {
-                                                                providedCommentaries = true;
-                                                            }
-                                                        </tr>
-                                                    }
-                                                }
-                                                @if (providedCommentaries)
-                                                {
-                                                    <tr>
-                                                        <td colspan="7"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
-                                                    </tr>
-                                                }
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                    case 12:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="6">
-                                                        12. Feedstock and process agent use within the reporting undertaking
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
+                                                                                                                                                                                    if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
+                                                                                                                                                                                    {
+                                                                                                                                                                                        <td class="@row2.ErrLevel">Make-up = @correctQuantityInt; Emissions = @quantityInt</td>
+                                                                                                                                                                                    }
+                                                                                                                                                                                    if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("121")))
+                                                                                                                                                                                    {
+                                                                                                                                                                                        <td class="@row2.ErrLevel">Emissions: @quantityInt (@correctQuantityInt)</td>
+                                                                                                                                                                                    }
+                                                                                                                                                                                    else if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("122")))
+                                                                                                                                                                                    {
+                                                                                                                                                                                        <td class="@row2.ErrLevel">Make-up: @quantityInt (@correctQuantityInt)</td>
+                                                                                                                                                                                    }
 
-                                                    <td><b>Substance</b></td>
-                                                    <td><b>Process</b></td>
-                                                    <td><b>Quantity</b></td>
-                                                    <td><b>Error code</b></td>
-                                                    <td class="messageQA"><b>Error message</b></td>
-                                                </tr>
-                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                {
-                                                    foreach (var row2 in row)
-                                                    {
-                                                        var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                                        var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                                                                                                                                                    {
+                                                                                                                                                                                        if (row2.ErrLevel == "BLOCKER")
+                                                                                                                                                                                        {
+                                                                                                                                                                                            <td>
+                                                                                                                                                                                                @row2.ErrCode (Blocker)
+                                                                                                                                                                                            </td>
+                                                                                                                                                                                        }
+                                                                                                                                                                                        else
+                                                                                                                                                                                        {
+                                                                                                                                                                                            <td>
+                                                                                                                                                                                                @row2.ErrCode (Warning)
+                                                                                                                                                                                            </td>
+                                                                                                                                                                                        }
+                                                                                                                                                                                    }
+                                                                                                                                                                                    <td>@row2.Message</td>
+                                                                                                                                                                                }
+                                                                                                                                                                            </tr>
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                }
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td colspan="6"><b>Comments: </b>@group.FirstOrDefault().Comment</td>
+                                                                                                                                                                </tr>
+                                                                                                                                                            </tbody>
+                                                                                                                                                        </table>
+                                                                                                                                                        <br />
+                                                                                                                                                        break;
+                                                                                                                                                    case "15":
+                                                                                                                                                        <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
+                                                                                                                                                            <thead>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <th style="text-align:center;" colspan="@(group.GroupBy(g => g.ErrCode).Max().Count()+1)">@group.Key</th>
+                                                                                                                                                                </tr>
+                                                                                                                                                            </thead>
+                                                                                                                                                            <tbody>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td class="totalQA"></td>
+                                                                                                                                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                    {
+                                                                                                                                                                        foreach (var substance in Model.Substances)
+                                                                                                                                                                        {
+                                                                                                                                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                                                                                                                                            {
+                                                                                                                                                                                if (substance.Virgin)
+                                                                                                                                                                                {
+                                                                                                                                                                                    <td>@substance.Code (virgin) </td>
+                                                                                                                                                                                }
+                                                                                                                                                                                else
+                                                                                                                                                                                {
+                                                                                                                                                                                    <td>@substance.Code (non-virgin) </td>
+                                                                                                                                                                                }
+                                                                                                                                                                            }
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                </tr>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>
+                                                                                                                                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                    {
+                                                                                                                                                                        foreach (var substance in Model.Substances)
+                                                                                                                                                                        {
+                                                                                                                                                                            var quantityInt = "0";
+                                                                                                                                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                                                                                                                                            {
+                                                                                                                                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                                                                                                                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                                                                                                                                                quantityInt = quantity.Split('.')[0];
 
-                                                        var substanceLength = row2.Substance.Length - (row2.Substance.IndexOf('(') - 1);
-                                                        var pureSubstance = row2.Substance;
-                                                        if (row2.Substance.IndexOf('(') > -1)
-                                                        {
-                                                            pureSubstance = row2.Substance.Substring(0, (row2.Substance.IndexOf('(') - 1));
-                                                        }
+                                                                                                                                                                                <td> @quantityInt</td>
+                                                                                                                                                                            }
+                                                                                                                                                                        }
 
-                                                        if (row2.UseType != null && substanceLength > 0)
-                                                        {
-                                                            <tr>
-                                                                @if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202"))
-                                                                {
-                                                                    <td>None</td>
-                                                                    <td>@row2.UseType</td>
+                                                                                                                                                                    }
+                                                                                                                                                                </tr>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table13 + Table14 + Table8 (at 31 Dec total)</td>
+                                                                                                                                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                    {
+                                                                                                                                                                        foreach (var substance in Model.Substances)
+                                                                                                                                                                        {
+                                                                                                                                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                                                                                                                                            {
+                                                                                                                                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                                                                                                                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
+                                                                                                                                                                                var correctQuantityInt = correctQuantity.Split('.')[0];
 
-                                                                    <td class="@row2.ErrLevel">No quantity</td>
-                                                                    <td>@row2.ErrCode (Blocker)</td>
-                                                                    <td>@row2.Message</td>
-                                                                }
-                                                                else if (row2.UseType.Contains(pureSubstance) || row2.UseType.Contains("FDST other"))
-                                                                {
-                                                                    <td>@row2.Substance</td>
-                                                                    <td> @Model.clearDescription(row2.UseType.Trim()) <br /> @row2.T12processComment </td>
+                                                                                                                                                                                <td> @correctQuantityInt</td>
+                                                                                                                                                                            }
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                </tr>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td>Check sum (Total Available - Total Sales/Use/Destruction)</td>
+                                                                                                                                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                    {
+                                                                                                                                                                        foreach (var substance in Model.Substances)
+                                                                                                                                                                        {
+                                                                                                                                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                                                                                                                                            {
+                                                                                                                                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                                                                                                                                var errorLevel = row2.ErrLevel;
+                                                                                                                                                                                decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
+                                                                                                                                                                                var aInt = a.ToString().Split('.')[0];
 
-                                                                    if (row2.ErrCode.Equals("001205") || row2.ErrCode.Equals("001206"))
-                                                                    {
-                                                                        <td class="@row2.ErrLevel">No quantity</td>
-                                                                    }
+                                                                                                                                                                                <td class="@errorLevel">@aInt</td>
+                                                                                                                                                                            }
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                </tr>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td>Error code</td>
+                                                                                                                                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                    {
+                                                                                                                                                                        foreach (var substance in Model.Substances)
+                                                                                                                                                                        {
 
-                                                                    if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
-                                                                    {
-                                                                        <td class="@row2.ErrLevel">Make-up = @correctQuantityInt; Emissions = @quantityInt</td>
-                                                                    }
-                                                                    if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("121")))
-                                                                    {
-                                                                        <td class="@row2.ErrLevel">Emissions: @quantityInt (@correctQuantityInt)</td>
-                                                                    }
-                                                                    else if ((row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) && (row2.Table12Section.Equals("122")))
-                                                                    {
-                                                                        <td class="@row2.ErrLevel">Make-up: @quantityInt (@correctQuantityInt)</td>
-                                                                    }
+                                                                                                                                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                                                                                                                                            {
+                                                                                                                                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                                                                                                                                var errorLevel = row2.ErrLevel;
+                                                                                                                                                                                var errorCode = row2.ErrCode;
+                                                                                                                                                                                <td>
+                                                                                                                                                                                    @errorCode (@errorLevel.ToLower())
+                                                                                                                                                                                </td>
 
-                                                                    {
-                                                                        if (row2.ErrLevel == "BLOCKER")
-                                                                        {
-                                                                            <td>
-                                                                                @row2.ErrCode (Blocker)
-                                                                            </td>
-                                                                        }
-                                                                        else
-                                                                        {
-                                                                            <td>
-                                                                                @row2.ErrCode (Warning)
-                                                                            </td>
-                                                                        }
-                                                                    }
-                                                                    <td>@row2.Message</td>
-                                                                }
+                                                                                                                                                                            }
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                </tr>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td>Error message</td>
+                                                                                                                                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                    {
+                                                                                                                                                                        {
+                                                                                                                                                                            if (row.FirstOrDefault().ErrLevel == "BLOCKER")
+                                                                                                                                                                            {
+                                                                                                                                                                                <td colspan="@row.ToList().Count()">
+                                                                                                                                                                                    Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin. Please provide an explanation in the comment box (on table 'finish').
+                                                                                                                                                                                </td>
+                                                                                                                                                                            }
+                                                                                                                                                                            else
+                                                                                                                                                                            {
+                                                                                                                                                                                <td colspan="@row.ToList().Count()">
+                                                                                                                                                                                    Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.
+                                                                                                                                                                                </td>
+                                                                                                                                                                            }
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                </tr>
+                                                                                                                                                                <!--<tr>
+                                                                                                                                                                    <td colspan="100"><b>Comment</b></td>
+                                                                                                                                                                </tr>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td colspan="100">@Model.Comment</td>
+                                                                                                                                                                </tr>-->
+                                                                                                                                                            </tbody>
+                                                                                                                                                        </table>
+                                                                                                                                                        <br />
+                                                                                                                                                        break;
+                                                                                                                                                    default:
+                                                                                                                                                        <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
+                                                                                                                                                            <thead>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                                                                                                                                </tr>
+                                                                                                                                                            </thead>
+                                                                                                                                                            <tbody>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td><b>Substance</b></td>
+                                                                                                                                                                    <td><b>Use type</b></td>
+                                                                                                                                                                    <td><b>Quantity</b></td>
+                                                                                                                                                                    <td><b>Error code</b></td>
+                                                                                                                                                                    <td class="messageQA"><b>Error message</b></td>
+                                                                                                                                                                </tr>
+                                                                                                                                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                                                                                                                                {
+                                                                                                                                                                    foreach (var row2 in row)
+                                                                                                                                                                    {
+                                                                                                                                                                        var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
+                                                                                                                                                                        var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                                                                                                                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                                                                                                                                        var quantityInt = quantity.Split('.')[0];
 
-                                                            </tr>
-                                                        }
-                                                    }
-                                                }
-                                                <tr>
-                                                    <td colspan="6"><b>Comments: </b>@group.FirstOrDefault().Comment</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                    case 15:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="@(group.GroupBy(g => g.ErrCode).Max().Count()+1)">@group.Key.SectionTitle</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td class="totalQA"></td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                if (substance.Virgin)
-                                                                {
-                                                                    <td>@substance.Code (virgin) </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>@substance.Code (non-virgin) </td>
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Total quantities available for destruction: Table3 (unintentional by-production (to be destroyed)) + Table6 (destruction) + Table7 (destruction) + Table8 (at 01 Jan destruction)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            var quantityInt = "0";
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                                                                                                                        <tr>
+                                                                                                                                                                            <td>@row2.Substance</td>
+                                                                                                                                                                            <td> @row2.UseType</td>
+                                                                                                                                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
+                                                                                                                                                                            @{if (row2.ErrLevel == "BLOCKER")
+                                                                                                                                                                                {
+                                                                                                                                                                                    <td>
+                                                                                                                                                                                        @row2.ErrCode (Blocker)
+                                                                                                                                                                                    </td>
+                                                                                                                                                                                }
+                                                                                                                                                                                else
+                                                                                                                                                                                {
+                                                                                                                                                                                    <td>
+                                                                                                                                                                                        @row2.ErrCode (Warning)
+                                                                                                                                                                                    </td>}
+                                                                                                                                                                            }
+                                                                                                                                                                            <td>@row2.Message</td>
+                                                                                                                                                                        </tr>
+                                                                                                                                                                                    }
+                                                                                                                                                                                }
+                                                                                                                                                            </tbody>
+                                                                                                                                                        </table>
+                                                                                                                                                        <br />
+                                                                                                                                                                                            break;
+                                                                                                                                                                                        }
 
-                                                                var reportedForDestructionTotal = row2.Quantity;
+                                                                                                                                                                                    }
+                                                                                                                                                                                }
+                                                                                                                                                                                else
+                                                                                                                                                                                {
+                                                                                                                                                                                    <p class="h3">Reporting without errors</p>
+                                                                                                                                                                                }
 
-                                                                <td> @reportedForDestructionTotal</td>
-                                                            }
-                                                        }
-
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Total Sales (destruction) / Destruction: Table10 (destruction) + Table11 (destruction) + Table14 + Table8 (at 31 Dec destruction)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-
-                                                                var reportedToBeDestroyedTotal = row2.CorrectQuantity;
-
-                                                                <td>@reportedToBeDestroyedTotal</td>
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Check destruction sum (Total Available for destruction – Total Sales (destruction)/Destruction)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-
-                                                                var reportedDifference = (Convert.ToDecimal(row2.Quantity) - Convert.ToDecimal(row2.CorrectQuantity)).ToString();
-
-                                                                <td>@reportedDifference</td>
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Error code</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                                var errorLevel = row2.ErrLevel;
-                                                                var errorCode = row2.ErrCode;
-                                                                <td>
-                                                                    @errorCode (@errorLevel.ToLower())
-                                                                </td>
-
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Error message</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        {
-                                                            if (row.FirstOrDefault().ErrLevel == "BLOCKER")
-                                                            {
-                                                                <td colspan="@row.ToList().Count()">
-                                                                    Is your accounting framework balanced for destruction? Quantities received, imported, produced and stocked on 1 January of the reporting year for destruction should be equal to quantities for destruction that were placed on the market, exported, destroyed and in stock at the end of the year. The accounting framework for destruction should usually be zero. However, sometimes it is not zero and certain mismatch can be accepted. Please revise your destruction data or provide an explanation in the comments section in the Table 3 or Table 14 of the webform.
-                                                                </td>
-                                                            }
-                                                            else
-                                                            {
-                                                                <td colspan="@row.ToList().Count()">
-                                                                    Is your accounting framework balanced for destruction? Quantities received, imported, produced and stocked on 1 January of the reporting year for destruction should be equal to quantities for destruction that were placed on the market, exported, destroyed and in stock at the end of the year. The accounting framework for destruction should usually be zero. However, sometimes it is not zero and certain mismatch can be accepted.
-                                                                </td>
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                           
-                                                <tr>
-                                                    <td> @ODSForms.Resources.Resource.comments </td>
-
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                                
-
-                                                                <td>@row2.Comment</td>
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                            
-                                        </table>
-                                        <br />
-                                        break;
-                                    case 16:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="@(group.GroupBy(g => g.ErrCode).Max().Count()+1)">@group.Key.SectionTitle</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td class="totalQA"></td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                if (substance.Virgin)
-                                                                {
-                                                                    <td>@substance.Code (virgin) </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>@substance.Code (non-virgin) </td>
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            var quantityInt = "0";
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
-                                                                quantityInt = quantity.Split('.')[0];
-
-                                                                <td> @quantityInt</td>
-                                                            }
-                                                        }
-
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table13 + Table14 + Table8 (at 31 Dec total)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                                                var correctQuantityInt = correctQuantity.Split('.')[0];
-
-                                                                <td> @correctQuantityInt</td>
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Check sum (Total Available - Total Sales/Use/Destruction)</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                                var errorLevel = row2.ErrLevel;
-                                                                decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                                                var aInt = a.ToString().Split('.')[0];
-
-                                                                <td class="@errorLevel">@aInt</td>
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Error code</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        foreach (var substance in Model.Substances)
-                                                        {
-
-                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
-                                                            {
-                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-                                                                var errorLevel = row2.ErrLevel;
-                                                                var errorCode = row2.ErrCode;
-                                                                <td>
-                                                                    @errorCode (@errorLevel.ToLower())
-                                                                </td>
-
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <tr>
-                                                    <td>Error message</td>
-                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                    {
-                                                        {
-                                                            if (row.FirstOrDefault().ErrLevel == "BLOCKER")
-                                                            {
-                                                                <td colspan="@row.ToList().Count()">
-                                                                    Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin. Please provide an explanation in the comment box (on table 'finish').
-                                                                </td>
-                                                            }
-                                                            else
-                                                            {
-                                                                <td colspan="@row.ToList().Count()">
-                                                                    Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.
-                                                                </td>
-                                                            }
-                                                        }
-                                                    }
-                                                </tr>
-                                                <!--<tr>
-                                                    <td colspan="100"><b>Comment</b></td>
-                                                </tr>
-                                                <tr>
-                                                    <td colspan="100">@Model.Comment</td>
-                                                </tr>-->
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                    default:
-                                        <table id="dataTable" border="1" style="width:100%;">
-                                            <thead>
-                                                <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key.SectionTitle</th>
-                                                </tr>
-                                            </thead>
-
-                                            <tbody>
-                                                <tr>
-                                                    <td><b>Substance</b></td>
-                                                    <td><b>Use type</b></td>
-                                                    <td><b>Quantity</b></td>
-                                                    <td><b>Error code</b></td>
-                                                    <td class="messageQA"><b>Error message</b></td>
-                                                </tr>
-                                                @foreach (var row in group.GroupBy(g => g.ErrCode))
-                                                {
-                                                    foreach (var row2 in row)
-                                                    {
-                                                        var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                                        var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
-
-                                                        <tr>
-                                                            <td>@row2.Substance</td>
-                                                            <td> @row2.UseType</td>
-                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
-                                                            @{if (row2.ErrLevel == "BLOCKER")
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Blocker)
-                                                                    </td>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <td>
-                                                                        @row2.ErrCode (Warning)
-                                                                    </td>}
-                                                            }
-                                                            <td>@row2.Message</td>
-                                                        </tr>
-                                                    }
-                                                }
-                                            </tbody>
-                                        </table>
-                                        <br />
-                                        break;
-                                }
-
-                            }
-                        }
-                        else
-                        {
-                            <p class="h3">Reporting without errors</p>
-                        }
-
-                        <table id="dataTable" border="1" style="width:100%;">
-                            <thead>
-                                <tr>
-                                    <th style="text-align:center;" colspan="8"><b>@ODSForms.Resources.Resource.prqa_finishComment</b></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>@Model.Comment</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                                                                                                                                                                <table id="dataTable" border="1" style="width:100%;page-break-inside: avoid;">
+                                                                                                                                                                                    <thead>
+                                                                                                                                                                                        <tr>
+                                                                                                                                                                                            <th style="text-align:center;" colspan="8"><b>@ODSForms.Resources.Resource.prqa_finishComment</b></th>
+                                                                                                                                                                                        </tr>
+                                                                                                                                                                                    </thead>
+                                                                                                                                                                                    <tbody>
+                                                                                                                                                                                        <tr>
+                                                                                                                                                                                            <td>@Model.Comment</td>
+                                                                                                                                                                                        </tr>
+                                                                                                                                                                                    </tbody>
+                                                                                                                                                                                </table>
                     }
                 </div>
                 <div class="col-lg-2"></div>

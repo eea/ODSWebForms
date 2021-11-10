@@ -26,7 +26,6 @@ namespace ODSForms.Objects
         private string containment;
         private string table12section;
         private string t12processComment;
-        private int orderInReport;
 
         public string Message
         {
@@ -116,12 +115,6 @@ namespace ODSForms.Objects
         {
             get { return t12processComment; }
             set { t12processComment = value; }
-        }
-
-        public int OrderInReport
-        {
-            get { return orderInReport; }
-            set { orderInReport = value; }
         }
     }
 }

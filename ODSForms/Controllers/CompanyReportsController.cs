@@ -43,8 +43,8 @@ namespace ODSForms.Controllers
                 reportRow.Report = report;
                 if (db.Validation.Where(v => v.idODSReporting == report.idODSReporting).Count() != 0) {
                     var validation = db.Validation.Where(v => v.idODSReporting == report.idODSReporting).ToList().Last();
-                    reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorLevel == "BLOCKER").Count();
-                    reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorLevel == "WARNING").Count();
+                    reportRow.BlockerCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "BLOCKER").Count();
+                    reportRow.WarningCount = db.ValidationMessages.Where(vm => vm.idValidation == validation.id && vm.errorlevel == "WARNING").Count();
                 }
                 myModel.Reports.Add(reportRow);
             }

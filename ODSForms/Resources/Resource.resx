@@ -1146,7 +1146,4 @@
   <data name="prqa_finishComment" xml:space="preserve">
     <value>Comment of the Finish table</value>
   </data>
-  <data name="p14_label_textarea_comment" xml:space="preserve">
-    <value>Provide here any further comments or explanations.</value>
-  </data>
 </root>

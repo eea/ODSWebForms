@@ -20,7 +20,6 @@ namespace ODSForms.Models
         Dictionary<long, int> _totalRow = new Dictionary<long, int>();
 
         private string _rowCode = "";
-        private string comments = "";
 
 
         public List<ReportSubstances> SelectedSubstances
@@ -121,18 +120,6 @@ namespace ODSForms.Models
             set
             {
                 _rowCode=value;
-            }
-        }
-
-        public string Comments
-        {
-            get
-            {
-                return comments;
-            }
-            set
-            {
-                comments = value;
             }
         }
     }
