@@ -115,17 +115,17 @@
           <Property Name="submissionDate" Type="date" />
           <Property Name="transactionYear" Type="int" Nullable="false" />
           <Property Name="transactionYear_valid" Type="bit" />
-          <Property Name="comments" Type="nvarchar" MaxLength="2000" />
+          <Property Name="comments" Type="nvarchar(max)" />
           <Property Name="useWithinReporting" Type="nvarchar(max)" />
           <Property Name="PauFdstcomments" Type="nvarchar" MaxLength="2000" />
           <Property Name="creationDate" Type="date" />
-          <Property Name="envelope" Type="nvarchar" MaxLength="25" />
+          <Property Name="envelope" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="Process">
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
           <Property Name="code" Type="nvarchar" MaxLength="15" />
           <Property Name="shortdesc" Type="nvarchar" MaxLength="250" />
           <Property Name="type" Type="nvarchar" MaxLength="250" />
@@ -152,6 +152,7 @@
           <Property Name="num" Type="int" Nullable="false" />
           <Property Name="name" Type="nvarchar" MaxLength="25" Nullable="false" />
           <Property Name="title" Type="nvarchar" MaxLength="255" />
+          <Property Name="orderInReport" Type="int" />
         </EntityType>
         <EntityType Name="ReportSubstances">
           <Key>
@@ -264,7 +265,7 @@
           <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="idValidation" Type="bigint" />
           <Property Name="message" Type="nvarchar(max)" />
-          <Property Name="errorlevel" Type="nvarchar" MaxLength="15" />
+          <Property Name="errorLevel" Type="nvarchar" MaxLength="15" />
           <Property Name="errCode" Type="nvarchar" MaxLength="10" />
           <Property Name="idSubstance" Type="bigint" />
           <Property Name="idSection" Type="int" />
@@ -272,9 +273,9 @@
           <Property Name="value" Type="decimal" Precision="15" Scale="5" />
           <Property Name="correctValue" Type="decimal" Precision="15" Scale="5" />
           <Property Name="sourceCountry" Type="nvarchar" MaxLength="50" />
-          <Property Name="customsProcedure" Type="nvarchar" MaxLength="50" />
+          <Property Name="destinationCountry" Type="nvarchar" MaxLength="50" />
+          <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
           <Property Name="table12section" Type="int" />
-          <Property Name="destinationCountry" Type="nvarchar" MaxLength="20" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -815,17 +816,6 @@
           <NavigationProperty Name="Process" Relationship="ODSModel.FK_ProcessByQyt_Process" FromRole="ProcessByQyt" ToRole="Process" />
           <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstances_ProcessByQty" FromRole="ProcessByQyt" ToRole="ReportSubstancesProcess" />
         </EntityType>
-        <EntityType Name="ReportSections">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="num" Type="Int32" Nullable="false" />
-          <Property Name="name" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_ReportSections" FromRole="ReportSections" ToRole="ReportSubstances" />
-          <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSections" ToRole="ReportSubstancesProcess" />
-          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityType Name="ReportSubstances">
           <Key>
             <PropertyRef Name="idQty" />
@@ -846,12 +836,12 @@
           <NavigationProperty Name="Countries" Relationship="Self.FK_ReportSubstances_Countries" FromRole="ReportSubstances" ToRole="Countries" />
           <NavigationProperty Name="DestructionTechs" Relationship="Self.FK_ReportSubstances_DestructionTechs" FromRole="ReportSubstances" ToRole="DestructionTechs" />
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_ReportSubstances_ODSReporting" FromRole="ReportSubstances" ToRole="ODSReporting" />
-          <NavigationProperty Name="ReportSections" Relationship="Self.FK_ReportSubstances_ReportSections" FromRole="ReportSubstances" ToRole="ReportSections" />
           <NavigationProperty Name="Substances" Relationship="Self.FK_ReportSubstances_Substances" FromRole="ReportSubstances" ToRole="Substances" />
           <NavigationProperty Name="UseTypes" Relationship="Self.FK_ReportSubstances_UseTypes" FromRole="ReportSubstances" ToRole="UseTypes" />
           <NavigationProperty Name="CompaniesLazy1" Relationship="ODSModel.FK_ReportSubstances_CompaniesLazy" FromRole="ReportSubstances" ToRole="CompaniesLazy" />
           <Property Name="stocksDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="col" Type="Int32" />
+          <NavigationProperty Name="ReportSections" Relationship="ODSModel.FK_ReportSubstances_ReportSections" FromRole="ReportSubstances" ToRole="ReportSections" />
         </EntityType>
         <EntityType Name="sessions">
           <Key>
@@ -909,27 +899,7 @@
           <Property Name="date" Type="DateTime" Precision="0" />
           <Property Name="result" Type="Boolean" />
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_Validation_ODSReporting" FromRole="Validation" ToRole="ODSReporting" />
-          <NavigationProperty Name="ValidationMessages" Relationship="Self.FK_ValidationMessages_Validation" FromRole="Validation" ToRole="ValidationMessages" />
-        </EntityType>
-        <EntityType Name="ValidationMessages">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="idValidation" Type="Int64" />
-          <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Validation" Relationship="Self.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
-          <Property Name="errorlevel" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
-          <Property Name="errCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="idSubstance" Type="Int64" />
-          <Property Name="idSection" Type="Int32" />
-          <Property Name="idUsetype" Type="Int32" />
-          <Property Name="value" Type="Decimal" Precision="15" Scale="5" />
-          <Property Name="correctValue" Type="Decimal" Precision="15" Scale="5" />
-          <Property Name="sourceCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="destinationCountry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="customsProcedure" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-	      <Property Name="table12section" Type="Int32" />
+          <NavigationProperty Name="ValidationMessages" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="Validation" ToRole="ValidationMessages" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -1071,18 +1041,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ReportSubstances_ReportSections">
-          <End Role="ReportSections" Type="Self.ReportSections" Multiplicity="1" />
-          <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ReportSections">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="ReportSubstances">
-              <PropertyRef Name="idSection" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ReportSubstances_Substances">
           <End Role="Substances" Type="Self.Substances" Multiplicity="1" />
           <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
@@ -1107,20 +1065,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ValidationMessages_Validation">
-          <End Role="Validation" Type="Self.Validation" Multiplicity="0..1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="ValidationMessages" Type="Self.ValidationMessages" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Validation">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="ValidationMessages">
-              <PropertyRef Name="idValidation" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityContainer Name="ODSDB" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Companies" EntityType="Self.Companies" />
           <EntitySet Name="CompaniesLazy" EntityType="Self.CompaniesLazy" />
@@ -1130,14 +1074,12 @@
           <EntitySet Name="M_Status" EntityType="Self.M_Status" />
           <EntitySet Name="ODSReporting" EntityType="Self.ODSReporting" />
           <EntitySet Name="ProcessByQyt" EntityType="Self.ProcessByQyt" />
-          <EntitySet Name="ReportSections" EntityType="Self.ReportSections" />
           <EntitySet Name="ReportSubstances" EntityType="Self.ReportSubstances" />
           <EntitySet Name="sessions" EntityType="Self.sessions" />
           <EntitySet Name="Substances" EntityType="Self.Substances" />
           <EntitySet Name="SystemLog" EntityType="Self.SystemLog" />
           <EntitySet Name="UseTypes" EntityType="Self.UseTypes" />
           <EntitySet Name="Validation" EntityType="Self.Validation" />
-          <EntitySet Name="ValidationMessages" EntityType="Self.ValidationMessages" />
           <AssociationSet Name="FK_Companies_Countries" Association="Self.FK_Companies_Countries">
             <End Role="Countries" EntitySet="Countries" />
             <End Role="Companies" EntitySet="Companies" />
@@ -1182,10 +1124,6 @@
             <End Role="ODSReporting" EntitySet="ODSReporting" />
             <End Role="Validation" EntitySet="Validation" />
           </AssociationSet>
-          <AssociationSet Name="FK_ReportSubstances_ReportSections" Association="Self.FK_ReportSubstances_ReportSections">
-            <End Role="ReportSections" EntitySet="ReportSections" />
-            <End Role="ReportSubstances" EntitySet="ReportSubstances" />
-          </AssociationSet>
           <AssociationSet Name="FK_ReportSubstances_Substances" Association="Self.FK_ReportSubstances_Substances">
             <End Role="Substances" EntitySet="Substances" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
@@ -1193,10 +1131,6 @@
           <AssociationSet Name="FK_ReportSubstances_UseTypes" Association="Self.FK_ReportSubstances_UseTypes">
             <End Role="UseTypes" EntitySet="UseTypes" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ValidationMessages_Validation" Association="Self.FK_ValidationMessages_Validation">
-            <End Role="Validation" EntitySet="Validation" />
-            <End Role="ValidationMessages" EntitySet="ValidationMessages" />
           </AssociationSet>
           <AssociationSet Name="FK_ReportSubstances_CompaniesLazy" Association="ODSModel.FK_ReportSubstances_CompaniesLazy">
             <End Role="CompaniesLazy" EntitySet="CompaniesLazy" />
@@ -1214,10 +1148,6 @@
           </AssociationSet>
           <AssociationSet Name="FK_ReportSubstances_ProcessByQty" Association="ODSModel.FK_ReportSubstances_ProcessByQty">
             <End Role="ProcessByQyt" EntitySet="ProcessByQyt" />
-            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ReportSubstancesProcess_ReportSections" Association="ODSModel.FK_ReportSubstancesProcess_ReportSections">
-            <End Role="ReportSections" EntitySet="ReportSections" />
             <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
           </AssociationSet>
           <AssociationSet Name="FK_ReportSubstancesProcess_Substances" Association="ODSModel.FK_ReportSubstancesProcess_Substances">
@@ -1238,6 +1168,20 @@
           <AssociationSet Name="FK_SubstancesInReport_Substances" Association="ODSModel.FK_SubstancesInReport_Substances">
             <End Role="Substances" EntitySet="Substances" />
             <End Role="SubstancesInReport" EntitySet="SubstancesInReport" />
+          </AssociationSet>
+          <EntitySet Name="ReportSections" EntityType="ODSModel.ReportSections" />
+          <EntitySet Name="ValidationMessages" EntityType="ODSModel.ValidationMessages" />
+          <AssociationSet Name="FK_ReportSubstances_ReportSections" Association="ODSModel.FK_ReportSubstances_ReportSections">
+            <End Role="ReportSections" EntitySet="ReportSections" />
+            <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstancesProcess_ReportSections" Association="ODSModel.FK_ReportSubstancesProcess_ReportSections">
+            <End Role="ReportSections" EntitySet="ReportSections" />
+            <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ValidationMessages_Validation" Association="ODSModel.FK_ValidationMessages_Validation">
+            <End Role="Validation" EntitySet="Validation" />
+            <End Role="ValidationMessages" EntitySet="ValidationMessages" />
           </AssociationSet>
         </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
@@ -1276,8 +1220,8 @@
           <Property Name="quantity" Type="Decimal" Precision="15" Scale="5" />
           <Property Name="estimatedQuantity" Type="Decimal" Precision="15" Scale="5" />
           <NavigationProperty Name="ProcessByQyt" Relationship="ODSModel.FK_ReportSubstances_ProcessByQty" FromRole="ReportSubstancesProcess" ToRole="ProcessByQyt" />
-          <NavigationProperty Name="ReportSections" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSubstancesProcess" ToRole="ReportSections" />
           <NavigationProperty Name="Substances" Relationship="ODSModel.FK_ReportSubstancesProcess_Substances" FromRole="ReportSubstancesProcess" ToRole="Substances" />
+          <NavigationProperty Name="ReportSections" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSubstancesProcess" ToRole="ReportSections" />
         </EntityType>
         <Association Name="FK_ProcessByQyt_ODSReporting">
           <End Type="ODSModel.ODSReporting" Role="ODSReporting" Multiplicity="0..1">
@@ -1316,18 +1260,6 @@
             </Principal>
             <Dependent Role="ReportSubstancesProcess">
               <PropertyRef Name="idProcessByQty" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ReportSubstancesProcess_ReportSections">
-          <End Type="ODSModel.ReportSections" Role="ReportSections" Multiplicity="1" />
-          <End Type="ODSModel.ReportSubstancesProcess" Role="ReportSubstancesProcess" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ReportSections">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="ReportSubstancesProcess">
-              <PropertyRef Name="idSection" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1420,6 +1352,76 @@
             </Principal>
             <Dependent Role="SubstancesInReport">
               <PropertyRef Name="substanceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ReportSections">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="num" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="orderInReport" Type="Int32" />
+          <NavigationProperty Name="ReportSubstances" Relationship="ODSModel.FK_ReportSubstances_ReportSections" FromRole="ReportSections" ToRole="ReportSubstances" />
+          <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSections" ToRole="ReportSubstancesProcess" />
+        </EntityType>
+        <EntityType Name="ValidationMessages">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idValidation" Type="Int64" />
+          <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="errorLevel" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="errCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="idSubstance" Type="Int64" />
+          <Property Name="idSection" Type="Int32" />
+          <Property Name="idUsetype" Type="Int32" />
+          <Property Name="value" Type="Decimal" Precision="15" Scale="5" />
+          <Property Name="correctValue" Type="Decimal" Precision="15" Scale="5" />
+          <Property Name="sourceCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="destinationCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="table12section" Type="Int32" />
+          <NavigationProperty Name="Validation" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
+        </EntityType>
+        <Association Name="FK_ReportSubstances_ReportSections">
+          <End Type="ODSModel.ReportSections" Role="ReportSections" Multiplicity="1" />
+          <End Type="ODSModel.ReportSubstances" Role="ReportSubstances" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReportSections">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstances">
+              <PropertyRef Name="idSection" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReportSubstancesProcess_ReportSections">
+          <End Type="ODSModel.ReportSections" Role="ReportSections" Multiplicity="1" />
+          <End Type="ODSModel.ReportSubstancesProcess" Role="ReportSubstancesProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReportSections">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstancesProcess">
+              <PropertyRef Name="idSection" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ValidationMessages_Validation">
+          <End Type="ODSModel.Validation" Role="Validation" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ODSModel.ValidationMessages" Role="ValidationMessages" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Validation">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ValidationMessages">
+              <PropertyRef Name="idValidation" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1535,16 +1537,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="ReportSections">
-            <EntityTypeMapping TypeName="ODSModel.ReportSections">
-              <MappingFragment StoreEntitySet="ReportSections">
-                <ScalarProperty Name="title" ColumnName="title" />
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="num" ColumnName="num" />
-                <ScalarProperty Name="name" ColumnName="name" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="ReportSubstances">
             <EntityTypeMapping TypeName="ODSModel.ReportSubstances">
               <MappingFragment StoreEntitySet="ReportSubstances">
@@ -1620,26 +1612,6 @@
                 <ScalarProperty Name="idODSReporting" ColumnName="idODSReporting" />
                 <ScalarProperty Name="date" ColumnName="date" />
                 <ScalarProperty Name="result" ColumnName="result" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ValidationMessages">
-            <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
-              <MappingFragment StoreEntitySet="ValidationMessages">
-                <ScalarProperty Name="correctValue" ColumnName="correctValue" />
-                <ScalarProperty Name="value" ColumnName="value" />
-                <ScalarProperty Name="idUsetype" ColumnName="idUsetype" />
-                <ScalarProperty Name="idSection" ColumnName="idSection" />
-                <ScalarProperty Name="idSubstance" ColumnName="idSubstance" />
-                <ScalarProperty Name="errCode" ColumnName="errCode" />
-                <ScalarProperty Name="errorlevel" ColumnName="errorlevel" />
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="idValidation" ColumnName="idValidation" />
-                <ScalarProperty Name="message" ColumnName="message" />
-                <ScalarProperty Name="sourceCountry" ColumnName="sourceCountry" />
-                <ScalarProperty Name="destinationCountry" ColumnName="destinationCountry" />
-                <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />
-				<ScalarProperty Name="table12section" ColumnName="table12section" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1719,6 +1691,37 @@
                 <ScalarProperty Name="col" ColumnName="col" />
                 <ScalarProperty Name="substanceId" ColumnName="substanceId" />
                 <ScalarProperty Name="reportId" ColumnName="reportId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReportSections">
+            <EntityTypeMapping TypeName="ODSModel.ReportSections">
+              <MappingFragment StoreEntitySet="ReportSections">
+                <ScalarProperty Name="orderInReport" ColumnName="orderInReport" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="num" ColumnName="num" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ValidationMessages">
+            <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
+              <MappingFragment StoreEntitySet="ValidationMessages">
+                <ScalarProperty Name="table12section" ColumnName="table12section" />
+                <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />
+                <ScalarProperty Name="destinationCountry" ColumnName="destinationCountry" />
+                <ScalarProperty Name="sourceCountry" ColumnName="sourceCountry" />
+                <ScalarProperty Name="correctValue" ColumnName="correctValue" />
+                <ScalarProperty Name="value" ColumnName="value" />
+                <ScalarProperty Name="idUsetype" ColumnName="idUsetype" />
+                <ScalarProperty Name="idSection" ColumnName="idSection" />
+                <ScalarProperty Name="idSubstance" ColumnName="idSubstance" />
+                <ScalarProperty Name="errCode" ColumnName="errCode" />
+                <ScalarProperty Name="errorLevel" ColumnName="errorLevel" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="idValidation" ColumnName="idValidation" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

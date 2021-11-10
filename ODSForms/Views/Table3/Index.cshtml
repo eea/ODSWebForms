@@ -218,124 +218,136 @@
     @Html.Partial("_TablesNav")
     @using (Html.BeginForm("Navigate", "Table3", FormMethod.Post, new { id = "reportForm" }))
     {
-        <div>
-            <h2><span>@ODSForms.Resources.Resource.p3_h2</span></h2>
-            <div class="row">
-                <div class="col-lg-12">
-                    @ODSForms.Resources.Resource.p3_formHelpText
-                </div>
+    <div>
+        <h2><span>@ODSForms.Resources.Resource.p3_h2</span></h2>
+        <div class="row">
+            <div class="col-lg-12">
+                @ODSForms.Resources.Resource.p3_formHelpText
             </div>
-            <!--<div class="row">
-                <div class="col-lg-12">
-                    @ODSForms.Resources.Resource.p11_first_select_process
-                </div>
-            </div>-->
-            <hr style="border-color:transparent;">
-            <div class="row">
-                <!--<div class="col-lg-1"></div>-->
-                <div class="col-lg-12">
-                    <div style="min-width:100%;overflow-y:auto;padding:0;">
-                        <p class="qtyError" style="color:red;display:none"><label for="error" class="error">@ODSForms.Resources.Resource.p_QuantitiesNoEmpty</label></p>
-                        <table id="dataTable" class="table" border="1" style="width:100%; overflow:auto; white-space:nowrap">
-                            <thead>
-                                <tr>
-                                    <th style="min-width:22em;">@ODSForms.Resources.Resource.p4_use</th><!--Create the header-->
+        </div>
+        <!--<div class="row">
+        <div class="col-lg-12">
+            @ODSForms.Resources.Resource.p11_first_select_process
+        </div>
+    </div>-->
+        <hr style="border-color:transparent;">
+        <div class="row">
+            <!--<div class="col-lg-1"></div>-->
+            <div class="col-lg-12">
+                <div style="min-width:100%;overflow-y:auto;padding:0;">
+                    <p class="qtyError" style="color:red;display:none"><label for="error" class="error">@ODSForms.Resources.Resource.p_QuantitiesNoEmpty</label></p>
+                    <table id="dataTable" class="table" border="1" style="width:100%; overflow:auto; white-space:nowrap">
+                        <thead>
+                            <tr>
+                                <th style="min-width:22em;">@ODSForms.Resources.Resource.p4_use</th><!--Create the header-->
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                }
+                                <th style="width:2%;">&nbsp;</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (ODSForms.Objects.Table3Row row in Model.SelectedUseTypes)
+                            {
+                                <tr id="row_@row.RowCode">
+                                    @if (row.UseType == ODSForms.Objects.Constants.cteUseTypeOther)
+                                    {
+
+                                        <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
+                                    }
+                                    else
+                                    {
+                                        <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.UseType" /></td>
+                                    }
+
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
-                                    }
-                                    <th style="width:2%;">&nbsp;</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (ODSForms.Objects.Table3Row row in Model.SelectedUseTypes)
-                                {
-                                    <tr id="row_@row.RowCode">
-                                        @if (row.UseType == ODSForms.Objects.Constants.cteUseTypeOther)
+                                        var value = "";
+                                        var disabled = "";
+                                        if (!substance.Virgin)
                                         {
-
-                                            <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.OtherDescription" /></td>
+                                            disabled = " readonly style =color:graytext;background:buttonface; ";
                                         }
                                         else
                                         {
-                                            <td>@row.getUseType() <input type="hidden" class="hiddenDescription" id="hdn_@row.UseType.@row.RowCode" name="hdn_@row.UseType.@row.RowCode" value="@row.UseType" /></td>
-                                        }
-
-                                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                        {
-                                            var value = "";
-                                            var disabled = "";
-                                            if (!substance.Virgin)
+                                            value = (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString() : "");
+                                            if (value == "-1")
                                             {
-                                                disabled = " readonly style =color:graytext;background:buttonface; ";
+                                                value = "";
                                             }
-                                            else
-                                            {
-                                                value = (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString() : "");
-                                                if (value == "-1")
-                                                {
-                                                    value = "";
-                                                }
-                                            }
-                                            <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')"/></td>
                                         }
-                                        <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
-                                    </tr>
-                                }
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td><b>@ODSForms.Resources.Resource.total</b></td>
-                                    @if (@Model.TotalRow != null)
-                                    {
-                                        foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                        {
-                                            <th style="text-align:right">
-                                                @if (Model.TotalRow.ContainsKey(substance.Id.ToString()))
-                                                {@Model.TotalRow[substance.Id.ToString()]}
-                                            </th>
-                                        }
+                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" /></td>
                                     }
-                                    <td>&nbsp;</td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
                                 </tr>
-                            </tfoot>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td><b>@ODSForms.Resources.Resource.total</b></td>
+                                @if (@Model.TotalRow != null)
+                                {
+                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <th style="text-align:right">
+                                            @if (Model.TotalRow.ContainsKey(substance.Id.ToString()))
+                                            {@Model.TotalRow[substance.Id.ToString()]}
+                                        </th>
+                                    }
+                                }
+                                <td>&nbsp;</td>
+                            </tr>
+                        </tfoot>
 
-                        </table>
-                    </div>
+                    </table>
                 </div>
-                <!--<div class="col-lg-1"></div>-->
             </div>
-            <hr style="border-color:transparent;">
-            <div class="row">
-                <div class="col-lg-12">
-                    <fieldset>
-                        <h2>@ODSForms.Resources.Resource.label_add_row</h2>
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="row">
-                                    <div class="col-lg-4">@ODSForms.Resources.Resource.usetype</div>
-                                    <div class="col-lg-8">
-                                        <select id="selUseTypes" onchange="openOther();" style="width:100%;">
-                                            @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
-                                            {
-                                                <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")>@usetype.usetype</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-                                <div id="otherTypeLa" hidden="hidden" class="row">
-                                    <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
-                                    <div class="col-lg-8">@Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success" />
-                            </div>
+            <!--<div class="col-lg-1"></div>-->
+        </div>
+        <div class="row">
+            <div class="cal-lg-12">
+                <fieldset>
+                    <h2>@ODSForms.Resources.Resource.p14_label_textarea_comment</h2>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <textarea id="txtDestructionComments" name="txtDestructionComments" maxlength="2000" cols="100" rows="5" style="width:100%">@Model.Comments</textarea>
                         </div>
-                    </fieldset>
-                </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
+        <hr style="border-color:transparent;">
+        <div class="row">
+            <div class="col-lg-12">
+                <fieldset>
+                    <h2>@ODSForms.Resources.Resource.label_add_row</h2>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-4">@ODSForms.Resources.Resource.usetype</div>
+                                <div class="col-lg-8">
+                                    <select id="selUseTypes" onchange="openOther();" style="width:100%;">
+                                        @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
+                                        {
+                                            <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")>@usetype.usetype</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="otherTypeLa" hidden="hidden" class="row">
+                                <div class="col-lg-4">@ODSForms.Resources.Resource.label_other</div>
+                                <div class="col-lg-8">@Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success" />
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
      @Html.Partial("_FooterButtons")
     }
 </div>

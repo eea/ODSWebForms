@@ -2050,6 +2050,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Provide here any further comments or explanations..
+        /// </summary>
+        public static string p14_label_textarea_comment {
+            get {
+                return ResourceManager.GetString("p14_label_textarea_comment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Please fix validation errors before certifying the data!.
         /// </summary>
         public static string p16_certify_correctness_msg_nil {

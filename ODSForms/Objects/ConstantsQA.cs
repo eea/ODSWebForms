@@ -144,15 +144,27 @@ namespace ODSForms.Objects
 
 
         public const string cte15CabTD = "<td class='totalQA'></td>";
-        public const string cte15CabATD = "<td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>";
-        public const string cte15CabBTD = "<td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table14 + Table8 (at 31 Dec total)</td>";
-        public const string cte15CabTotalTD = "<td>Check sum (Total Available - Total Sales/Use/Destruction)</td>";
+        public const string cte15CabATD = "<td>Total quantities available for destruction: Table3 (unintentional by-production (to be destroyed)) + Table6 (destruction) + Table7 (destruction) + Table8 (at 01 Jan destruction)</td>";
+        public const string cte15CabBTD = "<td>Total Sales (destruction) / Destruction: Table10 (destruction) + Table11 (destruction) + Table14 + Table8 (at 31 Dec destruction)</td>";
+        public const string cte15CabTotalTD = "<td>Check destruction sum (Total Available for destruction – Total Sales (destruction)/Destruction)</td>";
         public const string cte15CabErrorTD = "<td>Error</td>";
         public const string cte15CabErrorMTD = "<td>Error message</td>";
         public const string cte15TRCommnets = "<td>Error message</td>";
 
-        public const string cteT15ErrorMessage = "Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.";
-        public const string cteT15ErrorMessageExtend = " Please provide an explanation in the comment box (on table 'finish').";
+        public const string cteT15ErrorMessage = "Is your accounting framework balanced for destruction? Quantities received, imported, produced and stocked on 1 January of the reporting year for destruction should be equal to quantities for destruction that were placed on the market, exported, destroyed and in stock at the end of the year. The accounting framework for destruction should usually be zero. However, sometimes it is not zero and certain mismatch can be accepted. ";
+        public const string cteT15ErrorMessageExtend = "Please revise your destruction data or provide an explanation in the comments section in the Table 3 or Table 14 of the webform.";
+
+
+        public const string cte16CabTD = "<td class='totalQA'></td>";
+        public const string cte16CabATD = "<td>Total quantity available: Table3 (total) + Table6 (total) + Table7 (total) + Table8 (at 1 Jan total)</td>";
+        public const string cte16CabBTD = "<td>Total Sales / Use / Destruction: Table10 + Table11 + Table12 + Table14 + Table8 (at 31 Dec total)</td>";
+        public const string cte16CabTotalTD = "<td>Check sum (Total Available - Total Sales/Use/Destruction)</td>";
+        public const string cte16CabErrorTD = "<td>Error</td>";
+        public const string cte16CabErrorMTD = "<td>Error message</td>";
+        public const string cte16TRCommnets = "<td>Error message</td>";
+        public const string cteColsT16 = "";
+        public const string cteT16ErrorMessage = "Is your accounting framework balanced? Quantities received, imported, produced and stocked on 1 January of the reporting year should be equal to quantities placed on the market, exported, used, destroyed and in stock at the end of the year. The accounting framework should usually be zero. However, sometimes it is not zero and such mismatch can be accepted e.g. the case of process agent users or if ODS are converted from virgin to non-virgin.";
+        public const string cteT16ErrorMessageExtend = " Please provide an explanation in the comment box (on table 'finish').";
 
 
     }

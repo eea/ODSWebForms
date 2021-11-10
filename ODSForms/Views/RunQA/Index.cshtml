@@ -215,16 +215,19 @@
                 <div class="col-lg-8">
                     @{ if (Model.Validation.Count() != 0)
                         {
-                            foreach (var group in Model.Validation.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
+                            //foreach (var group in Model.Validation.GroupBy(g => g.Num))//.OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
+                            //{
+
+                            foreach (var group in Model.Validation.GroupBy(c => new { c.OrderInReport, c.SectionTitle }).OrderBy(o => o.Key.OrderInReport))
                             {
-                                bool providedCommentaries = false; 
-                                switch (group.Key.Split('.')[0])
+                                bool providedCommentaries = false;
+                                switch (group.Key.OrderInReport)
                                 {
-                                    case "7":
+                                    case 7:
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="8">@group.Key</th>
+                                                    <th style="text-align:center;" colspan="8">@group.Key.SectionTitle</th>
                                                 </tr>
                                             </thead>
 
@@ -284,11 +287,11 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "8":
+                                    case 8:
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                    <th style="text-align:center;" colspan="6">@group.Key.SectionTitle</th>
                                                 </tr>
                                             </thead>
 
@@ -301,7 +304,7 @@
                                                     <td class="messageQA"><b>Error message</b></td>
                                                     <td><b>Comments</b></td>
                                                 </tr>
-                                                
+
                                                 @foreach (var row in group.GroupBy(g => g.ErrCode))
                                                 {
                                                     foreach (var row2 in row)
@@ -334,7 +337,8 @@
                                                             {
                                                                 if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
                                                                 <td></td>
-                                                            } else if(row2.ErrCode.Equals("000801") || row2.ErrCode.Equals("000802"))
+                                                            }
+                                                            else if (row2.ErrCode.Equals("000801") || row2.ErrCode.Equals("000802"))
                                                             {
                                                                 if (Model.Comment == null || Model.Comment == "") { providedCommentaries = true; }
                                                                 <td>@row2.Comment</td>
@@ -346,18 +350,18 @@
                                                         </tr>
                                                     }
                                                 }
-                                                
-                                                @if ( providedCommentaries )
+
+                                                @if (providedCommentaries)
                                                 {
                                                     <tr>
                                                         <td colspan="6"><b>@ODSForms.Resources.Resource.prqa_checkFinalCommentaries</b></td>
                                                     </tr>
-                                                }          
+                                                }
                                             </tbody>
                                         </table>
                                         <br />
                                         break;
-                                    case "9":
+                                    case 9:
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -405,13 +409,13 @@
                                                             <td>@row2.Substance</td>
                                                             <td> @row2.UseType</td>
                                                             @*@if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
-                                                            {*@
-                                                                <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
+                                                                {*@
+                                                            <td class="@row2.ErrLevel"> @quantityInt (@correctQuantityInt)</td>
                                                             @*}
-                                                            else
-                                                            {
-                                                                <td class="@row2.ErrLevel"> @correctQuantityInt (@quantityInt)</td>
-                                                            }*@
+                                                                else
+                                                                {
+                                                                    <td class="@row2.ErrLevel"> @correctQuantityInt (@quantityInt)</td>
+                                                                }*@
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
@@ -432,11 +436,11 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "11":
+                                    case 11:
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                    <th style="text-align:center;" colspan="6">@group.Key.SectionTitle</th>
                                                 </tr>
                                             </thead>
 
@@ -481,8 +485,8 @@
                                                                 providedCommentaries = true;
                                                             }
                                                         </tr>
-                                                                    }
-                                                                }
+                                                    }
+                                                }
                                                 @if (providedCommentaries)
                                                 {
                                                     <tr>
@@ -493,7 +497,7 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "12":
+                                    case 12:
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
@@ -590,11 +594,154 @@
                                         </table>
                                         <br />
                                         break;
-                                    case "15":
+                                    case 15:
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="@(group.GroupBy(g => g.ErrCode).Max().Count()+1)">@group.Key</th>
+                                                    <th style="text-align:center;" colspan="@(group.GroupBy(g => g.ErrCode).Max().Count()+1)">@group.Key.SectionTitle</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="totalQA"></td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var substance in Model.Substances)
+                                                        {
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                if (substance.Virgin)
+                                                                {
+                                                                    <td>@substance.Code (virgin) </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>@substance.Code (non-virgin) </td>
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                                <tr>
+                                                    <td>Total quantities available for destruction: Table3 (unintentional by-production (to be destroyed)) + Table6 (destruction) + Table7 (destruction) + Table8 (at 01 Jan destruction)</td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var substance in Model.Substances)
+                                                        {
+                                                            var quantityInt = "0";
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+
+                                                                var reportedForDestructionTotal = row2.Quantity;
+
+                                                                <td> @reportedForDestructionTotal</td>
+                                                            }
+                                                        }
+
+                                                    }
+                                                </tr>
+                                                <tr>
+                                                    <td>Total Sales (destruction) / Destruction: Table10 (destruction) + Table11 (destruction) + Table14 + Table8 (at 31 Dec destruction)</td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var substance in Model.Substances)
+                                                        {
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+
+                                                                var reportedToBeDestroyedTotal = row2.CorrectQuantity;
+
+                                                                <td>@reportedToBeDestroyedTotal</td>
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                                <tr>
+                                                    <td>Check destruction sum (Total Available for destruction – Total Sales (destruction)/Destruction)</td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var substance in Model.Substances)
+                                                        {
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+
+                                                                var reportedDifference = (Convert.ToDecimal(row2.Quantity) - Convert.ToDecimal(row2.CorrectQuantity)).ToString();
+
+                                                                <td>@reportedDifference</td>
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                                <tr>
+                                                    <td>Error code</td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var substance in Model.Substances)
+                                                        {
+
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                var errorLevel = row2.ErrLevel;
+                                                                var errorCode = row2.ErrCode;
+                                                                <td>
+                                                                    @errorCode (@errorLevel.ToLower())
+                                                                </td>
+
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                                <tr>
+                                                    <td>Error message</td>
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        {
+                                                            if (row.FirstOrDefault().ErrLevel == "BLOCKER")
+                                                            {
+                                                                <td colspan="@row.ToList().Count()">
+                                                                    Is your accounting framework balanced for destruction? Quantities received, imported, produced and stocked on 1 January of the reporting year for destruction should be equal to quantities for destruction that were placed on the market, exported, destroyed and in stock at the end of the year. The accounting framework for destruction should usually be zero. However, sometimes it is not zero and certain mismatch can be accepted. Please revise your destruction data or provide an explanation in the comments section in the Table 3 or Table 14 of the webform.
+                                                                </td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td colspan="@row.ToList().Count()">
+                                                                    Is your accounting framework balanced for destruction? Quantities received, imported, produced and stocked on 1 January of the reporting year for destruction should be equal to quantities for destruction that were placed on the market, exported, destroyed and in stock at the end of the year. The accounting framework for destruction should usually be zero. However, sometimes it is not zero and certain mismatch can be accepted.
+                                                                </td>
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                           
+                                                <tr>
+                                                    <td> @ODSForms.Resources.Resource.comments </td>
+
+                                                    @foreach (var row in group.GroupBy(g => g.ErrCode))
+                                                    {
+                                                        foreach (var substance in Model.Substances)
+                                                        {
+                                                            if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
+                                                            {
+                                                                var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
+                                                                
+
+                                                                <td>@row2.Comment</td>
+                                                            }
+                                                        }
+                                                    }
+                                                </tr>
+                                            
+                                        </table>
+                                        <br />
+                                        break;
+                                    case 16:
+                                        <table id="dataTable" border="1" style="width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align:center;" colspan="@(group.GroupBy(g => g.ErrCode).Max().Count()+1)">@group.Key.SectionTitle</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -678,7 +825,7 @@
                                                     {
                                                         foreach (var substance in Model.Substances)
                                                         {
-                                                            
+
                                                             if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
                                                             {
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
@@ -726,7 +873,7 @@
                                         <table id="dataTable" border="1" style="width:100%;">
                                             <thead>
                                                 <tr>
-                                                    <th style="text-align:center;" colspan="6">@group.Key</th>
+                                                    <th style="text-align:center;" colspan="6">@group.Key.SectionTitle</th>
                                                 </tr>
                                             </thead>
 

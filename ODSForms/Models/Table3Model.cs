@@ -17,7 +17,7 @@ namespace ODSForms.Models
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
         List<Objects.UsesLazy> _selectedUseTypes = new List<Objects.UsesLazy>();
         Dictionary<string, decimal> _totalRow = new Dictionary<string, decimal>();
-        
+        private string comments = "";
 
 
 
@@ -96,6 +96,18 @@ namespace ODSForms.Models
             set
             {
                 _selectedUseTypes = value;
+            }
+        }
+
+        public string Comments
+        {
+            get
+            {
+                return comments;
+            }
+            set
+            {
+                comments = value;
             }
         }
     }
