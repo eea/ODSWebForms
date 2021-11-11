@@ -49,8 +49,14 @@
 
                     newRow += "</td>";
 
-                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                        <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\"/></td>";</text>
+                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseInEU" || $("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU") {
+                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                            <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"0.0000001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\"/></td>";</text>
+                        }
+                    } else {
+                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                            <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" /></td>";</text>
+                        }
                     }
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" ></span></td>";
 
@@ -272,12 +278,21 @@
                                         else
                                         {
                                             value = (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString() : "");
-                                            if (value == "-1")
+                                            if (value == "-1" || value == "-1.0000000")
                                             {
                                                 value = "";
                                             }
                                         }
-                                        <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" /></td>
+
+                                        if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseInEU || row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU)
+                                        {
+                                            <td><input type="number" min="0" step="0.0000001" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" /></td>
+                                        }
+                                        else
+                                        {
+                                            <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                        }
+                                        
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
                                 </tr>

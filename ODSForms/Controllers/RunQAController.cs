@@ -503,12 +503,18 @@ namespace ODSForms.Controllers
                     case 7:
                         foreach(var row in group.GroupBy(g => g.ErrCode)){
                             foreach (var row2 in row) {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity.Split('.')[0];
-                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity.Split('.')[0];
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity +")"+ ConstantsQA.cteTDFin;
+                                if (row2.UseType == "laboratory uses")
+                                {
+                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+                                }
+                                else {
+                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity.Split('.')[0] + " (" + correctQuantity.Split('.')[0] + ")" + ConstantsQA.cteTDFin;
+                                }
                                 sectionRows += ConstantsQA.cteTD + row2.SourceCountry+ ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure+ ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER")? " (Blocker)":" (Warning)") + ConstantsQA.cteTDFin;
@@ -531,8 +537,8 @@ namespace ODSForms.Controllers
                         {
                             foreach (var row2 in row)
                             {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity;
-                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity;
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
                                 var correctQuantityInt = correctQuantity.Split('.')[0];
                                 var quantityInt = quantity.Split('.')[0];
 
@@ -602,12 +608,19 @@ namespace ODSForms.Controllers
                         {
                             foreach (var row2 in row)
                             {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity.Split('.')[0];
-                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity.Split('.')[0];
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+                                if (row2.UseType == "laboratory uses")
+                                {
+                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+                                }
+                                else
+                                {
+                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity.Split('.')[0] + " (" + correctQuantity.Split('.')[0] + ")" + ConstantsQA.cteTDFin;
+                                }
                                 sectionRows += ConstantsQA.cteTD + row2.DestinationCountry + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
@@ -629,8 +642,8 @@ namespace ODSForms.Controllers
                         {
                             foreach (var row2 in row)
                             {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity.Split('.')[0];
-                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity.Split('.')[0];
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity.Split('.')[0];
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity.Split('.')[0];
                                 sectionRows += ConstantsQA.cteTR;
                                 if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202")) {
                                     sectionRows += ConstantsQA.cteTD + "None" + ConstantsQA.cteTDFin;
@@ -686,9 +699,9 @@ namespace ODSForms.Controllers
                                 {
                                     var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
                                     rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                    rowSumA += ConstantsQA.cteTD + row2.Quantity + ConstantsQA.cteTDFin;
-                                    rowSumB += ConstantsQA.cteTD + row2.CorrectQuantity + ConstantsQA.cteTDFin;
-                                    rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)).ToString() + ConstantsQA.cteTDFin;
+                                    rowSumA += ConstantsQA.cteTD + row2.Quantity.ToString().Split('.')[0] + ConstantsQA.cteTDFin;
+                                    rowSumB += ConstantsQA.cteTD + row2.CorrectQuantity.ToString().Split('.')[0] + ConstantsQA.cteTDFin;
+                                    rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)).ToString().Split('.')[0] + ConstantsQA.cteTDFin;
                                     rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")" + ConstantsQA.cteTDFin;
                                 }
                             }
@@ -723,9 +736,33 @@ namespace ODSForms.Controllers
                                 {
                                     var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
                                     rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                    rowSumA += ConstantsQA.cteTD + row2.Quantity.Split('.')[0] + ConstantsQA.cteTDFin;
-                                    rowSumB += ConstantsQA.cteTD + row2.CorrectQuantity.Split('.')[0] + ConstantsQA.cteTDFin;
-                                    rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)).ToString().Split('.')[0] + ConstantsQA.cteTDFin;
+                                    
+                                    if (row2.Quantity != "0" && !row2.Quantity.Split('.')[1].Contains("0000000"))
+                                    {
+                                        rowSumA += ConstantsQA.cteTD + decimal.Parse(row2.Quantity) + ConstantsQA.cteTDFin;
+                                    }
+                                    else
+                                    {
+                                        rowSumA += ConstantsQA.cteTD + row2.Quantity.Split('.')[0] + ConstantsQA.cteTDFin;
+                                    }
+                                    if (row2.CorrectQuantity != "0" && !row2.CorrectQuantity.Split('.')[1].Contains("0000000"))
+                                    {
+                                        rowSumB += ConstantsQA.cteTD + decimal.Parse(row2.CorrectQuantity) + ConstantsQA.cteTDFin;
+                                    }
+                                    else
+                                    {
+                                        rowSumB += ConstantsQA.cteTD + row2.CorrectQuantity.Split('.')[0] + ConstantsQA.cteTDFin;
+                                    }
+
+                                    if ( (row2.CorrectQuantity != "0" && !row2.CorrectQuantity.Split('.')[1].Contains("0000000")) || (row2.Quantity != "0" && !row2.Quantity.Split('.')[1].Contains("0000000")) )
+                                    {
+                                        rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)) + ConstantsQA.cteTDFin;
+                                    }
+                                    else
+                                    {
+                                        rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)).ToString().Split('.')[0] + ConstantsQA.cteTDFin;
+                                    }
+                                    
                                     rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() +")" + ConstantsQA.cteTDFin;
                                 }
                             }
@@ -747,8 +784,8 @@ namespace ODSForms.Controllers
                         {
                             foreach (var row2 in row)
                             {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.00000") ? "0" : row2.CorrectQuantity.Split('.')[0];
-                                var quantity = row2.Quantity.Equals("-1.00000") ? "0" : row2.Quantity.Split('.')[0];
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity.Split('.')[0];
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity.Split('.')[0];
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;

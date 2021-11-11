@@ -22,7 +22,7 @@ namespace ODSForms.Objects
         public const int cteFeedstocker = 6;
         public const int cteNILer = 7;
 
-        //paginas 
+        //screens and webforms 
         public const int cteReportList = 0;
         public const int cteReportInfo = 1;
         public const int cteSubstances = 2;
@@ -53,6 +53,11 @@ namespace ODSForms.Objects
         public const int cteDestructionOther = 12;
 
         public static Dictionary<int,string> cteCustomProcedures = new Dictionary<int,string>{ { -1, "" }, { 0, "Free circulation" }, { 1, "Re-export" }, { 2, "Re-import" }, { 3, "Transit" } };
+
+        public const int cteUseTypeLabUse = 11; //Table 6 and Table 10
+        public const int cteUseTypeLabUseInEU = 12; //Table 3
+        public const int cteUseTypeLabUseOutsideEU = 13; //Table 3
+        public const int cteUseTypeLaboratoryUses = 14; //Table 7 and Table 11
 
 
         //For the ProducerStocks, the codes of the for feedstock use in EU, and feedstock use outside EU

@@ -73,7 +73,11 @@ namespace ODSForms.Controllers
                         row.RowCode = rowsByUseType[record.useType.ToString() + row.OtherDescription];
                     }
 
-                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
+                    if (record.useType == Constants.cteUseTypeLabUseInEU || record.useType == Constants.cteUseTypeLabUseOutsideEU) { //use types “lab use in EU” and “lab use outside EU”
+                        myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (decimal)record.quantity.GetValueOrDefault());
+                    } else {
+                        myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
+                    }
 
                     if (!myModel.TotalRow.ContainsKey(record.idSubstance.ToString()))
                     {
@@ -83,7 +87,13 @@ namespace ODSForms.Controllers
                     //Add to the total of the susbtance
                     if (record.quantity != null && record.quantity != -1 && record.useType != 4) //the usetype "emissions during production" has id=4
                     {
-                        myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
+                        if (record.useType == Constants.cteUseTypeLabUseInEU || record.useType == Constants.cteUseTypeLabUseOutsideEU)
+                        {
+                            myModel.TotalRow[record.idSubstance.ToString()] += (decimal)record.quantity.GetValueOrDefault();
+                        }
+                        else {
+                            myModel.TotalRow[record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
+                        } 
                     }
 
                     if (myModel.TotalRow[record.idSubstance.ToString()] < 0)

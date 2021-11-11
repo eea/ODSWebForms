@@ -100,8 +100,14 @@
 
             var inputs = "";
             //Each substance
-            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>inputs += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\"></td>";</text>
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLaboratoryUses") {
+                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                    <text>inputs += "<td><input type=\"number\" min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\"></td>";</text>
+                }
+            } else {
+                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                    <text>inputs += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\"></td>";</text>
+                }
             }
             newRow = newRow.replace("[INPUTS]", inputs);
 
@@ -288,14 +294,22 @@
                                                 {
                                                     value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString() : "";
 
-                                                    if (value == "-1")
+                                                    if (value == "-1" || value == "-1.0000000")
                                                     {
                                                         value = "";
                                                     }
                                                 }
                                             }
-                                            <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" /></td>
-                                        }
+
+                                            if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLaboratoryUses)
+                                            {
+                                                <td><input type="number" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" /></td>
+                                            }
+                                            else
+                                            {
+                                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                            }
+                                         }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
                                     </tr>
 
@@ -312,7 +326,7 @@
                                         {
                                             <th id="tot_@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
                                                 @if (Model.TotalRow.ContainsKey(substance.Id))
-                                                {@Decimal.ToInt32(Model.TotalRow[substance.Id])}
+                                                {@Model.TotalRow[substance.Id]}
                                             </th>
                                         }
                                     }

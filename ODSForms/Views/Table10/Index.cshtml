@@ -24,7 +24,7 @@
 
     function checkCompleteness() {
         var allFilled = true;
-        
+
         if ($("#CompanyName").val() == "") {
             $("#CompanyName").css("border", "1px solid red")
             allFilled = false;
@@ -80,7 +80,7 @@
             var code = tr.id.replace("row_", "") + "." + $("#selUseTypes option:selected").val();
             var element = document.getElementById("hdn_" + code);
             var element2 = document.getElementById("hdnC_" + code);
-            
+
             if ($(element).length > 0) {
                 var otherTypeInTable = $(element).val();
                 if (otherTypeInTable == @ODSForms.Objects.Constants.cteUseTypeOther) {
@@ -90,9 +90,9 @@
                     alert("@Html.Raw(ODSForms.Resources.Resource.msg_CombinationExists)");
                     toReturn = false;
                     return false;
-                } 
+                }
             }
-            
+
         })
         return toReturn;
     }
@@ -111,10 +111,16 @@
             newRow = newRow.replace("\[OTHERDESC\]", $("#otherType").val() );
             var rows = "";
 
-            @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUse") {
+                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                    <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\"/></td>";</text>
+                }
+            } else {
+                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
+                    <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" /></td>";</text>
+                }
             }
-            
+
             newRow = newRow.replace('\[ROWS\]', rows);
             $("#dataTable tbody").append(newRow);
             $("#selUseTypes").val(1);
@@ -127,7 +133,7 @@
             refreshPattern();
         }
         else {
-            
+
             return false;
         }
     }
@@ -265,11 +271,20 @@
 
                                             var value = ((Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString())) ? Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()].ToString() : "");
 
-                                            if (value == "-1")
+                                            if (value == "-1" || value == "-1.0000000")
                                             {
                                                 value = "";
                                             }
-                                            <td><input type="number" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+
+                                            if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUse)
+                                            {
+                                                <td><input type="number" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                            }
+                                            else
+                                            {
+                                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                            }
+                                            
                                         }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.UseType)" /></td>
                                     </tr>

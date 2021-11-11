@@ -87,8 +87,13 @@ namespace ODSForms.Controllers
 
                 //Store the value under the proper combination (line, UseType, Substance )
                 //Log.info("Table10 DataTable key: " + row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString());
-                myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(), ((int)record.quantity.GetValueOrDefault()));
-                
+                if (record.useType == Constants.cteUseTypeLabUse) {
+                    myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(), ((decimal)record.quantity.GetValueOrDefault()));
+                }
+                else {
+                    myModel.DataTable.Add(row.RowCode + "." + record.useType.ToString() + "." + record.idSubstance.ToString(), ((int)record.quantity.GetValueOrDefault()));
+                }
+
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
@@ -96,7 +101,14 @@ namespace ODSForms.Controllers
                 //Add to the total of the susbtance
                 if (record.quantity != null && record.quantity != -1)
                 {
-                    myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                    if (record.useType == Constants.cteUseTypeLabUse)
+                    {
+                        myModel.TotalRow[record.idSubstance] += ((decimal)record.quantity.GetValueOrDefault());
+                    }
+                    else
+                    {
+                        myModel.TotalRow[record.idSubstance] += ((int)record.quantity.GetValueOrDefault());
+                    }
                 }
 
                 if (myModel.TotalRow[record.idSubstance] < 0)
