@@ -58,6 +58,10 @@ namespace ODSForms.Objects
         public const int cteUseTypeLabUseInEU = 12; //Table 3
         public const int cteUseTypeLabUseOutsideEU = 13; //Table 3
         public const int cteUseTypeLaboratoryUses = 14; //Table 7 and Table 11
+        public const string cteUseTypeLabUseText = "lab use"; //Table 6 and Table 10
+        public const string cteUseTypeLabUseInEUText = "lab use in EU"; //Table 3
+        public const string cteUseTypeLabUseOutsideEUText = "lab use outside EU"; //Table 3
+        public const string cteUseTypeLaboratoryUsesText = "laboratory uses"; //Table 7 and Table 11
 
 
         //For the ProducerStocks, the codes of the for feedstock use in EU, and feedstock use outside EU
