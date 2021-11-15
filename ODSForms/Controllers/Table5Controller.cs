@@ -109,7 +109,7 @@ namespace ODSForms.Controllers
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
-                    if (pForm[key].ToString() == "") { 
+                    if (string.IsNullOrEmpty(pForm[key].ToString())/*pForm[key].ToString() == ""*/) { 
 
                         ViewBag.EmptyQty = true;
                         mySubstance.quantity = -1;
@@ -117,8 +117,8 @@ namespace ODSForms.Controllers
                     else
                     {
                         mySubstance.quantity = decimal.Parse(pForm[key].ToString());
-                        db.ReportSubstances.Add(mySubstance);
                     }
+                    db.ReportSubstances.Add(mySubstance);
                 }
                 storeInDB();
             }
