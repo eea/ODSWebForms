@@ -732,9 +732,9 @@ namespace ODSForms.Controllers
                             {
                                 //string sectionRowsTitle = "";
                                 string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
-                                if (row.Select(r => r.Substance.ToLower()).Contains(fullName))
+                                if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
                                 {
-                                    var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
+                                    var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
                                     rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                     
                                     if (row2.Quantity != "0" && !row2.Quantity.Split('.')[1].Contains("0000000"))
