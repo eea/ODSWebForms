@@ -283,6 +283,7 @@
     <Compile Include="Objects\ConstantsQA.cs" />
     <Compile Include="Objects\HTTPCaller.cs" />
     <Compile Include="Objects\Log.cs" />
+    <Compile Include="Objects\ODSException.cs" />
     <Compile Include="Objects\OutputXML.cs" />
     <Compile Include="Objects\ProcessLazy.cs" />
     <Compile Include="Objects\Rol.cs" />

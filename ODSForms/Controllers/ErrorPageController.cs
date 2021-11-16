@@ -23,7 +23,10 @@ namespace ODSForms.Controllers
         public ViewResult Error500()//ActionResult Error500()
         {
             Response.StatusCode = 500; //500 Internal Server Error
-            return View("Error500");
+            ODSForms.Objects.ODSException myException = (ODSForms.Objects.ODSException)Session["EXCEPTION"];
+            Session.Remove("EXCEPTION"); //remove the element from the session. Just for good practices
+
+            return View("Error500", myException);
         }
 
         public ViewResult Error404()//ActionResult Error404()

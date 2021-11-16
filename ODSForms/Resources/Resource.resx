@@ -1149,4 +1149,22 @@
   <data name="p14_label_textarea_comment" xml:space="preserve">
     <value>Provide here any further comments or explanations.</value>
   </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="NoInformationProvided" xml:space="preserve">
+    <value>No information about the error has been provided.</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="TechnicalError" xml:space="preserve">
+    <value>Technical description</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>An un expected error has ocurred.</value>
+  </data>
 </root>

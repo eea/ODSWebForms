@@ -19,7 +19,7 @@ namespace ODSForms.Resources {
     // a través de una herramienta como ResGen o Visual Studio.
     // Para agregar o quitar un miembro, edite el archivo .ResX y, a continuación, vuelva a ejecutar ResGen
     // con la opción /str o recompile su proyecto de VS.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -646,6 +646,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Error.
+        /// </summary>
+        public static string ErrorTitle {
+            get {
+                return ResourceManager.GetString("ErrorTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Please provide an explanation here in case of error.
         /// </summary>
         public static string explanation {
@@ -1182,6 +1191,15 @@ namespace ODSForms.Resources {
         public static string no_err {
             get {
                 return ResourceManager.GetString("no_err", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No information about the error has been provided..
+        /// </summary>
+        public static string NoInformationProvided {
+            get {
+                return ResourceManager.GetString("NoInformationProvided", resourceCulture);
             }
         }
         
@@ -2725,6 +2743,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Page.
+        /// </summary>
+        public static string Page {
+            get {
+                return ResourceManager.GetString("Page", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Phone number.
         /// </summary>
         public static string phoneNumber {
@@ -2829,6 +2856,15 @@ namespace ODSForms.Resources {
         public static string prqa_WrongStatus {
             get {
                 return ResourceManager.GetString("prqa_WrongStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Return.
+        /// </summary>
+        public static string Return {
+            get {
+                return ResourceManager.GetString("Return", resourceCulture);
             }
         }
         
@@ -2950,6 +2986,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Technical description.
+        /// </summary>
+        public static string TechnicalError {
+            get {
+                return ResourceManager.GetString("TechnicalError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Total.
         /// </summary>
         public static string total {
@@ -2982,6 +3027,15 @@ namespace ODSForms.Resources {
         public static string transactionYear_hint {
             get {
                 return ResourceManager.GetString("transactionYear_hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a An un expected error has ocurred..
+        /// </summary>
+        public static string UnexpectedError {
+            get {
+                return ResourceManager.GetString("UnexpectedError", resourceCulture);
             }
         }
         

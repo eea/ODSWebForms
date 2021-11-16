@@ -1,23 +1,72 @@
-﻿@model System.Web.Mvc.HandleErrorInfo
+﻿@model ODSForms.Objects.ODSException
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";//Layout = "_Layout.cshtml";
+    Layout = "";//Layout = "_Layout.cshtml";
     ViewBag.Title = "Error500";
 }
-<div class="list-header clearfix">
-    <span>Sorry, an error occurred while processing your request.</span>
-</div>
-<div class="list-sfs-holder">
-    <div class="alert alert-error">
-        No data for this company.
-    </div>
-    @if (Model != null && HttpContext.Current.IsDebuggingEnabled)
-    {
-        <div>
-            <p>
-                <b>Exception:</b> @Model.Exception.Message<br />
-                <b>Controller:</b> @Model.ControllerName<br />
-                <b>Action:</b> @Model.ActionName
-            </p>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ODSForms.Resources.Resource.h1</title>
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/common.js"></script>
+    <link type="text/css" rel="stylesheet" media="screen" href="//www.eionet.europa.eu/styles/eionet2007/screen.css" title="Eionet 2007 style" />
+    <link rel="stylesheet" type="text/css" href="~/Content/jquery.dataTables.css">
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://www.eionet.europa.eu/styles/eionet2007/print.css" media="print" />
+    <link rel="stylesheet" type="text/css" href="https://www.eionet.europa.eu/styles/eionet2007/handheld.css" media="handheld" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body class="fullscreen" style="padding-top: 5px">
+    <div id="toolribbon">
+        <div id="lefttools">
+            <a id="eealink" style="background: url(https://www.eionet.europa.eu/styles/eionet2007/eealogo-1.gif)" href="https://www.eea.europa.eu/">EEA</a>
         </div>
-    }
-</div>
+    </div>
+    <div id="pagehead">
+        <a href="/"><img src="https://www.eionet.europa.eu/styles/eionet2007/top_graphic.gif" alt="Logo" id="logo"></a>
+        <div id="networktitle">Eionet</div>
+        <div id="sitetitle">@ODSForms.Resources.Resource.p_EuropeanEnvironmentAndInformationObservationNetwork</div>
+        <div id="sitetagline">@ODSForms.Resources.Resource.p_ThisServiceReportNet</div>
+    </div>
+    <div id="menuribbon" style="margin-bottom: 5px"></div>
+    <div class="container body-content" id="container">
+        <div class="left_buttons">
+            <div id="lan_div" class="xfControl xfOutput aDefault xsdString xfEnabled xfReadWrite xfOptional xfValid  label buttons_label mediatypeText"><label for="lan_div-value" id="lan_div-label"></label></div>
+        </div>
+        <div class="right_buttons">
+            <div class="language-buttons">
+
+            </div>
+        </div>
+
+        <div class="list-header clearfix">
+            <span>@ODSForms.Resources.Resource.ErrorTitle</span>
+        </div>
+        <div class="list-sfs-holder">
+            @if (Model != null)
+            {
+                <div>
+                    <p>
+                        <b>@Model.PublicMessage</b><br />
+                        <b>@ODSForms.Resources.Resource.TechnicalError:</b> @Model.Message<br />
+                        <b>@ODSForms.Resources.Resource.Page:</b> @Model.Controller (@Model.Action)<br />
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-error">
+                    @ODSForms.Resources.Resource.NoInformationProvided
+                </div>
+
+            }
+        </div>
+        <div>
+            <input type="button" name="btnReturn" value="@ODSForms.Resources.Resource.Return" class="btn btn-success btn-footer" onclick="location.href='@Model.ReturnURL';" />
+        </div>
+</body>
+</html>

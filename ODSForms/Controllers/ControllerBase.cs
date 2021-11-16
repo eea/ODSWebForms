@@ -257,5 +257,108 @@ namespace ODSForms.Controllers
 
         }
 
+
+        protected override void OnException(ExceptionContext filterContext)
+        {
+            ODSException myException;
+            try
+            {
+                if (filterContext.ExceptionHandled) return;
+                filterContext.ExceptionHandled = true;
+
+                if (filterContext.Exception.GetType().Equals(typeof(ODSException)))
+                {
+                    myException = (ODSException)filterContext.Exception;
+                    //filterContext.Exception.TargetSite.ReflectedType.Name
+                    if (filterContext.RouteData.Values.Keys.Contains("controller") && myException.Controller == "")
+                    {
+                        myException.Controller = filterContext.RouteData.Values["controller"].ToString();
+
+                    }
+                    //filterContext.Exception.TargetSite.Name
+                    if (filterContext.RouteData.Values.Keys.Contains("action") && myException.Action == "")
+                    {
+                        myException.Action = filterContext.RouteData.Values["action"].ToString();
+
+                    }
+
+                }
+                else
+                {
+                    myException = new ODSException(filterContext.Exception);
+                    if (filterContext.RouteData.Values.Keys.Contains("controller"))
+                    {
+                        myException.Controller = filterContext.RouteData.Values["controller"].ToString();
+
+                    }
+                    if (filterContext.RouteData.Values.Keys.Contains("action"))
+                    {
+                        myException.Action = filterContext.RouteData.Values["action"].ToString();
+
+                    }
+                    myException.PublicMessage = Resources.Resource.UnexpectedError;
+                    myException.Type = "500";
+
+                    myException.ReturnAction = "Index";
+                    if (myException.Controller != "Home" && myException.Controller != "CompanyReports")
+                    {
+                        myException.ReturnController = "CompanyReports";
+                        myException.ReturnAction = "Index";
+                        myException.ReturnURL = Url.Action(myException.ReturnAction, myException.ReturnController);
+                    }
+                    else if (((Traveler)Session["TRAVELER"]) != null)
+                    {
+                        myException.ReturnURL = ((Traveler)Session["TRAVELER"]).Envelope;
+                    }
+                    else
+                    {
+                        myException.ReturnURL = System.Configuration.ConfigurationManager.AppSettings["LOGIN"];
+                    }
+
+
+                }
+
+                Log.error("Class:" + myException.Controller + " Method:" + myException.Action + " Error:" + myException.Message);
+                Exception innner = myException.InnerException;
+                while (innner != null)
+                {
+                    Log.error("Nested exception:" + innner.Message);
+                    innner = innner.InnerException;
+                }
+                Log.error("Stacktrace:" + myException.StackTrace);
+
+            }
+            catch (Exception ex)
+            {
+                myException = new ODSException(ex.Message);
+                myException.Controller = filterContext.RouteData.Values["controller"].ToString();
+                myException.Action = filterContext.RouteData.Values["action"].ToString();
+
+                myException.PublicMessage = "An unexpected has occurred.";
+                myException.Type = "500";
+
+                myException.ReturnAction = "Index";
+                myException.ReturnController = "CompanyReports";
+            }
+            finally
+            {
+
+            }
+            //This app has 2 way to navigate. Traditional or using AJAX
+            //Let the exception in the Session in order to use it because we don't know which way will take the response
+            Session["EXCEPTION"] = myException;
+            //Ask for the method of the navigation. AJAX should put the X-Requested-With header in the request
+            if (Request.Headers["X-Requested-With"] != null)
+            {
+                //AJAX call, return the url to navigate to the error page from the navigator
+                filterContext.Result = Content(Url.Action("Error500", "ErrorPage"));
+            }
+            else
+            {
+                //Traditional call, redirect the result to error page
+                filterContext.Result = RedirectToAction("Error500", "ErrorPage");
+            }
+        }
+
     }
 }
