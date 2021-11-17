@@ -19,7 +19,6 @@ namespace ODSForms.Resources {
     // a través de una herramienta como ResGen o Visual Studio.
     // Para agregar o quitar un miembro, edite el archivo .ResX y, a continuación, vuelva a ejecutar ResGen
     // con la opción /str o recompile su proyecto de VS.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -399,6 +398,24 @@ namespace ODSForms.Resources {
         public static string comments_heding {
             get {
                 return ResourceManager.GetString("comments_heding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comment in table 14:.
+        /// </summary>
+        public static string comments_table14 {
+            get {
+                return ResourceManager.GetString("comments_table14", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comment in table 3:.
+        /// </summary>
+        public static string comments_table3 {
+            get {
+                return ResourceManager.GetString("comments_table3", resourceCulture);
             }
         }
         

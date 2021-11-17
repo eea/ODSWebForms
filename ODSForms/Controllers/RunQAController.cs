@@ -185,12 +185,25 @@ namespace ODSForms.Controllers
                         comment = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && rs.useType == record.idUsetype).FirstOrDefault().comment;
                     }
 
-                    int idSectionNbr3 = db.ReportSections.Where(rs => rs.num == 3).FirstOrDefault().id;
-
-                    int idSectionNbr14 = db.ReportSections.Where(rs => rs.num == 14).FirstOrDefault().id;
+                    
                     if (record.errCode.Equals("000007") || record.errCode.Equals("000008"))
                     {
-                        comment = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && (rs.idSection == idSectionNbr3 || rs.idSection == idSectionNbr14)).FirstOrDefault().comment;
+                        string commentTable3 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table3Comments;
+                        string commentTable14 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table14Comments;
+                      
+                        if ((!string.IsNullOrEmpty(commentTable3) )&& (!string.IsNullOrEmpty(commentTable14)))
+                        {
+                            comment = Resources.Resource.comments_table3 + commentTable3 + "." + Resources.Resource.comments_table14 + commentTable14;
+                        }
+                        else if ((!string.IsNullOrEmpty(commentTable3)) && (string.IsNullOrEmpty(commentTable14)))
+                        {
+                            comment = Resources.Resource.comments_table3 + commentTable3 + ".";
+                        }
+                        else if ((string.IsNullOrEmpty(commentTable3)) && (!string.IsNullOrEmpty(commentTable14)))
+                        {
+                            comment = Resources.Resource.comments_table14 + commentTable14 + ".";
+                        }
+
                     }
 
                     Objects.ValidationLazy row = new Objects.ValidationLazy

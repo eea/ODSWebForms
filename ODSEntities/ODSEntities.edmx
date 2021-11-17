@@ -120,6 +120,8 @@
           <Property Name="PauFdstcomments" Type="nvarchar" MaxLength="2000" />
           <Property Name="creationDate" Type="date" />
           <Property Name="envelope" Type="nvarchar" MaxLength="255" />
+          <Property Name="Table3Comments" Type="nvarchar" MaxLength="2000" />
+          <Property Name="Table14Comments" Type="nvarchar" MaxLength="2000" />
         </EntityType>
         <EntityType Name="Process">
           <Key>
@@ -271,7 +273,6 @@
           <Property Name="idSection" Type="int" />
           <Property Name="idUsetype" Type="int" />
           <Property Name="value" Type="decimal" Precision="15" Scale="5" />
-          <Property Name="correctValue" Type="decimal" Precision="15" Scale="5" />
           <Property Name="sourceCountry" Type="nvarchar" MaxLength="50" />
           <Property Name="destinationCountry" Type="nvarchar" MaxLength="50" />
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
@@ -801,6 +802,8 @@
           <Property Name="PauFdstcomments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
           <Property Name="creationDate" Type="DateTime" Precision="0" />
           <Property Name="envelope" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Table3Comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Table14Comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
@@ -1380,7 +1383,6 @@
           <Property Name="idSection" Type="Int32" />
           <Property Name="idUsetype" Type="Int32" />
           <Property Name="value" Type="Decimal" Precision="15" Scale="5" />
-          <Property Name="correctValue" Type="Decimal" Precision="15" Scale="5" />
           <Property Name="sourceCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="destinationCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
@@ -1503,6 +1505,8 @@
           <EntitySetMapping Name="ODSReporting">
             <EntityTypeMapping TypeName="ODSModel.ODSReporting">
               <MappingFragment StoreEntitySet="ODSReporting">
+                <ScalarProperty Name="Table14Comments" ColumnName="Table14Comments" />
+                <ScalarProperty Name="Table3Comments" ColumnName="Table3Comments" />
                 <ScalarProperty Name="envelope" ColumnName="envelope" />
                 <ScalarProperty Name="creationDate" ColumnName="creationDate" />
                 <ScalarProperty Name="PauFdstcomments" ColumnName="PauFdstcomments" />

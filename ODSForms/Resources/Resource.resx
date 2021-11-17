@@ -1167,4 +1167,10 @@
   <data name="UnexpectedError" xml:space="preserve">
     <value>An un expected error has ocurred.</value>
   </data>
+  <data name="comments_table14" xml:space="preserve">
+    <value>Comment in table 14:</value>
+  </data>
+  <data name="comments_table3" xml:space="preserve">
+    <value>Comment in table 3:</value>
+  </data>
 </root>

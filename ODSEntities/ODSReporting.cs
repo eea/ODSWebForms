@@ -42,6 +42,8 @@ namespace ODSEntities
         public string PauFdstcomments { get; set; }
         public Nullable<System.DateTime> creationDate { get; set; }
         public string envelope { get; set; }
+        public string Table3Comments { get; set; }
+        public string Table14Comments { get; set; }
     
         public virtual Companies Companies { get; set; }
         public virtual ICollection<ContactInfo> ContactInfo { get; set; }

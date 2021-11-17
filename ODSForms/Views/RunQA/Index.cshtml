@@ -699,11 +699,11 @@
                                                             if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
                                                             {
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
-
+                                                                var errorLevel = row2.ErrLevel;
                                                                 var reportedDifference = (Convert.ToDecimal(row2.Quantity) - Convert.ToDecimal(row2.CorrectQuantity)).ToString();
                                                                 var reportedDifferenceInt = reportedDifference.Split('.')[0];
 
-                                                                <td>@reportedDifferenceInt</td>
+                                                                <td class="@errorLevel">@reportedDifferenceInt</td>
                                                             }
                                                         }
                                                     }

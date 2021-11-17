@@ -40,8 +40,8 @@ namespace ODSForms.Controllers
 
                 //Get all the records for this table (idSection)
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
-                var comments = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).FirstOrDefault();
-                myModel.Comments = comments == null ? string.Empty : comments.comment;
+                var comments = db.ODSReporting.Where(rs => rs.idODSReporting == myModel.ReportId).FirstOrDefault().Table3Comments;
+                myModel.Comments = comments == null ? string.Empty : comments.ToString();
                 //We create a key using the combination for each row (useType) and colunm (substance)
                 ViewBag.EmptyQty = false;
                 Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
@@ -116,7 +116,7 @@ namespace ODSForms.Controllers
                 long reportId = ((Traveler)Session["TRAVELER"]).ReportId;
 
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
+                db.ODSReporting.Find(reportId).Table3Comments = pForm["txtDestructionComments3"];
                 foreach (ReportSubstances substance in records)
                 {
                     //Why?
@@ -128,7 +128,7 @@ namespace ODSForms.Controllers
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
                 PageId = db.ReportSections.Where(rs => rs.num == Constants.cteScreen3).First().id;
                 ViewBag.RoleTitle = this.GetRoleNames(((Traveler)Session["TRAVELER"]).ReportId);
-                string comment = pForm["txtDestructionComments"];
+               
                 var myModel = new Models.Table3Model
                 {
                     CompanyId = ((Traveler)Session["TRAVELER"]).CompanyId,
@@ -168,7 +168,7 @@ namespace ODSForms.Controllers
                         subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType + "." + rowCode].ToString() : ""),
                         col = order[rowCode]
                     };
-                    mySubstance.comment = comment;
+                   
                     if (string.IsNullOrEmpty(pForm[key].ToString()))
                     {
                         mySubstance.quantity = -1;
