@@ -97,55 +97,51 @@
                     <table id="dataTable" border="0" style="width:100%; page-break-inside: avoid; ">
                         <thead class="thead-light">
                             <tr>
-                                <th colspan="2" style="text-align:center;background-color:#eaecf0;border-right: 1px solid #c8ccd1;border-left: 3px solid #eaecf0">1. Reporting undertaking</th>
+                                <th colspan="2" style="text-align:center;border: 1px solid">1. Reporting undertaking</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td style="border: 3px solid white;background-color:#eaecf0;border-top:transparent;border-left: 3px solid #eaecf0"> ODS Number</td>
-                                <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0" margin="15px">@Model.CompanyCode</td>
+                                <td style="background-color:#eaecf0;border: 1px solid"> ODS Number</td>
+                                <td style="border: 1px solid">@Model.CompanyCode</td>
                             </tr>
                             <tr>
-                                <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Company Name</td>
-                                <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0">@Model.CompanyName</td>
+                                <td style="background-color:#eaecf0;border: 1px solid">Company Name</td>
+                                <td style="border: 1px solid">@Model.CompanyName</td>
                             </tr>
                             <tr>
-                                <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Company Address</td>
-                                <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0">@Model.CompanyAdress - @Model.CompanyCity</td>
+                                <td style="background-color:#eaecf0;border: 1px solid">Company Address</td>
+                                <td style="border: 1px solid">@Model.CompanyAdress - @Model.CompanyCity</td>
                             </tr>
-                            <tr style="height: 10px">
-                                <td style="border-right: 2px solid white;border-bottom: 2px solid #eaecf0"></td>
-                                <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0;border-left: 1px solid white"></td>
-                            </tr>
-                            <tr style="height: 10px">
-                                <td style="border-right: 1px solid white;border-bottom: 2px solid #eaecf0"></td>
-                                <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0;border-left: 1px solid white"></td>
+                            <tr style="height: 20px">
+																												
+                                <td style="border: 1px solid"></td>
+								 
+													 
+                                <td style="border: 1px solid"></td>
+																																			   
                             </tr>
                             @foreach (var row in Model.ContanctInfo)
                             {
                                 <tr>
-                                    <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Contact Person</td>
-                                    <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0">@row.ContactPerson</td>
+                                    <td style="background-color:#eaecf0;border: 1px solid">Contact Person</td>
+                                    <td style="border: 1px solid">@row.ContactPerson</td>
                                 </tr>
                                 <tr>
-                                    <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Phone Number</td>
-                                    <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0">@row.Telephone</td>
+                                    <td style="background-color:#eaecf0;border: 1px solid">Phone Number</td>
+                                    <td style="border: 1px solid">@row.Telephone</td>
                                 </tr>
                                 <tr>
-                                    <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Fax Number</td>
-                                    <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0">@row.FaxNumber</td>
+                                    <td style="background-color:#eaecf0;border: 1px solid">Fax Number</td>
+                                    <td style="border: 1px solid">@row.FaxNumber</td>
                                 </tr>
                                 <tr>
-                                    <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Contact Person>Email Address</td>
-                                    <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0">@row.Email</td>
+                                    <td style="background-color:#eaecf0;border: 1px solid">Contact Person>Email Address</td>
+                                    <td style="border: 1px solid">@row.Email</td>
                                 </tr>
-								<tr style="height: 10px">
-                                    <td style="border-right: 1px solid white;border-bottom: 2px solid #eaecf0"></td>
-                                    <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0;border-left: 1px solid white"></td>
-                                </tr>
-                                <tr style="height: 10px">
-                                    <td style="border-right: 1px solid white;border-bottom: 2px solid #eaecf0"></td>
-                                    <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0;border-left: 1px solid white"></td>
+								<tr style="height: 20px">
+                                    <td style="border: 1px solid"></td>
+                                    <td style="border: 1px solid"></td>
                                 </tr>						 
                             }
                             <tr>
@@ -157,12 +153,12 @@
                                 <td id="status"><b>@Model.Status</b></td>
                             </tr>-->
                             <tr>
-                                <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Report Activities</td>
-                                <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0"><b>@Model.SelectedRole</b></td>
+                                <td style="background-color:#eaecf0;border: 1px solid">Report Activities</td>
+                                <td style="border: 1px solid"><b>@Model.SelectedRole</b></td>
                             </tr>
                             <tr>
-                                <td style="border: 3px solid white;background-color:#eaecf0;border-left: 3px solid #eaecf0">Transaction Year</td>
-                                <td style="border-right: 1px solid #c8ccd1;border-bottom: 2px solid #eaecf0"><b>@Model.Year</b></td>
+                                <td style="background-color:#eaecf0;border: 1px solid">Transaction Year</td>
+                                <td style="border: 1px solid"><b>@Model.Year</b></td>
                             </tr>
                             <!--<tr>
                                 <td>Date of submision</td>
