@@ -273,6 +273,7 @@
           <Property Name="idSection" Type="int" />
           <Property Name="idUsetype" Type="int" />
           <Property Name="value" Type="decimal" Precision="15" Scale="5" />
+          <Property Name="correctValue" Type="decimal" Precision="15" Scale="7" />
           <Property Name="sourceCountry" Type="nvarchar" MaxLength="50" />
           <Property Name="destinationCountry" Type="nvarchar" MaxLength="50" />
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
@@ -1388,6 +1389,7 @@
           <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="table12section" Type="Int32" />
           <NavigationProperty Name="Validation" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
+          <Property Name="correctValue" Type="Decimal" Precision="15" Scale="7" />
         </EntityType>
         <Association Name="FK_ReportSubstances_ReportSections">
           <End Type="ODSModel.ReportSections" Role="ReportSections" Multiplicity="1" />
@@ -1712,11 +1714,11 @@
           <EntitySetMapping Name="ValidationMessages">
             <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
               <MappingFragment StoreEntitySet="ValidationMessages">
+                <ScalarProperty Name="correctValue" ColumnName="correctValue" />
                 <ScalarProperty Name="table12section" ColumnName="table12section" />
                 <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />
                 <ScalarProperty Name="destinationCountry" ColumnName="destinationCountry" />
                 <ScalarProperty Name="sourceCountry" ColumnName="sourceCountry" />
-                <ScalarProperty Name="correctValue" ColumnName="correctValue" />
                 <ScalarProperty Name="value" ColumnName="value" />
                 <ScalarProperty Name="idUsetype" ColumnName="idUsetype" />
                 <ScalarProperty Name="idSection" ColumnName="idSection" />
