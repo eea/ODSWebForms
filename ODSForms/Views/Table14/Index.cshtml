@@ -96,7 +96,7 @@
             newRow += "</td>";
 
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + rowId + "."  + $("#selDesctTech option:selected").val() + ".@substance.Id\"/></td>";</text>
+                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" /></td>";</text>
             }
 
             newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  onclick=\"removeTR('row_" + rowId + "','" + $("#selDesctTech option:selected").val() + "')\" ></span></td>";
@@ -264,7 +264,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.Code)" /></td>
                                 </tr>

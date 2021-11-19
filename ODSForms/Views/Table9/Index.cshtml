@@ -130,7 +130,7 @@
                                                     }
                                                 }
                                             }
-                                            <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" @disabled name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" /></td>
+                                            <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" @disabled name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
                                         }
 
                                     </tr>

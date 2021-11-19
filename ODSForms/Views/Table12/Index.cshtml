@@ -122,10 +122,10 @@
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>
                 var isTheProper = ("@substance.Code" == $("#selUseTypes option:selected").data("substance"));
-                makeup += "<td><input type=\"number\" name=\"val_" + rowCode + ".4.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
-                makeupE += "<td><input type=\"number\" name=\"valE_" + rowCode + ".4.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
-                emission += "<td><input type=\"number\" name=\"val_" + rowCode + ".5.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
-                emissionE += "<td><input type=\"number\" name=\"valE_" + rowCode + ".5.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + "></td>";
+            makeup += "<td><input type=\"number\" name=\"val_" + rowCode + ".4.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + " onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" ></td>";
+            makeupE += "<td><input type=\"number\" name=\"valE_" + rowCode + ".4.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + " onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" ></td>";
+            emission += "<td><input type=\"number\" name=\"val_" + rowCode + ".5.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + " onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" ></td>";
+            emissionE += "<td><input type=\"number\" name=\"valE_" + rowCode + ".5.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + " onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" ></td>";
                 </text>
                 }
 
@@ -338,7 +338,7 @@
                                         {
                                             value = "";
                                         }
-                                        <td><input type="number" id="val_@rowCode.4.@substance.Id.ToString()" name="val_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" /></td>
+                                        <td><input type="number" id="val_@rowCode.4.@substance.Id.ToString()" name="val_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
                                     }
                                     <td rowspan="4" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
                                 </tr>
@@ -352,7 +352,7 @@
                                         {
                                             value = "";
                                         }
-                                        <td><input type="number" id="valE_@rowCode.4.@substance.Id.ToString()" name="valE_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" /></td>
+                                        <td><input type="number" id="valE_@rowCode.4.@substance.Id.ToString()" name="valE_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
                                     }
                                 </tr>
                                 <tr id="row3_@rowCode.Replace(".","_")">
@@ -366,7 +366,7 @@
                                         {
                                             value = "";
                                         }
-                                        <td><input type="number" id="val_@rowCode.5.@substance.Id.ToString()" name="val_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" /></td>
+                                        <td><input type="number" id="val_@rowCode.5.@substance.Id.ToString()" name="val_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
                                     }
                                 </tr>
                                 <tr id="row4_@rowCode.Replace(".","_")">
@@ -379,7 +379,7 @@
                                         {
                                             value = "";
                                         }
-                                        <td><input type="number" id="valE_@rowCode.5.@substance.Id.ToString()" name="valE_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" /></td>
+                                        <td><input type="number" id="valE_@rowCode.5.@substance.Id.ToString()" name="valE_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
                                     }
                                 </tr>
                             }
