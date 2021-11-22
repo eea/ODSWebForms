@@ -256,8 +256,8 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                        var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
+                                                        var quantityInt = (int)(Decimal.Parse(quantity) / 1);
 
                                                         <tr>
                                                             <td>@row2.Substance</td>
@@ -328,8 +328,8 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                        var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
+                                                        var quantityInt = (int)(Decimal.Parse(quantity) / 1);
 
                                                         <tr>
                                                             <td>@row2.Substance</td>
@@ -419,8 +419,8 @@
                                                             quantity = row2.Quantity;
                                                         }
 
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                        var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
+                                                        var quantityInt = (int)(Decimal.Parse(quantity) / 1);
 
                                                         <tr>
                                                             <td>@row2.Substance</td>
@@ -476,8 +476,8 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                        var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
+                                                        var quantityInt = (int)(Decimal.Parse(quantity) / 1);
 
                                                         <tr>
                                                             <td>@row2.Substance</td>
@@ -547,8 +547,8 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                        var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
+                                                        var quantityInt = (int)(Decimal.Parse(quantity) / 1);
 
                                                         var substanceLength = row2.Substance.Length - (row2.Substance.IndexOf('(') - 1);
                                                         var pureSubstance = row2.Substance;
@@ -660,7 +660,7 @@
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
 
                                                                 var reportedForDestructionTotal = row2.Quantity;
-                                                                var reportedForDestructionTotalInt = reportedForDestructionTotal.Split('.')[0];
+                                                                var reportedForDestructionTotalInt = (int)(Decimal.Parse(reportedForDestructionTotal) / 1);
 
                                                                 <td> @reportedForDestructionTotalInt</td>
                                                             }
@@ -679,7 +679,7 @@
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
 
                                                                 var reportedToBeDestroyedTotal = row2.CorrectQuantity;
-                                                                var reportedToBeDestroyedTotalInt = reportedToBeDestroyedTotal.Split('.')[0];
+                                                                var reportedToBeDestroyedTotalInt = (int)(Decimal.Parse(reportedToBeDestroyedTotal) / 1);
 
                                                                 <td>@reportedToBeDestroyedTotalInt</td>
                                                             }
@@ -697,7 +697,7 @@
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
                                                                 var errorLevel = row2.ErrLevel;
                                                                 var reportedDifference = (Convert.ToDecimal(row2.Quantity) - Convert.ToDecimal(row2.CorrectQuantity)).ToString();
-                                                                var reportedDifferenceInt = reportedDifference.Split('.')[0];
+                                                                var reportedDifferenceInt = (int)(Decimal.Parse(reportedDifference) / 1);
 
                                                                 <td class="@errorLevel">@reportedDifferenceInt</td>
                                                             }
@@ -800,14 +800,14 @@
                                                     {
                                                         foreach (var substance in Model.Substances)
                                                         {
-                                                            var quantityInt = "0";
+                                                            var quantityInt = 0;
                                                             if (row.Select(r => r.Substance).Contains(substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")))
                                                             {
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
                                                                 var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                                                quantityInt = quantity.Split('.')[0];
+                                                                quantityInt = (int)(Decimal.Parse(quantity) / 1);
 
-                                                                if (!quantity.Split('.')[1].Contains("0000000"))
+                                                                if (!((Decimal.Parse(quantity) % 1) == 0))
                                                                 {
                                                                     <td> @quantity</td>
                                                                 }
@@ -830,9 +830,9 @@
                                                             {
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
                                                                 var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
-                                                                var correctQuantityInt = correctQuantity.Split('.')[0];
+                                                                var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
 
-                                                                if (correctQuantity != "0" && !correctQuantity.Split('.')[1].Contains("0000000"))
+                                                                if ((Decimal.Parse(correctQuantity) % 1) != 0)
                                                                 {
                                                                     <td> @correctQuantity</td>
                                                                 }
@@ -855,9 +855,9 @@
                                                                 var row2 = row.Where(r => r.Substance == substance.Code + ((substance.Virgin) ? " (Virgin)" : " (non-virgin)")).First();
                                                                 var errorLevel = row2.ErrLevel;
                                                                 decimal a = decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity);
-                                                                var aInt = a.ToString().Split('.')[0];
+                                                                var aInt = (int)(a / 1);
 
-                                                                if (!a.ToString().Split('.')[1].Contains("0000000"))
+                                                                if (a % 1 != 0)
                                                                 {
                                                                     <td class="@errorLevel">@a</td>
                                                                 }
@@ -941,8 +941,8 @@
                                                     {
                                                         var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
                                                         var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                                        var correctQuantityInt = correctQuantity.Split('.')[0];
-                                                        var quantityInt = quantity.Split('.')[0];
+                                                        var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
+                                                        var quantityInt = (int)(Decimal.Parse(quantity) / 1);
 
                                                         <tr>
                                                             <td>@row2.Substance</td>
