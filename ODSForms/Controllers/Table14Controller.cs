@@ -62,6 +62,10 @@ namespace ODSForms.Controllers
                 if (!myModel.SelectedDestruction.Any(sut => sut.Code == row.Code && sut.OtherDescription == row.OtherDescription))
                 {
                     myModel.SelectedDestruction.Add(row);
+                    do
+                    {
+                        row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
+                    } while (rowsByDestructionTech.ContainsValue(row.RowCode));
                     rowsByDestructionTech.Add(row.Code.ToString() + row.OtherDescription, row.RowCode);
                 }
                 else {

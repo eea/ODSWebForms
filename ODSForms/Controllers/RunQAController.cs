@@ -257,12 +257,13 @@ namespace ODSForms.Controllers
 
         private void loadLicenses()
         {
-            Log.info("loadLicenses: Calling the api from " + ((Traveler)Session["TRAVELER"]).Envelope);
-            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSESDATA"]);
-
-            License newLicense = null;
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
             string year = ((Traveler)Session["TRAVELER"]).ReportYear;
+            Log.info("loadLicenses: Calling the api from " + ((Traveler)Session["TRAVELER"]).Envelope);
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSESDATA"].Replace("{0}", year));
+
+            License newLicense = null;
+            
 
             if (jObject["result"].ToString() == "Ok")
             {
