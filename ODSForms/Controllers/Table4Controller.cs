@@ -90,7 +90,14 @@ namespace ODSForms.Controllers
                     row.RowCode = rowsByUseType[record.useType.ToString() + row.OtherDescription.GetHashCode() + row.CompanyId.ToString() + row.CompanyCountryCode];
                 }
 
-                myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
+                if (record.useType == Constants.cteUseTypeLabUseInEU || record.useType == Constants.cteUseTypeLabUseOutsideEU)
+                {
+                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (decimal)record.quantity.GetValueOrDefault());
+                }
+                else
+                {
+                    myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());
+                }
 
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance))
                 {
@@ -100,8 +107,15 @@ namespace ODSForms.Controllers
                 //Add to the total of the susbtance
                 if (record.quantity != null && record.quantity != -1)
                 {
-                    myModel.TotalRow[record.idSubstance] += (int)record.quantity.GetValueOrDefault();
+                    if (record.useType == Constants.cteUseTypeLabUseInEU || record.useType == Constants.cteUseTypeLabUseOutsideEU)
+                    {
+                        myModel.TotalRow[record.idSubstance] += (decimal)record.quantity.GetValueOrDefault();
                     }
+                    else
+                    {
+                        myModel.TotalRow[record.idSubstance] += (int)record.quantity.GetValueOrDefault();
+                    }
+                }
 
                 if (myModel.TotalRow[record.idSubstance] < 0)
                 {

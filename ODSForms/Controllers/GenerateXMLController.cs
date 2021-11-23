@@ -245,7 +245,14 @@ namespace ODSForms.Controllers
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
                     {
-                        quantity = ((int)reportSubstance.quantity).ToString();
+                        if (subjectUsetype == Constants.cteUseTypeLabUseInEUText || subjectUsetype == Constants.cteUseTypeLabUseOutsideEUText)
+                        {
+                            quantity = (reportSubstance.quantity).ToString();
+                        }
+                        else
+                        {
+                            quantity = ((int)reportSubstance.quantity).ToString();
+                        }
                     }
                     oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
