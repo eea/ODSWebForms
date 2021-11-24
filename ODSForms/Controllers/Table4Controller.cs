@@ -46,7 +46,8 @@ namespace ODSForms.Controllers
             }
             };
 
-            myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).OrderBy(c => c.name).ToList());
+            int transaction_year = int.Parse(myModel.Year);
+            myModel.Countries.AddRange(db.Countries.Where(c => (c.isEUCountry_From !=null  &&  c.isEUCountry_From.Value <= transaction_year) && (c.isEUCountry_Until == null || c.isEUCountry_Until.Value >= transaction_year)).OrderBy(c => c.name).ToList());
             myModel.UseTypes = db.UseTypes.Where(ut=> ut.production==true && ut.usetype != "emissions during production").ToList();
 
             //Get all the records for this table (idSection)

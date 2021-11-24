@@ -51,7 +51,9 @@ namespace ODSForms.Controllers
                 name = "",
                 ReportSubstances = null
             });
-            myModel.Countries.AddRange(db.Countries.Where(c => c.isEUCountry).ToList());
+            int transaction_year = int.Parse(myModel.Year);
+            myModel.Countries.AddRange(db.Countries.Where(c => (c.isEUCountry_From != null && c.isEUCountry_From.Value <= transaction_year) && (c.isEUCountry_Until == null || c.isEUCountry_Until.Value >= transaction_year)).ToList());
+
 
             myModel.UseTypes = db.UseTypes.Where(ut => ut.saleEU == true).ToList();
 

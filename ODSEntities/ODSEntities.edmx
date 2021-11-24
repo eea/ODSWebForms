@@ -48,9 +48,11 @@
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="code" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="code" Type="varchar" MaxLength="5" />
           <Property Name="name" Type="nvarchar" MaxLength="100" />
           <Property Name="isEUCountry" Type="bit" Nullable="false" />
+          <Property Name="isEUCountry_From" Type="int" />
+          <Property Name="isEUCountry_Until" Type="int" />
         </EntityType>
         <EntityType Name="DestructionTechs">
           <Key>
@@ -711,11 +713,11 @@
           <Property Name="EoriCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="VatCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Countries" Relationship="Self.FK_Companies_Countries" FromRole="Companies" ToRole="Countries" />
           <NavigationProperty Name="M_Status" Relationship="Self.FK_Companies_M_Status" FromRole="Companies" ToRole="M_Status" />
           <NavigationProperty Name="ContactInfo" Relationship="Self.FK_CompanyContactInfo" FromRole="Companies" ToRole="ContactInfo" />
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_ODSReporting_Companies" FromRole="Companies" ToRole="ODSReporting" />
           <Property Name="companyId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Countries" Relationship="ODSModel.FK_Companies_Countries" FromRole="Companies" ToRole="Countries" />
         </EntityType>
         <EntityType Name="CompaniesLazy">
           <Key>
@@ -725,8 +727,8 @@
           <Property Name="name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="country" Type="Int32" />
           <Property Name="address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Countries" Relationship="Self.FK_CompaniesLazy_Countries" FromRole="CompaniesLazy" ToRole="Countries" />
           <NavigationProperty Name="ReportSubstances1" Relationship="ODSModel.FK_ReportSubstances_CompaniesLazy" FromRole="CompaniesLazy" ToRole="ReportSubstances" />
+          <NavigationProperty Name="Countries" Relationship="ODSModel.FK_CompaniesLazy_Countries" FromRole="CompaniesLazy" ToRole="Countries" />
         </EntityType>
         <EntityType Name="ContactInfo">
           <Key>
@@ -741,18 +743,6 @@
           <Property Name="ContactPerson" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Companies" Relationship="Self.FK_CompanyContactInfo" FromRole="ContactInfo" ToRole="Companies" />
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_ReportContactInfo" FromRole="ContactInfo" ToRole="ODSReporting" />
-        </EntityType>
-        <EntityType Name="Countries">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="code" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="isEUCountry" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Companies" Relationship="Self.FK_Companies_Countries" FromRole="Countries" ToRole="Companies" />
-          <NavigationProperty Name="CompaniesLazy" Relationship="Self.FK_CompaniesLazy_Countries" FromRole="Countries" ToRole="CompaniesLazy" />
-          <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_Countries" FromRole="Countries" ToRole="ReportSubstances" />
         </EntityType>
         <EntityType Name="DestructionTechs">
           <Key>
@@ -837,7 +827,6 @@
           <Property Name="destructionCode" Type="Int32" />
           <Property Name="customProcedure" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="idODSReporting" Type="Int64" />
-          <NavigationProperty Name="Countries" Relationship="Self.FK_ReportSubstances_Countries" FromRole="ReportSubstances" ToRole="Countries" />
           <NavigationProperty Name="DestructionTechs" Relationship="Self.FK_ReportSubstances_DestructionTechs" FromRole="ReportSubstances" ToRole="DestructionTechs" />
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_ReportSubstances_ODSReporting" FromRole="ReportSubstances" ToRole="ODSReporting" />
           <NavigationProperty Name="Substances" Relationship="Self.FK_ReportSubstances_Substances" FromRole="ReportSubstances" ToRole="Substances" />
@@ -846,6 +835,7 @@
           <Property Name="stocksDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="col" Type="Int32" />
           <NavigationProperty Name="ReportSections" Relationship="ODSModel.FK_ReportSubstances_ReportSections" FromRole="ReportSubstances" ToRole="ReportSections" />
+          <NavigationProperty Name="Countries" Relationship="ODSModel.FK_ReportSubstances_Countries" FromRole="ReportSubstances" ToRole="Countries" />
         </EntityType>
         <EntityType Name="sessions">
           <Key>
@@ -905,18 +895,6 @@
           <NavigationProperty Name="ODSReporting" Relationship="Self.FK_Validation_ODSReporting" FromRole="Validation" ToRole="ODSReporting" />
           <NavigationProperty Name="ValidationMessages" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="Validation" ToRole="ValidationMessages" />
         </EntityType>
-        <Association Name="FK_Companies_Countries">
-          <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
-          <End Role="Companies" Type="Self.Companies" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Countries">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Companies">
-              <PropertyRef Name="country" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Companies_M_Status">
           <End Role="M_Status" Type="Self.M_Status" Multiplicity="0..1" />
           <End Role="Companies" Type="Self.Companies" Multiplicity="*" />
@@ -955,18 +933,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_CompaniesLazy_Countries">
-          <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
-          <End Role="CompaniesLazy" Type="Self.CompaniesLazy" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Countries">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="CompaniesLazy">
-              <PropertyRef Name="country" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ReportContactInfo">
           <End Role="ODSReporting" Type="Self.ODSReporting" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -978,18 +944,6 @@
             </Principal>
             <Dependent Role="ContactInfo">
               <PropertyRef Name="idODSReporting" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ReportSubstances_Countries">
-          <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
-          <End Role="ReportSubstances" Type="Self.ReportSubstances" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Countries">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="ReportSubstances">
-              <PropertyRef Name="country" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1073,7 +1027,6 @@
           <EntitySet Name="Companies" EntityType="Self.Companies" />
           <EntitySet Name="CompaniesLazy" EntityType="Self.CompaniesLazy" />
           <EntitySet Name="ContactInfo" EntityType="Self.ContactInfo" />
-          <EntitySet Name="Countries" EntityType="Self.Countries" />
           <EntitySet Name="DestructionTechs" EntityType="Self.DestructionTechs" />
           <EntitySet Name="M_Status" EntityType="Self.M_Status" />
           <EntitySet Name="ODSReporting" EntityType="Self.ODSReporting" />
@@ -1084,10 +1037,6 @@
           <EntitySet Name="SystemLog" EntityType="Self.SystemLog" />
           <EntitySet Name="UseTypes" EntityType="Self.UseTypes" />
           <EntitySet Name="Validation" EntityType="Self.Validation" />
-          <AssociationSet Name="FK_Companies_Countries" Association="Self.FK_Companies_Countries">
-            <End Role="Countries" EntitySet="Countries" />
-            <End Role="Companies" EntitySet="Companies" />
-          </AssociationSet>
           <AssociationSet Name="FK_Companies_M_Status" Association="Self.FK_Companies_M_Status">
             <End Role="M_Status" EntitySet="M_Status" />
             <End Role="Companies" EntitySet="Companies" />
@@ -1100,17 +1049,9 @@
             <End Role="Companies" EntitySet="Companies" />
             <End Role="ODSReporting" EntitySet="ODSReporting" />
           </AssociationSet>
-          <AssociationSet Name="FK_CompaniesLazy_Countries" Association="Self.FK_CompaniesLazy_Countries">
-            <End Role="Countries" EntitySet="Countries" />
-            <End Role="CompaniesLazy" EntitySet="CompaniesLazy" />
-          </AssociationSet>
           <AssociationSet Name="FK_ReportContactInfo" Association="Self.FK_ReportContactInfo">
             <End Role="ODSReporting" EntitySet="ODSReporting" />
             <End Role="ContactInfo" EntitySet="ContactInfo" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ReportSubstances_Countries" Association="Self.FK_ReportSubstances_Countries">
-            <End Role="Countries" EntitySet="Countries" />
-            <End Role="ReportSubstances" EntitySet="ReportSubstances" />
           </AssociationSet>
           <AssociationSet Name="FK_ReportSubstances_DestructionTechs" Association="Self.FK_ReportSubstances_DestructionTechs">
             <End Role="DestructionTechs" EntitySet="DestructionTechs" />
@@ -1187,7 +1128,20 @@
             <End Role="Validation" EntitySet="Validation" />
             <End Role="ValidationMessages" EntitySet="ValidationMessages" />
           </AssociationSet>
-        </EntityContainer>
+          <EntitySet Name="Countries" EntityType="ODSModel.Countries" />
+          <AssociationSet Name="FK_Companies_Countries" Association="ODSModel.FK_Companies_Countries">
+            <End Role="Countries" EntitySet="Countries" />
+            <End Role="Companies" EntitySet="Companies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CompaniesLazy_Countries" Association="ODSModel.FK_CompaniesLazy_Countries">
+            <End Role="Countries" EntitySet="Countries" />
+            <End Role="CompaniesLazy" EntitySet="CompaniesLazy" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReportSubstances_Countries" Association="ODSModel.FK_ReportSubstances_Countries">
+            <End Role="Countries" EntitySet="Countries" />
+            <End Role="ReportSubstances" EntitySet="ReportSubstances" />
+          </AssociationSet>
+          </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
           <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="0..1" />
           <End Type="ODSModel.ReportSubstances" Role="ReportSubstances" Multiplicity="*" />
@@ -1429,7 +1383,57 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-      </Schema>
+        <EntityType Name="Countries">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="code" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="isEUCountry" Type="Boolean" Nullable="false" />
+          <Property Name="isEUCountry_From" Type="Int32" />
+          <Property Name="isEUCountry_Until" Type="Int32" />
+          <NavigationProperty Name="Companies" Relationship="ODSModel.FK_Companies_Countries" FromRole="Countries" ToRole="Companies" />
+          <NavigationProperty Name="CompaniesLazy" Relationship="ODSModel.FK_CompaniesLazy_Countries" FromRole="Countries" ToRole="CompaniesLazy" />
+          <NavigationProperty Name="ReportSubstances" Relationship="ODSModel.FK_ReportSubstances_Countries" FromRole="Countries" ToRole="ReportSubstances" />
+        </EntityType>
+        <Association Name="FK_Companies_Countries">
+          <End Type="ODSModel.Countries" Role="Countries" Multiplicity="0..1" />
+          <End Type="ODSModel.Companies" Role="Companies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Countries">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Companies">
+              <PropertyRef Name="country" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CompaniesLazy_Countries">
+          <End Type="ODSModel.Countries" Role="Countries" Multiplicity="0..1" />
+          <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Countries">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="CompaniesLazy">
+              <PropertyRef Name="country" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReportSubstances_Countries">
+          <End Type="ODSModel.Countries" Role="Countries" Multiplicity="0..1" />
+          <End Type="ODSModel.ReportSubstances" Role="ReportSubstances" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Countries">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ReportSubstances">
+              <PropertyRef Name="country" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
@@ -1473,16 +1477,6 @@
                 <ScalarProperty Name="FaxNumber" ColumnName="FaxNumber" />
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="ContactPerson" ColumnName="ContactPerson" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Countries">
-            <EntityTypeMapping TypeName="ODSModel.Countries">
-              <MappingFragment StoreEntitySet="Countries">
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="code" ColumnName="code" />
-                <ScalarProperty Name="name" ColumnName="name" />
-                <ScalarProperty Name="isEUCountry" ColumnName="isEUCountry" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1727,6 +1721,18 @@
                 <ScalarProperty Name="errorLevel" ColumnName="errorLevel" />
                 <ScalarProperty Name="message" ColumnName="message" />
                 <ScalarProperty Name="idValidation" ColumnName="idValidation" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Countries">
+            <EntityTypeMapping TypeName="ODSModel.Countries">
+              <MappingFragment StoreEntitySet="Countries">
+                <ScalarProperty Name="isEUCountry_Until" ColumnName="isEUCountry_Until" />
+                <ScalarProperty Name="isEUCountry_From" ColumnName="isEUCountry_From" />
+                <ScalarProperty Name="isEUCountry" ColumnName="isEUCountry" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="code" ColumnName="code" />
                 <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
