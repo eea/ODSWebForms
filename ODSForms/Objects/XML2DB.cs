@@ -311,7 +311,7 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalProduction/ProductionQuantity.");
                     }
                 }
-
+                db.ODSReporting.Find(pIdODSReporting).Table3Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
                 int i = 0;
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ProductionQuantity"))
@@ -357,6 +357,8 @@ namespace ODSForms.Objects
                         _errors.Add("The usetype " + element.SelectSingleNode("Subject").Attributes["usetype"].Value + " in the " + element.ParentNode.Name + " (" + element.ParentNode.ParentNode.Name + ") is not present in the usetype list");
                     }
                 }
+
+                
                 db.ReportSubstances.AddRange(records);
             }
         }
@@ -767,6 +769,8 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalStocks/StockQuantity.");
                     }
                 }
+
+
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
                 {
@@ -1244,7 +1248,7 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in Destruction/DestructionQuantity.");
                     }
                 }
-
+                db.ODSReporting.Find(pIdODSReporting).Table14Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))

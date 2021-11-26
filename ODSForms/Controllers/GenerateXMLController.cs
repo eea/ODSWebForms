@@ -195,6 +195,7 @@ namespace ODSForms.Controllers
                 xml.ODSQuantities.TotalProduction.ProductionQuantity.Add(oDSReportingODSQuantitiesTotalProduction);
             }
 
+            xml.ODSQuantities.TotalProduction.Comments = pODSReporting.Table3Comments;
             //IndustrialRationalisation
 
             foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3).Select(rs => new { rs.useType, rs.company, rs.subject, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
@@ -939,6 +940,7 @@ namespace ODSForms.Controllers
 
             }
 
+            xml.ODSQuantities.Destruction.Comments = pODSReporting.Table14Comments;
             string comments = "";
             if (pODSReporting.comments != "" && pODSReporting.comments != null)
             {

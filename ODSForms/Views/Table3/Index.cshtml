@@ -292,7 +292,7 @@
                                         {
                                             <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
                                         }
-                                        
+
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
                                 </tr>
@@ -320,18 +320,7 @@
             </div>
             <!--<div class="col-lg-1"></div>-->
         </div>
-        <div class="row">
-            <div class="cal-lg-12">
-                <fieldset>
-                    <h2>@ODSForms.Resources.Resource.p14_label_textarea_comment</h2>
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <textarea id="txtDestructionComments3" name="txtDestructionComments3" maxlength="2000" cols="100" rows="5" style="width:100%">@Model.Comments</textarea>
-                        </div>
-                    </div>
-                </fieldset>
-            </div>
-        </div>
+
         <hr style="border-color:transparent;">
         <div class="row">
             <div class="col-lg-12">
@@ -357,6 +346,19 @@
                         </div>
                         <div class="col-lg-6">
                             <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success" />
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="cal-lg-12">
+                <fieldset>
+                    <h2>@ODSForms.Resources.Resource.p14_label_textarea_comment</h2>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <textarea id="txtDestructionComments3" name="txtDestructionComments3" maxlength="2000" cols="100" rows="5" style="width:100%">@Model.Comments</textarea>
                         </div>
                     </div>
                 </fieldset>

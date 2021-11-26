@@ -49,6 +49,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     <xs:sequence>
                                         <xs:element name="ProductionQuantity" type="ProductionQuantityComplexType"
                                                     maxOccurs="unbounded"/>
+										<xs:element name="Comments" type="CommentsType"/>				   
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
@@ -180,6 +181,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
                                     <xs:sequence>
                                         <xs:element name="DestructionQuantity" type="DestructionQuantityComplexType"
                                                     maxOccurs="unbounded"/>
+										<xs:element name="Comments" type="CommentsType"/>				   
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>

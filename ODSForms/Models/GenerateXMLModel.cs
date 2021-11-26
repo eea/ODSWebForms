@@ -893,7 +893,7 @@ namespace ODSForms.Models
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
     public partial class ODSReportingODSQuantitiesTotalProduction
     {
-
+        private string commentsField;
         private List<ODSReportingODSQuantitiesTotalProductionProductionQuantity> productionQuantityField = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantity>();
 
         /// <remarks/>
@@ -907,6 +907,18 @@ namespace ODSForms.Models
             set
             {
                 this.productionQuantityField = value;
+            }
+        }
+
+        public string Comments
+        {
+            get
+            {
+                return this.commentsField;
+            }
+            set
+            {
+                this.commentsField = value;
             }
         }
     }
@@ -3352,7 +3364,7 @@ namespace ODSForms.Models
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
     public partial class ODSReportingODSQuantitiesDestruction
     {
-
+        private string commentsField;
         private List<ODSReportingODSQuantitiesDestructionDestructionQuantity> destructionQuantityField = new List<ODSReportingODSQuantitiesDestructionDestructionQuantity>();
 
         /// <remarks/>
@@ -3366,6 +3378,17 @@ namespace ODSForms.Models
             set
             {
                 this.destructionQuantityField = value;
+            }
+        }
+        public string Comments
+        {
+            get
+            {
+                return this.commentsField;
+            }
+            set
+            {
+                this.commentsField = value;
             }
         }
     }
