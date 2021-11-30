@@ -63,6 +63,8 @@ namespace ODSForms.Objects
         public const string cteUseTypeLabUseOutsideEUText = "lab use outside EU"; //Table 3
         public const string cteUseTypeLaboratoryUsesText = "laboratory uses"; //Table 7 and Table 11
 
+        public const int cteNumSectionForTable8 = 8;
+
 
         //For the ProducerStocks, the codes of the for feedstock use in EU, and feedstock use outside EU
         //Those literals came from the old app
