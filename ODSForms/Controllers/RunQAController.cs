@@ -182,7 +182,8 @@ namespace ODSForms.Controllers
 
                     if (record.errCode.Equals("000801") || record.errCode.Equals("000802"))
                     {
-                        var commentTable8 = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && rs.useType == record.idUsetype).FirstOrDefault();
+                        var idSectionTable8 = db.ReportSections.Where(num => num.num == ODSForms.Objects.Constants.cteNumSectionForTable8).FirstOrDefault().id;
+                        var commentTable8 = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && rs.useType == record.idUsetype && rs.idSection == idSectionTable8).FirstOrDefault();
                         comment = commentTable8 == null ? String.Empty : commentTable8.comment;
                     }
 
