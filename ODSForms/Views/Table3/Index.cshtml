@@ -51,7 +51,7 @@
 
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseInEU" || $("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU") {
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                            <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"0.0000001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\"/></td>";</text>
+                            <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"0.0000001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" oninput=\"decimalsLimit(this.id)\"/></td>";</text>
                         }
                     } else {
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
@@ -286,7 +286,7 @@
 
                                         if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseInEU || row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU)
                                         {
-                                            <td><input type="number" min="0" step="0.0000001" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" /></td>
+                                            <td><input type="number" min="0" step="0.0000001" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimit(this.id)" /></td>
                                         }
                                         else
                                         {

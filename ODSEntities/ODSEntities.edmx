@@ -48,7 +48,7 @@
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="code" Type="varchar" MaxLength="5" />
+          <Property Name="code" Type="nvarchar" MaxLength="5" />
           <Property Name="name" Type="nvarchar" MaxLength="100" />
           <Property Name="isEUCountry" Type="bit" Nullable="false" />
           <Property Name="isEUCountry_From" Type="int" />
@@ -117,7 +117,7 @@
           <Property Name="submissionDate" Type="date" />
           <Property Name="transactionYear" Type="int" Nullable="false" />
           <Property Name="transactionYear_valid" Type="bit" />
-          <Property Name="comments" Type="nvarchar(max)" />
+          <Property Name="comments" Type="nvarchar" MaxLength="2000" />
           <Property Name="useWithinReporting" Type="nvarchar(max)" />
           <Property Name="PauFdstcomments" Type="nvarchar" MaxLength="2000" />
           <Property Name="creationDate" Type="date" />
@@ -168,7 +168,7 @@
           <Property Name="idSubstance" Type="bigint" Nullable="false" />
           <Property Name="useType" Type="int" Nullable="false" />
           <Property Name="subject" Type="nvarchar" MaxLength="2000" />
-          <Property Name="quantity" Type="decimal" Precision="15" Scale="5" />
+          <Property Name="quantity" Type="decimal" Precision="15" Scale="7" />
           <Property Name="company" Type="int" />
           <Property Name="comment" Type="nvarchar(max)" />
           <Property Name="country" Type="int" />
@@ -274,10 +274,10 @@
           <Property Name="idSubstance" Type="bigint" />
           <Property Name="idSection" Type="int" />
           <Property Name="idUsetype" Type="int" />
-          <Property Name="value" Type="decimal" Precision="15" Scale="5" />
+          <Property Name="value" Type="decimal" Precision="15" Scale="7" />
           <Property Name="correctValue" Type="decimal" Precision="15" Scale="7" />
-          <Property Name="sourceCountry" Type="nvarchar" MaxLength="50" />
-          <Property Name="destinationCountry" Type="nvarchar" MaxLength="50" />
+          <Property Name="sourceCountry" Type="nvarchar" MaxLength="250" />
+          <Property Name="destinationCountry" Type="nvarchar" MaxLength="250" />
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
           <Property Name="table12section" Type="int" />
         </EntityType>
@@ -781,7 +781,7 @@
           <Property Name="submissionDate" Type="DateTime" Precision="0" />
           <Property Name="transactionYear" Type="Int32" Nullable="false" />
           <Property Name="transactionYear_valid" Type="Boolean" />
-          <Property Name="comments" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
           <Property Name="useWithinReporting" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Companies" Relationship="Self.FK_ODSReporting_Companies" FromRole="ODSReporting" ToRole="Companies" />
           <NavigationProperty Name="ContactInfo" Relationship="Self.FK_ReportContactInfo" FromRole="ODSReporting" ToRole="ContactInfo" />
@@ -819,7 +819,7 @@
           <Property Name="idSubstance" Type="Int64" Nullable="false" />
           <Property Name="useType" Type="Int32" Nullable="false" />
           <Property Name="subject" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="quantity" Type="Decimal" Precision="15" Scale="5" />
+          <Property Name="quantity" Type="Decimal" Precision="15" Scale="7" />
           <Property Name="company" Type="Int32" />
           <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="country" Type="Int32" />
@@ -1337,9 +1337,9 @@
           <Property Name="idSubstance" Type="Int64" />
           <Property Name="idSection" Type="Int32" />
           <Property Name="idUsetype" Type="Int32" />
-          <Property Name="value" Type="Decimal" Precision="15" Scale="5" />
-          <Property Name="sourceCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="destinationCountry" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="value" Type="Decimal" Precision="15" Scale="7" />
+          <Property Name="sourceCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="destinationCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="table12section" Type="Int32" />
           <NavigationProperty Name="Validation" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />

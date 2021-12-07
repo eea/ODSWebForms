@@ -359,3 +359,23 @@ function getFileFromBLOB(pData, pFilename, pType) {
     return blob;
 }
 
+function countDecimals(value) {
+    if (Math.floor(value) === value)
+        return 0;
+    return value.toString().split(".")[1].length || value.toString().split(",")[1].length || 0;
+}
+
+function decimalsLimit(id) {
+    var value = document.getElementById(id).value;
+    var integerPart = value.split(".")[0] || value.split(",")[0] || value;
+    var decimalPart = value.split(".")[1] || value.split(",")[1] || 0;
+    var numMaxDecimals = 7;
+    var numDecimals = countDecimals(value);
+    var decimalDotIndex = value.indexOf(".");
+    if (numDecimals > numMaxDecimals) {
+        decimalPart = value.slice(decimalDotIndex + 1, numMaxDecimals);
+    }
+    value = integerPart + '.' + decimalPart;
+    document.getElementById(id).value = value;
+}
+
