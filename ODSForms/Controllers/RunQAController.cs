@@ -155,6 +155,7 @@ namespace ODSForms.Controllers
                     }
                     else if (record.idSection == 11)
                     {
+						customsProcedure = record.customsProcedure;										   
                         destinationCountry = record.destinationCountry;
                         useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
                     }
@@ -637,6 +638,7 @@ namespace ODSForms.Controllers
                                     sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + ((int)(Decimal.Parse(quantity) / 1)).ToString() + " (" + ((int)(Decimal.Parse(correctQuantity) / 1)).ToString() + ")" + ConstantsQA.cteTDFin;
                                 }
                                 sectionRows += ConstantsQA.cteTD + row2.DestinationCountry + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTRFin;

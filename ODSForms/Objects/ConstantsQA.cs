@@ -124,7 +124,7 @@ namespace ODSForms.Objects
         public const string cteColsT7 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Source country</td><td>Customs procedure</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
         public const string cteColsT8 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td><td>Comments</td></tr>";
         public const string cteColsT9 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
-        public const string cteColsT11 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Destination Country</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
+        public const string cteColsT11 = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Destination Country</td><td>Customs procedure</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
         public const string cteColsT12 = "<tr style='font-weight:bold;'><td>Substance</td><td>Process</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
         public const string cteColsCommon = "<tr style='font-weight:bold;'><td>Substance</td><td>Use type</td><td>Quantity</td><td>Error code</td><td class='messageQA'>Error message</td></tr>";
         public const string cteColsT15 = "";

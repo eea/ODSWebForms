@@ -6,7 +6,9 @@ using System.Web;
 namespace ODSForms.Objects
 {
     public class Table11Row:UsesLazy
-    {
+    {										   
+		private string _customProcess = "";
+        private int _customProcessCod = -1;								   
         private int _country = -1;
         private string _countryDesc = "";
         private string _rowCode = "";
@@ -43,6 +45,32 @@ namespace ODSForms.Objects
             set
             {
                 _rowCode = value;
+            }	 
+        }
+		
+		public string CustomProcess
+        {
+            get
+            {
+                return _customProcess;
+            }
+
+            set
+            {
+                _customProcess = value;
+            }
+        }
+
+        public int CustomProcessCode
+        {
+            get
+            {
+                return _customProcessCod;
+            }
+
+            set
+            {
+                _customProcessCod = value;
             }
         }
     }

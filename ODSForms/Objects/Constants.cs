@@ -53,6 +53,7 @@ namespace ODSForms.Objects
         public const int cteDestructionOther = 12;
 
         public static Dictionary<int,string> cteCustomProcedures = new Dictionary<int,string>{ { -1, "" }, { 0, "Free circulation" }, { 1, "Re-export" }, { 2, "Re-import" }, { 3, "Transit" } };
+        public static Dictionary<int, string> cteCustomProceduresTable11 = new Dictionary<int, string> { { -1, "" }, { 0, "Permanent export" }, { 1, "Re-export" } };
 
         public const int cteUseTypeLabUse = 11; //Table 6 and Table 10
         public const int cteUseTypeLabUseInEU = 12; //Table 3

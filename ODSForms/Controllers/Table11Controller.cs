@@ -66,16 +66,19 @@ namespace ODSForms.Controllers
                     row.RowCode = myModel.getHash(true, myModel.DataTable.Count);
                 } while (rowsByUseType.ContainsValue(row.RowCode));
 
+				//custom procedure
+                row.CustomProcess = record.customProcedure;
+                row.CustomProcessCode = (Constants.cteCustomProcedures.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;				  
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType and Country. 
                 //The goal is add it, no doesn't matter if the use type is repeated
-                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription &&  sut.Country == row.Country))
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription &&  sut.Country == row.Country && sut.CustomProcess == row.CustomProcess))
                 {
                     myModel.SelectedUseTypes.Add(row);
-                    rowsByUseType.Add(row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.Country.ToString(), row.RowCode);
-                    
+                    rowsByUseType.Add(row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.Country.ToString() + row.CustomProcess, row.RowCode);
+
                 }
                 else {
-                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.Country];
+                    row.RowCode = rowsByUseType[row.UseType.ToString() + row.OtherDescription.GetHashCode() + row.Country + row.CustomProcess];
                 }
                 
 
@@ -158,6 +161,11 @@ namespace ODSForms.Controllers
                     {
                         mySubstance.quantity = decimal.Parse(pForm[key].ToString());
                     }
+					//custom procedure
+                    mySubstance.customProcedure = pForm["hdnCP_" + code + "." + useType].ToString();
+                    string cCode = pForm["hdnC_" + code + "." + useType];
+                    List<Countries> mycountry = db.Countries.Where(c => c.code == cCode).ToList();
+                    mySubstance.country = int.Parse(pForm["hdnC_" + code + "." + +useType]);
                     lstSubstances.Add(mySubstance);
                     
                 }

@@ -38,12 +38,13 @@
         if (checkCompleteness() && integrity()) {
 
             var rowId = Date.now();
-            var pattern = "<tr id=\"[ROWCODE]\"><td>[USETYPEDESC] <input type=\"hidden\" id=\"hdn_[ROWCODE].[USETYPE]\" name=\"hdn_[ROWCODE].[USETYPE]\" value=\"[USETYPE]\"/><input type=\"hidden\" id=\"hdnOD_[ROWCODE].[USETYPE]\" name=\"hdnOD_[ROWCODE].[USETYPE]\" value=\"[OTHERDESC]\"/></td><td>[COUNTRY] <input type=\"hidden\" id=\"hdnC_[ROWCODE].[USETYPE]\" name=\"hdnC_[ROWCODE].[USETYPE]\" value=\"[COUNTRYCODE]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCODE]\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" /></td></tr>";
+            var pattern = "<tr id=\"[ROWCODE]\"><td>[USETYPEDESC] <input type=\"hidden\" id=\"hdn_[ROWCODE].[USETYPE]\" name=\"hdn_[ROWCODE].[USETYPE]\" value=\"[USETYPE]\"/><input type=\"hidden\" id=\"hdnOD_[ROWCODE].[USETYPE]\" name=\"hdnOD_[ROWCODE].[USETYPE]\" value=\"[OTHERDESC]\"/></td><td>[CPROCCDESC]<input type=\"hidden\" id=\"hdnCP_[ROWCODE].[USETYPE]\" name=\"hdnCP_[ROWCODE].[USETYPE]\" value=\"[CUSTOMPROCEDURE]\"></td><td>[COUNTRY] <input type=\"hidden\" id=\"hdnC_[ROWCODE].[USETYPE]\" name=\"hdnC_[ROWCODE].[USETYPE]\" value=\"[COUNTRYCODE]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCODE]\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" /></td></tr>";
             var newRow = pattern.replace(/\[ROWCODE\]/g, rowId);
             newRow = newRow.replace(/\[USETYPE\]/g, $("#selUseTypes option:selected").val());
             newRow = newRow.replace(/\[USETYPEDESC\]/g, $("#selUseTypes option:selected").text().replace('(specify)', '') + (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? " : " + $("#otherType").val() : ""));
             newRow = newRow.replace(/\[OTHERDESC\]/g, (($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") ? $("#otherType").val() : ""));
-
+            newRow = newRow.replace("[CPROCCDESC]", $("#customsProcedure option:selected").text());
+            newRow = newRow.replace("[CUSTOMPROCEDURE]", $("#customsProcedure option:selected").text());
             newRow = newRow.replace(/\[COUNTRYCODE\]/g, $("#CompanyCountry option:selected").val());
             newRow = newRow.replace("\[COUNTRY\]", $("#CompanyCountry option:selected").text());
 
@@ -66,6 +67,7 @@
             $("#otherType").val("");
             $("#otherType").attr("hidden", "true");
             $("#otherTypeLa").attr("hidden", "true");
+			$("#customsProcedure").val(-1);
             $("#CompanyCountry").val("");
             refreshPattern();
 
@@ -74,6 +76,13 @@
 
     function checkCompleteness() {
         var allFilled = true;
+		if ($("#customsProcedure").val() == "" || $("#customsProcedure").val() == "-1") {
+            $("#customsProcedure").css("border", "1px solid red")
+            allFilled = false;
+        }
+        else {
+            $("#customsProcedure").css("border", "");
+        }
         if ($("#selUseTypes").val() == 1) {
             $("#selUseTypes").css("border", "1px solid red")
             allFilled = false;
@@ -118,6 +127,7 @@
                 $(document.getElementById("hdn_" + code)).length > 0
                 && useType == useTypeInTable
                 && $(document.getElementById("hdnC_" + code)).val() == country
+				&& $(document.getElementById("hdnCP_" + code)).val() == $("#customsProcedure option:selected").text()
             ) {
                 alert("@Html.Raw(ODSForms.Resources.Resource.p11_CombinationExists)");
                 toReturn = false;
@@ -272,6 +282,7 @@
                             <thead>
                                 <tr>
                                     <th style="min-width:15em;">@ODSForms.Resources.Resource.p4_use</th><!--Create the header-->
+                                    <th style="min-width:15em;">@ODSForms.Resources.Resource.p7_title1</th>																										   
                                     <th style="min-width:15em;">@ODSForms.Resources.Resource.p11_destination_country</th><!--Create the header-->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
@@ -286,6 +297,7 @@
                                 {
                                     <tr id="row_@row.RowCode">
                                         <td>@row.getUseType() <input type="hidden" id="hdn_@row.RowCode.@row.UseType" name="hdn_@row.RowCode.@row.UseType" value="@row.UseType" /><input type="hidden" id="hdnOD_@row.RowCode.@row.UseType" name="hdnOD_@row.RowCode.@row.UseType" value="@row.OtherDescription" /></td>
+                                        <td>@row.CustomProcess <input type="hidden" id="hdnCP_@row.RowCode.@row.UseType" name="hdnCP_@row.RowCode.@row.UseType" value="@row.CustomProcess" /></td>																																																  
                                         <td>@row.CountryDesc <input type="hidden" id="hdnC_@row.RowCode.@row.UseType" name="hdnC_@row.RowCode.@row.UseType" value="@row.Country" /></td>
                                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                         {
@@ -315,6 +327,7 @@
                             <tfoot>
                                 <tr>
                                     <td><b>@ODSForms.Resources.Resource.total</b></td>
+                                    <td>&nbsp;</td>
                                     <td>&nbsp;</td>
                                     @if (@Model.TotalRow != null)
                                     {
@@ -358,12 +371,16 @@
                                <div class="col-lg-8"> @Html.TextBox("otherType", "", new { @hidden = "true", @style = "width:100%;" })</div>
                            </div>
                            <div class="row">
+                               <div class="col-lg-4">@ODSForms.Resources.Resource.p7_title1:</div>
+                               <div class="col-lg-8">@Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProceduresTable11, "Key", "Value"), new { @style = "width:100%;" })</div>
+                           </div>
+                           <div class="row">
                                <div class="col-lg-4">@ODSForms.Resources.Resource.country:</div>
                                <div class="col-lg-8">@Html.DropDownList("CompanyCountry", new SelectList(Model.Countries.OrderBy(c => c.name), "id", "name"), new { @style = "width:100%;" })</div>
                            </div>
                        </div>
                        <div class="col-lg-6">
-                           <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success" />
+                           <input type="button" id="addUseType" value="@ODSForms.Resources.Resource.label_add" class="btn btn-success"/>
                        </div>
                    </div>
               </fieldset>

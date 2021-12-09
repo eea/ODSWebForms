@@ -467,6 +467,7 @@
                                                     <td><b>Use type</b></td>
                                                     <td><b>Quantity</b></td>
                                                     <td><b>Destination Country</b></td>
+													<td><b>Customs procedure</b></td>								 
                                                     <td><b>Error code</b></td>
                                                     <td class="messageQA"><b>Error message</b></td>
                                                 </tr>
@@ -493,6 +494,7 @@
                                                                 }
                                                              }
                                                             <td>@row2.DestinationCountry</td>
+                                                            <td>@row2.CustomsProcedure</td>
                                                             @{if (row2.ErrLevel == "BLOCKER")
                                                                 {
                                                                     <td>
