@@ -54,6 +54,9 @@
     <Compile Include="CompaniesLazy.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>
+    <Compile Include="CompanyNames.cs">
+      <DependentUpon>ODSEntities.tt</DependentUpon>
+    </Compile>
     <Compile Include="ContactInfo.cs">
       <DependentUpon>ODSEntities.tt</DependentUpon>
     </Compile>

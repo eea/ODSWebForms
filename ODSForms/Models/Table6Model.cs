@@ -14,6 +14,8 @@ namespace ODSForms.Models
         private List<ODSEntities.UseTypes> _useTypes = new List<ODSEntities.UseTypes>();
         private List<Objects.SubstanceLazy> substances = new List<Objects.SubstanceLazy>();
         private List<ODSEntities.Countries> _countries = new List<ODSEntities.Countries>();
+        private Dictionary<int, string> companyNames = new Dictionary<int, string>();
+
         //data table
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
         List<Objects.UsesCompanyLazy> _selectedUseTypes = new List<Objects.UsesCompanyLazy>();
@@ -109,6 +111,19 @@ namespace ODSForms.Models
             set
             {
                 _countries = value;
+            }
+        }
+
+        public Dictionary<int, string> CompanyNames
+        {
+            get
+            {
+                return companyNames;
+            }
+
+            set
+            {
+                companyNames = value;
             }
         }
     }

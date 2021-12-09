@@ -31,25 +31,26 @@ namespace ODSEntities
         public DbSet<Companies> Companies { get; set; }
         public DbSet<CompaniesLazy> CompaniesLazy { get; set; }
         public DbSet<ContactInfo> ContactInfo { get; set; }
-        public DbSet<Countries> Countries { get; set; }
         public DbSet<DestructionTechs> DestructionTechs { get; set; }
         public DbSet<M_Status> M_Status { get; set; }
         public DbSet<ODSReporting> ODSReporting { get; set; }
         public DbSet<ProcessByQyt> ProcessByQyt { get; set; }
-        public DbSet<ReportSections> ReportSections { get; set; }
         public DbSet<ReportSubstances> ReportSubstances { get; set; }
         public DbSet<sessions> sessions { get; set; }
         public DbSet<Substances> Substances { get; set; }
         public DbSet<SystemLog> SystemLog { get; set; }
         public DbSet<UseTypes> UseTypes { get; set; }
         public DbSet<Validation> Validation { get; set; }
-        public DbSet<ValidationMessages> ValidationMessages { get; set; }
         public DbSet<Process> Process { get; set; }
         public DbSet<ReportSubstancesProcess> ReportSubstancesProcess { get; set; }
         public DbSet<License> License { get; set; }
         public DbSet<LicenseProcess> LicenseProcess { get; set; }
         public DbSet<StocksData> StocksData { get; set; }
         public DbSet<SubstancesInReport> SubstancesInReport { get; set; }
+        public DbSet<ReportSections> ReportSections { get; set; }
+        public DbSet<ValidationMessages> ValidationMessages { get; set; }
+        public DbSet<Countries> Countries { get; set; }
+        public DbSet<CompanyNames> CompanyNames { get; set; }
     
         public virtual int a_Validation(Nullable<long> idODSReporting)
         {

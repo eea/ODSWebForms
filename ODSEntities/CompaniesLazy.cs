@@ -24,7 +24,7 @@ namespace ODSEntities
         public Nullable<int> country { get; set; }
         public string address { get; set; }
     
-        public virtual Countries Countries { get; set; }
         public virtual ICollection<ReportSubstances> ReportSubstances1 { get; set; }
+        public virtual Countries Countries { get; set; }
     }
 }

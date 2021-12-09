@@ -46,6 +46,7 @@
         <EntityTypeShape EntityType="ODSModel.ValidationMessages" Width="1.5" PointX="12.75" PointY="13.25" />
         <AssociationConnector Association="ODSModel.FK_ReportSubstances_ReportSections" />
         <AssociationConnector Association="ODSModel.FK_ValidationMessages_Validation" />
+        <EntityTypeShape EntityType="ODSModel.CompanyNames" Width="1.5" PointX="3.375" PointY="13.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

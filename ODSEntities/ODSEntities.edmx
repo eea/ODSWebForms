@@ -31,6 +31,15 @@
           <Property Name="country" Type="int" />
           <Property Name="address" Type="nvarchar" MaxLength="250" />
         </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'ODS_webform.dbo.CompanyNames' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CompanyNames">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="400" />
+        </EntityType>
         <EntityType Name="ContactInfo">
           <Key>
             <PropertyRef Name="idContactInfo" />
@@ -601,6 +610,12 @@
           <EntitySet Name="UseTypes" EntityType="Self.UseTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Validation" EntityType="Self.Validation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ValidationMessages" EntityType="Self.ValidationMessages" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CompanyNames" EntityType="Self.CompanyNames" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[CompanyNames].[id] AS [id], 
+[CompanyNames].[Name] AS [Name]
+FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK_Companies_Countries" Association="Self.FK_Companies_Countries">
             <End Role="Countries" EntitySet="Countries" />
             <End Role="Companies" EntitySet="Companies" />
@@ -1141,6 +1156,7 @@
             <End Role="Countries" EntitySet="Countries" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
           </AssociationSet>
+          <EntitySet Name="CompanyNames" EntityType="ODSModel.CompanyNames" />
           </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
           <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="0..1" />
@@ -1433,6 +1449,13 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CompanyNames">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="400" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1733,6 +1756,14 @@
                 <ScalarProperty Name="isEUCountry" ColumnName="isEUCountry" />
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CompanyNames">
+            <EntityTypeMapping TypeName="ODSModel.CompanyNames">
+              <MappingFragment StoreEntitySet="CompanyNames">
+                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>

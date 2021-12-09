@@ -33,9 +33,9 @@ namespace ODSEntities
         public string code { get; set; }
         public string companyId { get; set; }
     
-        public virtual Countries Countries { get; set; }
         public virtual M_Status M_Status { get; set; }
         public virtual ICollection<ContactInfo> ContactInfo { get; set; }
         public virtual ICollection<ODSReporting> ODSReporting { get; set; }
+        public virtual Countries Countries { get; set; }
     }
 }

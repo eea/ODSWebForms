@@ -52,6 +52,8 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
+            myModel.CompanyNames = db.CompanyNames.ToDictionary(x => x.id, x => x.Name);
+
             Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
