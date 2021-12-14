@@ -5,6 +5,7 @@
     ViewBag.CurrentPage = 6;
 }
 
+@Styles.Render("~/Content/css/select2")
 <script>
 
     function openOther(pStatus) {
@@ -217,7 +218,7 @@
         }
     }
 
-    
+
         $(function () {
             $("#CompanyName").select2(
                 {
@@ -228,7 +229,7 @@
                     }
                 });
         });
-   
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">

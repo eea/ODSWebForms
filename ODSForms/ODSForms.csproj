@@ -441,8 +441,8 @@
   <ItemGroup>
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
-    <Content Include="Content\css\select2.css" />
-    <Content Include="Content\css\select2.min.css" />
+    <Content Include="Content\select2.css" />
+    <Content Include="Content\select2.min.css" />
     <Content Include="Content\jquery.dataTables.css" />
     <Content Include="Content\ods-stocks.xml" />
     <Content Include="Content\pathernQA.txt" />

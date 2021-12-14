@@ -29,8 +29,10 @@ namespace ODSForms
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/bootstrap.css",
                       "~/Content/style.css",
-                      "~/Content/site.css",
-                      "~/Content/css/select2.css"));
+                      "~/Content/site.css"));
+
+            bundles.Add(new StyleBundle("~/Content/css/select2").Include(                      
+                      "~/Content/select2.css"));
         }
     }
 }
