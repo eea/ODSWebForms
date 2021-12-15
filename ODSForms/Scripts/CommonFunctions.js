@@ -373,7 +373,7 @@ function decimalsLimit(id) {
     var numDecimals = countDecimals(value);
     var decimalDotIndex = value.indexOf(".");
     if (numDecimals > numMaxDecimals) {
-        decimalPart = value.slice(decimalDotIndex + 1, numMaxDecimals);
+        decimalPart = value.slice(decimalDotIndex + 1, decimalDotIndex + 1 + numMaxDecimals);
     }
     value = integerPart + '.' + decimalPart;
     document.getElementById(id).value = value;

@@ -17,7 +17,11 @@
 
     var ths = $("#dataTable tfoot th");
     for (var i = 0; i < ths.length; i++) {
-        $(ths[i]).html(totals[i]);
+        if (totals[i] !== undefined) {
+            $(ths[i]).html((Math.round(totals[i] * 10000000) / 10000000).toFixed(7));
+        } else {
+            $(ths[i]).html(0);
+        }
     }   
 }
 
