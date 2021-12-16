@@ -31,8 +31,6 @@
           <Property Name="country" Type="int" />
           <Property Name="address" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'ODS_webform.dbo.CompanyNames' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="CompanyNames">
           <Key>
             <PropertyRef Name="id" />
@@ -82,7 +80,7 @@ advertencia 6002: La tabla o vista 'ODS_webform.dbo.CompanyNames' no tiene defin
           <Property Name="Lic_Use_Kind" Type="nvarchar" MaxLength="150" />
           <Property Name="Lic_Use_Desc" Type="nvarchar" MaxLength="150" />
           <Property Name="Lic_Type" Type="nvarchar" MaxLength="150" />
-          <Property Name="licences" Type="int" />
+          <Property Name="licences" Type="decimal" Precision="15" Scale="7" />
           <Property Name="useYear" Type="nvarchar" MaxLength="5" />
         </EntityType>
         <EntityType Name="LicenseProcess">
@@ -289,6 +287,7 @@ advertencia 6002: La tabla o vista 'ODS_webform.dbo.CompanyNames' no tiene defin
           <Property Name="destinationCountry" Type="nvarchar" MaxLength="250" />
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
           <Property Name="table12section" Type="int" />
+          <Property Name="sectionInRunQA" Type="int" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -590,6 +589,7 @@ advertencia 6002: La tabla o vista 'ODS_webform.dbo.CompanyNames' no tiene defin
         <EntityContainer Name="ODSModelStoreContainer">
           <EntitySet Name="Companies" EntityType="Self.Companies" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CompaniesLazy" EntityType="Self.CompaniesLazy" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CompanyNames" EntityType="Self.CompanyNames" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ContactInfo" EntityType="Self.ContactInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DestructionTechs" EntityType="Self.DestructionTechs" Schema="dbo" store:Type="Tables" />
@@ -610,12 +610,6 @@ advertencia 6002: La tabla o vista 'ODS_webform.dbo.CompanyNames' no tiene defin
           <EntitySet Name="UseTypes" EntityType="Self.UseTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Validation" EntityType="Self.Validation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ValidationMessages" EntityType="Self.ValidationMessages" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="CompanyNames" EntityType="Self.CompanyNames" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-[CompanyNames].[id] AS [id], 
-[CompanyNames].[Name] AS [Name]
-FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
-          </EntitySet>
           <AssociationSet Name="FK_Companies_Countries" Association="Self.FK_Companies_Countries">
             <End Role="Countries" EntitySet="Countries" />
             <End Role="Companies" EntitySet="Companies" />
@@ -1130,7 +1124,6 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
             <End Role="SubstancesInReport" EntitySet="SubstancesInReport" />
           </AssociationSet>
           <EntitySet Name="ReportSections" EntityType="ODSModel.ReportSections" />
-          <EntitySet Name="ValidationMessages" EntityType="ODSModel.ValidationMessages" />
           <AssociationSet Name="FK_ReportSubstances_ReportSections" Association="ODSModel.FK_ReportSubstances_ReportSections">
             <End Role="ReportSections" EntitySet="ReportSections" />
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
@@ -1138,10 +1131,6 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
           <AssociationSet Name="FK_ReportSubstancesProcess_ReportSections" Association="ODSModel.FK_ReportSubstancesProcess_ReportSections">
             <End Role="ReportSections" EntitySet="ReportSections" />
             <End Role="ReportSubstancesProcess" EntitySet="ReportSubstancesProcess" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ValidationMessages_Validation" Association="ODSModel.FK_ValidationMessages_Validation">
-            <End Role="Validation" EntitySet="Validation" />
-            <End Role="ValidationMessages" EntitySet="ValidationMessages" />
           </AssociationSet>
           <EntitySet Name="Countries" EntityType="ODSModel.Countries" />
           <AssociationSet Name="FK_Companies_Countries" Association="ODSModel.FK_Companies_Countries">
@@ -1157,6 +1146,11 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
             <End Role="ReportSubstances" EntitySet="ReportSubstances" />
           </AssociationSet>
           <EntitySet Name="CompanyNames" EntityType="ODSModel.CompanyNames" />
+          <EntitySet Name="ValidationMessages" EntityType="ODSModel.ValidationMessages" />
+          <AssociationSet Name="FK_ValidationMessages_Validation" Association="ODSModel.FK_ValidationMessages_Validation">
+            <End Role="Validation" EntitySet="Validation" />
+            <End Role="ValidationMessages" EntitySet="ValidationMessages" />
+          </AssociationSet>
           </EntityContainer>
         <Association Name="FK_ReportSubstances_CompaniesLazy">
           <End Type="ODSModel.CompaniesLazy" Role="CompaniesLazy" Multiplicity="0..1" />
@@ -1341,26 +1335,6 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
           <NavigationProperty Name="ReportSubstances" Relationship="ODSModel.FK_ReportSubstances_ReportSections" FromRole="ReportSections" ToRole="ReportSubstances" />
           <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_ReportSections" FromRole="ReportSections" ToRole="ReportSubstancesProcess" />
         </EntityType>
-        <EntityType Name="ValidationMessages">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="idValidation" Type="Int64" />
-          <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="errorLevel" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
-          <Property Name="errCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="idSubstance" Type="Int64" />
-          <Property Name="idSection" Type="Int32" />
-          <Property Name="idUsetype" Type="Int32" />
-          <Property Name="value" Type="Decimal" Precision="15" Scale="7" />
-          <Property Name="sourceCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="destinationCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="table12section" Type="Int32" />
-          <NavigationProperty Name="Validation" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
-          <Property Name="correctValue" Type="Decimal" Precision="15" Scale="7" />
-        </EntityType>
         <Association Name="FK_ReportSubstances_ReportSections">
           <End Type="ODSModel.ReportSections" Role="ReportSections" Multiplicity="1" />
           <End Type="ODSModel.ReportSubstances" Role="ReportSubstances" Multiplicity="*" />
@@ -1382,20 +1356,6 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
             </Principal>
             <Dependent Role="ReportSubstancesProcess">
               <PropertyRef Name="idSection" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ValidationMessages_Validation">
-          <End Type="ODSModel.Validation" Role="Validation" Multiplicity="0..1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="ODSModel.ValidationMessages" Role="ValidationMessages" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Validation">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="ValidationMessages">
-              <PropertyRef Name="idValidation" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1456,6 +1416,41 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="400" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="ValidationMessages">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idValidation" Type="Int64" />
+          <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="errorLevel" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="errCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="idSubstance" Type="Int64" />
+          <Property Name="idSection" Type="Int32" />
+          <Property Name="idUsetype" Type="Int32" />
+          <Property Name="value" Type="Decimal" Precision="15" Scale="7" />
+          <Property Name="correctValue" Type="Decimal" Precision="15" Scale="7" />
+          <Property Name="sourceCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="destinationCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="table12section" Type="Int32" />
+          <Property Name="sectionInRunQA" Type="Int32" />
+          <NavigationProperty Name="Validation" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
+        </EntityType>
+        <Association Name="FK_ValidationMessages_Validation">
+          <End Type="ODSModel.Validation" Role="Validation" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ODSModel.ValidationMessages" Role="ValidationMessages" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Validation">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ValidationMessages">
+              <PropertyRef Name="idValidation" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1728,26 +1723,6 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="ValidationMessages">
-            <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
-              <MappingFragment StoreEntitySet="ValidationMessages">
-                <ScalarProperty Name="correctValue" ColumnName="correctValue" />
-                <ScalarProperty Name="table12section" ColumnName="table12section" />
-                <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />
-                <ScalarProperty Name="destinationCountry" ColumnName="destinationCountry" />
-                <ScalarProperty Name="sourceCountry" ColumnName="sourceCountry" />
-                <ScalarProperty Name="value" ColumnName="value" />
-                <ScalarProperty Name="idUsetype" ColumnName="idUsetype" />
-                <ScalarProperty Name="idSection" ColumnName="idSection" />
-                <ScalarProperty Name="idSubstance" ColumnName="idSubstance" />
-                <ScalarProperty Name="errCode" ColumnName="errCode" />
-                <ScalarProperty Name="errorLevel" ColumnName="errorLevel" />
-                <ScalarProperty Name="message" ColumnName="message" />
-                <ScalarProperty Name="idValidation" ColumnName="idValidation" />
-                <ScalarProperty Name="id" ColumnName="id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Countries">
             <EntityTypeMapping TypeName="ODSModel.Countries">
               <MappingFragment StoreEntitySet="Countries">
@@ -1764,6 +1739,27 @@ FROM [dbo].[CompanyNames] AS [CompanyNames]</DefiningQuery>
             <EntityTypeMapping TypeName="ODSModel.CompanyNames">
               <MappingFragment StoreEntitySet="CompanyNames">
                 <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ValidationMessages">
+            <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
+              <MappingFragment StoreEntitySet="ValidationMessages">
+                <ScalarProperty Name="sectionInRunQA" ColumnName="sectionInRunQA" />
+                <ScalarProperty Name="table12section" ColumnName="table12section" />
+                <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />
+                <ScalarProperty Name="destinationCountry" ColumnName="destinationCountry" />
+                <ScalarProperty Name="sourceCountry" ColumnName="sourceCountry" />
+                <ScalarProperty Name="correctValue" ColumnName="correctValue" />
+                <ScalarProperty Name="value" ColumnName="value" />
+                <ScalarProperty Name="idUsetype" ColumnName="idUsetype" />
+                <ScalarProperty Name="idSection" ColumnName="idSection" />
+                <ScalarProperty Name="idSubstance" ColumnName="idSubstance" />
+                <ScalarProperty Name="errCode" ColumnName="errCode" />
+                <ScalarProperty Name="errorLevel" ColumnName="errorLevel" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="idValidation" ColumnName="idValidation" />
                 <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>

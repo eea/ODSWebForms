@@ -70,7 +70,11 @@
 
     function integrity() {
         var toReturn = true;
-        var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
+        var companyName = document.getElementById("select2-CompanyName-container").title;
+
+        //var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
+        var company = (companyName + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";;" + $("#CompanyCountry option:selected").text()).toLowerCase();
+
         var otherType = $("#selUseTypes option:selected").val();
         if (otherType == @ODSForms.Objects.Constants.cteUseTypeOther) {
             otherType = otherType + $("#otherType").val();

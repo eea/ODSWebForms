@@ -116,7 +116,10 @@
     function integrity() {
         //JQuery doesn't recognize those elements with a '.' in the ID.
         var toReturn = true;
-        var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
+        var companyName = document.getElementById("select2-CompanyName-container").title;
+        //var company = ($("#CompanyName").val() + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
+        var company = (companyName + ";" + $("#CompanyAddress").val() + ";" + $("#CompanyCountry option:selected").val() + ";" + $("#CompanyCountry option:selected").data("code") + ";" + $("#CompanyCountry option:selected").text()).toLowerCase();
+
         var useType = $("#selUseTypes option:selected").val()
         if (useType == @ODSForms.Objects.Constants.cteUseTypeOther) {
             useType = useType + $("#otherType").val();
