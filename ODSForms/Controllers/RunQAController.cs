@@ -791,7 +791,7 @@ namespace ODSForms.Controllers
                             rowTotal = ConstantsQA.cteTR + ConstantsQA.cte16CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
                             rowError = ConstantsQA.cteTR + ConstantsQA.cte16CabErrorTD + rowError + ConstantsQA.cteTRFin;
                             string rowErrorM = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend: "");
-                            rowErrorM =ConstantsQA.cteTR + ConstantsQA.cteTD + ConstantsQA.cteTDFin + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+                            rowErrorM =ConstantsQA.cteTR + ConstantsQA.cte16CabErrorMTD + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                             
                             sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM;
                         }
