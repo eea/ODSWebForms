@@ -379,3 +379,17 @@ function decimalsLimit(id) {
     document.getElementById(id).value = value;
 }
 
+function decimalsNotAllowedOnPaste(id) {
+    setTimeout(function () {
+        if (document.getElementById(id) !== null) {
+            var value = document.getElementById(id).value;
+            var integerPart = value.split(".")[0] || value.split(",")[0] || value;
+            document.getElementById(id).value = integerPart;
+        } else { //table12 for new rows
+            var valueN = document.querySelector(`[name=${CSS.escape(id)}]`).value;
+            var integerPartN = valueN.split(".")[0] || valueN.split(",")[0] || valueN;
+            document.querySelector(`[name=${CSS.escape(id)}]`).value = integerPartN;
+        }
+    }, 0);
+}
+

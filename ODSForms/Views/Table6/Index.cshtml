@@ -94,7 +94,7 @@
                 }
             } else {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" /></td>";</text>
+                    <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPaste(this.id)\" /></td>";</text>
                 }
             }
 
@@ -301,7 +301,7 @@
                                             }
                                             else
                                             {
-                                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
                                             }
 
                                         }

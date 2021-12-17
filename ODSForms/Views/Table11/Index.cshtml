@@ -57,7 +57,7 @@
                 }
             } else {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>rows += "<td><input type=\"number\" lang=\"en-EN\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" onfocusout=\"searchForHalon('@substance.Code')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" /></td>";</text>
+                    <text>rows += "<td><input type=\"number\" lang=\"en-EN\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" onfocusout=\"searchForHalon('@substance.Code')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPaste(this.id)\" /></td>";</text>
                 }
             }
             newRow = newRow.replace('\[ROWS\]', rows);
@@ -317,7 +317,7 @@
                                             }
                                             else
                                             {
-                                                <td><input type="number" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                                <td><input type="number" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
                                             }
                                         }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>

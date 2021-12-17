@@ -96,7 +96,7 @@
             newRow += "</td>";
 
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" /></td>";</text>
+                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPaste(this.id)\" /></td>";</text>
             }
 
             newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  onclick=\"removeTR('row_" + rowId + "','" + $("#selDesctTech option:selected").val() + "')\" ></span></td>";
@@ -110,7 +110,7 @@
             $("#otherType").attr("hidden", "true");
             $("#otherTypeLa").attr("hidden", "true");
             refreshPattern();
-            updateQuantitiesTable("dataTable");
+            updateQuantitiesTableWithoutDecimals("dataTable");
         }
     }
 
@@ -137,7 +137,7 @@
             $(document.getElementById(pThis)).remove();
             $(document.getElementById("row_" + pThis)).remove();
             $(document.getElementById("row_" + pCode)).remove();
-            updateQuantitiesTable("dataTable");
+            updateQuantitiesTableWithoutDecimals("dataTable");
         }
         else {
             alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
@@ -264,7 +264,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.Code)" /></td>
                                 </tr>

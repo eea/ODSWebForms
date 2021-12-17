@@ -361,7 +361,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                        <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
                                     }
                                 </tr>
 
@@ -429,7 +429,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                        <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
                                     }
                                 </tr>
                             }

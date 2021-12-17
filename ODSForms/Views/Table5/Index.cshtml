@@ -79,7 +79,7 @@
                                                 value = "";
                                             }
 
-                                            <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+                                            <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
                                         }
                                     </tr>
                                 }

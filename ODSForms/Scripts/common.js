@@ -25,9 +25,38 @@
     }   
 }
 
+function updateQuantitiesTableWithoutDecimals(table) {
+    var totals = [];
+    var rows = $("#dataTable tbody tr");
+    //check if there are use-type rows without quantities
+    for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+        var inputs = $(rows[rowIndex]).find("input[type='number']");
+
+        for (j = 0; j < inputs.length; j++) {
+            if (rowIndex === 0) {
+                totals.push(0);
+            }
+            if (!inputs[j].disabled && inputs[j].value !== "") {
+                totals[j] += parseFloat(inputs[j].value);
+            }
+        }
+    }
+
+    var ths = $("#dataTable tfoot th");
+    for (var i = 0; i < ths.length; i++) {
+        $(ths[i]).html(totals[i]);
+    }
+}
+
 $(document).ready(function () {
     $(document).on('blur', "#dataTable input[type='number']", function (e) {
-        updateQuantitiesTable($("#dataTable"));
+        //updateQuantitiesTable($("#dataTable"));
+        var url = window.location.href;
+        if (url.indexOf("Table5") > -1 || url.indexOf("Table9") > -1 || url.indexOf("Table14") > -1) {
+            updateQuantitiesTableWithoutDecimals($("#dataTable"));
+        } else {
+            updateQuantitiesTable($("#dataTable"));
+        }
         e.preventDefault();
     });
 
@@ -80,7 +109,13 @@ $(document).ready(function () {
         if (allZeros) {
             $("option[value=" + useType_id + "]").removeAttr('disabled');
             $(this).closest('tr').remove();
-            updateQuantitiesTable($("dataTable"));
+            //updateQuantitiesTable($("dataTable"));
+            var url = window.location.href;
+            if (url.indexOf("Table5") > -1 || url.indexOf("Table9") > -1 || url.indexOf("Table14") > -1) {
+                updateQuantitiesTableWithoutDecimals($("#dataTable"));
+            } else {
+                updateQuantitiesTable($("#dataTable"));
+            }
         }
         else {
             alert("Before deleting the row you must delete the values already reported");
