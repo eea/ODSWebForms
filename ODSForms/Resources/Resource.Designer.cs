@@ -19,6 +19,7 @@ namespace ODSForms.Resources {
     // a través de una herramienta como ResGen o Visual Studio.
     // Para agregar o quitar un miembro, edite el archivo .ResX y, a continuación, vuelva a ejecutar ResGen
     // con la opción /str o recompile su proyecto de VS.
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -1761,7 +1762,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately).
+        ///   Busca una cadena traducida similar a (all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately).
         /// </summary>
         public static string p10_formHelpText {
             get {
@@ -1824,7 +1825,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country).
+        ///   Busca una cadena traducida similar a (all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country) (One line per destination country. Add lines as necessary if you have more than one destination country).
         /// </summary>
         public static string p11_formHelpText {
             get {
@@ -2256,7 +2257,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg. It is not necessary to provide decimals. Always round up to the next kg. Use of commas, points or spaces to indicate decimals or thousand dividers is not possible..
+        ///   Busca una cadena traducida similar a This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg..
         /// </summary>
         public static string p17_introtext_4 {
             get {
@@ -2328,7 +2329,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces.).
+        ///   Busca una cadena traducida similar a (all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals).
         /// </summary>
         public static string p3_formHelpText {
             get {
@@ -2364,7 +2365,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces.).
+        ///   Busca una cadena traducida similar a (all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals).
         /// </summary>
         public static string p4_formHelpText {
             get {
@@ -2445,7 +2446,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately).
+        ///   Busca una cadena traducida similar a (all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately).
         /// </summary>
         public static string p6_formHelpText {
             get {
@@ -2481,7 +2482,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a (all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately).
+        ///   Busca una cadena traducida similar a (all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately).
         /// </summary>
         public static string p7_formHelpText {
             get {

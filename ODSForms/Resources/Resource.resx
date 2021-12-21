@@ -385,13 +385,13 @@
     <value>3. Total production</value>
   </data>
   <data name="p3_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
   <data name="p4_h2" xml:space="preserve">
     <value>4. Production under industrial rationalisation</value>
   </data>
   <data name="p4_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
   <data name="p4_undertaking" xml:space="preserve">
     <value>Transferring undertaking</value>
@@ -418,7 +418,7 @@
     <value>6. Quantities received from undertakings in the EU (e.g. purchases)</value>
   </data>
   <data name="p6_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p6_supplier" xml:space="preserve">
     <value>Supplier</value>
@@ -427,7 +427,7 @@
     <value>7. Total imports from countries or territories outside EU.</value>
   </data>
   <data name="p7_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p7_title1" xml:space="preserve">
     <value>Customs procedure</value>
@@ -493,7 +493,7 @@
     <value>10. Placing on the EU market during the reporting year (sales etc.)</value>
   </data>
   <data name="p10_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
   <data name="p10_recipient" xml:space="preserve">
     <value>Recipient</value>
@@ -508,7 +508,7 @@
     <value>Destination country</value>
   </data>
   <data name="p11_formHelpText" xml:space="preserve">
-    <value>(all quantities in kilograms, do not use any commas, points or spaces, indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
   <data name="p11_note" xml:space="preserve">
     <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non_EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
@@ -631,7 +631,7 @@
     <value>For abbreviations and definition of terms used, see the regulation available on</value>
   </data>
   <data name="p17_introtext_4" xml:space="preserve">
-    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg. It is not necessary to provide decimals. Always round up to the next kg. Use of commas, points or spaces to indicate decimals or thousand dividers is not possible.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
   <data name="p17_introtext_5" xml:space="preserve">
     <value>Before completing this form please read the reporting manual available on our website:</value>
