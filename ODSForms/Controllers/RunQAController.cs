@@ -768,7 +768,7 @@ namespace ODSForms.Controllers
                                     }
                                     else
                                     {
-                                        rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString() + ConstantsQA.cteTDFin;
+                                        rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString() + ConstantsQA.cteTDFin;
                                     }
 
                                     //if ( (row2.CorrectQuantity != "0" && !row2.CorrectQuantity.Split('.')[1].Contains("0000000")) || (row2.Quantity != "0" && !row2.Quantity.Split('.')[1].Contains("0000000")) )
