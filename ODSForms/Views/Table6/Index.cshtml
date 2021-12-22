@@ -25,7 +25,12 @@
 
     function checkCompleteness(){
         var allFilled = true;
-        if ($("#CompanyName").val() == "") {
+        var companyName = document.getElementById("select2-CompanyName-container").title;
+        //if ($("#CompanyName").val() == "") {
+        //    $("#CompanyName").css("border", "1px solid red")
+        //    allFilled = false;
+        //}
+        if (companyName == "") {
             $("#CompanyName").css("border", "1px solid red")
             allFilled = false;
         }
@@ -225,6 +230,12 @@
         $(function () {
             $("#CompanyName").select2(
                 {
+                    allowClear: true,
+                    placeholder: {
+                        id: "-1",
+                        text: "Company Name",
+                        selected: 'selected'
+                    },
                     multiple: false,
                     tags: true,
                     createTag: function (tag) {

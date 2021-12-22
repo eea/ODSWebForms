@@ -52,7 +52,15 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
-            myModel.CompanyNames = db.CompanyNames.ToDictionary(x => x.id, x => x.Name);
+            myModel.CompanyNames.Add(-1, "Company Names");
+            var dict2 = db.CompanyNames.ToDictionary(x => x.id, x => x.Name);
+
+            var combined =
+                             myModel.CompanyNames.Union(dict2)
+                                .GroupBy(kvp => kvp.Key)
+                                .Select(grp => grp.First())
+                                .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+            myModel.CompanyNames = combined;
 
             Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
