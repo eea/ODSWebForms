@@ -717,6 +717,9 @@ namespace ODSForms.Controllers
                 string subjectUsetype = "";
                 string subjectValue = "";
 
+                //Customprocedure
+                string customProcedure = "";
+
                 //Quantity
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity = new List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity>();
 
@@ -730,6 +733,9 @@ namespace ODSForms.Controllers
                     //Subject
                     subjectUsetype = reportSubstance.UseTypes.usetype;
                     subjectValue = reportSubstance.subject;
+
+                    //CustomProcedure
+                    customProcedure = reportSubstance.customProcedure;
 
                     //Quantity
                     ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity oDSQuantitiesExportFromEUExportQuantityQuantity = new ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity();
@@ -760,15 +766,14 @@ namespace ODSForms.Controllers
 
                     oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
-
+                    
                     oDSQuantitiesExportFromEUExportQuantityQuantity.Value = quantity;
 
                     oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity.Add(oDSQuantitiesExportFromEUExportQuantityQuantity);
                 }
-
+                oDSReportingODSQuantitiesExportFromEUExportQuantity.CustomsProcedure = customProcedure;
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Country.Value = countryValue;
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Country.desc = countryDesc;
-
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Subject.usetype = subjectUsetype;
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Subject.Value = subjectValue;
 
@@ -951,7 +956,7 @@ namespace ODSForms.Controllers
             MemoryStream stream = new MemoryStream();
             XmlSerializer serializer = new XmlSerializer(typeof(Models.ODSReporting));
             serializer.Serialize(stream, xml);
-            stream.Position = 0;
+            stream.Position = 0;            
             return stream;
         }
 

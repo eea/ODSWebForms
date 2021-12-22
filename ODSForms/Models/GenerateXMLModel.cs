@@ -2787,6 +2787,8 @@ namespace ODSForms.Models
 
         private ODSReportingODSQuantitiesExportFromEUExportQuantityCountry countryField;
 
+        private string customsProcedureField;
+
         private ODSReportingODSQuantitiesExportFromEUExportQuantitySubject subjectField;
 
         private List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity> quantityField = new List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity>();
@@ -2803,7 +2805,17 @@ namespace ODSForms.Models
                 this.countryField = value;
             }
         }
-
+        public string CustomsProcedure
+        {
+            get
+            {
+                return this.customsProcedureField;
+            }
+            set
+            {
+                this.customsProcedureField = value;
+            }
+        }
         /// <remarks/>
         public ODSReportingODSQuantitiesExportFromEUExportQuantitySubject Subject
         {

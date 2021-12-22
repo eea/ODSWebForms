@@ -1377,6 +1377,7 @@ namespace ODSForms.Controllers
                 if (usetype > -1)
                 {
                     int country = getCountryId(element.SelectSingleNode("Country").InnerText);
+                    
                     if (country > -1)
                     {
                         foreach (XmlNode quantity in element.SelectNodes("Quantity"))
@@ -1393,6 +1394,7 @@ namespace ODSForms.Controllers
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.country = country;
+                                    myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText=="")? (decimal?)(null):decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     db.ReportSubstances.Add(myElement);
                                 }

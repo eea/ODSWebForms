@@ -703,6 +703,7 @@ targetNamespace="http://dd.eionet.europa.eu/schemas/" xmlns="http://dd.eionet.eu
         </xs:annotation>
         <xs:sequence>
             <xs:element name="Country" type="CountryType"/>
+			<xs:element name="CustomsProcedure" type="CustomsProcedureType"/>
             <xs:element name="Subject" type="ExportUsetypeType"/>
             <xs:element name="Quantity" type="QuantityType" maxOccurs="unbounded"/>
         </xs:sequence>
