@@ -1069,6 +1069,7 @@ namespace ODSForms.Objects
                                         myElement.col = i; //order
                                         myElement.idSubstance = substance;
                                         myElement.country = country;
+                                        myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
                                         myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                         records.Add(myElement);
                                         
