@@ -141,7 +141,8 @@ namespace ODSForms.Objects
         public const string cteTableFin = "</table>";
 
         public const string cteTRComments = "<tr><td colspan='{Cols}'><b>Comments: </b>{Comment}</td></tr>";
-        public const string cteTRCommentsDestruction = "<tr><td colspan='{Cols}'><b>Comments: </b></td><td>{Comment}</td></tr>";
+        public const string cteCabCommentsDestructionTD = "<td>Comments</td>";
+        public const string cteCommentsDestructionTD = "<td colspan='{Cols}'>{Comment}</td>";
 
 
         public const string cte15CabTD = "<td class='totalQA'></td>";

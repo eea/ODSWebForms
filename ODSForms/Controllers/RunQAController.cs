@@ -729,8 +729,9 @@ namespace ODSForms.Controllers
                             rowTotal = ConstantsQA.cteTR + ConstantsQA.cte15CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
                             rowError = ConstantsQA.cteTR + ConstantsQA.cte15CabErrorTD + rowError + ConstantsQA.cteTRFin;
                             string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
-                            rowErrorM = ConstantsQA.cteTR + ConstantsQA.cteTD + ConstantsQA.cteTDFin + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN2.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                            var commentsTable3and14 = ConstantsQA.cteTRCommentsDestruction.Replace("{Cols}", "Comments" ).Replace("{Comment}", ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment) );
+                            rowErrorM = ConstantsQA.cteTR + ConstantsQA.cte16CabErrorMTD + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN2.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+                            string commentsTable3and14 = ConstantsQA.cteCommentsDestructionTD.Replace("{Cols}", "Comments" ).Replace("{Comment}", ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment) );
+                            commentsTable3and14 = ConstantsQA.cteTR + ConstantsQA.cteCabCommentsDestructionTD + commentsTable3and14 + ConstantsQA.cteTRFin;
                             sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM+ commentsTable3and14;
                         }
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN2 + 1).ToString()).Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT15 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
