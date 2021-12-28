@@ -701,7 +701,7 @@ namespace ODSForms.Controllers
 
             }
             //ExportFromEU
-            foreach (var country in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2).Select(rs => new { rs.country, rs.subject, rs.useType, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
+            foreach (var country in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2).Select(rs => new { rs.country, rs.subject, rs.useType,rs.customProcedure, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesExportFromEUExportQuantity oDSReportingODSQuantitiesExportFromEUExportQuantity = new ODSReportingODSQuantitiesExportFromEUExportQuantity();
 
@@ -723,7 +723,7 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity = new List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2 && rs.country == country.country && rs.subject == country.subject && rs.useType == country.useType).ToList())
+                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2 && rs.country == country.country && rs.subject == country.subject && rs.useType == country.useType && rs.customProcedure == country.customProcedure).ToList())
                 {
 
                     //Country                   
