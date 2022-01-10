@@ -462,6 +462,8 @@
     <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
 </data><data name="p17_introtext_5" xml:space="preserve">
     <value>Before completing this form please read the reporting manual available on our website:</value>
+</data><data name="p17_introtext_6" xml:space="preserve">
+    <value>* Tables affected: Table 3, 4, 6, 7, 10 and 11</value>
 </data><data name="p_first_select_use" xml:space="preserve">
     <value>To start select a use from the drop-down menu and click on the “Add use type” button.</value>
 </data><data name="p_first_select_process" xml:space="preserve">

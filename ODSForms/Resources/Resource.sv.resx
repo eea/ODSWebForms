@@ -637,6 +637,9 @@
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Innan du fyller i formuläret bör du läsa manualen på vår webbplats:</value>
   </data>
+		<data name="p17_introtext_6" xml:space="preserve">
+	<value>* Tables affected: Table 3, 4, 6, 7, 10 and 11</value>
+  </data>  
         <data name="p_first_select_use" xml:space="preserve">
     <value>Välj först ett användningsområde genom att klicka på ”Lägg till” nedan.</value>
   </data>

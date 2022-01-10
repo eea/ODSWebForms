@@ -637,7 +637,10 @@
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Преди попълване на настоящия формуляр, моля, прочетете наръчника за докладване на нашия уебсайт:</value>
   </data>
-        <data name="p_first_select_use" xml:space="preserve">
+        <data name="p17_introtext_6" xml:space="preserve">
+    <value>* Tables affected: Table 3, 4, 6, 7, 10 and 11</value>
+  </data>
+		<data name="p_first_select_use" xml:space="preserve">
     <value>За да започнете, изберете употреба, като натиснете бутона „Добавете“ по_долу.</value>
   </data>
         <data name="p_first_select_process" xml:space="preserve">

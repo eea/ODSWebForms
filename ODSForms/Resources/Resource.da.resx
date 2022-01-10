@@ -638,7 +638,10 @@
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Inden du udfylder dette skema, bedes du læse indberetningsvejledningen, som findes på vores website:</value>
   </data>
-        <data name="p_first_select_use" xml:space="preserve">
+        <data name="p17_introtext_6" xml:space="preserve">
+    <value>* Tables affected: Table 3, 4, 6, 7, 10 and 11</value>
+  </data>
+		<data name="p_first_select_use" xml:space="preserve">
     <value>Start ved at trykke på "Tilføj" nedenfor og vælge en anvendelse.</value>
   </data>
         <data name="p_first_select_process" xml:space="preserve">

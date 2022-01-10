@@ -637,7 +637,10 @@
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Vor dem Ausfüllen dieses Formblatts lesen Sie bitte das Handbuch zur Berichterstattung auf unserer Website:</value>
   </data>
-        <data name="p_first_select_use" xml:space="preserve">
+        <data name="p17_introtext_6" xml:space="preserve">
+    <value>* Tables affected: Table 3, 4, 6, 7, 10 and 11</value>
+  </data>
+		<data name="p_first_select_use" xml:space="preserve">
     <value>Um zu beginnen, wählen Sie eine Verwendung, indem Sie unten auf „Hinzufügen“ klicken!</value>
   </data>
         <data name="p_first_select_process" xml:space="preserve">

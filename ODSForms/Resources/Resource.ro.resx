@@ -638,6 +638,9 @@
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Înainte de a completa acest formular, vă rugăm să citiți manualul disponibil pe site_ul nostru:</value>
   </data>
+		<data name="p17_introtext_6" xml:space="preserve">
+	<value>* Tables affected: Table 3, 4, 6, 7, 10 and 11</value>
+  </data>  
         <data name="p_first_select_use" xml:space="preserve">
     <value>Pentru a începe completarea tabelului, faceți clic pe „Adaugă” pentru a selecta o utilizare.</value>
   </data>

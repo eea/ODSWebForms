@@ -2275,6 +2275,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a * Tables affected: Table 3, 4, 6, 7, 10 and 11.
+        /// </summary>
+        public static string p17_introtext_6 {
+            get {
+                return ResourceManager.GetString("p17_introtext_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Producers.
         /// </summary>
         public static string p17_producers {
