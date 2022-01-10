@@ -1030,13 +1030,14 @@ namespace ODSForms.Objects
                         {
                             XmlNode parent = subject.ParentNode;
                             string country = parent.SelectSingleNode("Country").InnerText;
-                            Log.info("loadExportFromEU Country: " + country);
+                            string customsProcedure = parent.SelectSingleNode("CustomsProcedure").InnerText;
+                            Log.info("loadExportFromEU Country: " + country + "/ Customs Procedure: " + customsProcedure);
                             //Should we check the subject description value when it is "other"??
-                            XmlNodeList selectedCompanies = pNode.SelectNodes("ExportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "']");
+                            XmlNodeList selectedCompanies = pNode.SelectNodes("ExportQuantity[Subject/@usetype='" + value + "' and Country='" + country + "' and CustomsProcedure='" + customsProcedure + "']");
                             Log.info("loadExportFromEU selectedCompanies.Count: " + selectedCompanies.Count.ToString());
                             if (selectedCompanies.Count > 1)
                             {
-                                throw new XMLValidationException("The usetype " + value + " for " + country + " appears more than one time in ExportFromEU/ExportQuantity.");
+                                throw new XMLValidationException("The usetype " + value + " for " + country + " and " + customsProcedure + " appears more than one time in ExportFromEU/ExportQuantity.");
                             }
                         }
                         //throw new XMLValidationException("The usetype " + value + " appears more than one time in ExportFromEU/ExportQuantity.");
