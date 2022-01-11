@@ -60,6 +60,7 @@
           <Property Name="isEUCountry" Type="bit" Nullable="false" />
           <Property Name="isEUCountry_From" Type="int" />
           <Property Name="isEUCountry_Until" Type="int" />
+          <Property Name="isCountryFrom" Type="int" />
         </EntityType>
         <EntityType Name="DestructionTechs">
           <Key>
@@ -1372,6 +1373,7 @@
           <NavigationProperty Name="Companies" Relationship="ODSModel.FK_Companies_Countries" FromRole="Countries" ToRole="Companies" />
           <NavigationProperty Name="CompaniesLazy" Relationship="ODSModel.FK_CompaniesLazy_Countries" FromRole="Countries" ToRole="CompaniesLazy" />
           <NavigationProperty Name="ReportSubstances" Relationship="ODSModel.FK_ReportSubstances_Countries" FromRole="Countries" ToRole="ReportSubstances" />
+          <Property Name="isCountryFrom" Type="Int32" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Type="ODSModel.Countries" Role="Countries" Multiplicity="0..1" />
@@ -1726,6 +1728,7 @@
           <EntitySetMapping Name="Countries">
             <EntityTypeMapping TypeName="ODSModel.Countries">
               <MappingFragment StoreEntitySet="Countries">
+                <ScalarProperty Name="isCountryFrom" ColumnName="isCountryFrom" />
                 <ScalarProperty Name="isEUCountry_Until" ColumnName="isEUCountry_Until" />
                 <ScalarProperty Name="isEUCountry_From" ColumnName="isEUCountry_From" />
                 <ScalarProperty Name="isEUCountry" ColumnName="isEUCountry" />

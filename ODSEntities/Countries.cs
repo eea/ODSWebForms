@@ -27,6 +27,7 @@ namespace ODSEntities
         public bool isEUCountry { get; set; }
         public Nullable<int> isEUCountry_From { get; set; }
         public Nullable<int> isEUCountry_Until { get; set; }
+        public Nullable<int> isCountryFrom { get; set; }
     
         public virtual ICollection<Companies> Companies { get; set; }
         public virtual ICollection<CompaniesLazy> CompaniesLazy { get; set; }
