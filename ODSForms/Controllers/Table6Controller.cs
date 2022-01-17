@@ -185,7 +185,25 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                        if (pForm[key].Contains("e-7"))
+                        {
+                            var num = "";
+                            if (!String.IsNullOrWhiteSpace(pForm[key]))
+                            {
+                                int charLocation = pForm[key].IndexOf("e", StringComparison.Ordinal);
+
+                                if (charLocation > 0)
+                                {
+                                    num = pForm[key].Substring(0, charLocation);
+                                }
+                            }
+                            var q = "0.000000" + num;
+                            mySubstance.quantity = decimal.Parse(q);
+                        }
+                        else
+                        {
+                            mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                        }
                     }
 
                     //Store the company if doesn't exist

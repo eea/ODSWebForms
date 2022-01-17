@@ -65,7 +65,7 @@
             //Each substance
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseInEU" || $("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU") {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"0.0000001\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + "name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" oninput=\"decimalsLimit(this.id)\" /></td>";</text>
+                    <text>newRow += "<td><input type=\"number\" min=\"0\" step=\"0.0000001\" id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + "name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" oninput=\"decimalsLimit(this.id)\" onclick=\"this.value = Number(this.value).toFixed(this.step.split('.')[1].length)\" /></td>";</text>
                 }
             } else {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
@@ -328,7 +328,7 @@
 
                                         if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseInEU || row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU)
                                         {
-                                            <td><input type="number" min="0" step="0.0000001" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" oninput="decimalsLimit(this.id)" /></td>
+                                            <td><input type="number" min="0" step="0.0000001" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" oninput="decimalsLimit(this.id)" onclick="this.value=Number(this.value).toFixed(this.step.split('.')[1].length)" /></td>
                                         }
                                         else
                                         {
