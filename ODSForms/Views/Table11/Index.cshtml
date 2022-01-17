@@ -53,7 +53,7 @@
             var rows = "";
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLaboratoryUses") {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>rows += "<td><input type=\"number\" pattern=\"/[+-]?((\d+(\.\d*)?)|(\.\d+))$\" lang=\"en-EN\" min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" onfocusout=\"searchForHalon('@substance.Code')\" oninput=\"decimalsLimit(this.id)\" onclick=\"this.value = Number(this.value).toFixed(this.step.split('.')[1].length)\" /></td>";</text>
+                    <text>rows += "<td><input type=\"number\" pattern=\"/[+-]?((\d+(\.\d*)?)|(\.\d+))$\" lang=\"en-EN\" min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" onfocusout=\"searchForHalon('@substance.Code')\" oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" /></td>";</text>
                 }
             } else {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
@@ -313,7 +313,7 @@
                                             <!--<td><input type="number" pattern="^[0-9]" lang="en-EN" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" /></td>-->
                                             if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLaboratoryUses)
                                             {
-                                                <td><input type="number" pattern="/[+-]?((\d+(\.\d*)?)|(\.\d+))$\" lang="en-EN" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" oninput="decimalsLimit(this.id)" onclick="this.value=Number(this.value).toFixed(this.step.split('.')[1].length)" /></td>
+                                                <td><input type="number" pattern="/[+-]?((\d+(\.\d*)?)|(\.\d+))$\" lang="en-EN" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" oninput="decimalsLimit(this.id)" onclick="avoidScientificNotation(this.id)" /></td>
                                             }
                                             else
                                             {

@@ -393,3 +393,18 @@ function decimalsNotAllowedOnPaste(id) {
     }, 0);
 }
 
+function avoidScientificNotation(id) {
+    var value = document.getElementById(id).value;
+    if (value.indexOf("e-7") !== -1) {
+        var num = "";
+        if (value !== null && value !== " ") {
+            var charLocation = value.indexOf("e");
+            if (charLocation > 0) {
+                num = value.substring(0, charLocation);
+            }
+        }
+        var quantity = "0.000000" + num;
+        document.getElementById(id).value = quantity;
+    }
+}
+

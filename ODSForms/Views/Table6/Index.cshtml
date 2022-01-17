@@ -95,7 +95,7 @@
             var rows = "";
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUse") {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" oninput=\"decimalsLimit(this.id)\" onclick=\"this.value = Number(this.value).toFixed(this.step.split('.')[1].length)\" /></td>";</text>
+                    <text>rows += "<td><input type=\"number\"   min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" /></td>";</text>
                 }
             } else {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
@@ -308,7 +308,7 @@
 
                                             if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUse)
                                             {
-                                                <td><input type="number" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" oninput="decimalsLimit(this.id)" onclick="this.value=Number(this.value).toFixed(this.step.split('.')[1].length)" /></td>
+                                                <td><input type="number" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" oninput="decimalsLimit(this.id)" onclick="avoidScientificNotation(this.id)" /></td>
                                             }
                                             else
                                             {
