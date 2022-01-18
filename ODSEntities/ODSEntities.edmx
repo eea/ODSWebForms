@@ -81,7 +81,7 @@
           <Property Name="Lic_Use_Kind" Type="nvarchar" MaxLength="150" />
           <Property Name="Lic_Use_Desc" Type="nvarchar" MaxLength="150" />
           <Property Name="Lic_Type" Type="nvarchar" MaxLength="150" />
-          <Property Name="licences" Type="decimal" Precision="15" Scale="7" />
+          <Property Name="licences" Type="decimal" Precision="17" Scale="7" />
           <Property Name="useYear" Type="nvarchar" MaxLength="5" />
         </EntityType>
         <EntityType Name="LicenseProcess">
@@ -282,8 +282,8 @@
           <Property Name="idSubstance" Type="bigint" />
           <Property Name="idSection" Type="int" />
           <Property Name="idUsetype" Type="int" />
-          <Property Name="value" Type="decimal" Precision="15" Scale="7" />
-          <Property Name="correctValue" Type="decimal" Precision="15" Scale="7" />
+          <Property Name="value" Type="decimal" Precision="17" Scale="7" />
+          <Property Name="correctValue" Type="decimal" Precision="17" Scale="7" />
           <Property Name="sourceCountry" Type="nvarchar" MaxLength="250" />
           <Property Name="destinationCountry" Type="nvarchar" MaxLength="250" />
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
@@ -1430,8 +1430,8 @@
           <Property Name="idSubstance" Type="Int64" />
           <Property Name="idSection" Type="Int32" />
           <Property Name="idUsetype" Type="Int32" />
-          <Property Name="value" Type="Decimal" Precision="15" Scale="7" />
-          <Property Name="correctValue" Type="Decimal" Precision="15" Scale="7" />
+          <Property Name="value" Type="Decimal" Precision="17" Scale="7" />
+          <Property Name="correctValue" Type="Decimal" Precision="17" Scale="7" />
           <Property Name="sourceCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="destinationCountry" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="customsProcedure" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
