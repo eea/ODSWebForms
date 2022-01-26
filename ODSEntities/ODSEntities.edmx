@@ -76,7 +76,7 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ODS_code" Type="nvarchar" MaxLength="100" />
-          <Property Name="country" Type="nvarchar" MaxLength="4" />
+          <Property Name="country" Type="nvarchar" MaxLength="5" />
           <Property Name="Sub_Name" Type="nvarchar" MaxLength="150" />
           <Property Name="Lic_Use_Kind" Type="nvarchar" MaxLength="150" />
           <Property Name="Lic_Use_Desc" Type="nvarchar" MaxLength="150" />
@@ -92,7 +92,7 @@
           <Property Name="ODS_code" Type="nvarchar" MaxLength="100" />
           <Property Name="Company" Type="nvarchar" MaxLength="200" />
           <Property Name="Type" Type="nvarchar" MaxLength="150" />
-          <Property Name="Member_State" Type="nvarchar" MaxLength="4" />
+          <Property Name="Member_State" Type="nvarchar" MaxLength="5" />
           <Property Name="Substance" Type="nvarchar" MaxLength="150" />
           <Property Name="PAU_use" Type="nvarchar" MaxLength="400" />
           <Property Name="Value" Type="int" />
@@ -1250,7 +1250,7 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ODS_code" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="country" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+          <Property Name="country" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
           <Property Name="Sub_Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="Lic_Use_Kind" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="Lic_Use_Desc" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
@@ -1266,7 +1266,7 @@
           <Property Name="ODS_code" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="Company" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="Type" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="Member_State" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+          <Property Name="Member_State" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
           <Property Name="Substance" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="PAU_use" Type="String" MaxLength="400" FixedLength="false" Unicode="true" />
           <Property Name="Value" Type="Int32" />
