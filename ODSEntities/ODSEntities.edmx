@@ -1255,7 +1255,7 @@
           <Property Name="Lic_Use_Kind" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="Lic_Use_Desc" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="Lic_Type" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="licences" Type="Int32" />
+          <Property Name="licences" Type="Decimal" Scale="7" Precision="17" />
           <Property Name="useYear" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="LicenseProcess">

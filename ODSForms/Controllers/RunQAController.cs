@@ -292,7 +292,7 @@ namespace ODSForms.Controllers
 
                         try
                         {
-                            newLicense.licences = (int)license["quantity"];
+                            newLicense.licences = (decimal)license["quantity"];
                         }
                         catch (Exception ex)
                         {

@@ -21,7 +21,7 @@ namespace ODSEntities
         public string Lic_Use_Kind { get; set; }
         public string Lic_Use_Desc { get; set; }
         public string Lic_Type { get; set; }
-        public Nullable<int> licences { get; set; }
+        public Nullable<decimal> licences { get; set; }
         public string useYear { get; set; }
     }
 }
