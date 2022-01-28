@@ -516,6 +516,36 @@ namespace ODSForms.Controllers
                 bool providedCommentaries = false;
                 switch (group.Key.OrderInReport)
                 {
+                    case 6:
+                        foreach (var row in group.GroupBy(g => g.ErrCode))
+                        {
+                            foreach (var row2 in row)
+                            {
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                sectionRows += ConstantsQA.cteTR;
+                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+                                if ((row2.ErrCode.Equals("000604"))) {
+                                    if (row2.UseType == "lab use") {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + ConstantsQA.cteTDFin;
+                                    } else {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + ConstantsQA.cteTDFin;
+                                    }
+                                } else {
+                                    if (row2.UseType == "lab use") {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+                                    } else {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+                                    }
+                                }
+                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTRFin;
+                            }
+                        }
+                        section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        break;
                     case 7:
                         foreach(var row in group.GroupBy(g => g.ErrCode)){
                             foreach (var row2 in row) {
@@ -618,6 +648,45 @@ namespace ODSForms.Controllers
                             }
                         }
                         section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT9 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                        break;
+                    case 10:
+                        foreach (var row in group.GroupBy(g => g.ErrCode))
+                        {
+                            foreach (var row2 in row)
+                            {
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                sectionRows += ConstantsQA.cteTR;
+                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+                                if ((row2.ErrCode.Equals("001004")))
+                                {
+                                    if (row2.UseType == "lab use")
+                                    {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + ConstantsQA.cteTDFin;
+                                    }
+                                    else
+                                    {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + ConstantsQA.cteTDFin;
+                                    }
+                                }
+                                else
+                                {
+                                    if (row2.UseType == "lab use")
+                                    {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+                                    }
+                                    else
+                                    {
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+                                    }
+                                }
+                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+                                sectionRows += ConstantsQA.cteTRFin;
+                            }
+                        }
+                        section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                         break;
                     case 11:
                         foreach (var row in group.GroupBy(g => g.ErrCode))
