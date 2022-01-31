@@ -262,21 +262,24 @@ namespace ODSForms.Controllers
                             {
                                 db.ProcessByQyt.RemoveRange(records);
                             }
-                        }
-                        else
-                        {
-                            //Remove all records of this rol for the tables (sections)
-                            var rolTables = Roles.getRolById(rolId).Tables;
-                            var idSectionTables = new List<int>();
-                            foreach (var rolTable in rolTables) {
-                                idSectionTables.Add(db.ReportSections.Where(rsec => rsec.num == rolTable).FirstOrDefault().id);
-                            }
-                            List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && idSectionTables.Contains(rs.idSection)).ToList();
-                            if (records != null)
-                            {
-                                db.ReportSubstances.RemoveRange(records);
-                            }
-                        }
+                        } 
+                    }
+
+                    long? rId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+                    //Remove all records of this rol for the tables (sections)
+                    var lstScreens = ScreenPerActorType.GetActiveScreens(report.actor_Producer, report.actor_Importer, report.actor_Exporter, report.actor_Destruction, report.actor_ProcessAgent, report.actorFeedstock);
+
+                    List<int> idSections = (from item in db.ReportSections
+                                            where lstScreens.Contains(item.num)
+                                            select item.id).ToList();
+
+                    List<ReportSubstances> recordsToDelete = (from item in db.ReportSubstances
+                                                      where !idSections.Contains(item.idSection)
+                                                      && item.idODSReporting == rId
+                                                              select item).ToList();
+                    if (recordsToDelete != null)
+                    {
+                        db.ReportSubstances.RemoveRange(recordsToDelete);
                     }
 
                     ((Objects.Traveler)Session["TRAVELER"]).ItIsNil = false; //loaded no nil
