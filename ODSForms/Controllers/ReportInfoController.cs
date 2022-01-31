@@ -266,7 +266,12 @@ namespace ODSForms.Controllers
                         else
                         {
                             //Remove all records of this rol for the tables (sections)
-                            List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && Roles.getRolById(rolId).Tables.Contains(rs.idSection)).ToList();
+                            var rolTables = Roles.getRolById(rolId).Tables;
+                            var idSectionTables = new List<int>();
+                            foreach (var rolTable in rolTables) {
+                                idSectionTables.Add(db.ReportSections.Where(rsec => rsec.num == rolTable).FirstOrDefault().id);
+                            }
+                            List<ReportSubstances> records = uu.Where(rs => rs.idODSReporting == ((Objects.Traveler)Session["TRAVELER"]).ReportId && idSectionTables.Contains(rs.idSection)).ToList();
                             if (records != null)
                             {
                                 db.ReportSubstances.RemoveRange(records);
