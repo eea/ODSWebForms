@@ -200,10 +200,10 @@ namespace ODSForms.Objects
         private int checkCompany(XmlNode pNode, string pCompanyCode, string pCompanyOldCode)
         {
             string companyId = pNode.SelectSingleNode("CompanyId").InnerText;
-            if (companyId != pCompanyCode)
+            if (companyId != pCompanyCode && companyId != pCompanyOldCode)
             {
                 //The company code reported in the XML doesn't exist. FATAL
-                throw new Exception("Error. Company reported in the XML is not the same than the current company");
+                throw new Exception("Error. Company reported in the XML is not the same than the current company and the old company");
             }
             var result = db.Companies.Where(c => c.companyId == pCompanyCode); //in order to return the id from a well known code
             if (result == null || result.ToList().Count == 0)
