@@ -176,7 +176,7 @@
           <Property Name="idSubstance" Type="bigint" Nullable="false" />
           <Property Name="useType" Type="int" Nullable="false" />
           <Property Name="subject" Type="nvarchar" MaxLength="2000" />
-          <Property Name="quantity" Type="decimal" Precision="15" Scale="7" />
+          <Property Name="quantity" Type="decimal" Precision="17" Scale="7" />
           <Property Name="company" Type="int" />
           <Property Name="comment" Type="nvarchar(max)" />
           <Property Name="country" Type="int" />
@@ -829,7 +829,7 @@
           <Property Name="idSubstance" Type="Int64" Nullable="false" />
           <Property Name="useType" Type="Int32" Nullable="false" />
           <Property Name="subject" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="quantity" Type="Decimal" Precision="15" Scale="7" />
+          <Property Name="quantity" Type="Decimal" Precision="17" Scale="7" />
           <Property Name="company" Type="Int32" />
           <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="country" Type="Int32" />
