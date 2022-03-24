@@ -31,6 +31,8 @@ namespace ODSForms.Controllers
             {
                 stream = generateReport(odsReporting);
             }
+
+          
             return File(stream, "application/xml", ((Traveler)Session["TRAVELER"]).FileName);
 
         }
@@ -141,7 +143,20 @@ namespace ODSForms.Controllers
                 string utod = "";
                 oDSReportingODSQuantitiesTotalProduction.Quantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstances in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 10 && rs.useType == useType.useType && rs.subject == useType.subject).ToList())
+                //var reportSubstanceList =  db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 10 && rs.useType == useType.useType && rs.subject == useType.subject).OrderBy(p => p.idSubstance).ToList();
+
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                          from sir in db.SubstancesInReport
+                                          where
+                                          ((rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 10 &&
+                                          rs.useType == useType.useType && rs.subject == useType.subject)
+                                          && sir.reportId == pODSReporting.idODSReporting
+                                          && rs.idSubstance == sir.substanceId)
+                                          orderby sir.col
+                                          select rs).ToList();
+                                           
+
+                foreach (ReportSubstances reportSubstances in reportSubstanceList)
                 {
 
                     ut = reportSubstances.UseTypes.usetype;
@@ -218,7 +233,19 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Quantity = new List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                            (rs.idODSReporting == pODSReporting.idODSReporting && 
+                                            rs.idSection == 3 && 
+                                            rs.company == company.company && 
+                                            rs.useType == company.useType && rs.subject == company.subject)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).OrderBy(p => p.idSubstance).ToList())
                 {
 
                     companyName = reportSubstance.CompaniesLazy1.name;
@@ -290,7 +317,16 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesRecycledReclaimedQuantity.Quantity = new List<ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 7 && rs.useType == useType).ToList())
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                            (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 7 && rs.useType == useType)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 7 && rs.useType == useType).OrderBy(p => p.idSubstance).ToList())
                 {
 
                     //Subject
@@ -353,7 +389,16 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 11 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 11 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList) //db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 11 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).OrderBy(p => p.idSubstance).ToList())
                 {
 
                     companyName = reportSubstance.CompaniesLazy1.name;
@@ -434,7 +479,16 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesTotalImportsImportQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 9 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject && rs.customProcedure == company.customProcedure).ToList())
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 9 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject && rs.customProcedure == company.customProcedure)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 9 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject && rs.customProcedure == company.customProcedure).OrderBy(p => p.idSubstance).ToList())
                 {
 
                     //Country
@@ -511,7 +565,17 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 12 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
+
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 12 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 12 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).OrderBy(p => p.idSubstance).ToList())
                 {
                     date = reportSubstance.stocksDate;
 
@@ -581,7 +645,17 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesProducerStocksStockQuantity.Quantity = new List<ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 6 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
+
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 6 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 6 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).OrderBy(p => p.idSubstance).ToList())
                 {
                     oDSReportingODSQuantitiesProducerStocksStockQuantity.date = reportSubstance.stocksDate;
                     //Subject
@@ -644,7 +718,17 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesSalesEUMarketSaleEUQuantity.Quantity = new List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 8 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 8 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 8 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).OrderBy(p => p.idSubstance).ToList())
                 {
 
                     //Company
@@ -723,7 +807,16 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity = new List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2 && rs.country == country.country && rs.subject == country.subject && rs.useType == country.useType && rs.customProcedure == country.customProcedure).ToList())
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2 && rs.country == country.country && rs.subject == country.subject && rs.useType == country.useType && rs.customProcedure == country.customProcedure)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2 && rs.country == country.country && rs.subject == country.subject && rs.useType == country.useType && rs.customProcedure == country.customProcedure).OrderBy(p => p.idSubstance).ToList())
                 {
 
                     //Country                   
@@ -794,7 +887,16 @@ namespace ODSForms.Controllers
 
                 reportingODSQuantitiesPauFdstProcessQuantity.Emissions = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity>();
 
-                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 5).ToList())
+                var reportSubstanceProcessList = (from rsp in db.ReportSubstancesProcess
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rsp.idProcessByQty == paufdst.id && rsp.idSection == 5)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rsp.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rsp).ToList();
+
+                foreach (ReportSubstancesProcess reportSubstaceProcess in reportSubstanceProcessList)//db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 5).OrderBy(p => p.idSubstance).ToList())
                 {
                     ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity();
                     reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityEmissionsSubstanceCode();
@@ -833,7 +935,19 @@ namespace ODSForms.Controllers
                 }
 
                 reportingODSQuantitiesPauFdstProcessQuantity.MakeUp = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity>();
-                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 4).ToList())
+
+
+
+                var reportSubstancePAUList = (from rsp in db.ReportSubstancesProcess
+                                                  from sir in db.SubstancesInReport
+                                                  where
+                                                  (rsp.idProcessByQty == paufdst.id && rsp.idSection == 4)
+                                                  && sir.reportId == pODSReporting.idODSReporting
+                                                  && rsp.idSubstance == sir.substanceId
+                                                  orderby sir.col
+                                                  select rsp).ToList();
+
+                foreach (ReportSubstancesProcess reportSubstaceProcess in reportSubstancePAUList)//db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 4).OrderBy(p => p.idSubstance).ToList())
                 {
                     ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity();
                     reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityMakeUpSubstanceCode();
@@ -892,7 +1006,17 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesDestructionDestructionQuantity.Quantity = new List<ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 1 && rs.destructionCode == destruction.destructionCode && rs.subject == destruction.subject).ToList())
+
+                var reportSubstanceList = (from rs in db.ReportSubstances
+                                           from sir in db.SubstancesInReport
+                                           where
+                                           (rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 1 && rs.destructionCode == destruction.destructionCode && rs.subject == destruction.subject)
+                                           && sir.reportId == pODSReporting.idODSReporting
+                                           && rs.idSubstance == sir.substanceId
+                                           orderby sir.col
+                                           select rs).ToList();
+
+                foreach (ReportSubstances reportSubstance in reportSubstanceList)//db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 1 && rs.destructionCode == destruction.destructionCode && rs.subject == destruction.subject).OrderBy(p => p.idSubstance).ToList())
                 {
 
                     //Subject
@@ -1021,7 +1145,8 @@ namespace ODSForms.Controllers
             MemoryStream stream = new MemoryStream();
 
             serializer.Serialize(stream, xml);
-            stream.Position = 0;
+            stream.Position = 0;            
+
             return stream;
         }
 
