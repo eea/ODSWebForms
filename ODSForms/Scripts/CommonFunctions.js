@@ -293,9 +293,32 @@ function refreshPattern() {
     });
 }
 
+function refreshPatternV2() {
+    $('input.quantity[type=text]').keypress(function (e) {
+        //if the letter is not digit then display error and don't type anything
+        if (e.which !== 8 && e.which !== 0 && (e.which < 48 || e.which > 57) && e.which !== 46) {
+            //display error message
+
+            return false;
+        }
+    });
+}
+
 $(document).ready(function () {
     //called when key is pressed in textbox
     $('input[type=number]').keypress(function (e) {
+        //if the letter is not digit then display error and don't type anything
+        if (e.which !== 8 && e.which !== 0 && (e.which < 48 || e.which > 57) && e.which !== 46) {
+            //display error message
+
+            return false;
+        }
+    });
+});
+
+$(document).ready(function () {
+    //called when key is pressed in textbox
+    $('input.quantity[type=text]').keypress(function (e) {
         //if the letter is not digit then display error and don't type anything
         if (e.which !== 8 && e.which !== 0 && (e.which < 48 || e.which > 57) && e.which !== 46) {
             //display error message
@@ -393,6 +416,26 @@ function decimalsNotAllowedOnPaste(id) {
     }, 0);
 }
 
+function decimalsNotAllowedOnPasteV2(id) {
+    setTimeout(function () {
+        if (document.getElementById(id) !== null) {
+            var value = document.getElementById(id).value;
+            var integerPart = value;
+            if (integerPart.includes(".")) {
+                integerPart = value.split(".")[0];
+            } else if (integerPart.includes(",")) {
+                integerPart = value.split(",")[0];
+            }
+            integerPart = integerPart.replace(/[^0-9]/g, "");
+            document.getElementById(id).value = integerPart;
+        } else { //table12 for new rows
+            var valueN = document.querySelector(`[name=${CSS.escape(id)}]`).value;
+            var integerPartN = valueN.split(".")[0] || valueN.split(",")[0] || valueN;
+            document.querySelector(`[name=${CSS.escape(id)}]`).value = integerPartN;
+        }
+    }, 0);
+}
+
 function avoidScientificNotation(id) {
     var value = document.getElementById(id).value;
     if (value.indexOf("e-7") !== -1) {
@@ -407,4 +450,24 @@ function avoidScientificNotation(id) {
         document.getElementById(id).value = quantity;
     }
 }
+
+function lettersNotAllowedOnPaste(id) {
+    setTimeout(function () {
+        if (document.getElementById(id) !== null) {
+            var value = document.getElementById(id).value;
+            var numericValue = value.replace(",", ".").replace(/[^0-9\.]/g, "");
+            document.getElementById(id).value = numericValue;
+        } else { //table12 for new rows
+            var valueN = document.querySelector(`[name=${CSS.escape(id)}]`).value;
+            var integerPartN = valueN;
+            if (integerPartN.includes(".")) {
+                integerPartN = valueN.split(".")[0];
+            } else if (integerPartN.includes(",")) {
+                integerPartN = valueN.split(",")[0];
+            }
+            document.querySelector(`[name=${CSS.escape(id)}]`).value = integerPartN;
+        }
+    }, 0);
+}
+
 

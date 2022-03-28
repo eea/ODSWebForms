@@ -51,11 +51,11 @@
 
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseInEU" || $("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU") {
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                            <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"0.0000001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" /></td>";</text>
+                            <text>newRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"0.0000001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" /></td>";</text>
                         }
                     } else {
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                            <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPaste(this.id)\" /></td>";</text>
+                            <text>newRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" /></td>";</text>
                         }
                     }
                     newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" ></span></td>";
@@ -71,7 +71,7 @@
                     $("#otherTypeLa").attr("hidden", "true");
 
                     updateQuantitiesTable3($("datatable"));//updateQuantitiesTable($("dataTable"));
-                    refreshPattern();
+                    refreshPatternV2();
                 }
                 else {
                     alert("@ODSForms.Resources.Resource.p_SelectUseType");
@@ -106,7 +106,7 @@
             currentRow = $(document.getElementById("row_" + pCode)).closest("tr");
         }
 
-        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var inputs = $(currentRow).find($(':input.quantity[type="text"]'));
         var allZeros = true;
         for (var i = 0; i < inputs.length; i++) {
             if (inputs[i].value != "") {
@@ -149,7 +149,7 @@
         var anyRowEmpty = false;
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var emptyRow = true; //We supouse it will be empty
-            $(rows[rowIndex]).find("td input:not([readonly])[type='number']").each(function () {
+            $(rows[rowIndex]).find("td input:not([readonly]).quantity[type='text']").each(function () {
                 if (this.value != "") {
                     emptyRow = false; //One of then has value, go to next row
                     return emptyRow;
@@ -188,7 +188,7 @@
         var rows = $("#dataTable tbody tr");
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number']");
+            var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
             var emissionsUsetypeNewRow = $(rows[rowIndex]).find("td:contains(emissions during production)");
 
             for (j = 0; j < inputs.length; j++) {
@@ -282,7 +282,7 @@
                                         }
                                         else
                                         {
-                                            value = (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString() : "");
+                                            value = (Model.DataTable.ContainsKey(row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode) ? Model.DataTable[row.UseType.ToString() + "." + substance.Id.ToString() + "." + row.RowCode].ToString(System.Globalization.CultureInfo.InvariantCulture) : "");
                                             if (value == "-1" || value == "-1.0000000")
                                             {
                                                 value = "";
@@ -291,11 +291,11 @@
 
                                         if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseInEU || row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU)
                                         {
-                                            <td><input type="number" min="0" step="0.0000001" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimit(this.id)" onclick="avoidScientificNotation(this.id)" /></td>
+                                            <td><input type="text" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimit(this.id)" onclick="avoidScientificNotation(this.id)" onpaste="lettersNotAllowedOnPaste(this.id)" /></td>
                                         }
                                         else
                                         {
-                                            <td><input type="number" min="0" step="1" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
+                                            <td><input type="text" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                         }
 
                                     }
@@ -312,7 +312,7 @@
                                     {
                                         <th style="text-align:right">
                                             @if (Model.TotalRow.ContainsKey(substance.Id.ToString()))
-                                            {@Model.TotalRow[substance.Id.ToString()].ToString("F7")}
+                                            {@Model.TotalRow[substance.Id.ToString()].ToString("F7", System.Globalization.CultureInfo.InvariantCulture)}
                                         </th>
                                     }
                                 }
