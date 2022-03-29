@@ -460,6 +460,21 @@ function avoidScientificNotation(id) {
     }
 }
 
+function countCommas(id, evt) {
+    var value = document.getElementById(id).value;
+    if (value.match(/^[0-9]*\.?[0-9]*$/))
+    {
+        if(value.match(/^[0-9]*\./) && evt==46){
+            event.preventDefault();
+        }
+        return true;
+    }
+    else{
+        return false;
+    }
+        
+}
+
 function lettersNotAllowedOnPaste(id) {
     setTimeout(function () {
         if (document.getElementById(id) !== null) {

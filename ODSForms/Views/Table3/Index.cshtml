@@ -51,7 +51,7 @@
 
                     if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseInEU" || $("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU") {
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                            <text>newRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"0.0000001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" /></td>";</text>
+                            <text>newRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"0.0000001\"  id=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + "  name=\"val_" + $("#selUseTypes option:selected").val() + ".@substance.Id" + "." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress='return countCommas(this.id, event.charCode)' oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" /></td>";</text>
                         }
                     } else {
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
