@@ -395,18 +395,58 @@ function countDecimals(value) {
     return count;
 }
 
-function decimalsLimit(id) {
+/*function decimalsLimit(id) {
     var value = document.getElementById(id).value;
-    var integerPart = value.split(".")[0] || value.split(",")[0] || value;
-    var decimalPart = value.split(".")[1] || value.split(",")[1] || 0;
+    var integerPart = value;//value.split(".")[0] || value.split(",")[0] || value;
+    var decimalPart = 0;//value.split(".")[1] || value.split(",")[1] || 0;
+    if (value.includes(".")) {
+            integerPart = value.split(".")[0];
+            decimalPart = value.split(".")[1];
+        if(value.split(".").length == 2){
+            integerPart = value.split(".")[0];
+            decimalPart = value.split(".")[1];
+        }else{
+            value="";
+        }                                       
+    } else if (value.includes(",")) {
+        if(value.split(",").length == 2){
+             integerPart = value.split(",")[0];
+             decimalPart = value.split(",")[1];
+        }else{
+            value="";
+        }           
+        
+    }
     var numMaxDecimals = 7;
     var numDecimals = countDecimals(value);
-    var decimalDotIndex = value.indexOf(".");
+    var decimalDotIndex = value.indexOf(".") == -1 ? value.indexOf(",") : value.indexOf(".");
     if (numDecimals > 0 && numDecimals > numMaxDecimals) {
         decimalPart = value.slice(decimalDotIndex + 1, decimalDotIndex + 1 + numMaxDecimals);
     }
     if (numDecimals > 0) {
         value = integerPart + '.' + decimalPart;
+    }
+    document.getElementById(id).value = value;
+}*/
+
+
+function decimalsLimit(id) {
+    var value = document.getElementById(id).value;
+    if(!value.match(/^\d+(\.\d*)?$/) && value != "") {
+                value="";
+                //alert("This value is not valid, the correct format is to use use a point to indicate decimals(DECIMALS)");
+    }else{
+        var integerPart = value.split(".")[0] || value.split(",")[0] || value;
+        var decimalPart = value.split(".")[1] || value.split(",")[1] || 0;
+        var numMaxDecimals = 7;
+        var numDecimals = countDecimals(value);
+        var decimalDotIndex = value.indexOf(".");
+        if (numDecimals > 0 && numDecimals > numMaxDecimals) {
+            decimalPart = value.slice(decimalDotIndex + 1, decimalDotIndex + 1 + numMaxDecimals);
+        }
+        if (numDecimals > 0) {
+            value = integerPart + '.' + decimalPart;
+        }
     }
     document.getElementById(id).value = value;
 }
@@ -462,7 +502,7 @@ function avoidScientificNotation(id) {
 
 function countCommas(id, evt) {
     var value = document.getElementById(id).value;
-    if (value.match(/^[0-9]*\.?[0-9]*$/))
+    if (value.match(/^[0-9]*\.?[0-9]*$/))  // /^[0-9]*\.{1}[0-9]{1,7}*$/
     {
         if(value.match(/^[0-9]*\./) && evt==46){
             event.preventDefault();
@@ -479,8 +519,14 @@ function lettersNotAllowedOnPaste(id) {
     setTimeout(function () {
         if (document.getElementById(id) !== null) {
             var value = document.getElementById(id).value;
-            var numericValue = value.replace(",", ".").replace(/[^0-9\.]/g, "");
-            document.getElementById(id).value = numericValue;
+            //var numericValue = value;
+            if(!value.match(/^\d+(\.\d+)?$/)) {
+                //numericValue = value.replace(",", ".");
+                value="";
+                alert("This value is not valid, the correct format is to use use a point to indicate decimals");
+            }
+           // var numericValue = value.replace(",", ".").replace(/^\d+(\.\d+)?$/, "12");  //^\d+(\.\d+)?$
+            document.getElementById(id).value = value;
         } else { //table12 for new rows
             var valueN = document.querySelector(`[name=${CSS.escape(id)}]`).value;
             var integerPartN = valueN;

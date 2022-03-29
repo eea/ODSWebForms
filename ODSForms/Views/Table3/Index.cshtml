@@ -291,7 +291,7 @@
 
                                         if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseInEU || row.UseType == ODSForms.Objects.Constants.cteUseTypeLabUseOutsideEU)
                                         {
-                                            <td><input type="text" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimit(this.id)" onclick="avoidScientificNotation(this.id)" onpaste="lettersNotAllowedOnPaste(this.id)" /></td>
+                                            <td><input type="text" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimit(this.id)" onkeypress='return countCommas(this.id, event.charCode)' onclick="avoidScientificNotation(this.id)" onpaste="lettersNotAllowedOnPaste(this.id)" /></td>
                                         }
                                         else
                                         {
