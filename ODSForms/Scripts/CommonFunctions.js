@@ -383,9 +383,16 @@ function getFileFromBLOB(pData, pFilename, pType) {
 }
 
 function countDecimals(value) {
-    if (Math.floor(value) === value)
+    if (Math.floor(value).toString() === value)
         return 0;
-    return value.toString().split(".")[1].length || value.toString().split(",")[1].length || 0;
+
+    var count = 0;
+    if (value.toString().includes(".")) {
+        count = value.toString().split(".")[1].length;
+    } else if (value.toString().includes(",")) {
+        count = value.toString().split(",")[1].length;
+    }
+    return count;
 }
 
 function decimalsLimit(id) {
@@ -395,10 +402,12 @@ function decimalsLimit(id) {
     var numMaxDecimals = 7;
     var numDecimals = countDecimals(value);
     var decimalDotIndex = value.indexOf(".");
-    if (numDecimals > numMaxDecimals) {
+    if (numDecimals > 0 && numDecimals > numMaxDecimals) {
         decimalPart = value.slice(decimalDotIndex + 1, decimalDotIndex + 1 + numMaxDecimals);
     }
-    value = integerPart + '.' + decimalPart;
+    if (numDecimals > 0) {
+        value = integerPart + '.' + decimalPart;
+    }
     document.getElementById(id).value = value;
 }
 
