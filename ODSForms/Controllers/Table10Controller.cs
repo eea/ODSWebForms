@@ -190,11 +190,11 @@ namespace ODSForms.Controllers
                                 }
                             }
                             var q = "0.000000" + num;
-                            mySubstance.quantity = decimal.Parse(q);
+                            mySubstance.quantity = decimal.Parse(q, System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
-                            mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                            mySubstance.quantity = decimal.Parse(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
                         }
                     }
                     //Store the company if doesn't exist
