@@ -13,7 +13,7 @@
 
 <script>
 
-    
+
         function openForm() {
             document.getElementById("myForm").style.display = "block";
         }
@@ -36,7 +36,7 @@
 
     var substances = JSON.parse('@Html.Raw(Json.Encode(Model.Substances))');
     var useTu = JSON.parse('@Html.Raw(Json.Encode(Model.SelectedUseTypes))');
-    
+
 
     function search(nameKey, myArray) {
         for (var i = 0; i < myArray.length; i++) {
@@ -70,7 +70,7 @@
     }
 
     function checkTheOldValues(substance, useType, idSubstance, useTypeName, isClickedComment) {
-        var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;        
+        var newValue = document.getElementById('val_' + useType.toString() + '.01-01.' + idSubstance.toString()).value;
         var oldValue =  @Html.Raw(Json.Encode(Model.OldStocksData));
 
         //var comparsion = oldValue.find(x => x.substance_name_form == substance && x.type == useTypeName);
@@ -173,7 +173,7 @@
             document.getElementById('valC_' + useType.toString() + '.01-01.' + idSubstance.toString()).style.backgroundColor = "lightblue"
 
         }
-        
+
     }
 
     $(document).ready(
@@ -184,7 +184,7 @@
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
-        var rows = $("#dataTable tbody tr input:not([readonly])[type='number']");
+        var rows = $("#dataTable tbody tr input:not([readonly])[type='text']");
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]);//.find("input[type='number']");
@@ -223,7 +223,7 @@
         var totalName = fId.substring(fId.indexOf(".") + 1);
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input[type='number'][name*='" + totalName + "']");
+            var inputs = $(rows[rowIndex]).find("input.quantity[type='text'][name*='" + totalName + "']");
             for (j = 0; j < inputs.length; j++) {
                 if (rowIndex == 0) {
                     total;
@@ -277,8 +277,8 @@
     }
 
     $(document).ready(function () {
-        $(document).off("blur", "#dataTable input[type='number']");
-        $(document).on("blur", "#dataTable input[type='number']", function (e) {
+        $(document).off("blur", "#dataTable input.quantity[type='text']");
+        $(document).on("blur", "#dataTable input.quantity[type='text']", function (e) {
             updateQuantitiesTableJanuary(this.name);
             updateQuantitiesTableTotal(this.name);
             e.preventDefault();
@@ -361,7 +361,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
+                                        <td><input type="text" class="quantity" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                     }
                                 </tr>
 
@@ -429,7 +429,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
+                                        <td><input type="text" class="quantity" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                     }
                                 </tr>
                             }

@@ -135,7 +135,7 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(), CultureInfo.InvariantCulture);
+                        mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
                     }
                     newSubstances.Add(mySubstance);
                 }

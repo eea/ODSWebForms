@@ -178,7 +178,7 @@ namespace ODSForms.Controllers
                 }
                 else
                 {
-                    mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                    mySubstance.quantity = decimal.Parse(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
                 }
                 mySubstance.stocksDate = stocksDate;
                 mySubstance.comment = comment;

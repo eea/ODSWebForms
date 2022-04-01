@@ -15,7 +15,7 @@ namespace ODSForms.Controllers
     {
         public ActionResult Index()
         {
-            
+
             long id = ((Objects.Traveler)Session["TRAVELER"]).ReportId; ;
 
             if (db.ODSReporting.FirstOrDefault(x => x.idODSReporting == id).status == ODSForms.Objects.Constants.cteSubmitted)
@@ -29,8 +29,8 @@ namespace ODSForms.Controllers
 
             var myModel = new Models.Table5Model();
             myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
-            myModel.CompanyCode= ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
-            myModel.CompanyName= ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
+            myModel.CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+            myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
             myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
             myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
             myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
@@ -40,20 +40,23 @@ namespace ODSForms.Controllers
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
             //We create a key using the combination for each row (useType) and colunm (substance)
-            foreach (ReportSubstances record in records) {
+            foreach (ReportSubstances record in records)
+            {
                 Objects.UsesLazy row = new Objects.UsesLazy();
                 row.Id = record.idQty;
                 row.UseType = record.useType;
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
                 //If doesn't exist in the relation of usetypes add row
-                if(!myModel.SelectedUseTypes.Any(sut=>sut.UseType == row.UseType)){
+                if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
+                {
                     myModel.SelectedUseTypes.Add(row);
                 }
                 //Value
                 myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
                 //Total
-                if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
+                if (!myModel.TotalRow.ContainsKey(record.idSubstance))
+                {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 //Add to the total of the susbtance
@@ -66,7 +69,8 @@ namespace ODSForms.Controllers
                     myModel.TotalRow[record.idSubstance] = 0;
                 }
             }
-            if (myModel.SelectedUseTypes.Count == 0) {
+            if (myModel.SelectedUseTypes.Count == 0)
+            {
                 foreach (UseTypes record in myModel.UseTypes)
                 {
                     Objects.UsesLazy row = new Objects.UsesLazy();
@@ -109,14 +113,15 @@ namespace ODSForms.Controllers
                     mySubstance.idSubstance = substance;
                     mySubstance.useType = useType;
                     mySubstance.subject = ((useType == Constants.cteUseTypeOther) ? pForm["hdn_" + useType].ToString() : "");
-                    if (string.IsNullOrEmpty(pForm[key].ToString())/*pForm[key].ToString() == ""*/) { 
+                    if (string.IsNullOrEmpty(pForm[key].ToString())/*pForm[key].ToString() == ""*/)
+                    {
 
                         ViewBag.EmptyQty = true;
                         mySubstance.quantity = -1;
                     }
                     else
                     {
-                        mySubstance.quantity = decimal.Parse(pForm[key].ToString());
+                        mySubstance.quantity = decimal.Parse(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
                     }
                     db.ReportSubstances.Add(mySubstance);
                 }

@@ -79,10 +79,11 @@
                                                 value = "";
                                             }
 
-                                            <td><input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
+                                            <td><input type="text" class="quantity" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" onkeypress='return event.charCode >= 48 && event.charCode <= 57 && countCommas(this.id, event.charCode)' onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                            //<input type="number" min="0" step="1" id="val_@row.id.@substance.Id.ToString()" name="val_@row.id.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" />
                                         }
                                     </tr>
-                                }
+                                                }
                             </tbody>
                             <tfoot>
                                 <tr>

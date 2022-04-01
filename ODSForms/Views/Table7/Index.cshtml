@@ -102,11 +102,11 @@
             //Each substance
             if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeLaboratoryUses") {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>inputs += "<td><input type=\"number\" min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\" oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" ></td>";</text>
+                    <text>inputs += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"0.0000001\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\" oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" onkeypress='return countCommas(this.id, event.charCode)'></td>";</text>
                 }
             } else {
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                    <text>inputs += "<td><input type=\"number\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPaste(this.id)\" ></td>";</text>
+                    <text>inputs += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" name=\"val_" + rowId + "." + $("#selUseTypes option:selected").val() + ".@substance.Id\" value=\"\" onfocusout=\"searchForHalon('@substance.Code')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" ></td>";</text>
                 }
             }
             newRow = newRow.replace("[INPUTS]", inputs);
@@ -119,7 +119,7 @@
             $("#otherTypeLa").attr("hidden", "true");
             $("#customsProcedure").val(-1);
             $("#CompanyCountry").val(0);
-            refreshPattern();
+            refreshPatternV2();
         }
     }
 
@@ -130,7 +130,7 @@
         var anyRowEmpty = false;
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var emptyRow = true; //We supouse it will be empty
-            $(rows[rowIndex]).find("td input:not([readonly])[type='number']").each(function () {
+            $(rows[rowIndex]).find("td input.quantity:not([readonly])[type='text']").each(function () {
                 if (this.value != "") {
                     emptyRow = false; //One of then has value, go to next row
                     return emptyRow;
@@ -179,7 +179,7 @@
             currentRow = $(document.getElementById(pThis)).closest("tr");
         }
 
-        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var inputs = $(currentRow).find($(':input.quantity[type="text"]'));
         var allZeros = true;
         for (var i = 0; i < inputs.length; i++) {
             if (inputs[i].value != "") {
@@ -194,7 +194,7 @@
             $(document.getElementById(pThis)).remove();
             $(document.getElementById("row_" + pThis)).remove();
             $(document.getElementById("row_" + pCode)).remove();
-            updateQuantitiesTable("dataTable");
+            updateQuantitiesTableTypeText("dataTable");
         }
         else {
             alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
@@ -202,7 +202,7 @@
     }
 
     var halonInputNum = 0;
-    var isChecked = false; 
+    var isChecked = false;
     function searchForHalon(substanceCode, value) {
         var isChecked = $("#preventDialogs").prop('checked');
         if (substanceCode.startsWith("Halon") && value == "" && halonInputNum == 0 || substanceCode.startsWith("Halon") && value == undefined && halonInputNum == 0) {
@@ -292,7 +292,7 @@
                                             {
                                                 if (Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()))
                                                 {
-                                                    value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString() : "";
+                                                    value = Model.DataTable.ContainsKey(row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()) ? (Model.DataTable[row.RowCode + "." + row.UseType.ToString() + "." + substance.Id.ToString()]).ToString(System.Globalization.CultureInfo.InvariantCulture) : "";
 
                                                     if (value == "-1" || value == "-1.0000000")
                                                     {
@@ -303,11 +303,11 @@
 
                                             if (row.UseType == ODSForms.Objects.Constants.cteUseTypeLaboratoryUses)
                                             {
-                                                <td><input type="number" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" oninput="decimalsLimit(this.id)" onclick="avoidScientificNotation(this.id)" /></td>
+                                                <td><input type="text" class="quantity" min="0" step="0.0000001" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" oninput="decimalsLimit(this.id)" onclick="avoidScientificNotation(this.id)" onpaste="lettersNotAllowedOnPaste(this.id)" onkeypress='return countCommas(this.id, event.charCode)'/></td>
                                             }
                                             else
                                             {
-                                                <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
+                                                <td><input type="text" class="quantity" min="0" step="1" id="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.UseType.ToString().@substance.Id.ToString()" value="@value" onfocusout="searchForHalon('@substance.Code', '@value')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                             }
                                          }
                                         <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>

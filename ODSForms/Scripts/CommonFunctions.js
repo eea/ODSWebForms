@@ -479,7 +479,14 @@ function decimalsNotAllowedOnPasteV2(id) {
             document.getElementById(id).value = integerPart;
         } else { //table12 for new rows
             var valueN = document.querySelector(`[name=${CSS.escape(id)}]`).value;
-            var integerPartN = valueN.split(".")[0] || valueN.split(",")[0] || valueN;
+            //var integerPartN = valueN.split(".")[0] || valueN.split(",")[0] || valueN;
+            var integerPartN = valueN;
+            if (integerPartN.includes(".")) {
+                integerPartN = valueN.split(".")[0];
+            } else if (integerPartN.includes(",")) {
+                integerPartN = valueN.split(",")[0];
+            }
+            integerPartN = integerPartN.replace(/[^0-9]/g, "");
             document.querySelector(`[name=${CSS.escape(id)}]`).value = integerPartN;
         }
     }, 0);

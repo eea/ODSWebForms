@@ -61,7 +61,7 @@
             var otherTypeInTable = "";
             if ($(document.getElementById("hdn_" + code)).length > 0) {
                 otherTypeInTable = $(document.getElementById("hdn_" + code)).val();
-               
+
                 if (otherTypeInTable == @ODSForms.Objects.Constants.cteDestructionOther) {
                     otherTypeInTable = otherTypeInTable + $(document.getElementById("hdnOD_" + code)).val();
                 }
@@ -76,7 +76,7 @@
     }
 
 
-       
+
 
 
     function addDestrTech() {
@@ -96,7 +96,7 @@
             newRow += "</td>";
 
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
-                <text>newRow += "<td><input type=\"number\"  min=\"0\" step=\"1\"  id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPaste(this.id)\" /></td>";</text>
+                <text>newRow += "<td><input type=\"text\"  class=\"quantity\" min=\"0\" step=\"1\"  id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" " + "  name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + ".@substance.Id\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" /></td>";</text>
             }
 
             newRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\"  onclick=\"removeTR('row_" + rowId + "','" + $("#selDesctTech option:selected").val() + "')\" ></span></td>";
@@ -123,7 +123,7 @@
             currentRow = $(document.getElementById(pThis)).closest("tr");
         }
 
-        var inputs = $(currentRow).find($(':input[type="number"]'));
+        var inputs = $(currentRow).find($(':input.quantity[type="text"]'));
         var allZeros = true;
         for (var i = 0; i < inputs.length; i++) {
             if (inputs[i].value != "") {
@@ -157,7 +157,7 @@
         var anyRowEmpty = false;
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var emptyRow = true; //We supouse it will be empty
-            $(rows[rowIndex]).find("td input:not([readonly])[type='number']").each(function () {
+            $(rows[rowIndex]).find("td input:not([readonly])[type='text']").each(function () {
                 if (this.value != "") {
                     emptyRow = false; //One of then has value, go to next row
                     return emptyRow;
@@ -264,7 +264,7 @@
                                             }
                                         }
 
-                                        <td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPaste(this.id)" /></td>
+                                        <td><input type="text" class="quantity" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                     }
                                     <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR(@row.RowCode, @row.Id, @row.Code)" /></td>
                                 </tr>
