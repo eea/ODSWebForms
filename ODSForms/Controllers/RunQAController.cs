@@ -216,8 +216,8 @@ namespace ODSForms.Controllers
                         Substance = substance,
                         SectionTitle = sectionTitle,
                         Message = record.message,
-                        Quantity = record.value.Equals(null) ? "0" : record.value.ToString(),
-                        CorrectQuantity = record.correctValue.Equals(null) ? "0" : record.correctValue.ToString(),
+                        Quantity = record.value.Equals(null) ? "0" : record.value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        CorrectQuantity = record.correctValue.Equals(null) ? "0" : record.correctValue.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),
                         UseType = useType,
                         Comment = comment,
                         Num = record.idSection.ToString(),
@@ -530,13 +530,13 @@ namespace ODSForms.Controllers
                                     if (row2.UseType == "lab use") {
                                         sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + ConstantsQA.cteTDFin;
                                     } else {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + ConstantsQA.cteTDFin;
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ConstantsQA.cteTDFin;
                                     }
                                 } else {
                                     if (row2.UseType == "lab use") {
                                         sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
                                     } else {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")" + ConstantsQA.cteTDFin;
                                     }
                                 }
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
@@ -556,10 +556,10 @@ namespace ODSForms.Controllers
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
                                 if (row2.UseType == "laboratory uses")
                                 {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")" + ConstantsQA.cteTDFin;
                                 }
                                 else {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (long)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (long)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")" + ConstantsQA.cteTDFin;
                                 }
                                 sectionRows += ConstantsQA.cteTD + row2.SourceCountry+ ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure+ ConstantsQA.cteTDFin;
@@ -585,8 +585,8 @@ namespace ODSForms.Controllers
                             {
                                 var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
                                 var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
-                                var quantityInt = (int)(Decimal.Parse(quantity) / 1);
+                                var correctQuantityInt = (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
+                                var quantityInt = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
 
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
@@ -628,8 +628,8 @@ namespace ODSForms.Controllers
                                 var correctQuantity = "";
                                 var quantity = "";
 
-                                correctQuantity = (row2.CorrectQuantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString();
-                                quantity = (row2.Quantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString();
+                                correctQuantity = (row2.CorrectQuantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                quantity = (row2.Quantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
@@ -667,7 +667,7 @@ namespace ODSForms.Controllers
                                     }
                                     else
                                     {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + ConstantsQA.cteTDFin;
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ConstantsQA.cteTDFin;
                                     }
                                 }
                                 else
@@ -678,7 +678,7 @@ namespace ODSForms.Controllers
                                     }
                                     else
                                     {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")" + ConstantsQA.cteTDFin;
                                     }
                                 }
                                 sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
@@ -704,7 +704,7 @@ namespace ODSForms.Controllers
                                 }
                                 else
                                 {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + ((int)(Decimal.Parse(quantity) / 1)).ToString() + " (" + ((int)(Decimal.Parse(correctQuantity) / 1)).ToString() + ")" + ConstantsQA.cteTDFin;
+                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (" + ((int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ")" + ConstantsQA.cteTDFin;
                                 }
                                 sectionRows += ConstantsQA.cteTD + row2.DestinationCountry + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure + ConstantsQA.cteTDFin;
@@ -728,8 +728,8 @@ namespace ODSForms.Controllers
                         {
                             foreach (var row2 in row)
                             {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString();
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString();
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
                                 sectionRows += ConstantsQA.cteTR;
                                 if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202")) {
                                     sectionRows += ConstantsQA.cteTD + "None" + ConstantsQA.cteTDFin;
@@ -785,9 +785,9 @@ namespace ODSForms.Controllers
                                 {
                                     var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
                                     rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                    rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString() + ConstantsQA.cteTDFin;
-                                    rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString() + ConstantsQA.cteTDFin;
-                                    rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)) / 1)).ToString() + ConstantsQA.cteTDFin;
+                                    rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
+                                    rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
+                                    rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
                                     rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")" + ConstantsQA.cteTDFin;
                                 }
                             }
@@ -824,31 +824,31 @@ namespace ODSForms.Controllers
                                     var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
                                     rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                     
-                                    if ( (Decimal.Parse(row2.Quantity) % 1) != 0 )
+                                    if ( (Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0 )
                                     {
-                                        rowSumA += ConstantsQA.cteTD + decimal.Parse(row2.Quantity) + ConstantsQA.cteTDFin;
+                                        rowSumA += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
                                     }
                                     else
                                     {
-                                        rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString() + ConstantsQA.cteTDFin;
+                                        rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
                                     }
-                                    if ( (Decimal.Parse(row2.CorrectQuantity) % 1) != 0 )
+                                    if ( (Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0 )
                                     {
-                                        rowSumB += ConstantsQA.cteTD + decimal.Parse(row2.CorrectQuantity) + ConstantsQA.cteTDFin;
+                                        rowSumB += ConstantsQA.cteTD + (decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
                                     }
                                     else
                                     {
-                                        rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString() + ConstantsQA.cteTDFin;
+                                        rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
                                     }
 
                                     //if ( (row2.CorrectQuantity != "0" && !row2.CorrectQuantity.Split('.')[1].Contains("0000000")) || (row2.Quantity != "0" && !row2.Quantity.Split('.')[1].Contains("0000000")) )
-                                    if ( ((Decimal.Parse(row2.CorrectQuantity) % 1) != 0) || ((Decimal.Parse(row2.Quantity) % 1) != 0) )
+                                    if ( ((Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0) || ((Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0) )
                                     {
-                                        rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)) + ConstantsQA.cteTDFin;
+                                        rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
                                     }
                                     else
                                     {
-                                        rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)) / 1)).ToString() + ConstantsQA.cteTDFin;
+                                        rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
                                     }
                                     
                                     rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() +")" + ConstantsQA.cteTDFin;
@@ -872,8 +872,8 @@ namespace ODSForms.Controllers
                         {
                             foreach (var row2 in row)
                             {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString();
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString();
+                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
                                 sectionRows += ConstantsQA.cteTR;
                                 sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                 sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;

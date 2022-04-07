@@ -326,7 +326,7 @@
                                         {
                                             <th id="tot_@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
                                                 @if (Model.TotalRow.ContainsKey(substance.Id))
-                                                {@Model.TotalRow[substance.Id]}
+                                                {@Model.TotalRow[substance.Id].ToString(System.Globalization.CultureInfo.InvariantCulture)}
                                             </th>
                                         }
                                     }
