@@ -171,11 +171,11 @@ namespace ODSForms.Controllers
                     {
                         if (ut == Constants.cteUseTypeLabUseInEUText || ut == Constants.cteUseTypeLabUseOutsideEUText)
                         {
-                            quantity = (reportSubstances.quantity).ToString();
+                            quantity = (reportSubstances.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
-                            quantity = ((int)reportSubstances.quantity).ToString();
+                            quantity = ((int)reportSubstances.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                     }
                     oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.Value = substanceCode;
@@ -248,11 +248,11 @@ namespace ODSForms.Controllers
                     {
                         if (subjectUsetype == Constants.cteUseTypeLabUseInEUText || subjectUsetype == Constants.cteUseTypeLabUseOutsideEUText)
                         {
-                            quantity = (reportSubstance.quantity).ToString();
+                            quantity = (reportSubstance.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
-                            quantity = ((int)reportSubstance.quantity).ToString();
+                            quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                     }
                     oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.Value = substanceCode;
@@ -313,7 +313,7 @@ namespace ODSForms.Controllers
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
                     {
-                        quantity = ((int)reportSubstance.quantity).ToString();
+                        quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
                     oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
@@ -383,11 +383,11 @@ namespace ODSForms.Controllers
                     {
                         if (subjectUsetype == Constants.cteUseTypeLabUseText)
                         {
-                            quantity = (reportSubstance.quantity).ToString();
+                            quantity = (reportSubstance.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
-                            quantity = ((int)reportSubstance.quantity).ToString();
+                            quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                     }
                     oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode.Value = substanceCode;
@@ -466,11 +466,11 @@ namespace ODSForms.Controllers
                     {
                         if (subjectUsetype == Constants.cteUseTypeLaboratoryUsesText)
                         {
-                            quantity = (reportSubstance.quantity).ToString();
+                            quantity = (reportSubstance.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
-                            quantity = ((int)reportSubstance.quantity).ToString();
+                            quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                     }
                     oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode.Value = substanceCode;
@@ -539,7 +539,7 @@ namespace ODSForms.Controllers
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
                     {
-                        quantity = ((int)reportSubstance.quantity).ToString();
+                        quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     List<StocksData> r = db.StocksData.Where(sd => sd.code == pODSReporting.Companies.companyId
@@ -605,7 +605,7 @@ namespace ODSForms.Controllers
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
                     {
-                        quantity = ((int)reportSubstance.quantity).ToString();
+                        quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
                     oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
@@ -675,11 +675,11 @@ namespace ODSForms.Controllers
                     {
                         if (subjectUsetype == Constants.cteUseTypeLabUseText)
                         {
-                            quantity = (reportSubstance.quantity).ToString();
+                            quantity = (reportSubstance.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
-                            quantity = ((int)reportSubstance.quantity).ToString();
+                            quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                     }
                     oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.Value = substanceCode;
@@ -756,11 +756,11 @@ namespace ODSForms.Controllers
                     {
                         if (subjectUsetype == Constants.cteUseTypeLaboratoryUsesText)
                         { 
-                            quantity = (reportSubstance.quantity).ToString();
+                            quantity = (reportSubstance.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
-                            quantity = ((int)reportSubstance.quantity).ToString();
+                            quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
                     }
 
@@ -814,14 +814,14 @@ namespace ODSForms.Controllers
                     //-1 is a value like the null
                     if (reportSubstaceProcess.quantity != null && reportSubstaceProcess.quantity != -1 && reportSubstaceProcess.quantity != (decimal)-1.0000000)
                     {
-                        emissionsValue = ((int)reportSubstaceProcess.quantity).ToString();
+                        emissionsValue = ((int)reportSubstaceProcess.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     var emissionsEstimatedValue = "";
                     //-1 is a value like the null
                     if (reportSubstaceProcess.estimatedQuantity != null && reportSubstaceProcess.estimatedQuantity != -1 && reportSubstaceProcess.estimatedQuantity != (decimal)-1.0000000)
                     {
-                        emissionsEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString();
+                        emissionsEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.Value = emissionsValue;
@@ -853,14 +853,14 @@ namespace ODSForms.Controllers
                     //-1 is like null
                     if (reportSubstaceProcess.quantity != null && reportSubstaceProcess.quantity != -1 && reportSubstaceProcess.quantity != (decimal)-1.0000000)
                     {
-                        makeUpValue = ((int)reportSubstaceProcess.quantity).ToString();
+                        makeUpValue = ((int)reportSubstaceProcess.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     var makeUpEstimatedValue = "";
                     //-1 is like null
                     if (reportSubstaceProcess.estimatedQuantity != null && reportSubstaceProcess.estimatedQuantity != -1 && reportSubstaceProcess.estimatedQuantity != (decimal)-1.0000000)
                     {
-                        makeUpEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString();
+                        makeUpEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
                     reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.Value = makeUpValue;
                     reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.EstimatedValue = makeUpEstimatedValue;
@@ -926,7 +926,7 @@ namespace ODSForms.Controllers
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
                     {
-                        quantity = ((int)reportSubstance.quantity).ToString();
+                        quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.Value = substanceCode;
