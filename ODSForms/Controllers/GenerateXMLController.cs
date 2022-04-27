@@ -141,10 +141,28 @@ namespace ODSForms.Controllers
                 string utod = "";
                 oDSReportingODSQuantitiesTotalProduction.Quantity = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstances in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 10 && rs.useType == useType.useType && rs.subject == useType.subject).ToList())
+                //var reportSubstanceList =  db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 10 && rs.useType == useType.useType && rs.subject == useType.subject).OrderBy(p => p.idSubstance).ToList();
+
+                var reportSubstanceList = (
+                                           from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                           join rs in db.ReportSubstances.Where(rs => rs.ODSReporting.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 10 && rs.useType == useType.useType && rs.subject == useType.subject) on sir.substanceId equals rs.idSubstance into listSub
+                                           from ls in listSub.DefaultIfEmpty()
+
+                                           select new
+                                           {
+                                               usetype = useType.useType,
+                                               subject = (ls == null ? string.Empty : ls.subject),
+                                               code = sir.Substances.code,
+                                               quantity = (ls == null ? -1 : ls.quantity),
+                                               virgin = sir.Substances.virgin,
+                                               col = sir.col
+                                           }
+                                           ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstances in reportSubstanceList)
                 {
 
-                    ut = reportSubstances.UseTypes.usetype;
+                    ut = db.UseTypes.Where(p => p.id == reportSubstances.usetype).FirstOrDefault().usetype;
                     utod = reportSubstances.subject;
 
 
@@ -157,13 +175,13 @@ namespace ODSForms.Controllers
                     //{
 
                     var substanceCode = "";
-                    if (reportSubstances.Substances.virgin == true)
+                    if (reportSubstances.virgin == true)
                     {
-                        substanceCode = reportSubstances.Substances.code + "(virgin)";
+                        substanceCode = reportSubstances.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstances.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstances.code + "(non-virgin)";
                     }
 
                     var quantity = "";
@@ -179,7 +197,7 @@ namespace ODSForms.Controllers
                         }
                     }
                     oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.virgin = reportSubstances.Substances.virgin;
+                    oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.virgin = reportSubstances.virgin;
 
                     oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.Value = quantity;
 
@@ -218,29 +236,49 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Quantity = new List<ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                var reportSubstanceList = (
+                                           from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                           join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject) on sir.substanceId equals rs.idSubstance into listSub
+                                           from ls in listSub.DefaultIfEmpty()
+
+                                           select new
+                                           {
+                                               usetype = company.useType,
+                                               subject = (ls == null ? string.Empty : ls.subject),
+                                               code = sir.Substances.code,
+                                               quantity = (ls == null ? -1 : ls.quantity),
+                                               virgin = sir.Substances.virgin,
+                                               companyLazyId = company.company,
+                                               col = sir.col
+                                           }
+
+                                           ).OrderBy(p => p.col).ToList();
+
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
 
-                    companyName = reportSubstance.CompaniesLazy1.name;
-                    companyAddress = reportSubstance.CompaniesLazy1.address;
-                    countryValue = reportSubstance.CompaniesLazy1.Countries.code;
-                    countryDesc = reportSubstance.CompaniesLazy1.Countries.name.Trim();
+                    var comp = db.CompaniesLazy.Where(p => p.id == reportSubstance.companyLazyId).FirstOrDefault();
+                    companyName = comp.name;
+                    companyAddress = comp.address;
+                    countryValue = comp.Countries.code;
+                    countryDesc = comp.Countries.name.Trim();
 
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //Quantity
                     ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
 
                     var quantity = "";
@@ -256,7 +294,7 @@ namespace ODSForms.Controllers
                         }
                     }
                     oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
                     oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity.Value = quantity;
 
                     oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity.Quantity.Add(oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantityQuantity);
@@ -290,11 +328,28 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesRecycledReclaimedQuantity.Quantity = new List<ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 7 && rs.useType == useType).ToList())
+                var reportSubstanceList = (
+                                          from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                          join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 7 && rs.useType == useType) on sir.substanceId equals rs.idSubstance into listSub
+                                          from ls in listSub.DefaultIfEmpty()
+
+                                          select new
+                                          {
+                                              usetype = useType,
+                                              subject = (ls == null ? string.Empty : ls.subject),
+                                              code = sir.Substances.code,
+                                              quantity = (ls == null ? -1 : ls.quantity),
+                                              virgin = sir.Substances.virgin,
+                                              col = sir.col
+                                          }
+
+                                          ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
 
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //Quantity
@@ -302,13 +357,13 @@ namespace ODSForms.Controllers
 
                     oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesRecycledReclaimedQuantityQuantitySubstanceCode();
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
@@ -316,7 +371,7 @@ namespace ODSForms.Controllers
                         quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
                     oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesRecycledReclaimedQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
                     oDSQuantitiesRecycledReclaimedQuantityQuantity.Value = quantity;
 
                     oDSQuantitiesRecycledReclaimedQuantity.Quantity.Add(oDSQuantitiesRecycledReclaimedQuantityQuantity);
@@ -353,16 +408,35 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 11 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                var reportSubstanceList = (
+                                        from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                        join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 11 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject) on sir.substanceId equals rs.idSubstance into listSub
+                                        from ls in listSub.DefaultIfEmpty()
+
+                                        select new
+                                        {
+                                            usetype = company.useType,
+                                            subject = (ls == null ? string.Empty : ls.subject),
+                                            code = sir.Substances.code,
+                                            quantity = (ls == null ? -1 : ls.quantity),
+                                            virgin = sir.Substances.virgin,
+                                            col = sir.col,
+                                            companiesLazyId = company.company
+                                        }
+
+                                        ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
 
-                    companyName = reportSubstance.CompaniesLazy1.name;
-                    companyAddress = reportSubstance.CompaniesLazy1.address;
-                    countryValue = reportSubstance.CompaniesLazy1.Countries.code;
-                    countryDesc = reportSubstance.CompaniesLazy1.Countries.name.Trim();
+                    var companyLazy = db.CompaniesLazy.Where(p => p.id == reportSubstance.companiesLazyId).FirstOrDefault();
+                    companyName = companyLazy.name;
+                    companyAddress = companyLazy.address;
+                    countryValue = companyLazy.Countries.code;
+                    countryDesc = companyLazy.Countries.name.Trim();
 
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //Quantity
@@ -370,13 +444,13 @@ namespace ODSForms.Controllers
                     oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesTotalRecievedCompanyQuantityQuantitySubstanceCode();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
@@ -391,7 +465,7 @@ namespace ODSForms.Controllers
                         }
                     }
                     oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesTotalRecievedCompanyQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
                     oDSQuantitiesTotalRecievedCompanyQuantityQuantity.Value = quantity;
 
                     oDSReportingODSQuantitiesTotalRecievedCompanyQuantity.Quantity.Add(oDSQuantitiesTotalRecievedCompanyQuantityQuantity);
@@ -412,7 +486,7 @@ namespace ODSForms.Controllers
 
 
             //TotalImports
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 9).Select(rs => new { rs.useType, rs.country, rs.subject, rs.customProcedure, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
+            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 9).Select(rs => new { rs.useType, rs.Countries.code, rs.Countries.name, rs.country, rs.subject, rs.customProcedure, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesTotalImportsImportQuantity oDSQuantitiesTotalImportsImportQuantity = new ODSReportingODSQuantitiesTotalImportsImportQuantity();
                 //Country
@@ -434,18 +508,36 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesTotalImportsImportQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalImportsImportQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 9 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject && rs.customProcedure == company.customProcedure).ToList())
+                var reportSubstanceList = (
+                                       from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                       join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 9 && rs.country == company.country && rs.useType == company.useType && rs.subject == company.subject && rs.customProcedure == company.customProcedure) on sir.substanceId equals rs.idSubstance into listSub
+                                       from ls in listSub.DefaultIfEmpty()
+
+                                       select new
+                                       {
+                                           usetype = company.useType,
+                                           subject = (ls == null ? string.Empty : ls.subject),
+                                           code = sir.Substances.code,
+                                           quantity = (ls == null ? -1 : ls.quantity),
+                                           virgin = sir.Substances.virgin,
+                                           col = sir.col
+
+                                       }
+
+                                       ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
 
                     //Country
-                    countryVal = reportSubstance.Countries.code;
-                    countryDesc = reportSubstance.Countries.name.Trim();
+                    countryVal = company.code;
+                    countryDesc = company.name.Trim();
 
                     //CustomProcedure
-                    customProcedure = reportSubstance.customProcedure;
+                    customProcedure = company.customProcedure;
 
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //Quantity
@@ -453,13 +545,13 @@ namespace ODSForms.Controllers
                     oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesTotalImportsImportQuantityQuantitySubstanceCode();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
@@ -474,7 +566,7 @@ namespace ODSForms.Controllers
                         }
                     }
                     oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesTotalImportsImportQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
                     oDSQuantitiesTotalImportsImportQuantityQuantity.Value = quantity;
 
                     oDSQuantitiesTotalImportsImportQuantity.Quantity.Add(oDSQuantitiesTotalImportsImportQuantityQuantity);
@@ -511,12 +603,31 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.Quantity = new List<ODSReportingODSQuantitiesTotalStocksStockQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 12 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
+                var reportSubstanceList = (
+                                      from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                      join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 12 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate) on sir.substanceId equals rs.idSubstance into listSub
+                                      from ls in listSub.DefaultIfEmpty()
+
+                                      select new
+                                      {
+                                          stocksDate = stocks.stocksDate,
+                                          subject = (ls == null ? string.Empty : ls.subject),
+                                          code = sir.Substances.code,
+                                          quantity = (ls == null ? -1 : ls.quantity),
+                                          virgin = sir.Substances.virgin,
+                                          col = sir.col,
+                                          usetype = stocks.useType,
+                                          comment = (ls == null ? string.Empty : ls.comment)
+                                      }
+
+                                      ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
                     date = reportSubstance.stocksDate;
 
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //Quantity
@@ -524,17 +635,17 @@ namespace ODSForms.Controllers
                     oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesTotalStocksStockQuantityQuantitySubstanceCode();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
 
                     oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesTotalStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
 
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
@@ -542,9 +653,10 @@ namespace ODSForms.Controllers
                         quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
+                    var usetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     List<StocksData> r = db.StocksData.Where(sd => sd.code == pODSReporting.Companies.companyId
-                                                                                    && sd.stockYear == (pODSReporting.transactionYear - 1).ToString() && sd.type == reportSubstance.UseTypes.usetype
-                                                                                    && sd.is_virgin == reportSubstance.Substances.virgin && sd.substance_name_form == substanceCode).ToList();
+                                                                                    && sd.stockYear == (pODSReporting.transactionYear - 1).ToString() && sd.type == usetype
+                                                                                    && sd.is_virgin == reportSubstance.virgin && sd.substance_name_form == substanceCode).ToList();
 
                     var previousYear = (r != null && r.Count > 0) ? r.Select(sd => sd.result).First().ToString() : "";
 
@@ -581,11 +693,30 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesProducerStocksStockQuantity.Quantity = new List<ODSReportingODSQuantitiesProducerStocksStockQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 6 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate).ToList())
+                var reportSubstanceList = (
+                                     from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                     join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 6 && rs.useType == stocks.useType && rs.stocksDate == stocks.stocksDate) on sir.substanceId equals rs.idSubstance into listSub
+                                     from ls in listSub.DefaultIfEmpty()
+
+                                     select new
+                                     {
+                                         stocksDate = stocks.stocksDate,
+                                         subject = (ls == null ? string.Empty : ls.subject),
+                                         code = sir.Substances.code,
+                                         quantity = (ls == null ? -1 : ls.quantity),
+                                         virgin = sir.Substances.virgin,
+                                         col = sir.col,
+                                         usetype = stocks.useType,
+                                         comment = (ls == null ? string.Empty : ls.comment)
+                                     }
+
+                                     ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
                     oDSReportingODSQuantitiesProducerStocksStockQuantity.date = reportSubstance.stocksDate;
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //Quantity
@@ -593,13 +724,13 @@ namespace ODSForms.Controllers
                     oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesProducerStocksStockQuantityQuantitySubstanceCode();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
 
                     var quantity = "";
@@ -608,7 +739,7 @@ namespace ODSForms.Controllers
                         quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
                     oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesProducerStocksStockQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
 
 
 
@@ -644,17 +775,37 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSQuantitiesSalesEUMarketSaleEUQuantity.Quantity = new List<ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 8 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject).ToList())
+                var reportSubstanceList = (
+                                 from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                 join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 8 && rs.company == company.company && rs.useType == company.useType && rs.subject == company.subject) on sir.substanceId equals rs.idSubstance into listSub
+                                 from ls in listSub.DefaultIfEmpty()
+
+                                 select new
+                                 {
+                                     subject = (ls == null ? string.Empty : ls.subject),
+                                     code = sir.Substances.code,
+                                     quantity = (ls == null ? -1 : ls.quantity),
+                                     virgin = sir.Substances.virgin,
+                                     col = sir.col,
+                                     usetype = company.useType,
+                                     comment = (ls == null ? string.Empty : ls.comment),
+                                     companiesLazyId = company.company
+                                 }
+
+                                 ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
 
                     //Company
-                    companyName = reportSubstance.CompaniesLazy1.name;
-                    companyAddress = reportSubstance.CompaniesLazy1.address;
-                    countryValue = reportSubstance.CompaniesLazy1.Countries.code;
-                    countryDesc = reportSubstance.CompaniesLazy1.Countries.name.Trim();
+                    var companiesLazy = db.CompaniesLazy.Where(p => p.id == reportSubstance.companiesLazyId).FirstOrDefault();
+                    companyName = companiesLazy.name;
+                    companyAddress = companiesLazy.address;
+                    countryValue = companiesLazy.Countries.code;
+                    countryDesc = companiesLazy.Countries.name.Trim();
 
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //Quantity
@@ -662,13 +813,13 @@ namespace ODSForms.Controllers
                     oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesSalesEUMarketSaleEUQuantityQuantitySubstanceCode();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
                     var quantity = "";
                     if (reportSubstance.quantity != null && reportSubstance.quantity != -1 && reportSubstance.quantity != (decimal)-1.0000000)
@@ -683,7 +834,7 @@ namespace ODSForms.Controllers
                         }
                     }
                     oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
 
                     oDSQuantitiesSalesEUMarketSaleEUQuantityQuantity.Value = quantity;
 
@@ -701,7 +852,7 @@ namespace ODSForms.Controllers
 
             }
             //ExportFromEU
-            foreach (var country in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2).Select(rs => new { rs.country, rs.subject, rs.useType,rs.customProcedure, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
+            foreach (var country in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2).Select(rs => new { rs.country, rs.Countries.code, rs.Countries.name, rs.subject, rs.useType, rs.customProcedure, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesExportFromEUExportQuantity oDSReportingODSQuantitiesExportFromEUExportQuantity = new ODSReportingODSQuantitiesExportFromEUExportQuantity();
 
@@ -723,15 +874,36 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesExportFromEUExportQuantity.Quantity = new List<ODSReportingODSQuantitiesExportFromEUExportQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2 && rs.country == country.country && rs.subject == country.subject && rs.useType == country.useType && rs.customProcedure == country.customProcedure).ToList())
+                var reportSubstanceList = (
+                                from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                                join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 2 && rs.country == country.country && rs.subject == country.subject && rs.useType == country.useType && rs.customProcedure == country.customProcedure) on sir.substanceId equals rs.idSubstance into listSub
+                                from ls in listSub.DefaultIfEmpty()
+
+                                select new
+                                {
+                                    subject = (ls == null ? string.Empty : ls.subject),
+                                    code = sir.Substances.code,
+                                    quantity = (ls == null ? -1 : ls.quantity),
+                                    virgin = sir.Substances.virgin,
+                                    col = sir.col,
+                                    usetype = country.useType,
+                                    comment = (ls == null ? string.Empty : ls.comment),
+                                    customProcedure = country.customProcedure,
+                                    countryName = country.name,
+                                    countryCode = country.code
+                                }
+
+                                ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
 
                     //Country                   
-                    countryValue = reportSubstance.Countries.code;
-                    countryDesc = reportSubstance.Countries.name.Trim();
+                    countryValue = reportSubstance.countryCode;
+                    countryDesc = reportSubstance.countryName.Trim();
 
                     //Subject
-                    subjectUsetype = reportSubstance.UseTypes.usetype;
+                    subjectUsetype = db.UseTypes.Where(p => p.id == reportSubstance.usetype).FirstOrDefault().usetype;
                     subjectValue = reportSubstance.subject;
 
                     //CustomProcedure
@@ -742,13 +914,13 @@ namespace ODSForms.Controllers
                     oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesExportFromEUExportQuantityQuantitySubstanceCode();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
 
                     var quantity = "";
@@ -765,7 +937,7 @@ namespace ODSForms.Controllers
                     }
 
                     oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSQuantitiesExportFromEUExportQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
                     
                     oDSQuantitiesExportFromEUExportQuantityQuantity.Value = quantity;
 
@@ -794,21 +966,37 @@ namespace ODSForms.Controllers
 
                 reportingODSQuantitiesPauFdstProcessQuantity.Emissions = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity>();
 
-                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 5).ToList())
+                var reportSubstanceProcessList = (
+                               from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                               join rs in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 5) on sir.substanceId equals rs.idSubstance into listSub
+                               from ls in listSub.DefaultIfEmpty()
+
+                               select new
+                               {
+                                   estimatedQuantity = (ls == null ? null : ls.estimatedQuantity),
+                                   code = sir.Substances.code,
+                                   quantity = (ls == null ? -1 : ls.quantity),
+                                   virgin = sir.Substances.virgin,
+                                   col = sir.col
+                               }
+
+                               ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstaceProcess in reportSubstanceProcessList)
                 {
                     ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity();
                     reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityEmissionsSubstanceCode();
                     var substanceCode = "";
-                    if (reportSubstaceProcess.Substances.virgin == true)
+                    if (reportSubstaceProcess.virgin == true)
                     {
-                        substanceCode = reportSubstaceProcess.Substances.code + "(virgin)";
+                        substanceCode = reportSubstaceProcess.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstaceProcess.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstaceProcess.code + "(non-virgin)";
                     }
                     reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode.Value = substanceCode;
-                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode.virgin = reportSubstaceProcess.Substances.virgin;
+                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.SubstanceCode.virgin = reportSubstaceProcess.virgin;
 
                     var emissionsValue = "";
                     //-1 is a value like the null
@@ -833,21 +1021,37 @@ namespace ODSForms.Controllers
                 }
 
                 reportingODSQuantitiesPauFdstProcessQuantity.MakeUp = new List<ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity>();
-                foreach (ReportSubstancesProcess reportSubstaceProcess in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 4).ToList())
+                var reportSubstancePAUList = (
+                              from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                              join rs in db.ReportSubstancesProcess.Where(rsp => rsp.idProcessByQty == paufdst.id && rsp.idSection == 4) on sir.substanceId equals rs.idSubstance into listSub
+                              from ls in listSub.DefaultIfEmpty()
+
+                              select new
+                              {
+                                  estimatedQuantity = (ls == null ? null : ls.estimatedQuantity),
+                                  code = sir.Substances.code,
+                                  quantity = (ls == null ? -1 : ls.quantity),
+                                  virgin = sir.Substances.virgin,
+                                  col = sir.col
+                              }
+
+                              ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstaceProcess in reportSubstancePAUList)
                 {
                     ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity = new ODSReportingODSQuantitiesPauFdstProcessQuantityMakeUpQuantity();
                     reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode = new ODSReportingODSQuantitiesPauFdstProcessQuantityQuantityMakeUpSubstanceCode();
                     var substanceCode = "";
-                    if (reportSubstaceProcess.Substances.virgin == true)
+                    if (reportSubstaceProcess.virgin == true)
                     {
-                        substanceCode = reportSubstaceProcess.Substances.code + "(virgin)";
+                        substanceCode = reportSubstaceProcess.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstaceProcess.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstaceProcess.code + "(non-virgin)";
                     }
                     reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode.Value = substanceCode;
-                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode.virgin = reportSubstaceProcess.Substances.virgin;
+                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.SubstanceCode.virgin = reportSubstaceProcess.virgin;
 
                     var makeUpValue = "";
                     //-1 is like null
@@ -892,20 +1096,39 @@ namespace ODSForms.Controllers
                 //Quantity
                 oDSReportingODSQuantitiesDestructionDestructionQuantity.Quantity = new List<ODSReportingODSQuantitiesDestructionDestructionQuantityQuantity>();
 
-                foreach (ReportSubstances reportSubstance in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 1 && rs.destructionCode == destruction.destructionCode && rs.subject == destruction.subject).ToList())
+                var reportSubstanceList = (
+                            from sir in db.SubstancesInReport.Where(p => p.reportId == pODSReporting.idODSReporting)
+                            join rs in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 1 && rs.destructionCode == destruction.destructionCode && rs.subject == destruction.subject) on sir.substanceId equals rs.idSubstance into listSub
+                            from ls in listSub.DefaultIfEmpty()
+
+                            select new
+                            {
+                                estimatedQuantity = (ls == null ? null : ls.estimatedQuantity),
+                                code = sir.Substances.code,
+                                quantity = (ls == null ? -1 : ls.quantity),
+                                virgin = sir.Substances.virgin,
+                                col = sir.col,
+                                destructionTechs_code = destruction.destructionCode,
+                                subject = (ls == null ? string.Empty : ls.subject)
+                            }
+
+                            ).OrderBy(p => p.col).ToList();
+
+                foreach (var reportSubstance in reportSubstanceList)
                 {
 
                     //Subject
-                    destructionTechCode = reportSubstance.DestructionTechs.code;
+                    var destTech = db.DestructionTechs.Where(p => p.id == reportSubstance.destructionTechs_code).FirstOrDefault();
+                    destructionTechCode = destTech.code;
 
-                    if (reportSubstance.DestructionTechs.code == "other")
+                    if (destTech.code == "other")
                     {
 
                         destructionTech = reportSubstance.subject;
                     }
                     else
                     {
-                        destructionTech = reportSubstance.DestructionTechs.desc;
+                        destructionTech = destTech.desc;
                     }
 
 
@@ -914,13 +1137,13 @@ namespace ODSForms.Controllers
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode = new ODSReportingODSQuantitiesDestructionDestructionQuantityQuantitySubstanceCode();
 
                     var substanceCode = "";
-                    if (reportSubstance.Substances.virgin == true)
+                    if (reportSubstance.virgin == true)
                     {
-                        substanceCode = reportSubstance.Substances.code + "(virgin)";
+                        substanceCode = reportSubstance.code + "(virgin)";
                     }
                     else
                     {
-                        substanceCode = reportSubstance.Substances.code + "(non-virgin)";
+                        substanceCode = reportSubstance.code + "(non-virgin)";
                     }
 
                     var quantity = "";
@@ -930,7 +1153,7 @@ namespace ODSForms.Controllers
                     }
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.Value = substanceCode;
-                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.virgin = reportSubstance.Substances.virgin;
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Value = quantity;
 
