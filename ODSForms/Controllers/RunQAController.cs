@@ -15,6 +15,10 @@ using PdfSharp.Pdf;
 using TheArtOfDev.HtmlRenderer.PdfSharp;
 using PdfSharp;
 using System.Net;
+using System.Data;
+using System.Reflection;
+using Microsoft.Reporting.WebForms;
+using System.Web.UI.WebControls;
 
 namespace ODSForms.Controllers
 {
@@ -41,7 +45,6 @@ namespace ODSForms.Controllers
                     Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear,
                     Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances,
                 };
-
                 //Before to start to collect and check the data we should to load the data from the BDR (stock and licenses)
                 Log.info("RQA: loading extarnal files from BDR API");
                 loadExternalFiles();
@@ -52,6 +55,7 @@ namespace ODSForms.Controllers
                 db.Database.ExecuteSqlCommand("a_validation @idODSreporting", param1);
 
                 myModel = loadData(myModel);
+                
                 Log.info("RQA: WorkComplete");
                 return View(myModel);
             }
@@ -68,11 +72,22 @@ namespace ODSForms.Controllers
             
             Validation validation = myReport.Validation.ToList().Last();
             List<ValidationMessages> records = validation.ValidationMessages.ToList();
-            
+
+            //Lists for Report Viewer
+            List<SubstanceLazy> listReport2 = new List<SubstanceLazy>();
+            List<ValidationLazy> listReport6 = new List<ValidationLazy>();
+            List<ValidationLazy> listReport7 = new List<ValidationLazy>();
+            List<ValidationLazy> listReport8 = new List<ValidationLazy>();
+            List<ValidationLazy> listReport9 = new List<ValidationLazy>();
+            List<ValidationLazy> listReport10 = new List<ValidationLazy>();
+            List<ValidationLazy> listReport11 = new List<ValidationLazy>();
+            List<ValidationLazy> listReport12 = new List<ValidationLazy>();
+            List<Table15Row> listReport15 = new List<Table15Row>();
+            List<Table15Row> listReport16 = new List<Table15Row>();
 
             //Get all the records for this table (idSection)
             pModel.Comment = (myReport.comments == null) ? "no comment" : myReport.comments;
-            pModel.BlockerCount = records.Where(vm => vm.errorLevel == "BLOCKER").Count();
+            pModel.BlockerCount = records.Where(vm => vm.errorLevel == "BLOCKER").Count(); 
             pModel.WarningCount = records.Where(vm => vm.errorLevel == "WARNING").Count();
             pModel.DateOfSubmission = myReport.submissionDate;
             pModel.CompanyAdress = myReport.Companies.address;
@@ -242,13 +257,422 @@ namespace ODSForms.Controllers
                     Telephone = record.Telephone,
                     FaxNumber = record.FaxNumber,
                     Email = record.Email
-                };
+                };                
                 pModel.ContanctInfo.Add(contactRow);
 
             }
+            
+            var myModel = new Models.RunQAFormModel();
+            myModel = pModel;
+            myModel.CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId;
+            myModel.CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode;
+            myModel.CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName;
+            myModel.ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
+            myModel.Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear;
+            myModel.Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances;
+
+            // CompanyInfo table data load
+            UsesCompanyLazy companyDataForReport = new UsesCompanyLazy 
+            {
+                CompanyCountryCode = myModel.CompanyCode,
+                CompanyName = myModel.CompanyName,
+                CompanyAddress = myModel.CompanyAdress + " " + myModel.CompanyCity,
+                CompanyCountry = myModel.SelectedRole, //provisionally before class creation
+                CompanyId = Int32.Parse(myModel.Year) //provisionally before class creation
+            };
+            List<UsesCompanyLazy> companyDataForReportList = new List<UsesCompanyLazy>();
+            companyDataForReportList.Add(companyDataForReport);
+
+            // All tables data load for Report VIewer
+            if (myModel.Substances.Count > 0) 
+            {
+                foreach (SubstanceLazy substance in myModel.Substances)//table 2 list
+                {
+                    Objects.SubstanceLazy substanceToReport = new Objects.SubstanceLazy
+                    {
+                        Code = substance.Code,
+                        Id = substance.Id,
+                        Virgin = substance.Virgin
+                    };
+                    if (substance.Virgin)
+                    {
+                        substanceToReport.Code = substance.Code + " (Virgin)";
+                    }
+                    else
+                    {
+                        substanceToReport.Code = substance.Code + " (non-virgin)";
+                    }
+                    listReport2.Add(substanceToReport);
+                }
+                Objects.ValidationLazy rowReport = new Objects.ValidationLazy();
+                
+                foreach (var group in myModel.Validation.GroupBy(c => new { c.OrderInReport, c.SectionTitle }).OrderBy(o => o.Key.OrderInReport))//table 15 list
+                {
+                    bool providedCommentaries = false;
+                    switch (group.Key.OrderInReport)
+                    {
+                        case 6:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    rowReport = new Objects.ValidationLazy();
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                    var quantityNoDec = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
+                                    rowReport.Substance = row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    if ((row2.ErrCode.Equals("000604")))
+                                    {
+                                        if (row2.UseType == "lab use")
+                                        {
+                                            rowReport.Quantity = quantity;
+                                        }
+                                        else
+                                        {
+                                            rowReport.Quantity = quantityNoDec.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (row2.UseType == "lab use")
+                                        {
+                                            rowReport.Quantity = quantity + " (" + correctQuantity + ")";
+                                        }
+                                        else
+                                        {
+                                            rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
+                                        }
+                                    }
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message = row2.Message;
+                                    listReport6.Add(rowReport);
+                                }
+                            }
+                            //section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                            break;
+                        case 7:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    rowReport = new Objects.ValidationLazy();
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                    rowReport.Substance = row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    if (row2.UseType == "laboratory uses")
+                                    {
+                                        rowReport.Quantity = quantity + " (" + correctQuantity + ")";
+                                    }
+                                    else
+                                    {
+                                        rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
+                                    }
+                                    rowReport.SourceCountry = row2.SourceCountry;
+                                    rowReport.CustomsProcedure = row2.CustomsProcedure;
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message = row2.Message;
+                                    if ((row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703")) && (myModel.Comment == null || myModel.Comment == ""))
+                                    {
+                                        providedCommentaries = true;
+                                    }
+                                    listReport7.Add(rowReport);
+                                }
+                            }
+                            if (providedCommentaries)
+                            {
+                                //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+                            }
+                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT7 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                            break;
+                        case 8:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    rowReport = new Objects.ValidationLazy();
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                    var correctQuantityInt = (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
+                                    var quantityInt = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
+
+                                    rowReport.Substance =  row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    rowReport.Quantity = quantityInt + " (" + correctQuantityInt + ")";
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message = row2.Message;
+
+                                   
+                                    if ((row2.ErrCode == "000805" || row2.ErrCode == "000806"))
+                                    {
+                                        if (myModel.Comment == null || myModel.Comment == "")
+                                        {
+                                            providedCommentaries = true;
+                                        }
+                                    }
+                                    else if ((row2.ErrCode == "000801" || row2.ErrCode == "000802"))
+                                    {
+                                        if (myModel.Comment == null || myModel.Comment == "")
+                                        {
+                                            providedCommentaries = true;
+                                        }
+                                        rowReport.Comment = row2.Comment;
+                                    }
+                                    else
+                                    {
+                                        rowReport.Comment = row2.Comment;
+                                    }
+                                    listReport8.Add(rowReport);
+                                }
+                                
+                            }
+                            if (providedCommentaries)
+                            {
+                                rowReport.Comment = rowReport.Comment + Resources.Resource.prqa_checkFinalCommentaries;
+                            }
+                            //listReport8Prueba.Add(rowReport8);
+                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT8 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                            break;
+                        case 9:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    rowReport = new Objects.ValidationLazy();
+                                    var correctQuantity = "";
+                                    var quantity = "";
+
+                                    correctQuantity = (row2.CorrectQuantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    quantity = (row2.Quantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    rowReport.Substance = row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    rowReport.Quantity = quantity + " (" + correctQuantity + ")";
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message = row2.Message;
+                                    listReport9.Add(rowReport);
+                                }
+                            }
+                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT9 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                            break;
+                        case 10:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    rowReport = new Objects.ValidationLazy();
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                    rowReport.Substance = row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    if ((row2.ErrCode.Equals("001004")))
+                                    {
+                                        if (row2.UseType == "lab use")
+                                        {
+                                            rowReport.Quantity = quantity;
+                                        }
+                                        else
+                                        {
+                                            rowReport.Quantity = ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (row2.UseType == "lab use")
+                                        {
+                                            rowReport.Quantity = quantity + " (" + correctQuantity + ")";
+                                        }
+                                        else
+                                        {
+                                            rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
+                                        }
+                                    }
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message = row2.Message;
+                                    listReport10.Add(rowReport);
+                                }
+                            }
+                            //section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                            break;
+                        case 11:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    rowReport = new Objects.ValidationLazy();
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                    rowReport.Substance = row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    if (row2.UseType == "laboratory uses")
+                                    {
+                                        rowReport.Quantity = quantity + " (" + correctQuantity + ")";
+                                    }
+                                    else
+                                    {
+                                        rowReport.Quantity = ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (" + ((int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ")";
+                                    }
+                                    rowReport.DestinationCountry = row2.DestinationCountry;
+                                    rowReport.CustomsProcedure = row2.CustomsProcedure;
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message =row2.Message;
+                                    if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (myModel.Comment == null || myModel.Comment == ""))
+                                    {
+                                        providedCommentaries = true;
+                                    }
+                                    listReport11.Add(rowReport);
+                                }
+                            }
+                            if (providedCommentaries)
+                            {
+                                //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+                            }
+                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+                            break;
+                        case 12:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    Objects.ValidationLazy substanceToReport12 = new Objects.ValidationLazy();
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202"))
+                                    {
+                                        substanceToReport12.ErrCode = "None";
+                                        substanceToReport12.UseType = row2.UseType;
+                                        substanceToReport12.Quantity = "No quantity";
+                                    }
+                                    else
+                                    {
+                                        substanceToReport12.Substance = row2.Substance;
+                                        substanceToReport12.T12processComment = myModel.clearDescription(row2.UseType.Trim()) + ": " + row2.T12processComment;
+                                    }
+                                    if (row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204"))
+                                    {
+                                        if (row2.Table12Section.Equals("121"))
+                                        {
+                                            substanceToReport12.Quantity = "Emissions: " + quantity + " (" + correctQuantity + ")"; //Make-up
+                                        }
+                                        else
+                                        {
+                                            substanceToReport12.Quantity = "Make-up: " + quantity + " (" + correctQuantity + ")"; //Emissions
+                                        }
+                                    }
+                                    else if (row2.ErrCode.Equals("001205") || row2.ErrCode.Equals("001206"))
+                                    {
+                                        substanceToReport12.Quantity = "No quantity";
+                                    }
+                                    else if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208"))
+                                    {
+                                        substanceToReport12.Quantity = "Make-up =" + correctQuantity + "; Emissions =" + quantity;
+                                    }
+
+                                    substanceToReport12.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    substanceToReport12.Message = row2.Message;
+                                    listReport12.Add(substanceToReport12);
+                                }
+                            }
+                            break;
+                        case 15:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                Objects.Table15Row substanceToReport15 = new Objects.Table15Row();
+                                foreach (var substance in myModel.Substances)
+                                {
+                                    substanceToReport15 = new Objects.Table15Row();
+                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
+                                    if (row.Select(r => r.Substance.ToLower()).Contains(fullName))
+                                    {
+                                        var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
+                                        substanceToReport15.Code = fullName;
+                                        substanceToReport15.SumA += ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
+                                        substanceToReport15.SumB += ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
+                                        substanceToReport15.Total += ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1));
+                                        substanceToReport15.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
+                                    }
+                                }                              
+                                string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
+                                substanceToReport15.ErrorMessage = rowErrorM;
+                                string commentsTable3and14 = ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment);
+                                substanceToReport15.Comments = commentsTable3and14;
+                                listReport15.Add(substanceToReport15);
+                            }
+                            break;
+                        case 16:
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var substance in myModel.Substances)
+                                {
+                                    Objects.Table15Row substanceToReport16 = new Objects.Table15Row();
+                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
+                                    if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
+                                    {
+                                        var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
+                                        substanceToReport16.Code = fullName;
+
+                                        if ((Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0)
+                                        {
+                                            substanceToReport16.SumA += (decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                        else
+                                        {
+                                            substanceToReport16.SumA += (((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1))).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                        if ((Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0)
+                                        {
+                                            substanceToReport16.SumB += (decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                        else
+                                        {
+                                            substanceToReport16.SumB += (((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1))).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                        if (((Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0) || ((Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0))
+                                        {
+                                            substanceToReport16.Total += (decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                        else
+                                        {
+                                            substanceToReport16.Total += ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                        }
+                                    }
+                                    listReport16.Add(substanceToReport16);
+                                }
+                            }
+                            break;
+                        default:
+                            // code block
+                            break;
+                    }
+                }
+            }
+
+            //Report gen
+            ReportViewer reportViewer = new ReportViewer();
+            reportViewer.ProcessingMode = ProcessingMode.Local;
+            reportViewer.SizeToReportContent = true;
+            reportViewer.Width = Unit.Percentage(100);
+            reportViewer.Height = Unit.Percentage(100);
+            reportViewer.ZoomMode = ZoomMode.Percent;
+            reportViewer.ZoomPercent = 150;
+            //reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Objects\ReportContactInfo.rdlc";
+            reportViewer.LocalReport.ReportPath = Server.MapPath("~/Objects/ReportContactInfo.rdlc");
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetCompanyInfo", companyDataForReportList));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetContactInfo", contactRecords));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable6", listReport6));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable7", listReport7));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable8", listReport8));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable9", listReport9));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable10", listReport10));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable11", listReport11));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable12", listReport12));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetSubstances", listReport2));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable15", listReport15));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable16", listReport16));
+            ViewBag.ReportViewer = reportViewer;
             return pModel;
         }
-
+        
         private void loadExternalFiles()
         {
             loadLicenses();
@@ -440,466 +864,471 @@ namespace ODSForms.Controllers
             return Objects.HTTPCaller.callToSecureGet(url, getGingerSnap(), getBakerSesion());
         }
 
-        public ActionResult Export()
-        {
-            var myModel = new Models.RunQAFormModel
-            {
-                CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId,
-                CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode,
-                CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName,
-                ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId,
-                Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear,
-                Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances,
-            };
+        //public ActionResult Export()
+        //{//substances:
+        //    var myModel = new Models.RunQAFormModel
+        //    {
+        //        CompanyId = ((Objects.Traveler)Session["TRAVELER"]).CompanyId,
+        //        CompanyCode = ((Objects.Traveler)Session["TRAVELER"]).CompanyCode,
+        //        CompanyName = ((Objects.Traveler)Session["TRAVELER"]).CompanyName,
+        //        ReportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId,
+        //        Year = ((Objects.Traveler)Session["TRAVELER"]).ReportYear,
+        //        Substances = ((Objects.Traveler)Session["TRAVELER"]).Substances,
+        //    };
 
-            myModel = loadData(myModel);
+        //    myModel = loadData(myModel);
 
-            string htmlpathern = System.IO.File.ReadAllText(Server.MapPath("~/Content/pathernQA.txt"));
+        //    string htmlpathern = System.IO.File.ReadAllText(Server.MapPath("~/Content/pathernQA.txt"));
         
-            string html = "";
-            string section = "";
-            string sectionRows = "";
+        //    string html = "";
+        //    string section = "";
+        //    string sectionRows = "";
             
-            //Result
-            section = (myModel.BlockerCount != 0) ? ConstantsQA.blockerdesc : "";
-            section += "<ul><li>" + ((myModel.BlockerCount == 0)? ConstantsQA.cteNoBlocks: ConstantsQA.cteBlockFounds.Replace("{BlockerCount}", myModel.BlockerCount.ToString()));
-            section += "</li><li>" + ((myModel.WarningCount == 0) ? ConstantsQA.cteNoWarnings : ConstantsQA.cteWarningsFounds.Replace("{WarningCount}", myModel.WarningCount.ToString()));
-            section += "</li></ul>";
-            htmlpathern = htmlpathern.Replace("{Result}", section);
+        //    //Result
+        //    section = (myModel.BlockerCount != 0) ? ConstantsQA.blockerdesc : "";
+        //    section += "<ul><li>" + ((myModel.BlockerCount == 0)? ConstantsQA.cteNoBlocks: ConstantsQA.cteBlockFounds.Replace("{BlockerCount}", myModel.BlockerCount.ToString()));
+        //    section += "</li><li>" + ((myModel.WarningCount == 0) ? ConstantsQA.cteNoWarnings : ConstantsQA.cteWarningsFounds.Replace("{WarningCount}", myModel.WarningCount.ToString()));
+        //    section += "</li></ul>";
+        //    htmlpathern = htmlpathern.Replace("{Result}", section);
 
-            //Company
-            section = "";
-            sectionRows = "";
-            sectionRows += ConstantsQA.cteTR +ConstantsQA.cteTD + "ODS Number" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.CompanyCode + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Company Name" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.CompanyName + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Company Address" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.CompanyAdress + " " + myModel.CompanyCity + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}","2") + "&nbsp;" + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            //Contacts
-            //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "2") + "Contacts"  + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            foreach (var row in myModel.ContanctInfo)
-            {
-                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Contact Person" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.ContactPerson + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Phone Number" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.Telephone + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Fax Number" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.FaxNumber + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Email Address" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.Email + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            }
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "2") + "&nbsp;" + ConstantsQA.cteTDFin  + ConstantsQA.cteTRFin;
-            //Report
-            //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Status" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Status + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Activities" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.SelectedRole + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Transaction Year" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Year + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            if (myModel.CodStatus == Constants.cteSubmitted)
-            {
-                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Date of submision" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + ((myModel.DateOfSubmission.HasValue) ? myModel.DateOfSubmission.Value.ToString("yyyy-MM-dd") : "") + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            }
+        //    //Company
+        //    section = "";
+        //    sectionRows = "";
+        //    sectionRows += ConstantsQA.cteTR +ConstantsQA.cteTD + "ODS Number" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.CompanyCode + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Company Name" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.CompanyName + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Company Address" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.CompanyAdress + " " + myModel.CompanyCity + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}","2") + "&nbsp;" + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    //Contacts
+        //    //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "2") + "Contacts"  + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    foreach (var row in myModel.ContanctInfo)
+        //    {
+        //        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Contact Person" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.ContactPerson + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Phone Number" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.Telephone + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Fax Number" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.FaxNumber + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Email Address" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + row.Email + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    }
+        //    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "2") + "&nbsp;" + ConstantsQA.cteTDFin  + ConstantsQA.cteTRFin;
+        //    //Report
+        //    //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Status" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Status + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Report Activities" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.SelectedRole + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Transaction Year" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + myModel.Year + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    if (myModel.CodStatus == Constants.cteSubmitted)
+        //    {
+        //        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + "Date of submision" + ConstantsQA.cteTDFin + ConstantsQA.cteTD + ((myModel.DateOfSubmission.HasValue) ? myModel.DateOfSubmission.Value.ToString("yyyy-MM-dd") : "") + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    }
             
-            section = ConstantsQA.cteTable + ConstantsQA.cteHeadReport + ConstantsQA.cteTBody + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-            htmlpathern = htmlpathern.Replace("{TableReport}", section);
+        //    section = ConstantsQA.cteTable + ConstantsQA.cteHeadReport + ConstantsQA.cteTBody + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //    htmlpathern = htmlpathern.Replace("{TableReport}", section);
 
-            //Substances
-            section = "";
-            sectionRows = "";
-            foreach (var record in myModel.Substances)
-            {
-                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + record.Code + ((record.Virgin) ? " (virgin)" : " (non-virgin)") + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-            }
-            section = ConstantsQA.cteTable + ConstantsQA.cteHeadSubstances + ConstantsQA.cteTBody + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-            htmlpathern = htmlpathern.Replace("{TableSubstance}", section);
+        //    //Substances
+        //    section = "";
+        //    sectionRows = "";
+        //    foreach (var record in myModel.Substances)
+        //    {
+        //        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTD + record.Code + ((record.Virgin) ? " (virgin)" : " (non-virgin)") + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //    }
+        //    section = ConstantsQA.cteTable + ConstantsQA.cteHeadSubstances + ConstantsQA.cteTBody + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //    htmlpathern = htmlpathern.Replace("{TableSubstance}", section);
 
-            //blocker & warnings
-            section = "";
-            sectionRows = "";
-            foreach (var group in myModel.Validation.GroupBy(c => new { c.OrderInReport, c.SectionTitle }).OrderBy(o => o.Key.OrderInReport))//.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
-            {
-                section = "";
-                sectionRows = "";
-                bool providedCommentaries = false;
-                switch (group.Key.OrderInReport)
-                {
-                    case 6:
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                sectionRows += ConstantsQA.cteTR;
-                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                if ((row2.ErrCode.Equals("000604"))) {
-                                    if (row2.UseType == "lab use") {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + ConstantsQA.cteTDFin;
-                                    } else {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ConstantsQA.cteTDFin;
-                                    }
-                                } else {
-                                    if (row2.UseType == "lab use") {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                    } else {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")" + ConstantsQA.cteTDFin;
-                                    }
-                                }
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                            }
-                        }
-                        section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    case 7:
-                        foreach(var row in group.GroupBy(g => g.ErrCode)){
-                            foreach (var row2 in row) {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                sectionRows += ConstantsQA.cteTR;
-                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                if (row2.UseType == "laboratory uses")
-                                {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")" + ConstantsQA.cteTDFin;
-                                }
-                                else {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (long)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (long)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")" + ConstantsQA.cteTDFin;
-                                }
-                                sectionRows += ConstantsQA.cteTD + row2.SourceCountry+ ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure+ ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER")? " (Blocker)":" (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                                if((row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703")) && (myModel.Comment == null || myModel.Comment == ""))
-                                {
-                                    providedCommentaries = true; 
-                                }
-                            }
-                        }
-                        if (providedCommentaries)
-                        {
-                            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                        }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT7 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    case 8:
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                var correctQuantityInt = (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
-                                var quantityInt = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
+        //    //blocker & warnings
+        //    section = "";
+        //    sectionRows = "";
 
-                                sectionRows += ConstantsQA.cteTR;
-                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantityInt + " (" + correctQuantityInt + ")" + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+
+            
+
+
+        //    foreach (var group in myModel.Validation.GroupBy(c => new { c.OrderInReport, c.SectionTitle }).OrderBy(o => o.Key.OrderInReport))//.GroupBy(g => g.SectionTitle).OrderBy(g => Int32.Parse(g.Key.Substring(0, g.Key.IndexOf('.')))))
+        //    {
+        //        section = "";
+        //        sectionRows = "";
+        //        bool providedCommentaries = false;
+        //        switch (group.Key.OrderInReport)
+        //        {
+        //            case 6:
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    foreach (var row2 in row)
+        //                    {
+        //                        var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+        //                        var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                        if ((row2.ErrCode.Equals("000604"))) {
+        //                            if (row2.UseType == "lab use") {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + ConstantsQA.cteTDFin;
+        //                            } else {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + ConstantsQA.cteTDFin;
+        //                            }
+        //                        } else {
+        //                            if (row2.UseType == "lab use") {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                            } else {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+        //                            }
+        //                        }
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                    }
+        //                }
+        //                section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            case 7:
+        //                foreach(var row in group.GroupBy(g => g.ErrCode)){
+        //                    foreach (var row2 in row) {
+        //                        var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+        //                        var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                        if (row2.UseType == "laboratory uses")
+        //                        {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                        }
+        //                        else {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+        //                        }
+        //                        sectionRows += ConstantsQA.cteTD + row2.SourceCountry+ ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure+ ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER")? " (Blocker)":" (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                        if((row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703")) && (myModel.Comment == null || myModel.Comment == ""))
+        //                        {
+        //                            providedCommentaries = true; 
+        //                        }
+        //                    }
+        //                }
+        //                if (providedCommentaries)
+        //                {
+        //                    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //                }
+        //                section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT7 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            case 8:
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    foreach (var row2 in row)
+        //                    {
+        //                        var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+        //                        var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+        //                        var correctQuantityInt = (int)(Decimal.Parse(correctQuantity) / 1);
+        //                        var quantityInt = (int)(Decimal.Parse(quantity) / 1);
+
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantityInt + " (" + correctQuantityInt + ")" + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
                                 
-                                sectionRows += ConstantsQA.cteTD;
-                                //if ((row2.ErrCode == "000805" || row2.ErrCode == "000806") && (row2.Comment == null || row2.Comment == "") && (myModel.Comment == null || myModel.Comment == ""))
-                                if ((row2.ErrCode == "000805" || row2.ErrCode == "000806")) {
-                                    if (myModel.Comment == null || myModel.Comment == "") {
-                                        providedCommentaries = true;
-                                    }
-                                }
-                                else if ((row2.ErrCode == "000801" || row2.ErrCode == "000802")) {
-                                    if (myModel.Comment == null || myModel.Comment == "") {
-                                        providedCommentaries = true;
-                                    }
-                                    sectionRows += row2.Comment;
-                                }
-                                else {
-                                    sectionRows += row2.Comment;
-                                }
-                                sectionRows += ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                            }
-                        }
-                        if (providedCommentaries) {
-                            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}","6") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                        }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT8 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    case 9:
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                var correctQuantity = "";
-                                var quantity = "";
+        //                        sectionRows += ConstantsQA.cteTD;
+        //                        //if ((row2.ErrCode == "000805" || row2.ErrCode == "000806") && (row2.Comment == null || row2.Comment == "") && (myModel.Comment == null || myModel.Comment == ""))
+        //                        if ((row2.ErrCode == "000805" || row2.ErrCode == "000806")) {
+        //                            if (myModel.Comment == null || myModel.Comment == "") {
+        //                                providedCommentaries = true;
+        //                            }
+        //                        }
+        //                        else if ((row2.ErrCode == "000801" || row2.ErrCode == "000802")) {
+        //                            if (myModel.Comment == null || myModel.Comment == "") {
+        //                                providedCommentaries = true;
+        //                            }
+        //                            sectionRows += row2.Comment;
+        //                        }
+        //                        else {
+        //                            sectionRows += row2.Comment;
+        //                        }
+        //                        sectionRows += ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                    }
+        //                }
+        //                if (providedCommentaries) {
+        //                    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}","6") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //                }
+        //                section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT8 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            case 9:
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    foreach (var row2 in row)
+        //                    {
+        //                        var correctQuantity = "";
+        //                        var quantity = "";
 
-                                correctQuantity = (row2.CorrectQuantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                                quantity = (row2.Quantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                                sectionRows += ConstantsQA.cteTR;
-                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                /*if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
-                                {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                }
-                                else
-                                {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + correctQuantity + " (" + quantity + ")" + ConstantsQA.cteTDFin;
-                                }*/
-                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                            }
-                        }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT9 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    case 10:
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                sectionRows += ConstantsQA.cteTR;
-                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                if ((row2.ErrCode.Equals("001004")))
-                                {
-                                    if (row2.UseType == "lab use")
-                                    {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + ConstantsQA.cteTDFin;
-                                    }
-                                    else
-                                    {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ConstantsQA.cteTDFin;
-                                    }
-                                }
-                                else
-                                {
-                                    if (row2.UseType == "lab use")
-                                    {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                    }
-                                    else
-                                    {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")" + ConstantsQA.cteTDFin;
-                                    }
-                                }
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                            }
-                        }
-                        section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    case 11:
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
-                                sectionRows += ConstantsQA.cteTR;
-                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                if (row2.UseType == "laboratory uses")
-                                {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                }
-                                else
-                                {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (" + ((int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ")" + ConstantsQA.cteTDFin;
-                                }
-                                sectionRows += ConstantsQA.cteTD + row2.DestinationCountry + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                                if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (myModel.Comment == null || myModel.Comment == ""))
-                                {
-                                    providedCommentaries = true;
-                                }
-                            }
-                        }
-                        if (providedCommentaries)
-                        {
-                            sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                        }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    case 12:
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                                sectionRows += ConstantsQA.cteTR;
-                                if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202")) {
-                                    sectionRows += ConstantsQA.cteTD + "None" + ConstantsQA.cteTDFin;
-                                    sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + ">No quantity" + ConstantsQA.cteTDFin;
-                                }
-                                else {
-                                    sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                    sectionRows += ConstantsQA.cteTD + myModel.clearDescription(row2.UseType.Trim()) + ": " + row2.T12processComment +  ConstantsQA.cteTDFin;
-                                }
-                                if (row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) {
-                                    if (row2.Table12Section.Equals("121"))
-                                    {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "Make-up: " + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                    }
-                                    else {
-                                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "Emissions: " + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                    }
-                                }
-                                else if (row2.ErrCode.Equals("001205") || row2.ErrCode.Equals("001206")) {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "No quantity" + ConstantsQA.cteTDFin;
-                                }
-                                else if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208")) {
-                                    sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "Make-up =" + correctQuantity + "; Emissions =" + quantity + ConstantsQA.cteTDFin;
-                                }
+        //                        correctQuantity = (row2.CorrectQuantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString();
+        //                        quantity = (row2.Quantity.StartsWith("-")) ? "0" : ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString();
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                        /*if (row2.ErrCode.Equals("090801") || row2.ErrCode.Equals("090802"))
+        //                        {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                        }
+        //                        else
+        //                        {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + correctQuantity + " (" + quantity + ")" + ConstantsQA.cteTDFin;
+        //                        }*/
+        //                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                    }
+        //                }
+        //                section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT9 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            case 10:
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    foreach (var row2 in row)
+        //                    {
+        //                        var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+        //                        var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                        if ((row2.ErrCode.Equals("001004")))
+        //                        {
+        //                            if (row2.UseType == "lab use")
+        //                            {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + ConstantsQA.cteTDFin;
+        //                            }
+        //                            else
+        //                            {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + ConstantsQA.cteTDFin;
+        //                            }
+        //                        }
+        //                        else
+        //                        {
+        //                            if (row2.UseType == "lab use")
+        //                            {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                            }
+        //                            else
+        //                            {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + (int)(Decimal.Parse(quantity) / 1) + " (" + (int)(Decimal.Parse(correctQuantity) / 1) + ")" + ConstantsQA.cteTDFin;
+        //                            }
+        //                        }
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                    }
+        //                }
+        //                section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            case 11:
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    foreach (var row2 in row)
+        //                    {
+        //                        var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+        //                        var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                        if (row2.UseType == "laboratory uses")
+        //                        {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                        }
+        //                        else
+        //                        {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + ((int)(Decimal.Parse(quantity) / 1)).ToString() + " (" + ((int)(Decimal.Parse(correctQuantity) / 1)).ToString() + ")" + ConstantsQA.cteTDFin;
+        //                        }
+        //                        sectionRows += ConstantsQA.cteTD + row2.DestinationCountry + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.CustomsProcedure + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                        if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (myModel.Comment == null || myModel.Comment == ""))
+        //                        {
+        //                            providedCommentaries = true;
+        //                        }
+        //                    }
+        //                }
+        //                if (providedCommentaries)
+        //                {
+        //                    sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //                }
+        //                section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            case 12:
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    foreach (var row2 in row)
+        //                    {
+        //                        var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString();
+        //                        var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString();
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        if (row2.ErrCode.Equals("001201") || row2.ErrCode.Equals("001202")) {
+        //                            sectionRows += ConstantsQA.cteTD + "None" + ConstantsQA.cteTDFin;
+        //                            sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + ">No quantity" + ConstantsQA.cteTDFin;
+        //                        }
+        //                        else {
+        //                            sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                            sectionRows += ConstantsQA.cteTD + myModel.clearDescription(row2.UseType.Trim()) + ": " + row2.T12processComment +  ConstantsQA.cteTDFin;
+        //                        }
+        //                        if (row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204")) {
+        //                            if (row2.Table12Section.Equals("121"))
+        //                            {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "Make-up: " + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                            }
+        //                            else {
+        //                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "Emissions: " + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                            }
+        //                        }
+        //                        else if (row2.ErrCode.Equals("001205") || row2.ErrCode.Equals("001206")) {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "No quantity" + ConstantsQA.cteTDFin;
+        //                        }
+        //                        else if (row2.ErrCode.Equals("001207") || row2.ErrCode.Equals("001208")) {
+        //                            sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + "Make-up =" + correctQuantity + "; Emissions =" + quantity + ConstantsQA.cteTDFin;
+        //                        }
                                     
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                            }
-                        }
-                        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + "Comments: " + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                        sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + group.FirstOrDefault().Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", ConstantsQA.cteNewlabelT12) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", Resources.Resource.p12_h2) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                    }
+        //                }
+        //                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + "Comments: " + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //                sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "5") + group.FirstOrDefault().Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //                section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", ConstantsQA.cteNewlabelT12) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", Resources.Resource.p12_h2) + ConstantsQA.cteTBody + ConstantsQA.cteColsT12 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
 
-                        break;
-                    case 15:
-                        int colspanN2 = group.GroupBy(g => g.ErrCode).Max().Count();
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            string rowCabecera = "";
-                            string rowSumA = "";
-                            string rowSumB = "";
-                            string rowTotal = "";
-                            string rowError = "";
+        //                break;
+        //            case 15:
+        //                int colspanN2 = group.GroupBy(g => g.ErrCode).Max().Count();
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    string rowCabecera = "";
+        //                    string rowSumA = "";
+        //                    string rowSumB = "";
+        //                    string rowTotal = "";
+        //                    string rowError = "";
 
-                            foreach (var substance in myModel.Substances)
-                            {
-                                //string sectionRowsTitle = "";
-                                string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
-                                if (row.Select(r => r.Substance.ToLower()).Contains(fullName))
-                                {
-                                    var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
-                                    rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                    rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")" + ConstantsQA.cteTDFin;
-                                }
-                            }
+        //                    foreach (var substance in myModel.Substances)
+        //                    {
+        //                        //string sectionRowsTitle = "";
+        //                        string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
+        //                        if (row.Select(r => r.Substance.ToLower()).Contains(fullName))
+        //                        {
+        //                            var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
+        //                            rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                            rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString() + ConstantsQA.cteTDFin;
+        //                            rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString() + ConstantsQA.cteTDFin;
+        //                            rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)) / 1)).ToString() + ConstantsQA.cteTDFin;
+        //                            rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")" + ConstantsQA.cteTDFin;
+        //                        }
+        //                    }
 
-                            rowCabecera = ConstantsQA.cteTR + ConstantsQA.cte15CabTD + rowCabecera + ConstantsQA.cteTRFin;
-                            rowSumA = ConstantsQA.cteTR + ConstantsQA.cte15CabATD + rowSumA + ConstantsQA.cteTRFin;
-                            rowSumB = ConstantsQA.cteTR + ConstantsQA.cte15CabBTD + rowSumB + ConstantsQA.cteTRFin;
-                            rowTotal = ConstantsQA.cteTR + ConstantsQA.cte15CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
-                            rowError = ConstantsQA.cteTR + ConstantsQA.cte15CabErrorTD + rowError + ConstantsQA.cteTRFin;
-                            string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
-                            rowErrorM = ConstantsQA.cteTR + ConstantsQA.cte16CabErrorMTD + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN2.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                            string commentsTable3and14 = ConstantsQA.cteCommentsDestructionTD.Replace("{Cols}", "Comments" ).Replace("{Comment}", ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment) );
-                            commentsTable3and14 = ConstantsQA.cteTR + ConstantsQA.cteCabCommentsDestructionTD + commentsTable3and14 + ConstantsQA.cteTRFin;
-                            sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM+ commentsTable3and14;
-                        }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN2 + 1).ToString()).Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT15 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    case 16:
-                        int colspanN = group.GroupBy(g => g.ErrCode).Max().Count();
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            string rowCabecera = "";
-                            string rowSumA = "";
-                            string rowSumB = "";
-                            string rowTotal = "";
-                            string rowError = "";
+        //                    rowCabecera = ConstantsQA.cteTR + ConstantsQA.cte15CabTD + rowCabecera + ConstantsQA.cteTRFin;
+        //                    rowSumA = ConstantsQA.cteTR + ConstantsQA.cte15CabATD + rowSumA + ConstantsQA.cteTRFin;
+        //                    rowSumB = ConstantsQA.cteTR + ConstantsQA.cte15CabBTD + rowSumB + ConstantsQA.cteTRFin;
+        //                    rowTotal = ConstantsQA.cteTR + ConstantsQA.cte15CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
+        //                    rowError = ConstantsQA.cteTR + ConstantsQA.cte15CabErrorTD + rowError + ConstantsQA.cteTRFin;
+        //                    string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
+        //                    rowErrorM = ConstantsQA.cteTR + ConstantsQA.cte16CabErrorMTD + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN2.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //                    string commentsTable3and14 = ConstantsQA.cteCommentsDestructionTD.Replace("{Cols}", "Comments" ).Replace("{Comment}", ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment) );
+        //                    commentsTable3and14 = ConstantsQA.cteTR + ConstantsQA.cteCabCommentsDestructionTD + commentsTable3and14 + ConstantsQA.cteTRFin;
+        //                    sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM+ commentsTable3and14;
+        //                }
+        //                section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN2 + 1).ToString()).Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT15 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            case 16:
+        //                int colspanN = group.GroupBy(g => g.ErrCode).Max().Count();
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    string rowCabecera = "";
+        //                    string rowSumA = "";
+        //                    string rowSumB = "";
+        //                    string rowTotal = "";
+        //                    string rowError = "";
 
-                            foreach (var substance in myModel.Substances)
-                            {
-                                //string sectionRowsTitle = "";
-                                string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
-                                if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
-                                {
-                                    var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
-                                    rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                    foreach (var substance in myModel.Substances)
+        //                    {
+        //                        //string sectionRowsTitle = "";
+        //                        string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
+        //                        if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
+        //                        {
+        //                            var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
+        //                            rowCabecera += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
                                     
-                                    if ( (Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0 )
-                                    {
-                                        rowSumA += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    }
-                                    else
-                                    {
-                                        rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    }
-                                    if ( (Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0 )
-                                    {
-                                        rowSumB += ConstantsQA.cteTD + (decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    }
-                                    else
-                                    {
-                                        rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    }
+        //                            if ( (Decimal.Parse(row2.Quantity) % 1) != 0 )
+        //                            {
+        //                                rowSumA += ConstantsQA.cteTD + decimal.Parse(row2.Quantity) + ConstantsQA.cteTDFin;
+        //                            }
+        //                            else
+        //                            {
+        //                                rowSumA += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString() + ConstantsQA.cteTDFin;
+        //                            }
+        //                            if ( (Decimal.Parse(row2.CorrectQuantity) % 1) != 0 )
+        //                            {
+        //                                rowSumB += ConstantsQA.cteTD + decimal.Parse(row2.CorrectQuantity) + ConstantsQA.cteTDFin;
+        //                            }
+        //                            else
+        //                            {
+        //                                rowSumB += ConstantsQA.cteTD + ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString() + ConstantsQA.cteTDFin;
+        //                            }
 
-                                    //if ( (row2.CorrectQuantity != "0" && !row2.CorrectQuantity.Split('.')[1].Contains("0000000")) || (row2.Quantity != "0" && !row2.Quantity.Split('.')[1].Contains("0000000")) )
-                                    if ( ((Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0) || ((Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) % 1) != 0) )
-                                    {
-                                        rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    }
-                                    else
-                                    {
-                                        rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ConstantsQA.cteTDFin;
-                                    }
+        //                            //if ( (row2.CorrectQuantity != "0" && !row2.CorrectQuantity.Split('.')[1].Contains("0000000")) || (row2.Quantity != "0" && !row2.Quantity.Split('.')[1].Contains("0000000")) )
+        //                            if ( ((Decimal.Parse(row2.CorrectQuantity) % 1) != 0) || ((Decimal.Parse(row2.Quantity) % 1) != 0) )
+        //                            {
+        //                                rowTotal += ConstantsQA.cteTD + (decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)) + ConstantsQA.cteTDFin;
+        //                            }
+        //                            else
+        //                            {
+        //                                rowTotal += ConstantsQA.cteTD + ((int)((decimal.Parse(row2.Quantity) - decimal.Parse(row2.CorrectQuantity)) / 1)).ToString() + ConstantsQA.cteTDFin;
+        //                            }
                                     
-                                    rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() +")" + ConstantsQA.cteTDFin;
-                                }
-                            }
+        //                            rowError += ConstantsQA.cteTD + row2.ErrCode + " (" + row2.ErrLevel.ToLower() +")" + ConstantsQA.cteTDFin;
+        //                        }
+        //                    }
 
-                            rowCabecera = ConstantsQA.cteTR + ConstantsQA.cte16CabTD + rowCabecera + ConstantsQA.cteTRFin;
-                            rowSumA =  ConstantsQA.cteTR + ConstantsQA.cte16CabATD + rowSumA + ConstantsQA.cteTRFin;
-                            rowSumB =  ConstantsQA.cteTR + ConstantsQA.cte16CabBTD + rowSumB + ConstantsQA.cteTRFin;
-                            rowTotal = ConstantsQA.cteTR + ConstantsQA.cte16CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
-                            rowError = ConstantsQA.cteTR + ConstantsQA.cte16CabErrorTD + rowError + ConstantsQA.cteTRFin;
-                            string rowErrorM = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend: "");
-                            rowErrorM =ConstantsQA.cteTR + ConstantsQA.cte16CabErrorMTD + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
+        //                    rowCabecera = ConstantsQA.cteTR + ConstantsQA.cte16CabTD + rowCabecera + ConstantsQA.cteTRFin;
+        //                    rowSumA =  ConstantsQA.cteTR + ConstantsQA.cte16CabATD + rowSumA + ConstantsQA.cteTRFin;
+        //                    rowSumB =  ConstantsQA.cteTR + ConstantsQA.cte16CabBTD + rowSumB + ConstantsQA.cteTRFin;
+        //                    rowTotal = ConstantsQA.cteTR + ConstantsQA.cte16CabTotalTD + rowTotal + ConstantsQA.cteTRFin;
+        //                    rowError = ConstantsQA.cteTR + ConstantsQA.cte16CabErrorTD + rowError + ConstantsQA.cteTRFin;
+        //                    string rowErrorM = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend: "");
+        //                    rowErrorM =ConstantsQA.cteTR + ConstantsQA.cte16CabErrorMTD + ConstantsQA.cteTDSpan.Replace("{Span}", colspanN.ToString()) + rowErrorM + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
                             
-                            sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM;
-                        }
-                        section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN+1).ToString()).Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT16 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                    default:
-                        foreach (var row in group.GroupBy(g => g.ErrCode))
-                        {
-                            foreach (var row2 in row)
-                            {
-                                var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                                var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                                sectionRows += ConstantsQA.cteTR;
-                                sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
-                                sectionRows += ConstantsQA.cteTRFin;
-                            }
-                        }
-                        section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-                        break;
-                }
-                html += section;
-            }
-            string rowComment = ConstantsQA.cteTable + ConstantsQA.cteHeadComments;
-            rowComment += ConstantsQA.cteTBody + ConstantsQA.cteTR + ConstantsQA.cteTD + myModel.Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
-            html += rowComment;
-            htmlpathern = htmlpathern.Replace("{errorTableBody}", html);
+        //                    sectionRows = rowCabecera + rowSumA + rowSumB + rowTotal + rowError + rowErrorM;
+        //                }
+        //                section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", (colspanN+1).ToString()).Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT16 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //            default:
+        //                foreach (var row in group.GroupBy(g => g.ErrCode))
+        //                {
+        //                    foreach (var row2 in row)
+        //                    {
+        //                        var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.CorrectQuantity) / 1)).ToString();
+        //                        var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity) / 1)).ToString();
+        //                        sectionRows += ConstantsQA.cteTR;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Substance + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.UseType + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTDClassed.Replace("{Class}", row2.ErrLevel) + quantity + " (" + correctQuantity + ")" + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)") + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTD + row2.Message + ConstantsQA.cteTDFin;
+        //                        sectionRows += ConstantsQA.cteTRFin;
+        //                    }
+        //                }
+        //                section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //                break;
+        //        }
+        //        html += section;
+        //    }
+        //    string rowComment = ConstantsQA.cteTable + ConstantsQA.cteHeadComments;
+        //    rowComment += ConstantsQA.cteTBody + ConstantsQA.cteTR + ConstantsQA.cteTD + myModel.Comment + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
+        //    html += rowComment;
+        //    htmlpathern = htmlpathern.Replace("{errorTableBody}", html);
 
-            PdfDocument pdfDocument = new PdfDocument();
-            PdfDocument pdf = PdfGenerator.GeneratePdf(htmlpathern, PageSize.A4, 70);
-            MemoryStream stream = new MemoryStream();
-            pdf.Save(stream, false);
-            stream.Position = 0;
-            return File(stream, "application/pdf", "Ozone_Depleting_SubstancesQAResult.pdf");
-        }
+        //    PdfDocument pdfDocument = new PdfDocument();
+        //    PdfDocument pdf = PdfGenerator.GeneratePdf(htmlpathern, PageSize.A4, 70);
+        //    MemoryStream stream = new MemoryStream();
+        //    pdf.Save(stream, false);
+        //    stream.Position = 0;
+        //    return File(stream, "application/pdf", "Ozone_Depleting_SubstancesQAResult.pdf");
+        //}
 
 
         public ActionResult Save(FormCollection pForm)
