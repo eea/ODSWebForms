@@ -336,7 +336,8 @@ namespace ODSForms.Objects
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
                                     myElement.col = i; 
-                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.quantity = (quantity.SelectSingleNode("Value").InnerText.Replace(",", ".") == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText.Replace(",", "."));
                                     records.Add(myElement);
                                     //db.ReportSubstances.Add(myElement);
                                 }
@@ -453,7 +454,8 @@ namespace ODSForms.Objects
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
                                         myElement.col = i;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText.Replace(",", ".") == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText.Replace(",", "."));
                                         myElement.company = company;
                                         records.Add(myElement);
                                     }
@@ -625,7 +627,8 @@ namespace ODSForms.Objects
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
                                         myElement.col = i;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText.Replace(",", ".") == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText.Replace(",", "."));
                                         myElement.company = company;
                                         db.ReportSubstances.Add(myElement);
                                     }
@@ -719,7 +722,8 @@ namespace ODSForms.Objects
                                         myElement.idSubstance = substance;
                                         myElement.col = i;
                                         myElement.country = country;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText.Replace(",", ".") == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText.Replace(",", "."));
                                         myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
                                         records.Add(myElement);
                                         
@@ -976,7 +980,8 @@ namespace ODSForms.Objects
                                         myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                         myElement.idSubstance = substance;
                                         myElement.col = i;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText.Replace(",", ".") == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText.Replace(",", "."));
                                         myElement.company = company;
                                         //db.ReportSubstances.Add(myElement);
                                         records.Add(myElement);
@@ -1071,7 +1076,8 @@ namespace ODSForms.Objects
                                         myElement.idSubstance = substance;
                                         myElement.country = country;
                                         myElement.customProcedure = element.SelectSingleNode("CustomsProcedure").InnerText;
-                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                        myElement.quantity = (quantity.SelectSingleNode("Value").InnerText.Replace(",", ".") == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText.Replace(",", "."));
                                         records.Add(myElement);
                                         
                                     }
