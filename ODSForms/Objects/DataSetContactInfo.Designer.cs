@@ -46,6 +46,10 @@ namespace ODSForms.Objects {
         
         private _10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__DataTable _table10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__;
         
+        private ResultDataTable tableResult;
+        
+        private Comments_of_the_Finish_tableDataTable tableComments_of_the_Finish_table;
+        
         private global::System.Data.SchemaSerializationMode _schemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -106,6 +110,12 @@ namespace ODSForms.Objects {
                 }
                 if ((ds.Tables["10. Placing on the EU market during the reporting year (sales etc.)"] != null)) {
                     base.Tables.Add(new _10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__DataTable(ds.Tables["10. Placing on the EU market during the reporting year (sales etc.)"]));
+                }
+                if ((ds.Tables["Result"] != null)) {
+                    base.Tables.Add(new ResultDataTable(ds.Tables["Result"]));
+                }
+                if ((ds.Tables["Comments of the Finish table"] != null)) {
+                    base.Tables.Add(new Comments_of_the_Finish_tableDataTable(ds.Tables["Comments of the Finish table"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -237,6 +247,26 @@ namespace ODSForms.Objects {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public ResultDataTable Result {
+            get {
+                return this.tableResult;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public Comments_of_the_Finish_tableDataTable Comments_of_the_Finish_table {
+            get {
+                return this.tableComments_of_the_Finish_table;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         [global::System.ComponentModel.BrowsableAttribute(true)]
         [global::System.ComponentModel.DesignerSerializationVisibilityAttribute(global::System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public override global::System.Data.SchemaSerializationMode SchemaSerializationMode {
@@ -334,6 +364,12 @@ namespace ODSForms.Objects {
                 }
                 if ((ds.Tables["10. Placing on the EU market during the reporting year (sales etc.)"] != null)) {
                     base.Tables.Add(new _10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__DataTable(ds.Tables["10. Placing on the EU market during the reporting year (sales etc.)"]));
+                }
+                if ((ds.Tables["Result"] != null)) {
+                    base.Tables.Add(new ResultDataTable(ds.Tables["Result"]));
+                }
+                if ((ds.Tables["Comments of the Finish table"] != null)) {
+                    base.Tables.Add(new Comments_of_the_Finish_tableDataTable(ds.Tables["Comments of the Finish table"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -434,6 +470,18 @@ namespace ODSForms.Objects {
                     this._table10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__.InitVars();
                 }
             }
+            this.tableResult = ((ResultDataTable)(base.Tables["Result"]));
+            if ((initTable == true)) {
+                if ((this.tableResult != null)) {
+                    this.tableResult.InitVars();
+                }
+            }
+            this.tableComments_of_the_Finish_table = ((Comments_of_the_Finish_tableDataTable)(base.Tables["Comments of the Finish table"]));
+            if ((initTable == true)) {
+                if ((this.tableComments_of_the_Finish_table != null)) {
+                    this.tableComments_of_the_Finish_table.InitVars();
+                }
+            }
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -466,6 +514,10 @@ namespace ODSForms.Objects {
             base.Tables.Add(this._table6__Quantities_received_from_undertakings_in_the_EU__e_g__purchases_);
             this._table10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__ = new _10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__DataTable();
             base.Tables.Add(this._table10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__);
+            this.tableResult = new ResultDataTable();
+            base.Tables.Add(this.tableResult);
+            this.tableComments_of_the_Finish_table = new Comments_of_the_Finish_tableDataTable();
+            base.Tables.Add(this.tableComments_of_the_Finish_table);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -531,6 +583,18 @@ namespace ODSForms.Objects {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         private bool ShouldSerialize_10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        private bool ShouldSerializeResult() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        private bool ShouldSerializeComments_of_the_Finish_table() {
             return false;
         }
         
@@ -621,6 +685,12 @@ namespace ODSForms.Objects {
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         public delegate void _10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__RowChangeEventHandler(object sender, _10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__RowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        public delegate void ResultRowChangeEventHandler(object sender, ResultRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        public delegate void Comments_of_the_Finish_tableRowChangeEventHandler(object sender, Comments_of_the_Finish_tableRowChangeEvent e);
         
         /// <summary>
         ///Represents the strongly named DataTable class.
@@ -997,6 +1067,8 @@ namespace ODSForms.Objects {
             
             private global::System.Data.DataColumn columnMessage;
             
+            private global::System.Data.DataColumn columnContainment;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public _8__Total_StocksDataTable() {
@@ -1096,6 +1168,14 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn ContainmentColumn {
+                get {
+                    return this.columnContainment;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1131,7 +1211,7 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public _8__Total_StocksRow Add_8__Total_StocksRow(string Substance, string UseType, string Quantity, string ErrCode, string ErrorMessage, string Comment, string CorrectQuantity, string Message) {
+            public _8__Total_StocksRow Add_8__Total_StocksRow(string Substance, string UseType, string Quantity, string ErrCode, string ErrorMessage, string Comment, string CorrectQuantity, string Message, string Containment) {
                 _8__Total_StocksRow row_8__Total_StocksRow = ((_8__Total_StocksRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Substance,
@@ -1141,7 +1221,8 @@ namespace ODSForms.Objects {
                         ErrorMessage,
                         Comment,
                         CorrectQuantity,
-                        Message};
+                        Message,
+                        Containment};
                 row_8__Total_StocksRow.ItemArray = columnValuesArray;
                 this.Rows.Add(row_8__Total_StocksRow);
                 return row_8__Total_StocksRow;
@@ -1172,6 +1253,7 @@ namespace ODSForms.Objects {
                 this.columnComment = base.Columns["Comment"];
                 this.columnCorrectQuantity = base.Columns["CorrectQuantity"];
                 this.columnMessage = base.Columns["Message"];
+                this.columnContainment = base.Columns["Containment"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1193,6 +1275,8 @@ namespace ODSForms.Objects {
                 base.Columns.Add(this.columnCorrectQuantity);
                 this.columnMessage = new global::System.Data.DataColumn("Message", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnMessage);
+                this.columnContainment = new global::System.Data.DataColumn("Containment", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnContainment);
                 this.ExtendedProperties.Add("Generator_TableVarName", "_table8__Total_Stocks");
                 this.ExtendedProperties.Add("Generator_UserTableName", "8. Total Stocks");
             }
@@ -1597,6 +1681,8 @@ namespace ODSForms.Objects {
             
             private global::System.Data.DataColumn columnCustomsProcedure;
             
+            private global::System.Data.DataColumn columnContainment;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public _7__Total_imports_from_countries_or_territories_outside_EUDataTable() {
@@ -1712,6 +1798,14 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn ContainmentColumn {
+                get {
+                    return this.columnContainment;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1747,7 +1841,7 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public _7__Total_imports_from_countries_or_territories_outside_EURow Add_7__Total_imports_from_countries_or_territories_outside_EURow(string Substance, string UseType, string Quantity, string ErrCode, string ErrorMessage, string Comment, string CorrectQuantity, string Message, string SourceCountry, string CustomsProcedure) {
+            public _7__Total_imports_from_countries_or_territories_outside_EURow Add_7__Total_imports_from_countries_or_territories_outside_EURow(string Substance, string UseType, string Quantity, string ErrCode, string ErrorMessage, string Comment, string CorrectQuantity, string Message, string SourceCountry, string CustomsProcedure, string Containment) {
                 _7__Total_imports_from_countries_or_territories_outside_EURow row_7__Total_imports_from_countries_or_territories_outside_EURow = ((_7__Total_imports_from_countries_or_territories_outside_EURow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Substance,
@@ -1759,7 +1853,8 @@ namespace ODSForms.Objects {
                         CorrectQuantity,
                         Message,
                         SourceCountry,
-                        CustomsProcedure};
+                        CustomsProcedure,
+                        Containment};
                 row_7__Total_imports_from_countries_or_territories_outside_EURow.ItemArray = columnValuesArray;
                 this.Rows.Add(row_7__Total_imports_from_countries_or_territories_outside_EURow);
                 return row_7__Total_imports_from_countries_or_territories_outside_EURow;
@@ -1792,6 +1887,7 @@ namespace ODSForms.Objects {
                 this.columnMessage = base.Columns["Message"];
                 this.columnSourceCountry = base.Columns["SourceCountry"];
                 this.columnCustomsProcedure = base.Columns["CustomsProcedure"];
+                this.columnContainment = base.Columns["Containment"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1817,6 +1913,8 @@ namespace ODSForms.Objects {
                 base.Columns.Add(this.columnSourceCountry);
                 this.columnCustomsProcedure = new global::System.Data.DataColumn("CustomsProcedure", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCustomsProcedure);
+                this.columnContainment = new global::System.Data.DataColumn("Containment", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnContainment);
                 this.ExtendedProperties.Add("Generator_TableVarName", "_table7__Total_imports_from_countries_or_territories_outside_EU");
                 this.ExtendedProperties.Add("Generator_UserTableName", "7. Total imports from countries or territories outside EU");
             }
@@ -2349,6 +2447,8 @@ namespace ODSForms.Objects {
             
             private global::System.Data.DataColumn columnDestinationCountry;
             
+            private global::System.Data.DataColumn columnContainment;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public _11__Exports_to_countries_and_territories_outside_EUDataTable() {
@@ -2472,6 +2572,14 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn ContainmentColumn {
+                get {
+                    return this.columnContainment;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2507,7 +2615,7 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public _11__Exports_to_countries_and_territories_outside_EURow Add_11__Exports_to_countries_and_territories_outside_EURow(string Substance, string UseType, string Quantity, string ErrCode, string ErrorMessage, string Comment, string CorrectQuantity, string Message, string SourceCountry, string CustomsProcedure, string DestinationCountry) {
+            public _11__Exports_to_countries_and_territories_outside_EURow Add_11__Exports_to_countries_and_territories_outside_EURow(string Substance, string UseType, string Quantity, string ErrCode, string ErrorMessage, string Comment, string CorrectQuantity, string Message, string SourceCountry, string CustomsProcedure, string DestinationCountry, string Containment) {
                 _11__Exports_to_countries_and_territories_outside_EURow row_11__Exports_to_countries_and_territories_outside_EURow = ((_11__Exports_to_countries_and_territories_outside_EURow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Substance,
@@ -2520,7 +2628,8 @@ namespace ODSForms.Objects {
                         Message,
                         SourceCountry,
                         CustomsProcedure,
-                        DestinationCountry};
+                        DestinationCountry,
+                        Containment};
                 row_11__Exports_to_countries_and_territories_outside_EURow.ItemArray = columnValuesArray;
                 this.Rows.Add(row_11__Exports_to_countries_and_territories_outside_EURow);
                 return row_11__Exports_to_countries_and_territories_outside_EURow;
@@ -2554,6 +2663,7 @@ namespace ODSForms.Objects {
                 this.columnSourceCountry = base.Columns["SourceCountry"];
                 this.columnCustomsProcedure = base.Columns["CustomsProcedure"];
                 this.columnDestinationCountry = base.Columns["DestinationCountry"];
+                this.columnContainment = base.Columns["Containment"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2581,6 +2691,8 @@ namespace ODSForms.Objects {
                 base.Columns.Add(this.columnCustomsProcedure);
                 this.columnDestinationCountry = new global::System.Data.DataColumn("DestinationCountry", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDestinationCountry);
+                this.columnContainment = new global::System.Data.DataColumn("Containment", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnContainment);
                 this.ExtendedProperties.Add("Generator_TableVarName", "_table11__Exports_to_countries_and_territories_outside_EU");
                 this.ExtendedProperties.Add("Generator_UserTableName", "11. Exports to countries and territories outside EU");
             }
@@ -3059,6 +3171,8 @@ namespace ODSForms.Objects {
             
             private global::System.Data.DataColumn columnMessage;
             
+            private global::System.Data.DataColumn columnComment;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public _12__Feedstock_and_process_agent_use_within_the_reporting_undertakingDataTable() {
@@ -3134,6 +3248,14 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn CommentColumn {
+                get {
+                    return this.columnComment;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -3169,14 +3291,15 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public _12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow Add_12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow(string Substance, string T12processComment, string Quantity, string ErrCode, string Message) {
+            public _12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow Add_12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow(string Substance, string T12processComment, string Quantity, string ErrCode, string Message, string Comment) {
                 _12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow row_12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow = ((_12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Substance,
                         T12processComment,
                         Quantity,
                         ErrCode,
-                        Message};
+                        Message,
+                        Comment};
                 row_12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow.ItemArray = columnValuesArray;
                 this.Rows.Add(row_12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow);
                 return row_12__Feedstock_and_process_agent_use_within_the_reporting_undertakingRow;
@@ -3204,6 +3327,7 @@ namespace ODSForms.Objects {
                 this.columnQuantity = base.Columns["Quantity"];
                 this.columnErrCode = base.Columns["ErrCode"];
                 this.columnMessage = base.Columns["Message"];
+                this.columnComment = base.Columns["Comment"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3219,6 +3343,8 @@ namespace ODSForms.Objects {
                 base.Columns.Add(this.columnErrCode);
                 this.columnMessage = new global::System.Data.DataColumn("Message", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnMessage);
+                this.columnComment = new global::System.Data.DataColumn("Comment", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComment);
                 this.ExtendedProperties.Add("Generator_TableVarName", "_table12__Feedstock_and_process_agent_use_within_the_reporting_undertaking");
                 this.ExtendedProperties.Add("Generator_UserTableName", "12. Feedstock and process agent use within the reporting undertaking");
             }
@@ -4261,6 +4387,556 @@ namespace ODSForms.Objects {
         }
         
         /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class ResultDataTable : global::System.Data.TypedTableBase<ResultRow> {
+            
+            private global::System.Data.DataColumn columnBlockerDescription;
+            
+            private global::System.Data.DataColumn columnBlockerCount;
+            
+            private global::System.Data.DataColumn columnWarningCount;
+            
+            private global::System.Data.DataColumn columnBlockerMessage;
+            
+            private global::System.Data.DataColumn columnWarningMessage;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public ResultDataTable() {
+                this.TableName = "Result";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            internal ResultDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected ResultDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn BlockerDescriptionColumn {
+                get {
+                    return this.columnBlockerDescription;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn BlockerCountColumn {
+                get {
+                    return this.columnBlockerCount;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn WarningCountColumn {
+                get {
+                    return this.columnWarningCount;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn BlockerMessageColumn {
+                get {
+                    return this.columnBlockerMessage;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn WarningMessageColumn {
+                get {
+                    return this.columnWarningMessage;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public ResultRow this[int index] {
+                get {
+                    return ((ResultRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event ResultRowChangeEventHandler ResultRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event ResultRowChangeEventHandler ResultRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event ResultRowChangeEventHandler ResultRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event ResultRowChangeEventHandler ResultRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void AddResultRow(ResultRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public ResultRow AddResultRow(string BlockerDescription, string BlockerCount, string WarningCount, string BlockerMessage, string WarningMessage) {
+                ResultRow rowResultRow = ((ResultRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        BlockerDescription,
+                        BlockerCount,
+                        WarningCount,
+                        BlockerMessage,
+                        WarningMessage};
+                rowResultRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowResultRow);
+                return rowResultRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                ResultDataTable cln = ((ResultDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new ResultDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            internal void InitVars() {
+                this.columnBlockerDescription = base.Columns["BlockerDescription"];
+                this.columnBlockerCount = base.Columns["BlockerCount"];
+                this.columnWarningCount = base.Columns["WarningCount"];
+                this.columnBlockerMessage = base.Columns["BlockerMessage"];
+                this.columnWarningMessage = base.Columns["WarningMessage"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            private void InitClass() {
+                this.columnBlockerDescription = new global::System.Data.DataColumn("BlockerDescription", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBlockerDescription);
+                this.columnBlockerCount = new global::System.Data.DataColumn("BlockerCount", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBlockerCount);
+                this.columnWarningCount = new global::System.Data.DataColumn("WarningCount", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnWarningCount);
+                this.columnBlockerMessage = new global::System.Data.DataColumn("BlockerMessage", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBlockerMessage);
+                this.columnWarningMessage = new global::System.Data.DataColumn("WarningMessage", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnWarningMessage);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public ResultRow NewResultRow() {
+                return ((ResultRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new ResultRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(ResultRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.ResultRowChanged != null)) {
+                    this.ResultRowChanged(this, new ResultRowChangeEvent(((ResultRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.ResultRowChanging != null)) {
+                    this.ResultRowChanging(this, new ResultRowChangeEvent(((ResultRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.ResultRowDeleted != null)) {
+                    this.ResultRowDeleted(this, new ResultRowChangeEvent(((ResultRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.ResultRowDeleting != null)) {
+                    this.ResultRowDeleting(this, new ResultRowChangeEvent(((ResultRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void RemoveResultRow(ResultRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                DataSetContactInfo ds = new DataSetContactInfo();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "ResultDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class Comments_of_the_Finish_tableDataTable : global::System.Data.TypedTableBase<Comments_of_the_Finish_tableRow> {
+            
+            private global::System.Data.DataColumn columnComment;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public Comments_of_the_Finish_tableDataTable() {
+                this.TableName = "Comments of the Finish table";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            internal Comments_of_the_Finish_tableDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected Comments_of_the_Finish_tableDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataColumn CommentColumn {
+                get {
+                    return this.columnComment;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public Comments_of_the_Finish_tableRow this[int index] {
+                get {
+                    return ((Comments_of_the_Finish_tableRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event Comments_of_the_Finish_tableRowChangeEventHandler Comments_of_the_Finish_tableRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event Comments_of_the_Finish_tableRowChangeEventHandler Comments_of_the_Finish_tableRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event Comments_of_the_Finish_tableRowChangeEventHandler Comments_of_the_Finish_tableRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public event Comments_of_the_Finish_tableRowChangeEventHandler Comments_of_the_Finish_tableRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void AddComments_of_the_Finish_tableRow(Comments_of_the_Finish_tableRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public Comments_of_the_Finish_tableRow AddComments_of_the_Finish_tableRow(string Comment) {
+                Comments_of_the_Finish_tableRow rowComments_of_the_Finish_tableRow = ((Comments_of_the_Finish_tableRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        Comment};
+                rowComments_of_the_Finish_tableRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowComments_of_the_Finish_tableRow);
+                return rowComments_of_the_Finish_tableRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                Comments_of_the_Finish_tableDataTable cln = ((Comments_of_the_Finish_tableDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new Comments_of_the_Finish_tableDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            internal void InitVars() {
+                this.columnComment = base.Columns["Comment"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            private void InitClass() {
+                this.columnComment = new global::System.Data.DataColumn("Comment", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComment);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public Comments_of_the_Finish_tableRow NewComments_of_the_Finish_tableRow() {
+                return ((Comments_of_the_Finish_tableRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new Comments_of_the_Finish_tableRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(Comments_of_the_Finish_tableRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.Comments_of_the_Finish_tableRowChanged != null)) {
+                    this.Comments_of_the_Finish_tableRowChanged(this, new Comments_of_the_Finish_tableRowChangeEvent(((Comments_of_the_Finish_tableRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.Comments_of_the_Finish_tableRowChanging != null)) {
+                    this.Comments_of_the_Finish_tableRowChanging(this, new Comments_of_the_Finish_tableRowChangeEvent(((Comments_of_the_Finish_tableRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.Comments_of_the_Finish_tableRowDeleted != null)) {
+                    this.Comments_of_the_Finish_tableRowDeleted(this, new Comments_of_the_Finish_tableRowChangeEvent(((Comments_of_the_Finish_tableRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.Comments_of_the_Finish_tableRowDeleting != null)) {
+                    this.Comments_of_the_Finish_tableRowDeleting(this, new Comments_of_the_Finish_tableRowChangeEvent(((Comments_of_the_Finish_tableRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void RemoveComments_of_the_Finish_tableRow(Comments_of_the_Finish_tableRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                DataSetContactInfo ds = new DataSetContactInfo();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "Comments_of_the_Finish_tableDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
         public partial class ContactInfoRow : global::System.Data.DataRow {
@@ -4564,6 +5240,22 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string Containment {
+                get {
+                    try {
+                        return ((string)(this[this._table8__Total_Stocks.ContainmentColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Containment\' in table \'8. Total Stocks\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this._table8__Total_Stocks.ContainmentColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsSubstanceNull() {
                 return this.IsNull(this._table8__Total_Stocks.SubstanceColumn);
             }
@@ -4656,6 +5348,18 @@ namespace ODSForms.Objects {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public void SetMessageNull() {
                 this[this._table8__Total_Stocks.MessageColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsContainmentNull() {
+                return this.IsNull(this._table8__Total_Stocks.ContainmentColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetContainmentNull() {
+                this[this._table8__Total_Stocks.ContainmentColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -4888,6 +5592,23 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string Containment {
+                get {
+                    try {
+                        return ((string)(this[this._table7__Total_imports_from_countries_or_territories_outside_EU.ContainmentColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Containment\' in table \'7. Total imports from countries or t" +
+                                "erritories outside EU\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this._table7__Total_imports_from_countries_or_territories_outside_EU.ContainmentColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsSubstanceNull() {
                 return this.IsNull(this._table7__Total_imports_from_countries_or_territories_outside_EU.SubstanceColumn);
             }
@@ -5004,6 +5725,18 @@ namespace ODSForms.Objects {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public void SetCustomsProcedureNull() {
                 this[this._table7__Total_imports_from_countries_or_territories_outside_EU.CustomsProcedureColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsContainmentNull() {
+                return this.IsNull(this._table7__Total_imports_from_countries_or_territories_outside_EU.ContainmentColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetContainmentNull() {
+                this[this._table7__Total_imports_from_countries_or_territories_outside_EU.ContainmentColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -5515,6 +6248,23 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string Containment {
+                get {
+                    try {
+                        return ((string)(this[this._table11__Exports_to_countries_and_territories_outside_EU.ContainmentColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Containment\' in table \'11. Exports to countries and territo" +
+                                "ries outside EU\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this._table11__Exports_to_countries_and_territories_outside_EU.ContainmentColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsSubstanceNull() {
                 return this.IsNull(this._table11__Exports_to_countries_and_territories_outside_EU.SubstanceColumn);
             }
@@ -5643,6 +6393,18 @@ namespace ODSForms.Objects {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public void SetDestinationCountryNull() {
                 this[this._table11__Exports_to_countries_and_territories_outside_EU.DestinationCountryColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsContainmentNull() {
+                return this.IsNull(this._table11__Exports_to_countries_and_territories_outside_EU.ContainmentColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetContainmentNull() {
+                this[this._table11__Exports_to_countries_and_territories_outside_EU.ContainmentColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -5959,6 +6721,23 @@ namespace ODSForms.Objects {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string Comment {
+                get {
+                    try {
+                        return ((string)(this[this._table12__Feedstock_and_process_agent_use_within_the_reporting_undertaking.CommentColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Comment\' in table \'12. Feedstock and process agent use with" +
+                                "in the reporting undertaking\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this._table12__Feedstock_and_process_agent_use_within_the_reporting_undertaking.CommentColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsSubstanceNull() {
                 return this.IsNull(this._table12__Feedstock_and_process_agent_use_within_the_reporting_undertaking.SubstanceColumn);
             }
@@ -6015,6 +6794,18 @@ namespace ODSForms.Objects {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public void SetMessageNull() {
                 this[this._table12__Feedstock_and_process_agent_use_within_the_reporting_undertaking.MessageColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsCommentNull() {
+                return this.IsNull(this._table12__Feedstock_and_process_agent_use_within_the_reporting_undertaking.CommentColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetCommentNull() {
+                this[this._table12__Feedstock_and_process_agent_use_within_the_reporting_undertaking.CommentColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -6494,6 +7285,205 @@ namespace ODSForms.Objects {
         }
         
         /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class ResultRow : global::System.Data.DataRow {
+            
+            private ResultDataTable tableResult;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            internal ResultRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tableResult = ((ResultDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string BlockerDescription {
+                get {
+                    try {
+                        return ((string)(this[this.tableResult.BlockerDescriptionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BlockerDescription\' in table \'Result\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableResult.BlockerDescriptionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string BlockerCount {
+                get {
+                    try {
+                        return ((string)(this[this.tableResult.BlockerCountColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BlockerCount\' in table \'Result\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableResult.BlockerCountColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string WarningCount {
+                get {
+                    try {
+                        return ((string)(this[this.tableResult.WarningCountColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'WarningCount\' in table \'Result\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableResult.WarningCountColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string BlockerMessage {
+                get {
+                    try {
+                        return ((string)(this[this.tableResult.BlockerMessageColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BlockerMessage\' in table \'Result\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableResult.BlockerMessageColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string WarningMessage {
+                get {
+                    try {
+                        return ((string)(this[this.tableResult.WarningMessageColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'WarningMessage\' in table \'Result\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableResult.WarningMessageColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsBlockerDescriptionNull() {
+                return this.IsNull(this.tableResult.BlockerDescriptionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetBlockerDescriptionNull() {
+                this[this.tableResult.BlockerDescriptionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsBlockerCountNull() {
+                return this.IsNull(this.tableResult.BlockerCountColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetBlockerCountNull() {
+                this[this.tableResult.BlockerCountColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsWarningCountNull() {
+                return this.IsNull(this.tableResult.WarningCountColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetWarningCountNull() {
+                this[this.tableResult.WarningCountColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsBlockerMessageNull() {
+                return this.IsNull(this.tableResult.BlockerMessageColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetBlockerMessageNull() {
+                this[this.tableResult.BlockerMessageColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsWarningMessageNull() {
+                return this.IsNull(this.tableResult.WarningMessageColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetWarningMessageNull() {
+                this[this.tableResult.WarningMessageColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class Comments_of_the_Finish_tableRow : global::System.Data.DataRow {
+            
+            private Comments_of_the_Finish_tableDataTable tableComments_of_the_Finish_table;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            internal Comments_of_the_Finish_tableRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tableComments_of_the_Finish_table = ((Comments_of_the_Finish_tableDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public string Comment {
+                get {
+                    try {
+                        return ((string)(this[this.tableComments_of_the_Finish_table.CommentColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Comment\' in table \'Comments of the Finish table\' is DBNull." +
+                                "", e);
+                    }
+                }
+                set {
+                    this[this.tableComments_of_the_Finish_table.CommentColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public bool IsCommentNull() {
+                return this.IsNull(this.tableComments_of_the_Finish_table.CommentColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public void SetCommentNull() {
+                this[this.tableComments_of_the_Finish_table.CommentColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -6853,6 +7843,74 @@ namespace ODSForms.Objects {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public _10__Placing_on_the_EU_market_during_the_reporting_year__sales_etc__Row Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        public class ResultRowChangeEvent : global::System.EventArgs {
+            
+            private ResultRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public ResultRowChangeEvent(ResultRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public ResultRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+        public class Comments_of_the_Finish_tableRowChangeEvent : global::System.EventArgs {
+            
+            private Comments_of_the_Finish_tableRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public Comments_of_the_Finish_tableRowChangeEvent(Comments_of_the_Finish_tableRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
+            public Comments_of_the_Finish_tableRow Row {
                 get {
                     return this.eventRow;
                 }

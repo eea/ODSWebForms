@@ -121,6 +121,7 @@ FROM     ContactInfo</CommandText>
               <xs:element name="Comment" msprop:Generator_ColumnVarNameInTable="columnComment" msprop:Generator_ColumnPropNameInRow="Comment" msprop:Generator_ColumnPropNameInTable="CommentColumn" msprop:Generator_UserColumnName="Comment" type="xs:string" minOccurs="0" />
               <xs:element name="CorrectQuantity" msprop:Generator_ColumnVarNameInTable="columnCorrectQuantity" msprop:Generator_ColumnPropNameInRow="CorrectQuantity" msprop:Generator_ColumnPropNameInTable="CorrectQuantityColumn" msprop:Generator_UserColumnName="CorrectQuantity" type="xs:string" minOccurs="0" />
               <xs:element name="Message" msprop:Generator_ColumnVarNameInTable="columnMessage" msprop:Generator_ColumnPropNameInRow="Message" msprop:Generator_ColumnPropNameInTable="MessageColumn" msprop:Generator_UserColumnName="Message" type="xs:string" minOccurs="0" />
+              <xs:element name="Containment" msprop:Generator_ColumnVarNameInTable="columnContainment" msprop:Generator_ColumnPropNameInRow="Containment" msprop:Generator_ColumnPropNameInTable="ContainmentColumn" msprop:Generator_UserColumnName="Containment" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -144,6 +145,7 @@ FROM     ContactInfo</CommandText>
               <xs:element name="Message" msprop:Generator_ColumnVarNameInTable="columnMessage" msprop:Generator_ColumnPropNameInRow="Message" msprop:Generator_ColumnPropNameInTable="MessageColumn" msprop:Generator_UserColumnName="Message" type="xs:string" minOccurs="0" />
               <xs:element name="SourceCountry" msprop:Generator_ColumnVarNameInTable="columnSourceCountry" msprop:Generator_ColumnPropNameInRow="SourceCountry" msprop:Generator_ColumnPropNameInTable="SourceCountryColumn" msprop:Generator_UserColumnName="SourceCountry" type="xs:string" minOccurs="0" />
               <xs:element name="CustomsProcedure" msprop:Generator_ColumnVarNameInTable="columnCustomsProcedure" msprop:Generator_ColumnPropNameInRow="CustomsProcedure" msprop:Generator_ColumnPropNameInTable="CustomsProcedureColumn" msprop:Generator_UserColumnName="CustomsProcedure" type="xs:string" minOccurs="0" />
+              <xs:element name="Containment" msprop:Generator_ColumnVarNameInTable="columnContainment" msprop:Generator_ColumnPropNameInRow="Containment" msprop:Generator_ColumnPropNameInTable="ContainmentColumn" msprop:Generator_UserColumnName="Containment" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -177,6 +179,7 @@ FROM     ContactInfo</CommandText>
               <xs:element name="SourceCountry" msprop:Generator_ColumnVarNameInTable="columnSourceCountry" msprop:Generator_ColumnPropNameInRow="SourceCountry" msprop:Generator_ColumnPropNameInTable="SourceCountryColumn" msprop:Generator_UserColumnName="SourceCountry" type="xs:string" minOccurs="0" />
               <xs:element name="CustomsProcedure" msprop:Generator_ColumnVarNameInTable="columnCustomsProcedure" msprop:Generator_ColumnPropNameInRow="CustomsProcedure" msprop:Generator_ColumnPropNameInTable="CustomsProcedureColumn" msprop:Generator_UserColumnName="CustomsProcedure" type="xs:string" minOccurs="0" />
               <xs:element name="DestinationCountry" msprop:Generator_ColumnVarNameInTable="columnDestinationCountry" msprop:Generator_ColumnPropNameInRow="DestinationCountry" msprop:Generator_ColumnPropNameInTable="DestinationCountryColumn" msprop:Generator_UserColumnName="DestinationCountry" type="xs:string" minOccurs="0" />
+              <xs:element name="Containment" msprop:Generator_ColumnVarNameInTable="columnContainment" msprop:Generator_ColumnPropNameInRow="Containment" msprop:Generator_ColumnPropNameInTable="ContainmentColumn" msprop:Generator_UserColumnName="Containment" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -201,6 +204,7 @@ FROM     ContactInfo</CommandText>
               <xs:element name="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" msprop:Generator_UserColumnName="Quantity" type="xs:string" minOccurs="0" />
               <xs:element name="ErrCode" msprop:Generator_ColumnVarNameInTable="columnErrCode" msprop:Generator_ColumnPropNameInRow="ErrCode" msprop:Generator_ColumnPropNameInTable="ErrCodeColumn" msprop:Generator_UserColumnName="ErrCode" type="xs:string" minOccurs="0" />
               <xs:element name="Message" msprop:Generator_ColumnVarNameInTable="columnMessage" msprop:Generator_ColumnPropNameInRow="Message" msprop:Generator_ColumnPropNameInTable="MessageColumn" msprop:Generator_UserColumnName="Message" type="xs:string" minOccurs="0" />
+              <xs:element name="Comment" msprop:Generator_ColumnVarNameInTable="columnComment" msprop:Generator_ColumnPropNameInRow="Comment" msprop:Generator_ColumnPropNameInTable="CommentColumn" msprop:Generator_UserColumnName="Comment" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -234,6 +238,24 @@ FROM     ContactInfo</CommandText>
               <xs:element name="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" msprop:Generator_UserColumnName="Quantity" type="xs:string" minOccurs="0" />
               <xs:element name="ErrCode" msprop:Generator_ColumnVarNameInTable="columnErrCode" msprop:Generator_ColumnPropNameInRow="ErrCode" msprop:Generator_ColumnPropNameInTable="ErrCodeColumn" msprop:Generator_UserColumnName="ErrCode" type="xs:string" minOccurs="0" />
               <xs:element name="Message" msprop:Generator_ColumnVarNameInTable="columnMessage" msprop:Generator_ColumnPropNameInRow="Message" msprop:Generator_ColumnPropNameInTable="MessageColumn" msprop:Generator_UserColumnName="Message" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Result" msprop:Generator_TableClassName="ResultDataTable" msprop:Generator_TableVarName="tableResult" msprop:Generator_RowChangedName="ResultRowChanged" msprop:Generator_TablePropName="Result" msprop:Generator_RowDeletingName="ResultRowDeleting" msprop:Generator_RowChangingName="ResultRowChanging" msprop:Generator_RowEvHandlerName="ResultRowChangeEventHandler" msprop:Generator_RowDeletedName="ResultRowDeleted" msprop:Generator_RowClassName="ResultRow" msprop:Generator_UserTableName="Result" msprop:Generator_RowEvArgName="ResultRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="BlockerDescription" msprop:Generator_ColumnVarNameInTable="columnBlockerDescription" msprop:Generator_ColumnPropNameInRow="BlockerDescription" msprop:Generator_ColumnPropNameInTable="BlockerDescriptionColumn" msprop:Generator_UserColumnName="BlockerDescription" type="xs:string" minOccurs="0" />
+              <xs:element name="BlockerCount" msprop:Generator_ColumnVarNameInTable="columnBlockerCount" msprop:Generator_ColumnPropNameInRow="BlockerCount" msprop:Generator_ColumnPropNameInTable="BlockerCountColumn" msprop:Generator_UserColumnName="BlockerCount" type="xs:string" minOccurs="0" />
+              <xs:element name="WarningCount" msprop:Generator_ColumnVarNameInTable="columnWarningCount" msprop:Generator_ColumnPropNameInRow="WarningCount" msprop:Generator_ColumnPropNameInTable="WarningCountColumn" msprop:Generator_UserColumnName="WarningCount" type="xs:string" minOccurs="0" />
+              <xs:element name="BlockerMessage" msprop:Generator_ColumnVarNameInTable="columnBlockerMessage" msprop:Generator_ColumnPropNameInRow="BlockerMessage" msprop:Generator_ColumnPropNameInTable="BlockerMessageColumn" msprop:Generator_UserColumnName="BlockerMessage" type="xs:string" minOccurs="0" />
+              <xs:element name="WarningMessage" msprop:Generator_ColumnVarNameInTable="columnWarningMessage" msprop:Generator_ColumnPropNameInRow="WarningMessage" msprop:Generator_ColumnPropNameInTable="WarningMessageColumn" msprop:Generator_UserColumnName="WarningMessage" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Comments_x0020_of_x0020_the_x0020_Finish_x0020_table" msprop:Generator_TableClassName="Comments_of_the_Finish_tableDataTable" msprop:Generator_TableVarName="tableComments_of_the_Finish_table" msprop:Generator_TablePropName="Comments_of_the_Finish_table" msprop:Generator_RowDeletingName="Comments_of_the_Finish_tableRowDeleting" msprop:Generator_RowChangingName="Comments_of_the_Finish_tableRowChanging" msprop:Generator_RowEvHandlerName="Comments_of_the_Finish_tableRowChangeEventHandler" msprop:Generator_RowDeletedName="Comments_of_the_Finish_tableRowDeleted" msprop:Generator_UserTableName="Comments of the Finish table" msprop:Generator_RowChangedName="Comments_of_the_Finish_tableRowChanged" msprop:Generator_RowEvArgName="Comments_of_the_Finish_tableRowChangeEvent" msprop:Generator_RowClassName="Comments_of_the_Finish_tableRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Comment" msprop:Generator_ColumnVarNameInTable="columnComment" msprop:Generator_ColumnPropNameInRow="Comment" msprop:Generator_ColumnPropNameInTable="CommentColumn" msprop:Generator_UserColumnName="Comment" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

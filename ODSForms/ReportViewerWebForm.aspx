@@ -7,16 +7,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title></title>
+    <style>
+        form1,#div1 {
+            width: 100%; 
+        }
+    </style>
 </head>
 <body style="margin: 0px; padding: 0px;">
     <form id="form1" runat="server">
-        <div>
+        <div id="div1">
             <asp:ScriptManager ID="ScriptManager1" runat="server">
                 <Scripts>
                     <asp:ScriptReference Assembly="ReportViewerForMvc" Name="ReportViewerForMvc.Scripts.PostMessage.js" />
                 </Scripts>
             </asp:ScriptManager>
-            <rsweb:ReportViewer ID="ReportViewer1" runat="server"></rsweb:ReportViewer>
+            <rsweb:ReportViewer ID="ReportViewer1" runat="server" style="width: 100%; padding-left:0px; padding-right: 10%;"></rsweb:ReportViewer>
         </div>
     </form>
 </body>

@@ -82,8 +82,10 @@ namespace ODSForms.Controllers
             List<ValidationLazy> listReport10 = new List<ValidationLazy>();
             List<ValidationLazy> listReport11 = new List<ValidationLazy>();
             List<ValidationLazy> listReport12 = new List<ValidationLazy>();
+            List<QAResultTable> listResultReport = new List<QAResultTable>();
             List<Table15Row> listReport15 = new List<Table15Row>();
             List<Table15Row> listReport16 = new List<Table15Row>();
+            List<ValidationLazy> commentsFinish = new List<ValidationLazy>();
 
             //Get all the records for this table (idSection)
             pModel.Comment = (myReport.comments == null) ? "no comment" : myReport.comments;
@@ -349,7 +351,6 @@ namespace ODSForms.Controllers
                                     listReport6.Add(rowReport);
                                 }
                             }
-                            //section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                             break;
                         case 7:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
@@ -377,14 +378,13 @@ namespace ODSForms.Controllers
                                     {
                                         providedCommentaries = true;
                                     }
+                                    if (providedCommentaries)
+                                    {
+                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
+                                    }
                                     listReport7.Add(rowReport);
                                 }
                             }
-                            if (providedCommentaries)
-                            {
-                                //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                            }
-                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT7 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                             break;
                         case 8:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
@@ -429,10 +429,8 @@ namespace ODSForms.Controllers
                             }
                             if (providedCommentaries)
                             {
-                                rowReport.Comment = rowReport.Comment + Resources.Resource.prqa_checkFinalCommentaries;
+                                rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
                             }
-                            //listReport8Prueba.Add(rowReport8);
-                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "6").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT8 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                             break;
                         case 9:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
@@ -453,7 +451,6 @@ namespace ODSForms.Controllers
                                     listReport9.Add(rowReport);
                                 }
                             }
-                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT9 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                             break;
                         case 10:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
@@ -492,7 +489,6 @@ namespace ODSForms.Controllers
                                     listReport10.Add(rowReport);
                                 }
                             }
-                            //section = ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "5").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsCommon + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                             break;
                         case 11:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
@@ -520,14 +516,13 @@ namespace ODSForms.Controllers
                                     {
                                         providedCommentaries = true;
                                     }
+                                    if (providedCommentaries)
+                                    {
+                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
+                                    }
                                     listReport11.Add(rowReport);
                                 }
                             }
-                            if (providedCommentaries)
-                            {
-                                //sectionRows += ConstantsQA.cteTR + ConstantsQA.cteTDSpan.Replace("{Span}", "7") + Resources.Resource.prqa_checkFinalCommentaries + ConstantsQA.cteTDFin + ConstantsQA.cteTRFin;
-                            }
-                            //section = ConstantsQA.cteSeparator + ConstantsQA.cteTable + ConstantsQA.cteHeadGroupKey.Replace("{Cols}", "7").Replace("{groupKey}", group.Key.SectionTitle) + ConstantsQA.cteTBody + ConstantsQA.cteColsT11 + sectionRows + ConstantsQA.cteTBodyFin + ConstantsQA.cteTableFin;
                             break;
                         case 12:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
@@ -570,6 +565,7 @@ namespace ODSForms.Controllers
 
                                     substanceToReport12.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
                                     substanceToReport12.Message = row2.Message;
+                                    substanceToReport12.Comment = ((group.FirstOrDefault().Comment != "") ? "Comments: " + group.FirstOrDefault().Comment: "");
                                     listReport12.Add(substanceToReport12);
                                 }
                             }
@@ -591,20 +587,21 @@ namespace ODSForms.Controllers
                                         substanceToReport15.Total += ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1));
                                         substanceToReport15.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
                                     }
+                                    string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "blocker") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
+                                    substanceToReport15.ErrorMessage = rowErrorM;
+                                    string commentsTable3and14 = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : row.FirstOrDefault().Comment);
+                                    substanceToReport15.Comments = commentsTable3and14;
+                                    listReport15.Add(substanceToReport15);
                                 }                              
-                                string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
-                                substanceToReport15.ErrorMessage = rowErrorM;
-                                string commentsTable3and14 = ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment);
-                                substanceToReport15.Comments = commentsTable3and14;
-                                listReport15.Add(substanceToReport15);
                             }
                             break;
                         case 16:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
                             {
+                                Objects.Table15Row substanceToReport16 = new Objects.Table15Row();
                                 foreach (var substance in myModel.Substances)
                                 {
-                                    Objects.Table15Row substanceToReport16 = new Objects.Table15Row();
+                                    substanceToReport16 = new Objects.Table15Row();
                                     string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
                                     if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
                                     {
@@ -635,8 +632,11 @@ namespace ODSForms.Controllers
                                         {
                                             substanceToReport16.Total += ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
                                         }
+                                        substanceToReport16.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
+                                        substanceToReport16.ErrorMessage = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend : "");
                                     }
                                     listReport16.Add(substanceToReport16);
+                                    
                                 }
                             }
                             break;
@@ -645,18 +645,32 @@ namespace ODSForms.Controllers
                             break;
                     }
                 }
+                rowReport = new Objects.ValidationLazy();
+                rowReport.Comment += myModel.Comment;
+                commentsFinish.Add(rowReport);
             }
+
+            QAResultTable result = new QAResultTable();
+            result.BlockerDescription = (pModel.BlockerCount != 0) ? ConstantsQA.blockerdescString : "";
+            result.BlockerCount = (pModel.BlockerCount == 0) ? ConstantsQA.cteOK : pModel.BlockerCount.ToString();
+            result.WarningCount = (pModel.WarningCount == 0) ? ConstantsQA.cteOK : pModel.WarningCount.ToString();
+            result.BlockerMessage = (pModel.BlockerCount == 0) ? ConstantsQA.cteNoBlocksString : ConstantsQA.cteBlockFoundsString;
+            result.WarningMessage = (pModel.WarningCount == 0) ? ConstantsQA.cteNoWarningsString : ConstantsQA.cteWarningsFoundsString;
+            listResultReport.Add(result);
+
+
 
             //Report gen
             ReportViewer reportViewer = new ReportViewer();
             reportViewer.ProcessingMode = ProcessingMode.Local;
             reportViewer.SizeToReportContent = true;
             reportViewer.Width = Unit.Percentage(100);
-            reportViewer.Height = Unit.Percentage(100);
             reportViewer.ZoomMode = ZoomMode.Percent;
-            reportViewer.ZoomPercent = 150;
-            //reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Objects\ReportContactInfo.rdlc";
+            reportViewer.ZoomPercent = 130;
+            reportViewer.ShowPrintButton = false;
+            reportViewer.ShowFindControls = true;
             reportViewer.LocalReport.ReportPath = Server.MapPath("~/Objects/ReportContactInfo.rdlc");
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetResult", listResultReport));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetCompanyInfo", companyDataForReportList));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetContactInfo", contactRecords));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable6", listReport6));
@@ -669,6 +683,7 @@ namespace ODSForms.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetSubstances", listReport2));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable15", listReport15));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable16", listReport16));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetCommentsFinish", commentsFinish));
             ViewBag.ReportViewer = reportViewer;
             return pModel;
         }

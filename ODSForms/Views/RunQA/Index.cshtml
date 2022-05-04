@@ -66,53 +66,54 @@
             </div>
         </div>
         <hr style="border-color:transparent;">
-        <div class="row">
-            <div class="col-lg-2"></div>
-            <div class="col-lg-8">
-                @{if (Model.BlockerCount != 0)
-                    {
-                        <p>
-                            <span class="red block">Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>
-                            <span class="red-bold block">It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>
-                        </p>
-                    }
+        @*<div class="row">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            @{if (Model.BlockerCount != 0)
+                {
+                    <p>
+                        <span class="red block">Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>
+                        <span class="red-bold block">It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>
+                    </p>
                 }
-                <ul>
-                    <li>
-                        <span>
-                            @{if (Model.BlockerCount == 0)
-                                {
-                                    <span class="okCount">OK</span><span><b>Blocking errors:</b> No blocking errors have been found.</span>
-                                }
-                                else
-                                {
-                                    <span class="blockerCount">@Model.BlockerCount  </span><span><b>Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>
-                                }
+            }
+            <ul>
+                <li>
+                    <span>
+                        @{if (Model.BlockerCount == 0)
+                            {
+                                <span class="okCount">OK</span><span><b>Blocking errors:</b> No blocking errors have been found.</span>
                             }
-                        </span>
-                    </li>
-                    <li>
-                        <span>
-                            @{if (Model.WarningCount == 0)
-                                {
-                                    <span class="okCount">OK</span><span><b>Potential errors:</b> No potential errors have been found.</span>
-                                }
-                                else
-                                {
-                                    <span class="warningCount">@Model.WarningCount  </span><span><b>Potential errors:</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>
-                                }
+                            else
+                            {
+                                <span class="blockerCount">@Model.BlockerCount  </span><span><b>Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>
                             }
-                        </span>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-lg-2"></div>
+                        }
+                    </span>
+                </li>
+                <li>
+                    <span>
+                        @{if (Model.WarningCount == 0)
+                            {
+                                <span class="okCount">OK</span><span><b>Potential errors:</b> No potential errors have been found.</span>
+                            }
+                            else
+                            {
+                                <span class="warningCount">@Model.WarningCount  </span><span><b>Potential errors:</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>
+                            }
+                        }
+                    </span>
+                </li>
+            </ul>
         </div>
+        <div class="col-lg-2"></div>
+    </div>*@
         <div class="row">
             <div class="col-lg-2"></div>
             <div class="col-lg-8">
-                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer)
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { width = "102%"})
             </div>
+            <div class="col-lg-2"></div>
         </div>
     }
 </div>

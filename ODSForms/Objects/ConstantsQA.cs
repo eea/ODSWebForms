@@ -12,7 +12,7 @@ namespace ODSForms.Objects
         public const string blockerCount = @"<span style=""background-color:red;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align:center'> {count} </span><span><b>1. Blocking errors:</b> The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
 
         public const string blockerdesc = @"<p><span style='color: red;display: block'>Your delivery did not pass some important checks.In the following sections you will find more information on these errors.</span><span style='color: red;font-weight: bold;'>It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span></p>";
-
+        public const string blockerdescString = "Your delivery did not pass some important checks.In the following sections you will find more information on these errors.\nIt is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!";
         public const string countOkWarning = @"<span style='background-color:green;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center'>OK</span><span><b>2. Potential errors:</b> No potential errors have been found.</span>";
         public const string warningcount = @"<span style='background-color:orange;font-size: 0.8em;color: white;padding-left: 9px;padding-right: 9px;text-align: center' class='spanMessage'> {count} </span><span><b>2. Potential errors</b> The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
 
@@ -109,11 +109,15 @@ namespace ODSForms.Objects
 
         public const string cteErrorsPart1="<span class='red block'>Your delivery did not pass some important checks. In the following sections you will find more information on these errors.</span>";
         public const string cteErrorsPart2="<span class='red-bold block'>It is necessary that you correct the blocking errors found by changing your questionnaire before finalizing the delivery!</span>";
-
+        public const string cteOK = "OK";
         public const string cteNoBlocks = "<span style='font-weight:bold;'>Blocking errors:</span> <span class='okCount'>OK</span>. <span>No blocking errors have been found.</span>";
+        public const string cteNoBlocksString = "Blocking errors: No blocking errors have been found.";
         public const string cteNoWarnings = "<span style='font-weight:bold;'>Potential errors: </span><span class='okCount'>OK</span>. <span>No potential errors have been found.</span>";
+        public const string cteNoWarningsString = "Potential errors: No potential errors have been found.";
         public const string cteBlockFounds = "<span style='font-weight:bold;'>Blocking errors (<span class='blockerCount'>{BlockerCount}</span>):</span> <span>The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.</span>";
+        public const string cteBlockFoundsString = "Blocking errors: The quality check found important inconsistencies and/or errors in the reported data which need to be fixed.";
         public const string cteWarningsFounds = "<span style='font-weight:bold;'>Potential errors (<span class='warningCount'>{WarningCount}</span>):</span> <span>The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.</span>";
+        public const string cteWarningsFoundsString = "Potential errors: The quality check found some issues that may need to be followed-up with your company at a later stage. You don't have to change your data at present.";
         public const string cteSeparator = "<hr style='border-color:transparent;'/>";
         public const string cteTable = "<table id='dataTable' border='1' style='width:100%;margin-top:10px;'>";
         public const string cteHeadGroupKey = "<thead><tr><th style='text-align:center;font-weight:bold;' colspan='{Cols}'>{groupKey}</th></tr></thead>";

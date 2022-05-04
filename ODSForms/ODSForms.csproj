@@ -84,28 +84,29 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Microsoft.ReportViewer.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.ReportViewer.Common">
       <HintPath>..\References\Microsoft.ReportViewer.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.ReportViewer.DataVisualization">
       <HintPath>..\References\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.Design, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.ReportViewer.Design">
       <HintPath>..\References\Microsoft.ReportViewer.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel">
       <HintPath>..\References\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.WebDesign, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.ReportViewer.WebDesign">
       <HintPath>..\References\Microsoft.ReportViewer.WebDesign.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.WebForms, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.ReportViewer.WebForms">
       <HintPath>..\References\Microsoft.ReportViewer.WebForms.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.WinForms, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.ReportViewer.WinForms">
       <HintPath>..\References\Microsoft.ReportViewer.WinForms.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.SqlServer.Types, Version=13.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\References\Microsoft.SqlServer.Types.dll</HintPath>
     </Reference>
     <Reference Include="PdfSharp">
@@ -120,7 +121,7 @@
     <Reference Include="PdfSharp.resources">
       <HintPath>..\References\PdfSharp.resources.dll</HintPath>
     </Reference>
-    <Reference Include="ReportViewerForMvc, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="ReportViewerForMvc">
       <HintPath>..\References\ReportViewerForMvc.dll</HintPath>
     </Reference>
     <Reference Include="System" />
@@ -302,11 +303,17 @@
     <Compile Include="Objects\CompanyReportRow.cs" />
     <Compile Include="Objects\Constants.cs" />
     <Compile Include="Objects\ConstantsQA.cs" />
+    <Compile Include="Objects\DataSetContactInfo.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetContactInfo.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Objects\HTTPCaller.cs" />
     <Compile Include="Objects\Log.cs" />
     <Compile Include="Objects\ODSException.cs" />
     <Compile Include="Objects\OutputXML.cs" />
     <Compile Include="Objects\ProcessLazy.cs" />
+    <Compile Include="Objects\QAResultTable.cs" />
     <Compile Include="Objects\Rol.cs" />
     <Compile Include="Objects\Roles.cs" />
     <Compile Include="Objects\ScreenPerActorType.cs" />
@@ -483,6 +490,17 @@
     </Content>
     <Content Include="Content\ODSReport.xsd">
       <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Objects\DataSetContactInfo.xsc">
+      <DependentUpon>DataSetContactInfo.xsd</DependentUpon>
+    </Content>
+    <None Include="Objects\DataSetContactInfo.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetContactInfo.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Objects\DataSetContactInfo.xss">
+      <DependentUpon>DataSetContactInfo.xsd</DependentUpon>
     </Content>
     <None Include="Properties\PublishProfiles\IISEEA.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
