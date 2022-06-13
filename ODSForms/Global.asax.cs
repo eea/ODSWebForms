@@ -83,6 +83,12 @@ namespace ODSForms
                 }
             }
         }
+
+        protected void Session_End(Object sender, EventArgs E)
+        {
+            // Clean up session resources
+            Session.Clear();
+        }
     }
 
 
