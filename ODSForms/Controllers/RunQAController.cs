@@ -179,7 +179,7 @@ namespace ODSForms.Controllers
                     else if (record.idSection == 121)
                     {
                         useType = db.Process.Where(p => p.id == record.idUsetype).FirstOrDefault().description;
-                        containment = db.ProcessByQyt.Where(pbq => pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
+                        containment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
                         table12section = record.sectionInRunQA.ToString();
                         comment = db.ODSReporting.Where(odsr => odsr.idODSReporting == pModel.ReportId).FirstOrDefault().PauFdstcomments;
 
@@ -243,7 +243,8 @@ namespace ODSForms.Controllers
                         CustomsProcedure = customsProcedure,
                         Containment = containment,
                         Table12Section = table12section,
-                        OrderInReport= sectionOrder
+                        T12processComment = t12processComment,
+                        OrderInReport = sectionOrder
 
                     };
 
@@ -541,7 +542,7 @@ namespace ODSForms.Controllers
                                     else
                                     {
                                         substanceToReport12.Substance = row2.Substance;
-                                        substanceToReport12.T12processComment = myModel.clearDescription(row2.UseType.Trim()) + ": " + row2.T12processComment;
+                                        substanceToReport12.T12processComment = myModel.clearDescription(row2.UseType.Trim()) + ": \n" + row2.T12processComment;
                                     }
                                     if (row2.ErrCode.Equals("001203") || row2.ErrCode.Equals("001204"))
                                     {
