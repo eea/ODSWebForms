@@ -389,13 +389,13 @@
     <value>3. Produkcja ogółem</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(Ilości należy podać w kilogramach. Proszę nie używać przecinków, kropek i spacji.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Produkcja w ramach racjonalizacji przemysłowej</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(Ilości należy podać w kilogramach. Proszę nie używać przecinków, kropek i spacji.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Firma, która dokonała transferu</value>
@@ -422,7 +422,7 @@
     <value>6. Ilości otrzymane od przedsiębiorstw w UE (np. zakupy)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Dostawca</value>
@@ -431,7 +431,7 @@
     <value>7. Całkowity przywóz z krajów lub terytoriów znajdujących się poza UE</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Procedura celna</value>
@@ -497,7 +497,7 @@
     <value>10. Wprowadzanie do obrotu w UE w ciągu roku sprawozdawczego (sprzedaż itp.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Beneficjent</value>
@@ -512,9 +512,12 @@
     <value>Kraj przywozu</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(Ilości należy podać w kilogramach. Proszę nie używać z przecinków, kropek i spacji. Informacje na temat ilości materiałów niepierwotnych proszę podać oddzielnie) (Jeden kraj przywozu powinien się znajdować w jednej linijce. W razie potrzeby można dodać dodatkowe wiersze.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Zastosowanie jako substraty i czynniki ułatwiające procesy chemiczne w spółce zgłaszającej</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>Więcej informacji na temat użytych skrótów i definicji można znaleźć w rozporządzeniu dostępnym tutaj:</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>W sprawozdaniu nie należy umieszczać danych na temat zakładów w innych państwach członkowskich Unii Europejskiej, nawet jeśli są one własnością spółki zgłaszającej. Wszystkie dane liczbowe należy podać w kilogramach z dokładnością do ±1 kg. Nie ma potrzeby podawania wartości po przecinku. Dane należy zawsze zaokrąglić w górę do następnego kilograma. Nie należy stosować przecinków, kropek ani spacji w celu wskazania miejsc dziesiętnych lub jako separatorów do oddzielenia tysięcy.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Zanim zaczną Państwo wypełniać ten formularz, proszę zapoznać się z podręcznikiem dotyczącym składania sprawozdań dostępnym na naszej stronie internetowej:</value>
@@ -707,7 +710,7 @@
     <value>Zapisanie nie powiodło się:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Język:</value>
+    <value>Język</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Błędy przy zatwierdzaniu formularza</value>

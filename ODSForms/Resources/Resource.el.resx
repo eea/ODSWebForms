@@ -389,13 +389,13 @@
     <value>3. Συνολική παραγωγή</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Παραγωγή βάσει βιομηχανικού εξορθολογισμού</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Μεταφέρουσα εταιρεία</value>
@@ -422,7 +422,7 @@
     <value>6. Ποσότητες που λήφθηκαν από εταιρείες στην ΕΕ (π.χ. αγορές)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Προμηθευτής</value>
@@ -431,7 +431,7 @@
     <value>7. Συνολικές εισαγωγές από χώρες ή εδάφη εκτός ΕΕ.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Τελωνειακό καθεστώς</value>
@@ -497,7 +497,7 @@
     <value>10. Διάθεση στην αγορά της ΕΕ κατά το έτος υποβολής στοιχείων (πωλήσεις κ.λπ)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Δικαιούχος</value>
@@ -512,9 +512,12 @@
     <value>Χώρα προορισμού</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά) (Μία σειρά ανά χώρα προορισμού. Προσθέστε σειρές αν έχετε περισσότερες χώρες προορισμού)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Πρώτες ύλες και χρήση μέσων επεξεργασίας εντός της εταιρείας που υποβάλει τα στοιχεία</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>Για συντμήσεις και ορισμό των χρησιμοποιούμενων όρων, δείτε τον κανονισμό που εμφανίζεται</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Η έκθεση αυτή δεν πρέπει να περιέχει στοιχεία από καμία άλλη μονάδα σε διαφορετικό κράτος μέλος της Ευρωπαϊκής Ένωσης ακόμη κι αν αυτή ανήκει στην εταιρεία που υποβάλλει τα στοιχεία. Όλα τα στοιχεία αναγράφονται σε κιλά με ακρίβεια ± 1 κιλού. Δεν είναι απαραίτητη η αναγραφή δεκαδικών αριθμών. Στρογγυλεύετε πάντα στο επόμενο κιλό. Δεν πρέπει να χρησιμοποιείτε κόμματα, τελείες ή διαστήματα για να γράψετε δεκαδικούς αριθμούς ή χιλιάδες.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Προτού συμπληρώσετε αυτό το δελτίο διαβάστε τον οδηγό χρήσης που θα βρείτε στον ιστότοπό μας:</value>
@@ -707,7 +710,7 @@
     <value>Η αποθήκευση απέτυχε:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Γλώσσα:</value>
+    <value>Γλώσσα</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Σφάλματα επικύρωσης δελτίου</value>

@@ -389,13 +389,13 @@
     <value>3. Общо производство</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(всички количества в килограми, не използвайте запетаи, точки или интервали.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Производство съгласно промишлената рационализация</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(всички количества в килограми, не използвайте запетаи, точки или интервали.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Прехвърлящо предприятие</value>
@@ -422,7 +422,7 @@
     <value>6. Количества, получени от предприятия в ЕС (напр. покупки)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(всички количества в килограми, не използвайте запетаи, точки или интервали, посочете отделно количествата преработени материали)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Доставчик</value>
@@ -431,7 +431,7 @@
     <value>7. Общо количество внос от държави или територии извън ЕС.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(всички количества в килограми, не използвайте запетаи, точки или интервали, посочете отделно количествата преработени материали)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Митнически режим</value>
@@ -497,7 +497,7 @@
     <value>10. Пускане на пазара на ЕС през годината на докладване (продажби и т.н.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(всички количества в килограми, не използвайте запетаи, точки или интервали, посочете отделно количествата преработени материали)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Получател</value>
@@ -512,9 +512,12 @@
     <value>Получаваща държава</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(всички количества в килограми, не използвайте запетаи, точки или интервали, посочете отделно количествата преработени материали) (Един ред за всяка получаваща държава. Добавете редове, ако има повече от една получаваща държава.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Използване на изходни суровини и обработващ агент в докладващото предприятие</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>Проверете съкращенията и използваните термини в регламента, който е достъпен на адрес</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Този доклад не трябва да съдържа данни от съоръжения в други държави членки на Европейския съюз дори ако те са собственост на докладващото предприятие. Всички данни трябва да се отчитат в килограми с точност от ± 1 кг. Не е необходимо да се записват знаците след десетичната запетая. Винаги закръгляйте стойностите до следващия килограм. Използването на запетаи, точки или интервали за обозначаване на десетични или хилядни знаци не е възможно.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Преди попълване на настоящия формуляр, моля, прочетете наръчника за докладване на нашия уебсайт:</value>
@@ -707,7 +710,7 @@
     <value>Запазването не беше успешно:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Език:</value>
+    <value>Език</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Грешки при валидиране на формуляра</value>

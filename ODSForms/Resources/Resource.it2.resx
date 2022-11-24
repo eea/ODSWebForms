@@ -386,13 +386,13 @@
     <value>3. Produzione totale</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(Tutte le quantità in chilogrammi, non usare virgole, punti o spazi.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Produzione sottoposta a razionalizzazione industriale</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(Tutte le quantità in chilogrammi, non usare virgole, punti o spazi.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Impresa che opera il trasferimento</value>
@@ -509,9 +509,12 @@
     <value>Paese di destinazione</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(Tutte le quantità in chilogrammi, non usare virgole, punti o spazi; indicare le quantità di materiali non vergini separatamente.) (Una riga per paese di destinazione. Se si hanno più paesi di destinazione, aggiungere le righe necessarie.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Uso come materia prima e agente di fabbricazione all'interno dell'impresa che presenta la relazione</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -627,7 +630,7 @@
     <value>Per le abbreviazioni e la definizione dei termini impiegati, vedere il regolamento disponibile al seguente indirizzo:</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>La relazione non deve contenere dati di impianti situati in un altro Stato membro dell'Unione europea, anche se di proprietà dell'impresa che presenta la relazione. Tutti i dati vanno indicati in chilogrammi, con un'approssimazione di ± 1 kg. Non serve indicare i decimali. Arrotondare sempre al successivo kg. Non è consentito l'uso di virgole, punti o spazi per indicare decimali o migliaia.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Prima di compilare il modulo, leggere attentamente il manuale disponibile sul nostro sito:</value>
@@ -702,7 +705,7 @@
     <value>Impossibile salvare:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Lingua :</value>
+    <value>Lingua</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Errori di convalida del modulo</value>

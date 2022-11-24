@@ -389,13 +389,13 @@
     <value>3. Összes előállított mennyiség</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni – ne használjon vesszőt, pontot vagy szóközt)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Előállítás ipari racionalizáció keretében</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni – ne használjon vesszőt, pontot vagy szóközt)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Átruházó vállalkozás</value>
@@ -422,7 +422,7 @@
     <value>6. EU_beli vállalkozásoktól átvett mennyiségek (vásárlások stb.)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Szállító</value>
@@ -431,7 +431,7 @@
     <value>7. Az EU_n kívüli országokból vagy területekről származó import összes mennyisége</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Vámeljárás</value>
@@ -497,7 +497,7 @@
     <value>10. A jelentéstételi évben az uniós piacon forgalomba hozott mennyiségek (értékesítések stb.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Címzett</value>
@@ -512,9 +512,12 @@
     <value>Rendeltetési ország</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)(célországonként külön sorba tüntesse fel az adatokat; hozzon létre annyi új sort, amennyire szükség van)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. A jelentést tevő társaság általi, alapanyagként vagy reakcióközegként történő felhasználás</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>Az itt használt fogalmakat és rövidítéseket a rendelet tartalmazza, mely itt érhető el:</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Ebben a jelentésben nem szabad megadni olyan adatokat, melyek egy másik uniós tagállamban működő létesítményre vonatkoznak – akkor sem, ha a szóban forgó létesítmény a jelentést tevő vállalkozás tulajdonában van. Minden adatot kilogrammban, ± 1 kg pontossággal kell megadni. Tizedesjegyek megadására nincs szükség. Minden adatot kerekítsen fel a következő egész kilogrammra. Ne használjon vesszőt, pontot vagy szóközt a tizedes vagy ezres helyiértékek jelölésére.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>A formanyomtatvány kitöltése előtt kérjük, olvassa el a jelentéstétellel kapcsolatos ismertetőt, amely a weboldalunkon található:</value>
@@ -707,7 +710,7 @@
     <value>A mentés nem sikerült:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Nyelv:</value>
+    <value>Nyelv</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Formanyomtatvány_érvényesítési hibák</value>

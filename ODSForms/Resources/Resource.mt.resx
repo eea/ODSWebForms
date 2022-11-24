@@ -389,13 +389,13 @@
     <value>3. Produzzjoni totali</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(kwantitajiet kollha f'kilogrammi, tużax virgoletti, punti jew spazji.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Produzzjoni taħt razjonalizzazzjoni industrijali</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(kwantitajiet kollha f'kilogrammi, tużax virgoletti, punti jew spazji.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Trasferiment tal_impriżi</value>
@@ -422,7 +422,7 @@
     <value>6. Kwantitajiet irċevuti mill_intrapriżi fl_UE (eż. xiri)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(kwantitajiet kollha f'kilogrammi, tużax virgoletti, punti jew spazji. Agħti indikazzjoni tal_kwantiatjiet ta' materja mhux prima separatament)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Fornitur</value>
@@ -431,7 +431,7 @@
     <value>7. Importazzjonijiet totali minn pajjiżi jew territorji barra l_UE.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(kwantitajiet kollha f'kilogrammi, tużax virgoletti, punti jew spazji. Agħti indikazzjoni tal_kwantiatjiet ta' materja mhux prima separatament)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Proċedura tad_dwana</value>
@@ -497,7 +497,7 @@
     <value>10. Post fis_suq tal_UE waqt is_sena ta' rappurtar (xiri eċċ.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(kwantitajiet kollha f'kilogrammi, tużax virgoletti, punti jew spazji. Agħti indikazzjoni tal_kwantiatjiet ta' materja mhux prima separatament)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Riċevitur</value>
@@ -512,9 +512,12 @@
     <value>Pajjiż ta' destinazzjoni</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(kwantitajiet kollha f'kilogrammi, tużax virgoletti, punti jew spazji. Agħti indikazzjoni tal_kwantiatjiet ta' materja mhux prima separatament) (Linja għal kull pajjiż ta' destinazzjoni. Żid il_linji skont il_ħtieġa jekk għandek aktar minn pajjiż wieħed ta' destinazzjoni)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Feedstock u l_użu ta' aġent tal_ipproċessar fl_impriża tar_rappurtar</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>Għall_abbrevjazzjonijiet u d_definizzjoni ta' termini użati, ara r_regolament disponibbli fuq</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Dan ir_rapport mhux se jkun fih dejta minn xi faċilità fi Stat Membru differenti tal_Unjoni Ewropea anki jekk ikun tal_impriża tar_rapportar. Iċ_ċifri kollha għandhom ikunu rrappurtati f'kilogrammi bi preċiżjoni ta' ± 1 kg. Id_deċimali mhux meħtieġa. Dejjem aqta' għad_dritt sal_kg li jmiss. L_użu ta' virgoletti, punti jew spazji biex tindika d_deċimali jew biex tissepara l_eluf mhumiex possibbli.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Qabel ma tlesti din il_formola jekk jogħġbok aqra l_manwal tar_ rappurtar disponibbli fuq is_sit web tagħna:</value>
@@ -707,7 +710,7 @@
     <value>L_issejvjar falla:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Lingwa:</value>
+    <value>Lingwa</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Żbalji ta' validazzjoni tal_formola</value>

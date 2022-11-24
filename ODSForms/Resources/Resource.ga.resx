@@ -385,13 +385,13 @@
     <value>3. Táirgeadh iomlán</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(tabhair na cainníochtaí uile i gcileagraim, ná húsáid camóga, pointí ná spásanna.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Táirgeadh faoi chuíchóiriú tionsclaíoch</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(tabhair na cainníochtaí uile i gcileagraim, ná húsáid camóga, pointí ná spásanna.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Gnóthas a rinne an t_aistriú</value>
@@ -418,7 +418,7 @@
     <value>6. Cainníochtaí a fuarthas ó ghnóthais san AE (e.g. ceannacháin)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(tabhair na cainníochtaí uile i gcileagraim, ná húsáid camóga, pointí ná spásanna, sonraigh cainníochtaí na n_ábhar neamh_úríon ar leithligh)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Soláthróir</value>
@@ -427,7 +427,7 @@
     <value>7. Allmhairithe iomlána ó thíortha nó ó chríocha lasmuigh den AE.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(tabhair na cainníochtaí uile i gcileagraim, ná húsáid camóga, pointí ná spásanna, sonraigh cainníochtaí na n_ábhar neamh_úríon ar leithligh)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Nós imeachta custaim</value>
@@ -493,7 +493,7 @@
     <value>10. Cur ar mhargadh an AE sa bhliain tagartha (díolacháin etc.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(tabhair na cainníochtaí uile i gcileagraim, ná húsáid camóga, pointí ná spásanna, sonraigh cainníochtaí na n_ábhar neamh_úríon ar leithligh)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Faighteoir</value>
@@ -508,9 +508,12 @@
     <value>Tír chinn scríbe</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(tabhair na cainníochtaí uile i gcileagraim, ná húsáid camóga, pointí ná spásanna, sonraigh cainníochtaí na n_ábhar neamh_úríon ar leithligh) (Líne amháin le haghaidh gach tíre cinn scríbe. Cuir línte breise isteach de réir mar is ga má tá níos mó ná tír chinn scríbe amháin ann)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Úsáid bunábhair agus oibreán próisis laistigh den ghnóthas atá ag tuairisciú</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -628,7 +631,7 @@
     <value>Chun míniú ar na giorrúcháin agus sainmhíniú ar na téarmaí a fháil, féach an rialachán atá ar fáil ag</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Ní bheidh sonraí sa tuairisc seo a bhaineann le saoráid atá i mBallstát eile san Aontas Eorpach, fiú amháin más leis an ngnóthas atá ag tuairisciú an tsaoráid sin. Bíodh na figiúirí ar fad sa tuairisc i gcileagraim agus beacht go ± 1 kg. Ní gá pointí deachúla a thabhairt. Slánaigh suas go dtí an cileagram i gcónaí. Ní féidir camóga, pointí ná spásanna a úsáid chun deachúla nó mílte a thaispeáint.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Sula mbíonn an fhoirm líonta isteach ina hiomláine agat, léigh an treoirleabhar faoi thuairisciú atá ar fáil ar ár suíomh gréasáin:</value>
@@ -703,7 +706,7 @@
     <value>Theip ar an tsábháil:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Teanga:</value>
+    <value>Teanga</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Earráidí i mbalilíochtú na foirme</value>

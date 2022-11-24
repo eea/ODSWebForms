@@ -389,13 +389,13 @@
     <value>3. Production totale</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(toutes les quantités doivent être indiquées en kg, ne pas utiliser de virgule, de point ou d'espace.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Production au titre de la rationalisation industrielle</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(toutes les quantités doivent être indiquées en kg, ne pas utiliser de virgule, de point ou d'espace.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Entreprise effectuant le transfert</value>
@@ -422,7 +422,7 @@
     <value>6. Quantités provenant d'entreprises dans l'UE (achats, p. ex.)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(toutes les quantités doivent être indiquées en kg, ne pas utiliser de virgule, de point ou d'espace; indiquez séparément les quantités de matières non vierges.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Fournisseur</value>
@@ -431,7 +431,7 @@
     <value>7. Importations totales depuis des pays ou des territoires situés en dehors de l'UE.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(toutes les quantités doivent être indiquées en kg, ne pas utiliser de virgule, de point ou d'espace; indiquez séparément les quantités de matières non vierges.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Procédure douanière</value>
@@ -497,7 +497,7 @@
     <value>10. Mise sur le marché de l'UE durant l'année de référence (ventes, etc.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(toutes les quantités doivent être indiquées en kg, ne pas utiliser de virgule, de point ou d'espace; indiquez séparément les quantités de matières non vierges.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Destinataire</value>
@@ -512,9 +512,12 @@
     <value>Pays d'importation</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(toutes les quantités doivent être indiquées en kg, ne pas utiliser de virgule, de point ou d'espace; indiquez séparément les quantités de matières non vierges.)(Une ligne par pays d'importation. Ajoutez des lignes si nécessaire)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Utilisation d'intermédiaires de synthèse et d'agents de fabrication dans l'entreprise déclarante.</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>Pour les abréviations et la définition des termes utilisés, voir le règlement disponible sur</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Cette déclaration ne doit contenir aucune donnée provenant d'une installation située dans un autre État membre de l'UE, même si elle est détenue par l'entreprise déclarante. Tous les chiffres doivent être indiqués en kg, avec une précision de ± 1 kg. Il n'est pas nécessaire d'indiquer des décimales. Il faut toujours arrondir au kg supérieur. Il n'est pas possible d'utiliser des virgules, des points ou des espaces pour indiquer des décimales ou des séparateurs de milliers.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Avant de remplir le formulaire, veuillez consulter le manuel de déclaration disponible sur notre site web:</value>
@@ -707,7 +710,7 @@
     <value>La sauvegarde a échoué</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Langue:</value>
+    <value>Langue</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Erreurs dans la validation du formulaire</value>

@@ -390,13 +390,13 @@
     <value>3. Kopējais ražošanas apjoms</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(visi daudzumi jānorāda kilogramos, neizmantojot komatus, punktus un atstarpes).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Ražošana saskaņā ar rūpniecisko racionalizāciju</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(visi daudzumi jānorāda kilogramos, neizmantojot komatus, punktus un atstarpes).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Nododošais uzņēmums</value>
@@ -423,7 +423,7 @@
     <value>6. Daudzumi, kas saņemti no uzņēmumiem Eiropas Savienībā (piemēram, iepirkumi)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(visi daudzumi jānorāda kilogramos, neizmantojot komatus, punktus un atstarpes)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Piegādātājs</value>
@@ -432,7 +432,7 @@
     <value>7. Kopējais imports no valstīm vai teritorijām ārpus ES.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(visi daudzumi jānorāda kilogramos, neizmantojot komatus, punktus un atstarpes)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Muitas procedūra</value>
@@ -498,7 +498,7 @@
     <value>10. Pārskata gada laikā tirgū laistie daudzumi (pārdevumi utt.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(visi daudzumi jānorāda kilogramos, neizmantojot komatus, punktus un atstarpes; atsevišķi norādiet lietotās vielas)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Saņēmējs</value>
@@ -513,9 +513,12 @@
     <value>Galamērķa valsts</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(visi daudzumi jānorāda kilogramos, neizmantojot komatus, punktus un atstarpes; atsevišķi norādiet lietotās vielas) (Katrai galamērķa valstij ir viena rinda. Pievienojiet rindas pēc vajadzības)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Izmantošana par izejvielām un ražošanas procesu aģentiem ziņojošā uzņēmuma ietvaros</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -633,7 +636,7 @@
     <value>Saīsinājumus un izmantoto terminu definīcijas skatiet regulā par</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Šajā ziņojumā nav iekļaujami nekādi dati no ražotnēm citās Eiropas Savienības dalībvalstīs, pat ja šīs ražotnes pieder ziņojošajam uzņēmumam. Visi skaitļi jārāda kilogramos ar precizitāti ± 1 kg. Nav vajadzības sniegt ciparus aiz komata. Vienmēr ir jānoapaļo līdz kg uz augšu. Nav iespējams izmantot komatus, punktus, atstarpes, lai norādītu decimālskaitļus vai grupētu ciparus.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Aizpildiet šo veidlapu tikai tad, kad izlasīta ziņošanas rokasgrāmata mūsu tīmekļa vietnē:</value>
@@ -708,7 +711,7 @@
     <value>Saglabāt neizdevās:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Valoda:</value>
+    <value>Valoda</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Veidlapas pārbaudes kļūdas</value>

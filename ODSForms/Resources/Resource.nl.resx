@@ -389,13 +389,13 @@
     <value>3. Totale productie</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Productie in verband met industriële rationalisering</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Overdragende onderneming</value>
@@ -422,7 +422,7 @@
     <value>6. Hoeveelheden ontvangen van ondernemingen in de EU (bijv. aankopen)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Leverancier</value>
@@ -431,7 +431,7 @@
     <value>7. Totale invoer uit landen of gebieden buiten de EU</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Douaneprocedure</value>
@@ -497,7 +497,7 @@
     <value>10. In het rapportagejaar op de EU_markt gebrachte hoeveelheid (verkoop enz.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Ontvanger</value>
@@ -512,9 +512,12 @@
     <value>Land van bestemming</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(Alle hoeveelheden in kilogram, zonder komma’s, punten of spaties; niet_maagdelijke stoffen apart vermelden) (Eén regel per land van bestemming. Voeg nieuwe regels toe als er meer dan één land van bestemming is)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Gebruik als grondstof of als technische hulpstof binnen de rapporterende onderneming</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>De gebruikte afkortingen en definities vindt u in de verordening:</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Deze rapportage mag geen gegevens bevatten van andere installaties in andere lidstaten van de Europese Unie, zelfs als die eigendom zijn van de rapporterende onderneming. Alle hoeveelheden dienen te worden uitgedrukt in kilogram met een precisie van ±1 kg. U hoeft geen decimalen te vermelden. U dient naar boven af te ronden. U kunt geen komma's, punten of spaties gebruiken als scheidingsteken voor duizendtallen of decimalen.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Lees, voordat u het formulier invult, de rapportagehandleiding op onze website:</value>
@@ -707,7 +710,7 @@
     <value>Opslag mislukt:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Taal:</value>
+    <value>Taal</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Valideringsfouten</value>

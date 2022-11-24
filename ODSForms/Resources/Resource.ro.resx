@@ -390,13 +390,13 @@
     <value>3. Producția totală</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Producție din motive de raționalizare industrială</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Întreprinderea care transferă drepturile</value>
@@ -423,7 +423,7 @@
     <value>6. Cantități primite de la întreprinderi din UE (ex. achiziții)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Furnizor</value>
@@ -432,7 +432,7 @@
     <value>7. Importuri totale din țări sau teritorii situate în afara UE</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Regimul vamal</value>
@@ -498,7 +498,7 @@
     <value>10. Introducere pe piața UE în cursul anului de raportare (vânzări etc.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Beneficiar</value>
@@ -512,8 +512,11 @@
         <data name="p11_destination_country" xml:space="preserve">
     <value>Țara de destinație</value>
   </data>
-        <data name="p11_formHelpText" xml:space="preserve">
-    <value>(toate cantitățile se exprimă în kilograme; nu utilizați virgule, puncte sau spații; indicați separat cantitățile de materiale care au mai fost utilizate) (completați un rând pentru fiecare țară de destinație. Dacă aveți mai multe țări de destinație, adăugați rânduri)</value>
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p11_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
         <data name="p12_h2" xml:space="preserve">
     <value>12. Utilizare ca intermediari de sinteză și agenți de proces în cadrul întreprinderii care raportează</value>
@@ -633,7 +636,7 @@
     <value>Pentru abrevieri și definiția termenilor folosiți, consultați Regulamentul disponibil la</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Acest raport nu trebuie să conțină date de la vreo instalație dintr_un alt stat membru al Uniunii Europene, chiar dacă aceasta se află în proprietatea întreprinderii care raportează. Toate cifrele trebuie raportate în kilograme, cu o precizie de ± 1 kg. Nu este necesar să folosiți zecimale. Rotunjiți întotdeauna la următorul kg. Nu puteți folosi virgule, puncte sau spații pentru a indica zecimale sau pentru a delimita cifra miilor de cea a sutelor.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Înainte de a completa acest formular, vă rugăm să citiți manualul disponibil pe site_ul nostru:</value>
@@ -708,7 +711,7 @@
     <value>Operațiunea de salvare a eșuat:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Limba:</value>
+    <value>Limba</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Erori la validarea raportului</value>

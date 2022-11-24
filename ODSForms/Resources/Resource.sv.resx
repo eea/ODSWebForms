@@ -389,13 +389,13 @@
     <value>3. Total produktion</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Produktion under industriell rationalisering</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Överlåtande företag</value>
@@ -422,7 +422,7 @@
     <value>6. Mängder som mottagits från företag i EU (t.ex. inköp)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Leverantör</value>
@@ -431,7 +431,7 @@
     <value>7. Total import från länder eller territorier utanför EU</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Tullförfarande</value>
@@ -497,7 +497,7 @@
     <value>10. Utsläppande på EU_marknaden under rapporteringsåret (försäljning osv.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Mottagare</value>
@@ -512,9 +512,12 @@
     <value>Importland</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(ange alla mängder i kilo, utan kommatecken, punkt eller mellanslag och ange mängder icke nyproducerade material separat) (En rad per importland. Lägg till rader om du har fler än ett importland)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Användning som råmaterial och agens i tillverkningsprocessen i ditt företag</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>För förkortningar och definitioner av begrepp, se förordningen på:</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Du ska inte rapportera uppgifter från anläggningar i andra EU_länder även om de ägs av ditt företag. Alla siffror ska anges i kilo med en noggrannhet på ± 1 kg. Du behöver inte ange decimaler. Avrunda alltid uppåt till närmsta kilo. Du kan inte använda kommatecken, punkter eller mellanrum (t.ex. för att dela upp tusental).</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Innan du fyller i formuläret bör du läsa manualen på vår webbplats:</value>
@@ -707,7 +710,7 @@
     <value>Kunde inte spara:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Språk:</value>
+    <value>Språk</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Formuläret kan inte valideras</value>

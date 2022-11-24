@@ -390,13 +390,13 @@
     <value>3. Produktion i alt</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(alle mængder angives i kilogram, brug ikke komma, punktum eller mellemrum).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Produktion i medfør af industriel rationalisering</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(alle mængder angives i kilogram, brug ikke komma, punktum eller mellemrum).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Overdragende virksomhed</value>
@@ -423,7 +423,7 @@
     <value>6. Modtagne mængder fra virksomheder i EU (f.eks. køb)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(alle mængder angives i kilogram, brug ikke komma, punktum eller mellemrum, angiv mængder af brugte stoffer separat)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Leverandør</value>
@@ -432,7 +432,7 @@
     <value>7. Samlet import fra lande eller områder uden for EU.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(alle mængder angives i kilogram, brug ikke komma, punktum eller mellemrum, angiv mængder af brugte stoffer separat)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Toldprocedure</value>
@@ -498,7 +498,7 @@
     <value>10. Markedsført på EU's marked i løbet af indberetningsåret (salg osv.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(alle mængder angives i kilogram, brug ikke komma, punktum eller mellemrum, angiv mængder af brugte stoffer separat)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Modtager</value>
@@ -513,9 +513,12 @@
     <value>Bestemmelsesland</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(alle mængder angives i kilogram, brug ikke komma, punktum eller mellemrum, angiv mængder af brugte stoffer separat). (En linje pr. bestemmelsesland. Tilføj eventuelt flere linjer ved mere end et bestemmelsesland)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Anvendelse af råvarer og proceshjælpestoffer i den indberettende virksomhed</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -633,7 +636,7 @@
     <value>Forkortelser og definitioner af de anvendte udtryk findes i forordningen:</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Denne indberetning må ikke indeholde data fra anlæg i en anden medlemsstat i Den Europæiske Union, selv hvis anlægget ejes af den indberettende virksomhed. Alle tal skal indberettes i kilogram med en nøjagtighed på ± 1 kg. Det er ikke nødvendigt at angive decimaler. Rund altid op til nærmeste kg. Det er ikke muligt at anvende komma, punktum eller mellemrum til at angive decimaler eller tusindtalsseparatorer.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Inden du udfylder dette skema, bedes du læse indberetningsvejledningen, som findes på vores website:</value>
@@ -708,7 +711,7 @@
     <value>Kunne ikke gemmes</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Sprog:</value>
+    <value>Sprog</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Valideringsfejl for skema</value>

@@ -389,13 +389,13 @@
     <value>3. Celková výroba</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(všetky množstvá uvádzajte v kilogramoch, nepoužívajte žiadne čiarky, bodky alebo medzery).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Výroba v rámci priemyselnej racionalizácie</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(všetky množstvá uvádzajte v kilogramoch, nepoužívajte žiadne čiarky, bodky alebo medzery).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Podnik, ktorý uskutočňuje transfer</value>
@@ -422,7 +422,7 @@
     <value>6. Prijaté množstvá zo strany podnikov v EÚ (napr. nákupy)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(všetky množstvá uvádzajte v kilogramoch, nepoužívajte žiadne čiarky, bodky alebo medzery, množstvá nepôvodných materiálov uvádzajte oddelene).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Dodávateľ</value>
@@ -431,7 +431,7 @@
     <value>7. Celkový dovoz z krajín alebo území mimo EÚ.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(všetky množstvá uvádzajte v kilogramoch, nepoužívajte žiadne čiarky, bodky alebo medzery, množstvá nepôvodných materiálov uvádzajte oddelene).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Colný režim</value>
@@ -497,7 +497,7 @@
     <value>10. Uvádzanie na trh EÚ počas vykazovaného roka (predaj atď.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(všetky množstvá uvádzajte v kilogramoch, nepoužívajte žiadne čiarky, bodky alebo medzery, množstvá nepôvodných materiálov uvádzajte oddelene).</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Príjemca</value>
@@ -512,9 +512,12 @@
     <value>Cieľová krajina</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(všetky množstvá uvádzajte v kilogramoch, nepoužívajte žiadne čiarky, bodky alebo medzery, množstvá nepôvodných materiálov uvádzajte oddelene) (jednu cieľovú krajinu na jeden riadok. Pridajte riadky podľa potreby, ak máte viac ako jednu cieľovú krajinu)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Použitie ako východisková surovina a ako procesné činidlá v rámci podniku podávajúceho správy</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -632,7 +635,7 @@
     <value>Skratky a definície použitých pojmov nájdete v nariadení</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Táto správa nesmie obsahovať údaje z akéhokoľvek zariadenia v inom členskom štáte Európskej únie, aj keď je toto zariadenie vo vlastníctve podniku podávajúceho správu. Všetky údaje sa vykazujú v metrických kilogramoch s presnosťou ± 1 kg. Nie je potrebné uvádzať desatinné miesta. Vždy zaokrúhľujte na najbližší kg nahor. Používanie čiarok, bodiek alebo medzier na uvádzanie desatinných miest alebo oddelenie tisícov nie je možné.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Pred vyplnením tohto formulára si prečítajte príručku, ktorá je k dispozícii na našej webovej lokalite:</value>
@@ -707,7 +710,7 @@
     <value>Uloženie neúspešné:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Jazyk:</value>
+    <value>Jazyk</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Chyby pri validácii formulára</value>

@@ -390,13 +390,13 @@
     <value>3. Visas pagamintas kiekis</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Pagamintas kiekis racionalizavus gamybą</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Teises perdavusi įmonė</value>
@@ -423,7 +423,7 @@
     <value>6. Iš ES įmonių gauti kiekiai (pvz., pirkti)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Tiekėjas</value>
@@ -432,7 +432,7 @@
     <value>7. Bendras importas iš ES nepriklausančių šalių arba iš teritorijų, esančių už geografinių ES ribų</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Muitinės procedūra</value>
@@ -498,7 +498,7 @@
     <value>10. Pateikimas ES rinkai ataskaitiniais metais (pardavimas ir kt.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Gavėjas</value>
@@ -513,9 +513,12 @@
     <value>Paskirties šalis</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai) (Vienai šaliai skirta viena eilutė. Jei šalių daugiau nei viena, pridėkite reikiamas eilutes)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Ataskaitą teikiančios įmonės žaliavų ir technologijos agentų naudojimas</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -623,7 +626,7 @@
     <value>Santrumpas ir vartojamų terminų apibrėžtis rasite reglamente:</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>Šioje ataskaitoje nėra teikiami jokios įmonės kitoje Europos Sąjungos valstybėje narėje duomenys, net jei ji priklauso ataskaitą teikiančiai įmonei. Visi kiekiai nurodomi kilogramais ± 1 kg tikslumu. Dešimtųjų dalių nurodyti nereikia. Skaičių visada suapvalinkite iki artimiausio kilogramo. Rašyti kablelių, taškų ar dėti tarpelių dešimtosioms dalims arba tūkstančiams nurodyti negalima.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Prieš pildydami šią formą perskaitykite ataskaitų teikimo vadovą, kurį rasite mūsų interneto svetainėje</value>
@@ -698,7 +701,7 @@
     <value>Išsaugoti nepavyko:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Kalba:</value>
+    <value>Kalba</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Formos patvirtinimo klaidos</value>

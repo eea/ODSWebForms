@@ -390,13 +390,13 @@
     <value>3. Celotna proizvodnja</value>
   </data>
         <data name="p3_formHelpText" xml:space="preserve">
-    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_h2" xml:space="preserve">
     <value>4. Proizvodnja v okviru industrijske racionalizacije</value>
   </data>
         <data name="p4_formHelpText" xml:space="preserve">
-    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
         <data name="p4_undertaking" xml:space="preserve">
     <value>Podjetje, ki prenaša</value>
@@ -423,7 +423,7 @@
     <value>6. Količine, prejete od podjetij v EU (npr. nakupi)</value>
   </data>
         <data name="p6_formHelpText" xml:space="preserve">
-    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov, količine nečistih materialov navedite posebej.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p6_supplier" xml:space="preserve">
     <value>Dobavitelj</value>
@@ -432,7 +432,7 @@
     <value>7. Celotni uvoz iz držav in ozemelj zunaj EU.</value>
   </data>
         <data name="p7_formHelpText" xml:space="preserve">
-    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p7_title1" xml:space="preserve">
     <value>Carinski postopek</value>
@@ -498,7 +498,7 @@
     <value>10. Dajanje na trg EU v letu poročanja (prodaja itd.)</value>
   </data>
         <data name="p10_formHelpText" xml:space="preserve">
-    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik ali presledkov, količine nečistih materialov navedite posebej.)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
         <data name="p10_recipient" xml:space="preserve">
     <value>Prejemnik</value>
@@ -513,9 +513,12 @@
     <value>Namembna država</value>
   </data>
         <data name="p11_formHelpText" xml:space="preserve">
-    <value>(vse količine navedite v kilogramih, ne uporabljajte vejic, pik in presledkov, posebej navedite količine nečistih materialov) (Ena vrstica za vsako namembno državo. Po potrebi dodajte vrstico, če je namembnih držav več)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p12_h2" xml:space="preserve">
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
     <value>12. Uporaba surovin in predelovalnih sredstev v poročevalnem podjetju</value>
   </data>
         <data name="p12_formHelpText" xml:space="preserve">
@@ -633,7 +636,7 @@
     <value>Opredelitev in okrajšave uporabljenih izrazov preverite v uredbi na</value>
   </data>
         <data name="p17_introtext_4" xml:space="preserve">
-    <value>To poročilo ne vsebuje podatkov katerega koli drugega obrata v drugi državi članici Evropske unije, tudi če je v lasti poročevalnega podjetja. Vsa števila so v kilogramih s točnostjo ±1 kg. Ni treba navesti decimalnih mest. Število vedno zaokrožite navzgor na naslednji kg. Ni mogoče uporabiti vejic, pik in presledkov med decimalnimi mesti oziroma tisočicami.</value>
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
         <data name="p17_introtext_5" xml:space="preserve">
     <value>Pred izpolnjevanjem obrazca preberite priročnik za poročanje na naši spletni strani:</value>
@@ -708,7 +711,7 @@
     <value>Shranjevanje neuspešno:</value>
   </data>
         <data name="span_language" xml:space="preserve">
-    <value>Jezik:</value>
+    <value>Jezik</value>
   </data>
         <data name="label_validation_errors" xml:space="preserve">
     <value>Napaka pri potrjevanju obrazca</value>
