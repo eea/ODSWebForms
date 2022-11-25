@@ -1176,4 +1176,7 @@
   <data name="comments_table3" xml:space="preserve">
     <value>Comment in table 3:</value>
   </data>
+  <data name="table6_10_popup" xml:space="preserve">
+    <value>Did you correctly indicate the final recipient? Please do not list intermediates! Report the address in this order: Street, street number, city, country.</value>
+  </data>
 </root>

@@ -74,9 +74,13 @@
         return allFilled;
     }
 
+    var isChecked = false;
     function fncAddNeW() {
-        //check if the mandatory fields are filledç
+        var isChecked = $("#preventDialogs").prop('checked');
+        //check if the mandatory fields are filled
         if (checkCompleteness() && integrity()) {
+            if(isChecked == false)
+                $("#myModal").modal();
             var rowId = Date.now();
             var pattern = "<tr id=\"row_[ROWCOD]\"><td>[COMPANYDESC]<input type=\"hidden\" id=\"hdnC_[ROWCOD].[USETYPE]\" name=\"hdnC_[ROWCOD].[USETYPE]\" value=\"[COMPANYINFO]\" /></td><td>[USETYPEDESC]<input type=\"hidden\" id=\"hdn_[ROWCOD].[USETYPE]\" name=\"hdn_[ROWCOD].[USETYPE]\" value=\"[USETYPE]\" /><input type=\"hidden\" id=\"hdnOD_[ROWCOD].[USETYPE]\" name=\"hdnOD_[ROWCOD].[USETYPE]\" value=\"[OTHERDESC]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCOD]\" onclick=\"refreshOptions('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" /></td></tr>";
             var newRow = pattern.replace(/\[ROWCOD\]/g, rowId);
@@ -273,6 +277,14 @@
         });
 
 </script>
+
+<style>
+    .modal {
+        z-index: 2000;
+        background: rgba(255,255,255,.8);
+    }
+</style>
+
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
     <div class="row">
@@ -421,6 +433,26 @@
                     </fieldset>
                 </div>
             </div>
+
+            <!-- Modal dialog -->
+            <div id="myModal" class="modal fade" role="dialog">
+                <div class="modal-dialog commentpopUp">
+
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <span>@ODSForms.Resources.Resource.table6_10_popup</span>
+                            <br /><br />
+                            <input type="checkbox" value="preventDialogs" name="preventDialogs" id="preventDialogs" /> @ODSForms.Resources.Resource.p7_p11_halons_popup_prevent_dialogs
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" id="okBtn">OK</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
         @Html.Partial("_FooterButtons")
     }
