@@ -575,13 +575,14 @@ namespace ODSForms.Controllers
                             foreach (var row in group.GroupBy(g => g.ErrCode))
                             {
                                 Objects.Table15Row substanceToReport15 = new Objects.Table15Row();
+                                substanceToReport15.SectionTitle = group.Key.SectionTitle;
                                 foreach (var substance in myModel.Substances)
                                 {
                                     substanceToReport15 = new Objects.Table15Row();
-                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
-                                    if (row.Select(r => r.Substance.ToLower()).Contains(fullName))
+                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
+                                    if (row.Select(r => r.Substance.ToLower()).Contains(fullName.ToLower()))
                                     {
-                                        var row2 = row.Where(r => r.Substance.ToLower() == fullName).First();
+                                        var row2 = row.Where(r => r.Substance.ToLower() == fullName.ToLower()).First();
                                         substanceToReport15.Code = fullName;
                                         substanceToReport15.SumA += ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
                                         substanceToReport15.SumB += ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
@@ -600,10 +601,11 @@ namespace ODSForms.Controllers
                             foreach (var row in group.GroupBy(g => g.ErrCode))
                             {
                                 Objects.Table15Row substanceToReport16 = new Objects.Table15Row();
+                                substanceToReport16.SectionTitle = group.Key.SectionTitle;
                                 foreach (var substance in myModel.Substances)
                                 {
                                     substanceToReport16 = new Objects.Table15Row();
-                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)")).ToLower();
+                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
                                     if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
                                     {
                                         var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();

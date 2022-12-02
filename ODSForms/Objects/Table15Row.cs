@@ -14,6 +14,7 @@ namespace ODSForms.Objects
         private string _errorCode = "";
         private string _errorMessage = "";
         private string _comments = "";
+        private string _sectionTitle = "";
 
         public string Code
         {
@@ -103,6 +104,19 @@ namespace ODSForms.Objects
             set
             {
                 _comments = value;
+            }
+        }
+
+        public string SectionTitle
+        {
+            get
+            {
+                return _sectionTitle;
+            }
+
+            set
+            {
+                _sectionTitle = value;
             }
         }
 
