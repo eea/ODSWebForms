@@ -425,6 +425,10 @@
           <DataField>Comments</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="SectionTitle">
+          <DataField>SectionTitle</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>DataSetContactInfo</rd:DataSetName>
@@ -3328,7 +3332,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>15. Accounting Framework</Value>
+                                  <Value>Validation of Accounting Framework</Value>
                                   <Style>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
