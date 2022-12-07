@@ -604,7 +604,7 @@ namespace ODSForms.Controllers
                                 substanceToReport16.SectionTitle = group.Key.SectionTitle;
                                 foreach (var substance in myModel.Substances)
                                 {
-                                    substanceToReport16 = new Objects.Table15Row();
+                                    //substanceToReport16 = new Objects.Table15Row();
                                     string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
                                     if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
                                     {
@@ -636,10 +636,12 @@ namespace ODSForms.Controllers
                                             substanceToReport16.Total += ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
                                         }
                                         substanceToReport16.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
-                                        substanceToReport16.ErrorMessage = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend : "");
+                                        string rowErrorM = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend : "");
+                                        substanceToReport16.ErrorMessage = rowErrorM;
                                     }
-                                    listReport16.Add(substanceToReport16);
-                                    
+                                    if (substanceToReport16.Code != "")
+                                        listReport16.Add(substanceToReport16);
+
                                 }
                             }
                             break;

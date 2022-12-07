@@ -107,12 +107,20 @@
     }
 
 
-    var isChecked = false;
-    function fncAddNeW() {
+    function handleCLickPopup() { //Method to store a cookie with the state of the popup checkbox (check / uncheck)
+
         var isChecked = $("#preventDialogs").prop('checked');
+        var isCheckedString = isChecked==true ? "true" : "false";
+        document.cookie = "hidePopups=" + isCheckedString;
+
+    }
+
+    function fncAddNeW() {
+
+        if(document.cookie!="hidePopups=true")
+                    $("#myModal").modal();
+
         if (checkCompleteness() && integrity()) {
-            if(isChecked == false)
-                $("#myModal").modal();
             var rowId = Date.now();
             var pattern = "<tr id=\"row_[ROWCOD]\"><td>[COMPANYDESC]<input type=\"hidden\" id=\"hdnC_[ROWCOD].[USETYPE]\" name=\"hdnC_[ROWCOD].[USETYPE]\" value=\"[COMPANYINFO]\" /></td><td>[USETYPEDESC]<input type=\"hidden\" id=\"hdn_[ROWCOD].[USETYPE]\" name=\"hdn_[ROWCOD].[USETYPE]\" value=\"[USETYPE]\" /><input type=\"hidden\" id=\"hdnOD_[ROWCOD].[USETYPE]\" name=\"hdnOD_[ROWCOD].[USETYPE]\" value=\"[OTHERDESC]\" /></td>[ROWS]<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" data-usertype=\"[ROWCOD]\" onclick=\"removeTR('row_" + rowId + "','" + $("#selUseTypes option:selected").val() + "')\" /></td></tr>";
             var newRow = pattern.replace(/\[ROWCOD\]/g, rowId);
@@ -448,7 +456,7 @@
                             <input type="checkbox" value="preventDialogs" name="preventDialogs" id="preventDialogs" /> @ODSForms.Resources.Resource.p7_p11_halons_popup_prevent_dialogs
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal" id="okBtn">OK</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" id="okBtn" onclick="handleCLickPopup()">OK</button>
                         </div>
                     </div>
 
