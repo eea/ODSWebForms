@@ -1843,7 +1843,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non_EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU..
+        ///   Busca una cadena traducida similar a For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU..
         /// </summary>
         public static string p11_note {
             get {
@@ -2086,7 +2086,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Provide here any further comments or explanations..
+        ///   Busca una cadena traducida similar a Provide here any further comments or explanations related to CTC destruction..
         /// </summary>
         public static string p14_label_textarea_comment {
             get {
@@ -2982,6 +2982,15 @@ namespace ODSForms.Resources {
         public static string Table14_Destruction_technology {
             get {
                 return ResourceManager.GetString("Table14_Destruction_technology", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Did you correctly indicate the final recipient? Please do not list intermediates! Report the address in this order: Street, street number, city, country..
+        /// </summary>
+        public static string table6_10_popup {
+            get {
+                return ResourceManager.GetString("table6_10_popup", resourceCulture);
             }
         }
         

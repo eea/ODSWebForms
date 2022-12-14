@@ -601,11 +601,9 @@ namespace ODSForms.Controllers
                                         substanceToReport15.SumB += ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
                                         substanceToReport15.Total += ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1));
                                         substanceToReport15.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
+                                        substanceToReport15.ErrorMessage = row2.Message;
                                     }
-                                    string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "blocker") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
-                                    substanceToReport15.ErrorMessage = rowErrorM;
-                                    string commentsTable3and14 = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : row.FirstOrDefault().Comment);
-                                    substanceToReport15.Comments = commentsTable3and14;
+                                    substanceToReport15.Comments = myModel.Comment;
                                     listReport15.Add(substanceToReport15);
                                 }                              
                             }
