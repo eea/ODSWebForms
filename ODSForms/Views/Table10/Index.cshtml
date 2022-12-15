@@ -106,7 +106,6 @@
         return toReturn;
     }
 
-
     function handleCLickPopup() { //Method to store a cookie with the state of the popup checkbox (check / uncheck)
 
         var isChecked = $("#preventDialogs").prop('checked');
@@ -117,7 +116,7 @@
 
     function fncAddNeW() {
 
-        if(document.cookie!="hidePopups=true")
+        if(!document.cookie.includes("hidePopups=true"))
                     $("#myModal").modal();
 
         if (checkCompleteness() && integrity()) {
