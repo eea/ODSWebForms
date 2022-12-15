@@ -177,10 +177,14 @@
           <DataField>Containment</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="Subject">
+          <DataField>Subject</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>DataSetContactInfo</rd:DataSetName>
-        <rd:SchemaPath>C:\Proyectos\ODSWebformsReportViewerCorrections\ODSWebForms\ODSForms\Objects\DataSetContactInfo.xsd</rd:SchemaPath>
+        <rd:SchemaPath>C:\Users\adiez\Documents\GitHub\ODSWebForms\ODSForms\Objects\DataSetContactInfo.xsd</rd:SchemaPath>
         <rd:TableName>7. Total imports from countries or territories outside EU</rd:TableName>
         <rd:TableAdapterFillMethod />
         <rd:TableAdapterGetDataMethod />
@@ -297,10 +301,14 @@
           <DataField>Containment</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="Subject">
+          <DataField>Subject</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>DataSetContactInfo</rd:DataSetName>
-        <rd:SchemaPath>C:\Proyectos\ODSWebformsReportViewerCorrections\ODSWebForms\ODSForms\Objects\DataSetContactInfo.xsd</rd:SchemaPath>
+        <rd:SchemaPath>C:\Users\adiez\Documents\GitHub\ODSWebForms\ODSForms\Objects\DataSetContactInfo.xsd</rd:SchemaPath>
         <rd:TableName>11. Exports to countries and territories outside EU</rd:TableName>
         <rd:TableAdapterFillMethod />
         <rd:TableAdapterGetDataMethod />
@@ -1967,7 +1975,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!UseType.Value</Value>
+                                  <Value>=IIf(Fields!UseType.Value = "other", Fields!UseType.Value +": "+ Fields!Subject.Value, Fields!UseType.Value)</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -3023,7 +3031,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!UseType.Value</Value>
+                                  <Value>=IIf(Fields!UseType.Value = "other", Fields!UseType.Value +": "+ Fields!Subject.Value, Fields!UseType.Value)</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>

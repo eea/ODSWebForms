@@ -112,6 +112,7 @@ namespace ODSForms.Controllers
                     var containment = "";
                     var table12section = "";
                     var t12processComment = "";
+                    var subject = "";
 
                     if (record.idSubstance == null)
                     {
@@ -153,6 +154,7 @@ namespace ODSForms.Controllers
                         sourceCountry = record.sourceCountry;
                         customsProcedure = record.customsProcedure;
                         useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
+                        subject = record.subject;
                     }
                     else if (record.idSection == 9 && record.errCode != "090301")
                     {
@@ -175,6 +177,7 @@ namespace ODSForms.Controllers
 						customsProcedure = record.customsProcedure;										   
                         destinationCountry = record.destinationCountry;
                         useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
+                        subject = record.subject;
                     }
                     else if (record.idSection == 121)
                     {
@@ -244,8 +247,8 @@ namespace ODSForms.Controllers
                         Containment = containment,
                         Table12Section = table12section,
                         T12processComment = t12processComment,
-                        OrderInReport = sectionOrder
-
+                        OrderInReport = sectionOrder,
+                        Subject = subject
                     };
 
                     pModel.Validation.Add(row);
@@ -366,6 +369,11 @@ namespace ODSForms.Controllers
                                     if (row2.UseType == "laboratory uses")
                                     {
                                         rowReport.Quantity = quantity + " (" + correctQuantity + ")";
+                                    }
+                                    if (row2.UseType == "other")
+                                    {
+                                        rowReport.Subject = row2.Subject;
+                                        rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
                                     }
                                     else
                                     {
@@ -505,6 +513,11 @@ namespace ODSForms.Controllers
                                     {
                                         rowReport.Quantity = quantity + " (" + correctQuantity + ")";
                                     }
+                                    if (row2.UseType == "other")
+                                    {
+                                        rowReport.Subject = row2.Subject;
+                                        rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
+                                    }
                                     else
                                     {
                                         rowReport.Quantity = ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (" + ((int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ")";
@@ -588,11 +601,9 @@ namespace ODSForms.Controllers
                                         substanceToReport15.SumB += ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
                                         substanceToReport15.Total += ((int)((decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) - decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture)) / 1));
                                         substanceToReport15.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
+                                        substanceToReport15.ErrorMessage = row2.Message;
                                     }
-                                    string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "blocker") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
-                                    substanceToReport15.ErrorMessage = rowErrorM;
-                                    string commentsTable3and14 = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : row.FirstOrDefault().Comment);
-                                    substanceToReport15.Comments = commentsTable3and14;
+                                    substanceToReport15.Comments = myModel.Comment;
                                     listReport15.Add(substanceToReport15);
                                 }                              
                             }

@@ -27,6 +27,7 @@ namespace ODSEntities
         public bool common { get; set; }
         public Nullable<bool> mixture { get; set; }
         public Nullable<int> tabOrder { get; set; }
+        public string annex { get; set; }
     
         public virtual ICollection<ReportSubstances> ReportSubstances { get; set; }
         public virtual ICollection<ReportSubstancesProcess> ReportSubstancesProcess { get; set; }

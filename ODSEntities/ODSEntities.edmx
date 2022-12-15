@@ -228,6 +228,7 @@
           <Property Name="common" Type="bit" Nullable="false" />
           <Property Name="mixture" Type="bit" />
           <Property Name="tabOrder" Type="bigint" />
+          <Property Name="annex" Type="nvarchar" MaxLength="30" />
         </EntityType>
         <EntityType Name="SubstancesInReport">
           <Key>
@@ -289,6 +290,7 @@
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
           <Property Name="table12section" Type="int" />
           <Property Name="sectionInRunQA" Type="int" />
+          <Property Name="subject" Type="nvarchar" MaxLength="2000" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
           <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
@@ -869,6 +871,7 @@
           <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstancesProcess_Substances" FromRole="Substances" ToRole="ReportSubstancesProcess" />
           <NavigationProperty Name="SubstancesInReport" Relationship="ODSModel.FK_SubstancesInReport_Substances" FromRole="Substances" ToRole="SubstancesInReport" />
           <Property Name="tabOrder" Type="Int32" />
+          <Property Name="annex" Type="String" FixedLength="false" MaxLength="30" Unicode="true" />
         </EntityType>
         <EntityType Name="SystemLog">
           <Key>
@@ -1365,7 +1368,7 @@
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="code" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="code" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
           <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="isEUCountry" Type="Boolean" Nullable="false" />
           <Property Name="isEUCountry_From" Type="Int32" />
@@ -1438,6 +1441,7 @@
           <Property Name="table12section" Type="Int32" />
           <Property Name="sectionInRunQA" Type="Int32" />
           <NavigationProperty Name="Validation" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
+          <Property Name="subject" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_ValidationMessages_Validation">
           <End Type="ODSModel.Validation" Role="Validation" Multiplicity="0..1">
@@ -1591,6 +1595,7 @@
           <EntitySetMapping Name="Substances">
             <EntityTypeMapping TypeName="ODSModel.Substances">
               <MappingFragment StoreEntitySet="Substances">
+				<ScalarProperty Name="annex" ColumnName="annex" />
                 <ScalarProperty Name="tabOrder" ColumnName="tabOrder" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="code" ColumnName="code" />
@@ -1749,6 +1754,7 @@
           <EntitySetMapping Name="ValidationMessages">
             <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
               <MappingFragment StoreEntitySet="ValidationMessages">
+                <ScalarProperty Name="subject" ColumnName="subject" />
                 <ScalarProperty Name="sectionInRunQA" ColumnName="sectionInRunQA" />
                 <ScalarProperty Name="table12section" ColumnName="table12section" />
                 <ScalarProperty Name="customsProcedure" ColumnName="customsProcedure" />

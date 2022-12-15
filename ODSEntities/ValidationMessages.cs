@@ -29,6 +29,7 @@ namespace ODSEntities
         public string customsProcedure { get; set; }
         public Nullable<int> table12section { get; set; }
         public Nullable<int> sectionInRunQA { get; set; }
+        public string subject { get; set; }
     
         public virtual Validation Validation { get; set; }
     }
