@@ -18,7 +18,8 @@ namespace ODSForms.Models
         Dictionary<string, decimal> _dataTable = new Dictionary<string, decimal>();
         List<Objects.Table7Row> _selectedUseTypes = new List<Objects.Table7Row>();
         Dictionary<long, decimal> _totalRow = new Dictionary<long, decimal>();
-        
+        private string comments = "";
+
 
 
 
@@ -109,6 +110,17 @@ namespace ODSForms.Models
             set
             {
                 _countries = value;
+            }
+        }
+        public string Comments
+        {
+            get
+            {
+                return comments;
+            }
+            set
+            {
+                comments = value;
             }
         }
     }

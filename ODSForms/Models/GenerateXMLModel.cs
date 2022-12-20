@@ -893,7 +893,7 @@ namespace ODSForms.Models
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
     public partial class ODSReportingODSQuantitiesTotalProduction
     {
-        private string commentsField;
+        private string commentsField; //t3update?
         private List<ODSReportingODSQuantitiesTotalProductionProductionQuantity> productionQuantityField = new List<ODSReportingODSQuantitiesTotalProductionProductionQuantity>();
 
         /// <remarks/>
@@ -910,7 +910,7 @@ namespace ODSForms.Models
             }
         }
 
-        public string Comments
+        public string Comments //t3update?
         {
             get
             {
@@ -1823,7 +1823,7 @@ namespace ODSForms.Models
     {
 
         private List<ODSReportingODSQuantitiesTotalImportsImportQuantity> importQuantityField = new List<ODSReportingODSQuantitiesTotalImportsImportQuantity>();
-
+        private string commentsField;
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("ImportQuantity")]
         public List<ODSReportingODSQuantitiesTotalImportsImportQuantity> ImportQuantity
@@ -1835,6 +1835,17 @@ namespace ODSForms.Models
             set
             {
                 this.importQuantityField = value;
+            }
+        }
+        public string Comments
+        {
+            get
+            {
+                return this.commentsField;
+            }
+            set
+            {
+                this.commentsField = value;
             }
         }
     }
@@ -2762,7 +2773,7 @@ namespace ODSForms.Models
     {
 
         private List<ODSReportingODSQuantitiesExportFromEUExportQuantity> exportQuantityField = new List<ODSReportingODSQuantitiesExportFromEUExportQuantity>();
-
+        private string commentsField;
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("ExportQuantity")]
         public List<ODSReportingODSQuantitiesExportFromEUExportQuantity> ExportQuantity
@@ -2774,6 +2785,17 @@ namespace ODSForms.Models
             set
             {
                 this.exportQuantityField = value;
+            }
+        }
+        public string Comments
+        {
+            get
+            {
+                return this.commentsField;
+            }
+            set
+            {
+                this.commentsField = value;
             }
         }
     }

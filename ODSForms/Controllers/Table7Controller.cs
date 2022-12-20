@@ -52,6 +52,8 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
+            var comments = db.ODSReporting.Where(rs => rs.idODSReporting == myModel.ReportId).FirstOrDefault().table7Comments;
+            myModel.Comments = comments == null ? string.Empty : comments.ToString();
             List<string> combinations = new List<string>();
             Dictionary<string, string> rowsByUseType = new Dictionary<string, string>();
             //We create a key using the combination for each row (useType) and colunm (substance)
@@ -133,7 +135,7 @@ namespace ODSForms.Controllers
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
-
+                db.ODSReporting.Find(reportId).table7Comments = pForm["txtComments7"];
                 foreach (ReportSubstances substance in records)
                 {
                     //Why?

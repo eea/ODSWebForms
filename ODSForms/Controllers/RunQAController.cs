@@ -211,7 +211,7 @@ namespace ODSForms.Controllers
                     
                     if (record.errCode.Equals("000007") || record.errCode.Equals("000008"))
                     {
-                        string commentTable3 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table3Comments;
+                        /*string commentTable3 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table3Comments;
                         string commentTable14 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table14Comments;
                       
                         if ((!string.IsNullOrEmpty(commentTable3) )&& (!string.IsNullOrEmpty(commentTable14)))
@@ -225,6 +225,11 @@ namespace ODSForms.Controllers
                         else if ((string.IsNullOrEmpty(commentTable3)) && (!string.IsNullOrEmpty(commentTable14)))
                         {
                             comment = Resources.Resource.comments_table14 + commentTable14 + ".";
+                        }*/
+                        string commentFinish = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments;
+                        if ((!string.IsNullOrEmpty(commentFinish)))
+                        {
+                            comment = commentFinish;
                         }
 
                     }
@@ -357,6 +362,7 @@ namespace ODSForms.Controllers
                             }
                             break;
                         case 7:
+                            string commentTable7 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().table7Comments;
                             foreach (var row in group.GroupBy(g => g.ErrCode))
                             {
                                 foreach (var row2 in row)
@@ -383,13 +389,17 @@ namespace ODSForms.Controllers
                                     rowReport.CustomsProcedure = row2.CustomsProcedure;
                                     rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
                                     rowReport.Message = row2.Message;
-                                    if ((row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703")) && (myModel.Comment == null || myModel.Comment == ""))
+                                    if ((row2.ErrCode.Equals("000702") || row2.ErrCode.Equals("000703")) && (commentTable7 == null || commentTable7 == ""))
                                     {
                                         providedCommentaries = true;
                                     }
+                                    if (!providedCommentaries && row2.ErrCode.Equals("000703"))
+                                    {
+                                        rowReport.Containment = commentTable7;//Resources.Resource.prqa_checkFinalCommentaries;
+                                    }
                                     if (providedCommentaries)
                                     {
-                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
+                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 7.";//Resources.Resource.prqa_checkFinalCommentaries;
                                     }
                                     listReport7.Add(rowReport);
                                 }
@@ -500,6 +510,7 @@ namespace ODSForms.Controllers
                             }
                             break;
                         case 11:
+                            string commentTable11 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().table11Comments;
                             foreach (var row in group.GroupBy(g => g.ErrCode))
                             {
                                 foreach (var row2 in row)
@@ -526,13 +537,17 @@ namespace ODSForms.Controllers
                                     rowReport.CustomsProcedure = row2.CustomsProcedure;
                                     rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
                                     rowReport.Message =row2.Message;
-                                    if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (myModel.Comment == null || myModel.Comment == ""))
+                                    if ((row2.ErrCode.Equals("001102") || row2.ErrCode.Equals("001103")) && (commentTable11 == null || commentTable11 == ""))
                                     {
                                         providedCommentaries = true;
                                     }
+                                    if (!providedCommentaries && row2.ErrCode.Equals("001103"))
+                                    {
+                                        rowReport.Containment = commentTable11;//Resources.Resource.prqa_checkFinalCommentaries;
+                                    }
                                     if (providedCommentaries)
                                     {
-                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
+                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 11.";//Resources.Resource.prqa_checkFinalCommentaries;
                                     }
                                     listReport11.Add(rowReport);
                                 }
@@ -603,7 +618,11 @@ namespace ODSForms.Controllers
                                         substanceToReport15.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
                                         substanceToReport15.ErrorMessage = row2.Message;
                                     }
-                                    substanceToReport15.Comments = myModel.Comment;
+                                    string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "blocker") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
+                                    substanceToReport15.ErrorMessage = rowErrorM;
+                                    //string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : row.FirstOrDefault().Comment);
+                                    string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments);
+                                    substanceToReport15.Comments = commentFinish;
                                     listReport15.Add(substanceToReport15);
                                 }                              
                             }
@@ -649,6 +668,9 @@ namespace ODSForms.Controllers
                                         substanceToReport16.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
                                         string rowErrorM = ConstantsQA.cteT16ErrorMessage + ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " + ConstantsQA.cteT16ErrorMessageExtend : "");
                                         substanceToReport16.ErrorMessage = rowErrorM;
+                                        //string commentFinish = ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment);
+                                        string commentFinish = ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? "" : db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments);
+                                        substanceToReport16.Comments = commentFinish;
                                     }
                                     if (substanceToReport16.Code != "")
                                         listReport16.Add(substanceToReport16);

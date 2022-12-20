@@ -52,6 +52,8 @@ namespace ODSForms.Controllers
 
             //Get all the records for this table (idSection)
             List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId).OrderBy(rs => rs.col).ToList();
+            var comments = db.ODSReporting.Where(rs => rs.idODSReporting == myModel.ReportId).FirstOrDefault().table11Comments;
+            myModel.Comments = comments == null ? string.Empty : comments.ToString();
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in records) {
                 Objects.Table11Row row = new Objects.Table11Row();
@@ -127,6 +129,7 @@ namespace ODSForms.Controllers
                 //Get the previous usetype for this secction
                 long reportId = ((Objects.Traveler)Session["TRAVELER"]).ReportId;
                 List<ReportSubstances> records = db.ReportSubstances.Where(rs => rs.idODSReporting == reportId && rs.idSection == PageId).OrderBy(rs => rs.useType).ToList();
+                db.ODSReporting.Find(reportId).table11Comments = pForm["txtComments11"];
                 if (records != null && records.Count > 0) db.ReportSubstances.RemoveRange(records);
 
                 //Get the usetypes selected

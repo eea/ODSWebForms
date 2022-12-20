@@ -132,6 +132,8 @@
           <Property Name="envelope" Type="nvarchar" MaxLength="255" />
           <Property Name="Table3Comments" Type="nvarchar" MaxLength="2000" />
           <Property Name="Table14Comments" Type="nvarchar" MaxLength="2000" />
+          <Property Name="table7Comments" Type="nvarchar" MaxLength="2000" />
+          <Property Name="table11Comments" Type="nvarchar" MaxLength="2000" />
         </EntityType>
         <EntityType Name="Process">
           <Key>
@@ -290,6 +292,7 @@
           <Property Name="customsProcedure" Type="nvarchar" MaxLength="20" />
           <Property Name="table12section" Type="int" />
           <Property Name="sectionInRunQA" Type="int" />
+          <Property Name="table9UseType" Type="nvarchar" MaxLength="200" />
           <Property Name="subject" Type="nvarchar" MaxLength="2000" />
         </EntityType>
         <Association Name="FK_Companies_Countries">
@@ -572,20 +575,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ValidationMessages_Validation">
-          <End Role="Validation" Type="Self.Validation" Multiplicity="0..1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="ValidationMessages" Type="Self.ValidationMessages" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Validation">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="ValidationMessages">
-              <PropertyRef Name="idValidation" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Function Name="a_Validation" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="idODSReporting" Type="bigint" Mode="In" />
         </Function>
@@ -701,10 +690,6 @@
             <End Role="ODSReporting" EntitySet="ODSReporting" />
             <End Role="Validation" EntitySet="Validation" />
           </AssociationSet>
-          <AssociationSet Name="FK_ValidationMessages_Validation" Association="Self.FK_ValidationMessages_Validation">
-            <End Role="Validation" EntitySet="Validation" />
-            <End Role="ValidationMessages" EntitySet="ValidationMessages" />
-          </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
@@ -807,6 +792,8 @@
           <Property Name="envelope" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="Table3Comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
           <Property Name="Table14Comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="table7Comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="table11Comments" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ProcessByQyt">
           <Key>
@@ -1442,6 +1429,7 @@
           <Property Name="sectionInRunQA" Type="Int32" />
           <NavigationProperty Name="Validation" Relationship="ODSModel.FK_ValidationMessages_Validation" FromRole="ValidationMessages" ToRole="Validation" />
           <Property Name="subject" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="table9UseType" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_ValidationMessages_Validation">
           <End Type="ODSModel.Validation" Role="Validation" Multiplicity="0..1">
@@ -1525,6 +1513,8 @@
           <EntitySetMapping Name="ODSReporting">
             <EntityTypeMapping TypeName="ODSModel.ODSReporting">
               <MappingFragment StoreEntitySet="ODSReporting">
+                <ScalarProperty Name="table11Comments" ColumnName="table11Comments" />
+                <ScalarProperty Name="table7Comments" ColumnName="table7Comments" />
                 <ScalarProperty Name="Table14Comments" ColumnName="Table14Comments" />
                 <ScalarProperty Name="Table3Comments" ColumnName="Table3Comments" />
                 <ScalarProperty Name="envelope" ColumnName="envelope" />
@@ -1754,6 +1744,7 @@
           <EntitySetMapping Name="ValidationMessages">
             <EntityTypeMapping TypeName="ODSModel.ValidationMessages">
               <MappingFragment StoreEntitySet="ValidationMessages">
+                <ScalarProperty Name="table9UseType" ColumnName="table9UseType" />
                 <ScalarProperty Name="subject" ColumnName="subject" />
                 <ScalarProperty Name="sectionInRunQA" ColumnName="sectionInRunQA" />
                 <ScalarProperty Name="table12section" ColumnName="table12section" />

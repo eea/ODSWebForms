@@ -213,7 +213,7 @@ namespace ODSForms.Controllers
                 xml.ODSQuantities.TotalProduction.ProductionQuantity.Add(oDSReportingODSQuantitiesTotalProduction);
             }
 
-            xml.ODSQuantities.TotalProduction.Comments = pODSReporting.Table3Comments;
+            //xml.ODSQuantities.TotalProduction.Comments = pODSReporting.Table3Comments;
             //IndustrialRationalisation
 
             foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3).Select(rs => new { rs.useType, rs.company, rs.subject, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
@@ -585,6 +585,7 @@ namespace ODSForms.Controllers
                 xml.ODSQuantities.TotalImports.ImportQuantity.Add(oDSQuantitiesTotalImportsImportQuantity);
 
             }
+            xml.ODSQuantities.TotalImports.Comments = pODSReporting.table7Comments;
             //TotalStocks
             foreach (var stocks in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 12).Select(rs => new { rs.useType, rs.stocksDate }).Distinct().OrderBy(rs => rs.stocksDate).ToList())
             {
@@ -952,6 +953,7 @@ namespace ODSForms.Controllers
                 xml.ODSQuantities.ExportFromEU.ExportQuantity.Add(oDSReportingODSQuantitiesExportFromEUExportQuantity);
 
             }
+            xml.ODSQuantities.ExportFromEU.Comments = pODSReporting.table11Comments;
             //PauFdst
             foreach (ProcessByQyt paufdst in db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pODSReporting.idODSReporting).ToList())
             {

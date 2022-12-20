@@ -100,7 +100,6 @@ namespace ODSForms.Objects
                 Log.info("loadFromXML loadPauFdst done ");
                 loadDestruction(root.SelectSingleNode("ODSQuantities/Destruction"), reportId);
                 Log.info("loadFromXML loadDestruction done ");
-
                 storeInDB();
 
             }
@@ -311,7 +310,9 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in TotalProduction/ProductionQuantity.");
                     }
                 }
-                db.ODSReporting.Find(pIdODSReporting).Table3Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
+                //db.ODSReporting.Find(pIdODSReporting).Table3Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
+                //db.ODSReporting.Find(pIdODSReporting).table7Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
+                //db.ODSReporting.Find(pIdODSReporting).table11Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
                 int i = 0;
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ProductionQuantity"))
