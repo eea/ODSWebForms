@@ -604,7 +604,8 @@ namespace ODSForms.Controllers
                                         substanceToReport15.ErrorMessage = row2.Message;
                                     }
                                     substanceToReport15.Comments = myModel.Comment;
-                                    listReport15.Add(substanceToReport15);
+                                    if (substanceToReport15.Code != "")
+                                        listReport15.Add(substanceToReport15);
                                 }                              
                             }
                             break;
