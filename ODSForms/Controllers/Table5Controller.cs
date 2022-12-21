@@ -156,6 +156,19 @@ namespace ODSForms.Controllers
 
                 if (pForm["submit"].Contains("Next"))
                 {
+                    return Content(Url.Action("Index", "Table6"));
+                }
+                else if (pForm["submit"].Contains("Previous"))
+                {
+                    return Content(Url.Action("Index", "Table4"));
+                }
+                else
+                {
+                    return Content(Url.Action("Index", "RunQA"));
+                }
+
+                /*if (pForm["submit"].Contains("Next"))
+                {
                     if (ViewBag.EmptyQty)
                         return Content(Url.Action("Index", "Table5"));
                     else
@@ -171,7 +184,7 @@ namespace ODSForms.Controllers
                 else
                 {
                     return Content(Url.Action("Index", "RunQA"));
-                }
+                }*/
 
                 /*if (pForm["submit"].Contains("Next"))
                 {
