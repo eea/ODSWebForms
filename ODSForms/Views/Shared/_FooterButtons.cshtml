@@ -18,7 +18,7 @@
             }
             if (ViewBag.CurrentPage == 1)
             {
-                <input type="button" id="saveAndCloseBtnReportInfo" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
+                <input type="button" id="saveAndCloseBtnReportInfo" onclick="handleCLickPopupNoCookie()" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
                 <input type="button" id="saveBtnReportInfo" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" class="btn btn-success btn-footer" />
             }
 
@@ -39,3 +39,13 @@
 
     </div>
 </div>
+
+<script>
+    function handleCLickPopupNoCookie() { //Method to remove a cookie with the state of the popup checkbox (check / uncheck)
+
+        var isChecked = $("#preventDialogs").prop('checked');
+        var isCheckedString = isChecked == true ? "true" : "false";
+        document.cookie = "hidePopups=" + "";
+
+    }
+</script>
