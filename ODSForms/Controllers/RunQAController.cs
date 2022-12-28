@@ -622,7 +622,7 @@ namespace ODSForms.Controllers
                                     substanceToReport15.ErrorMessage = rowErrorM;
                                     //string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : row.FirstOrDefault().Comment);
                                     string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments);
-                                    substanceToReport15.Comments = commentFinish;
+                                    //substanceToReport15.Comments = commentFinish;
                                     listReport15.Add(substanceToReport15);
                                 }                              
                             }
@@ -670,7 +670,7 @@ namespace ODSForms.Controllers
                                         substanceToReport16.ErrorMessage = rowErrorM;
                                         //string commentFinish = ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? " " : row.FirstOrDefault().Comment);
                                         string commentFinish = ((row.FirstOrDefault().ErrLevel == "BLOCKER") ? "" : db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments);
-                                        substanceToReport16.Comments = commentFinish;
+                                        //substanceToReport16.Comments = commentFinish;
                                     }
                                     if (substanceToReport16.Code != "")
                                         listReport16.Add(substanceToReport16);
