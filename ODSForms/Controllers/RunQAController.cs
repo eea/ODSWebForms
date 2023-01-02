@@ -393,13 +393,10 @@ namespace ODSForms.Controllers
                                     {
                                         providedCommentaries = true;
                                     }
-                                    if (!providedCommentaries && row2.ErrCode.Equals("000703"))
-                                    {
-                                        rowReport.Containment = commentTable7;//Resources.Resource.prqa_checkFinalCommentaries;
-                                    }
+                                 
                                     if (providedCommentaries)
                                     {
-                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 7.";//Resources.Resource.prqa_checkFinalCommentaries;
+                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
                                     }
                                     listReport7.Add(rowReport);
                                 }
@@ -541,13 +538,10 @@ namespace ODSForms.Controllers
                                     {
                                         providedCommentaries = true;
                                     }
-                                    if (!providedCommentaries && row2.ErrCode.Equals("001103"))
-                                    {
-                                        rowReport.Containment = commentTable11;//Resources.Resource.prqa_checkFinalCommentaries;
-                                    }
+                                
                                     if (providedCommentaries)
                                     {
-                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 11.";//Resources.Resource.prqa_checkFinalCommentaries;
+                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
                                     }
                                     listReport11.Add(rowReport);
                                 }
@@ -623,7 +617,8 @@ namespace ODSForms.Controllers
                                     //string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : row.FirstOrDefault().Comment);
                                     string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments);
                                     //substanceToReport15.Comments = commentFinish;
-                                    listReport15.Add(substanceToReport15);
+                                     if (substanceToReport15.Code != "")
+                                        listReport15.Add(substanceToReport15);
                                 }                              
                             }
                             break;
