@@ -1179,4 +1179,7 @@
   <data name="table6_10_popup" xml:space="preserve">
     <value>Did you correctly indicate the final recipient? Please do not list intermediates! Report the address in this order: Street, street number, city, country.</value>
   </data>
+  <data name="table6_10_popup_DontShowAgain" xml:space="preserve">
+    <value>Do not display this pop-up again</value>
+  </data>
 </root>

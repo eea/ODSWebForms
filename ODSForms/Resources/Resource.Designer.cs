@@ -2995,6 +2995,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Do not display this pop-up again.
+        /// </summary>
+        public static string table6_10_popup_DontShowAgain {
+            get {
+                return ResourceManager.GetString("table6_10_popup_DontShowAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Estimation next year.
         /// </summary>
         public static string td_estimation_next_year {
