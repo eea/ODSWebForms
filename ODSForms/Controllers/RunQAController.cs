@@ -393,10 +393,15 @@ namespace ODSForms.Controllers
                                     {
                                         providedCommentaries = true;
                                     }
-                                 
+
+                                    if (!providedCommentaries && row2.ErrCode.Equals("000703"))
+                                    {
+                                        rowReport.Containment = commentTable7;
+                                    }
+
                                     if (providedCommentaries)
                                     {
-                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
+                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 7.";
                                     }
                                     listReport7.Add(rowReport);
                                 }
@@ -538,10 +543,15 @@ namespace ODSForms.Controllers
                                     {
                                         providedCommentaries = true;
                                     }
-                                
+
+                                    if (!providedCommentaries && row2.ErrCode.Equals("001103"))
+                                    {
+                                        rowReport.Containment = commentTable11;//Resources.Resource.prqa_checkFinalCommentaries;
+                                    }
+
                                     if (providedCommentaries)
                                     {
-                                        rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
+                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 11.";
                                     }
                                     listReport11.Add(rowReport);
                                 }
