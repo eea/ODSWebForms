@@ -712,6 +712,7 @@ namespace ODSForms.Controllers
             reportViewer.ZoomPercent = 130;
             reportViewer.ShowPrintButton = false;
             reportViewer.ShowFindControls = true;
+            reportViewer.PageCountMode = PageCountMode.Actual;
             reportViewer.LocalReport.ReportPath = Server.MapPath("~/Objects/ReportContactInfo.rdlc");
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetResult", listResultReport));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetCompanyInfo", companyDataForReportList));
