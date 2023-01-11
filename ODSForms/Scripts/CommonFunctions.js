@@ -341,6 +341,7 @@ $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
     //urlEnvelope = $(this).data("return");
     SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
+    document.cookie = "hidePopups=" + false;
 });
 
 $(document).on("click", "#saveAndCloseBtnReportInfo", function (e) {
