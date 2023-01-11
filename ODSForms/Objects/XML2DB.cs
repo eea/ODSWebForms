@@ -697,6 +697,8 @@ namespace ODSForms.Objects
                     }
                 }
 
+                db.ODSReporting.Find(pIdODSReporting).table7Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
+
                 int i = 0;
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ImportQuantity"))
@@ -1050,6 +1052,8 @@ namespace ODSForms.Objects
                     }
                 }
 
+                db.ODSReporting.Find(pIdODSReporting).table11Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
+
                 int i = 0; //order
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ExportQuantity"))
@@ -1257,7 +1261,7 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in Destruction/DestructionQuantity.");
                     }
                 }
-                db.ODSReporting.Find(pIdODSReporting).Table14Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
+                //db.ODSReporting.Find(pIdODSReporting).Table14Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))
