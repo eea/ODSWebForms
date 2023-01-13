@@ -622,8 +622,8 @@ namespace ODSForms.Controllers
                                         substanceToReport15.ErrorCode += row2.ErrCode + " (" + row2.ErrLevel.ToLower() + ")";
                                         substanceToReport15.ErrorMessage = row2.Message;
                                     }
-                                    string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "blocker") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
-                                    substanceToReport15.ErrorMessage = rowErrorM;
+                                    /*string rowErrorM = ConstantsQA.cteT15ErrorMessage + ((row.FirstOrDefault().ErrLevel == "blocker") ? " " + ConstantsQA.cteT15ErrorMessageExtend : "");
+                                    substanceToReport15.ErrorMessage = rowErrorM;*/
                                     //string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : row.FirstOrDefault().Comment);
                                     string commentFinish = ((row.FirstOrDefault().ErrLevel == "blocker") ? " " : db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments);
                                     //substanceToReport15.Comments = commentFinish;
