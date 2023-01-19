@@ -376,13 +376,12 @@ namespace ODSForms.Controllers
                                     {
                                         rowReport.Quantity = quantity + " (" + correctQuantity + ")";
                                     }
-                                    if (row2.UseType == "other")
-                                    {
-                                        rowReport.Subject = row2.Subject;
-                                        rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
-                                    }
                                     else
                                     {
+                                        if (row2.UseType == "other")
+                                        {
+                                            rowReport.Subject = row2.Subject;
+                                        }
                                         rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
                                     }
                                     rowReport.SourceCountry = row2.SourceCountry;
@@ -526,13 +525,12 @@ namespace ODSForms.Controllers
                                     {
                                         rowReport.Quantity = quantity + " (" + correctQuantity + ")";
                                     }
-                                    if (row2.UseType == "other")
-                                    {
-                                        rowReport.Subject = row2.Subject;
-                                        rowReport.Quantity = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + " (" + (int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1) + ")";
-                                    }
                                     else
                                     {
+                                        if (row2.UseType == "other")
+                                        {
+                                            rowReport.Subject = row2.Subject;
+                                        }
                                         rowReport.Quantity = ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (" + ((int)(Decimal.Parse(correctQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ")";
                                     }
                                     rowReport.DestinationCountry = row2.DestinationCountry;
