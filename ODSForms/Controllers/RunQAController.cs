@@ -447,10 +447,10 @@ namespace ODSForms.Controllers
                                 }
                                 
                             }
-                            if (providedCommentaries)
+                            /*if (providedCommentaries)
                             {
                                 rowReport.Containment = Resources.Resource.prqa_checkFinalCommentaries;
-                            }
+                            }*/
                             break;
                         case 9:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
