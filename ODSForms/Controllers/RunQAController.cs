@@ -610,9 +610,9 @@ namespace ODSForms.Controllers
                                 {
                                     substanceToReport15 = new Objects.Table15Row();
                                     string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
-                                    if (row.Select(r => r.Substance.ToLower()).Contains(fullName.ToLower()))
+                                    if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
                                     {
-                                        var row2 = row.Where(r => r.Substance.ToLower() == fullName.ToLower()).First();
+                                        var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
                                         substanceToReport15.Code = fullName;
                                         substanceToReport15.SumA += ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
                                         substanceToReport15.SumB += ((int)(Decimal.Parse(row2.CorrectQuantity, System.Globalization.CultureInfo.InvariantCulture) / 1));
