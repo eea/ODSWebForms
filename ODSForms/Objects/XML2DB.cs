@@ -1025,6 +1025,7 @@ namespace ODSForms.Objects
             {
                 //All the usetypes for this section
                 List<string> lstUseTypes = pNode.SelectNodes("ExportQuantity/Subject//@usetype").Cast<XmlAttribute>().Select(a => a.Value).Distinct().ToList();
+                db.ODSReporting.Find(pIdODSReporting).table11Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
 
                 foreach (string value in lstUseTypes)
                 {
@@ -1052,8 +1053,8 @@ namespace ODSForms.Objects
                     }
                 }
 
-                db.ODSReporting.Find(pIdODSReporting).table11Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
-
+                //Log.info("node" + pNode.SelectSingleNode("Comments").InnerText);
+                Log.info("node in db" + db.ODSReporting.Find(pIdODSReporting).table11Comments);
                 int i = 0; //order
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 foreach (XmlNode element in pNode.SelectNodes("ExportQuantity"))
