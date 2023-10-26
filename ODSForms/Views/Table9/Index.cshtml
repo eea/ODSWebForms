@@ -98,7 +98,7 @@
                                     <th style="width:20%;"></th><!--Create the header-->
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
-                                        <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                        <th style="text-align:center;">@((substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.Code) @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                     }
                                 </tr>
                             </thead>

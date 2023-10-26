@@ -330,7 +330,7 @@
                                 <th style="min-width:400px;">@ODSForms.Resources.Resource.p8_Total_stocks</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
-                                    <th style="text-align:center;">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
+                                    <th style="text-align:center;">@((substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.Code) @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
                                 }
                                 <!--<th style="width:2%;">&nbsp;</th>-->
                             </tr>
@@ -361,7 +361,7 @@
                                             }
                                         }
 
-                                        <td><input type="text" class="quantity" min="0" onchange="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                        <td><input type="text" class="quantity" min="0" onchange="checkTheOldValues('@((substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.Code) @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',false)" step="1" id="val_@row.id.ToString().01-01.@substance.Id.ToString()" name="val_@row.id.ToString().01-01.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                     }
                                 </tr>
 
@@ -381,7 +381,7 @@
                                             }
                                         }
 
-                                        <td><input type="text" readonly="readonly" class="tab8comment" onclick="checkTheOldValues('@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',true)" id="valC_@row.id.ToString().01-01.@substance.Id.ToString()" name="valC_@row.id.ToString().01-01.@substance.Id.ToString()" value="@comment" /></td>
+                                        <td><input type="text" readonly="readonly" class="tab8comment" onclick="checkTheOldValues('@((substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.Code) @((substance.Virgin) ? "(virgin)" : "(non-virgin)")', @row.id, @substance.Id, '@Model.UseTypes.First(x=> x.id == row.id).usetype',true)" id="valC_@row.id.ToString().01-01.@substance.Id.ToString()" name="valC_@row.id.ToString().01-01.@substance.Id.ToString()" value="@comment" /></td>
                                     }
 
                                     <!--<td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" data-usertype="@row.id.ToString()" /></td>-->
