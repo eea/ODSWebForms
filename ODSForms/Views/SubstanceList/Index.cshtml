@@ -164,7 +164,7 @@
                                                 <input name="hdn__@substance.Id.ToString()" type="hidden" value="@substance.Id.ToString()" />
                                                 <div class="container-fluid">
                                                     <div class="row">
-                                                        <div class="col-lg-9">@substance.Code @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</div>
+                                                        <div class="col-lg-9">@((substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.Code) @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</div>
                                                         <div class="col-lg-3">
                                                             <span id="saveOnRemoveSubstance" class="glyphicon glyphicon-remove" data-url="@Url.Action("Save")" data-return="@Model.Envelope" style="cursor:pointer;" onclick="remove('@substance.Id.ToString()')"></span>
                                                         </div>
