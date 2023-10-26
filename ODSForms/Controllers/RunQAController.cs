@@ -238,7 +238,7 @@ namespace ODSForms.Controllers
                     {
                         ErrLevel = record.errorLevel,
                         ErrCode = record.errCode,
-                        Substance = substance,
+                        Substance = substance == "Complex and inconsistent mixture of fluorinated hydrocarbons (non-virgin)" ? "Complex and inconsistent mixture containing ODS (non-virgin)" : substance,
                         SectionTitle = sectionTitle,
                         Message = record.message,
                         Quantity = record.value.Equals(null) ? "0" : record.value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),

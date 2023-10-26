@@ -180,7 +180,7 @@
                                 <select id="selSubstances" size="238" style="width:60%;min-height:initial;height:32em;" onclick="selectThis(this.value)">
                                     @foreach (var substance in Model.Substances)
                                     {
-                                        <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") title="@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")">@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")</option>
+                                        <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") title="@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")">@((substance.code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.code) @((substance.virgin) ? "(virgin)" : "(non-virgin)")</option>
                                     }
                                 </select>
 
