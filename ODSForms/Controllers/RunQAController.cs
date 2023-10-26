@@ -301,17 +301,17 @@ namespace ODSForms.Controllers
                 {
                     Objects.SubstanceLazy substanceToReport = new Objects.SubstanceLazy
                     {
-                        Code = substance.Code,
+                        Code = substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons" ? "Complex and inconsistent mixture containing ODS" : substance.Code,
                         Id = substance.Id,
                         Virgin = substance.Virgin
                     };
                     if (substance.Virgin)
                     {
-                        substanceToReport.Code = substance.Code + " (Virgin)";
+                        substanceToReport.Code = substanceToReport.Code + " (Virgin)";
                     }
                     else
                     {
-                        substanceToReport.Code = substance.Code + " (non-virgin)";
+                        substanceToReport.Code = substanceToReport.Code + " (non-virgin)";
                     }
                     listReport2.Add(substanceToReport);
                 }
