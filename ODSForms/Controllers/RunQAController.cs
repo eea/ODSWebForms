@@ -609,7 +609,8 @@ namespace ODSForms.Controllers
                                 foreach (var substance in myModel.Substances)
                                 {
                                     substanceToReport15 = new Objects.Table15Row();
-                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
+                                    string substanceCode = substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons" ? "Complex and inconsistent mixture containing ODS" : substance.Code;
+                                    string fullName = (substanceCode + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
                                     if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
                                     {
                                         var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
@@ -638,7 +639,8 @@ namespace ODSForms.Controllers
                                 foreach (var substance in myModel.Substances)
                                 {
                                     substanceToReport16 = new Objects.Table15Row();
-                                    string fullName = (substance.Code + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
+                                    string substanceCode = substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons" ? "Complex and inconsistent mixture containing ODS" : substance.Code;
+                                    string fullName = (substanceCode + ((substance.Virgin) ? " (virgin)" : " (non - virgin)"));
                                     if (row.Select(r => r.Substance.ToLower().Replace(" ", "")).Contains(fullName.ToLower().Replace(" ", "")))
                                     {
                                         var row2 = row.Where(r => r.Substance.ToLower().Replace(" ", "") == fullName.ToLower().Replace(" ", "")).First();
