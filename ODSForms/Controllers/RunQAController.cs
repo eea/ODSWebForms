@@ -240,7 +240,7 @@ namespace ODSForms.Controllers
                         //customsProcedure = record.customsProcedure;
                         //destinationCountry = record.destinationCountry;
                         useType = db.DestructionTechs.Where(rs => rs.id == record.idUsetype).FirstOrDefault().desc;
-                        //subject = record.subject;
+                        subject = record.subject;
                     }
 
                     Objects.ValidationLazy row = new Objects.ValidationLazy
@@ -623,6 +623,10 @@ namespace ODSForms.Controllers
                                     rowReport.Quantity = quantity;
                                     rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
                                     rowReport.Message = row2.Message;
+                                    if (row2.UseType.Contains("Other"))
+                                    {
+                                        rowReport.UseType = rowReport.UseType + ": " + row2.Subject;
+                                    }
                                     if ((row2.ErrCode.Equals("001403") || row2.ErrCode.Equals("001402")) && (commentTable14 == null || commentTable14 == ""))
                                     {
                                         providedCommentaries = true;
