@@ -1262,7 +1262,7 @@ namespace ODSForms.Objects
                         throw new XMLValidationException("The usetype " + value + " appears more than one time in Destruction/DestructionQuantity.");
                     }
                 }
-                //db.ODSReporting.Find(pIdODSReporting).Table14Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
+                db.ODSReporting.Find(pIdODSReporting).Table14Comments = (pNode.SelectSingleNode("Comments").InnerText != null) ? pNode.SelectSingleNode("Comments").InnerText : "";
                 List<ReportSubstances> records = new List<ReportSubstances>();
                 int i = 0;
                 foreach (XmlNode element in pNode.SelectNodes("DestructionQuantity"))

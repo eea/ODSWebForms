@@ -82,6 +82,7 @@ namespace ODSForms.Controllers
             List<ValidationLazy> listReport10 = new List<ValidationLazy>();
             List<ValidationLazy> listReport11 = new List<ValidationLazy>();
             List<ValidationLazy> listReport12 = new List<ValidationLazy>();
+            List<ValidationLazy> listReport14 = new List<ValidationLazy>();
             List<QAResultTable> listResultReport = new List<QAResultTable>();
             List<Table15Row> listReport15 = new List<Table15Row>();
             List<Table15Row> listReport16 = new List<Table15Row>();
@@ -232,6 +233,14 @@ namespace ODSForms.Controllers
                             comment = commentFinish;
                         }
 
+                    }
+
+                    if (record.idSection == 14 && (record.errCode.Equals("001402") || record.errCode.Equals("001403")))
+                    {
+                        //customsProcedure = record.customsProcedure;
+                        //destinationCountry = record.destinationCountry;
+                        useType = db.DestructionTechs.Where(rs => rs.id == record.idUsetype).FirstOrDefault().desc;
+                        //subject = record.subject;
                     }
 
                     Objects.ValidationLazy row = new Objects.ValidationLazy
@@ -424,7 +433,7 @@ namespace ODSForms.Controllers
                                     rowReport.Message = row2.Message;
 
                                    
-                                    if ((row2.ErrCode == "000805" || row2.ErrCode == "000806"))
+                                    if ((row2.ErrCode == "000805" /*|| row2.ErrCode == "000806"*/))
                                     {
                                         if (myModel.Comment == null || myModel.Comment == "")
                                         {
@@ -601,6 +610,36 @@ namespace ODSForms.Controllers
                                 }
                             }
                             break;
+                        case 14:
+                            string commentTable14 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table14Comments;
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    rowReport = new Objects.ValidationLazy();
+                                    rowReport.Substance = row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    rowReport.Quantity = quantity;
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message = row2.Message;
+                                    if ((row2.ErrCode.Equals("001403") || row2.ErrCode.Equals("001402")) && (commentTable14 == null || commentTable14 == ""))
+                                    {
+                                        providedCommentaries = true;
+                                    }
+
+                                    if (!providedCommentaries && row2.ErrCode.Equals("001402"))
+                                    {
+                                        rowReport.Containment = commentTable14;
+                                    }
+                                    if (providedCommentaries)
+                                    {
+                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 7.";
+                                    }
+                                    listReport14.Add(rowReport);
+                                }
+                            }
+                            break;
                         case 15:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
                             {
@@ -724,6 +763,7 @@ namespace ODSForms.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable10", listReport10));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable11", listReport11));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable12", listReport12));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable14", listReport14));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetSubstances", listReport2));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable15", listReport15));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable16", listReport16));

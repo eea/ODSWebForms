@@ -69,6 +69,7 @@
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="code" Type="nvarchar" MaxLength="5" Nullable="false" />
           <Property Name="desc" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="exempted" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="License">
           <Key>
@@ -749,6 +750,7 @@
           <Property Name="code" Type="String" MaxLength="5" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="desc" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="ReportSubstances" Relationship="Self.FK_ReportSubstances_DestructionTechs" FromRole="DestructionTechs" ToRole="ReportSubstances" />
+          <Property Name="exempted" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="M_Status">
           <Key>
@@ -1495,6 +1497,7 @@
           <EntitySetMapping Name="DestructionTechs">
             <EntityTypeMapping TypeName="ODSModel.DestructionTechs">
               <MappingFragment StoreEntitySet="DestructionTechs">
+                <ScalarProperty Name="exempted" ColumnName="exempted" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="code" ColumnName="code" />
                 <ScalarProperty Name="desc" ColumnName="desc" />
