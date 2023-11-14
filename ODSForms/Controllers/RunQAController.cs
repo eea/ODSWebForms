@@ -638,7 +638,7 @@ namespace ODSForms.Controllers
                                     }
                                     if (providedCommentaries)
                                     {
-                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 7.";
+                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 14.";
                                     }
                                     listReport14.Add(rowReport);
                                 }
