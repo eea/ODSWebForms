@@ -6954,7 +6954,7 @@
                   <Width>2.56653cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.03403cm</Width>
+                  <Width>3.38356cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>2.45388cm</Width>
@@ -6963,7 +6963,7 @@
                   <Width>2.05674cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>7.21665cm</Width>
+                  <Width>5.96018cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -6979,7 +6979,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>14. Destruction technology</Value>
+                                  <Value>14. Quantities destroyed in your facility</Value>
                                   <Style>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
@@ -7055,7 +7055,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Use Type</Value>
+                                  <Value>Destruction technology</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -7415,7 +7415,7 @@
             <Top>31.21237cm</Top>
             <Left>0.79305cm</Left>
             <Height>2.4cm</Height>
-            <Width>16.32783cm</Width>
+            <Width>16.42089cm</Width>
             <ZIndex>16</ZIndex>
             <Visibility>
               <Hidden>=IIF(CountRows()&gt;0,false,true)</Hidden>
