@@ -625,7 +625,7 @@ namespace ODSForms.Controllers
                                     rowReport.Message = row2.Message;
                                     if (row2.UseType.Contains("Other"))
                                     {
-                                        rowReport.UseType = rowReport.UseType + ": " + row2.Subject;
+                                        rowReport.UseType = rowReport.UseType.Replace("(specify in comments field)", "") + ": " + row2.Subject;
                                     }
                                     if ((row2.ErrCode.Equals("001403") || row2.ErrCode.Equals("001402")) && (commentTable14 == null || commentTable14 == ""))
                                     {
