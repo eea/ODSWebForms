@@ -3254,5 +3254,16 @@ namespace ODSForms.Resources {
                 return ResourceManager.GetString("vat_missing", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a VAT Code is missing. The VAT number can only be updated via contact to BDR Helpdesk..
+        /// </summary>
+        public static string saveAndCloseModalPopUp
+        {
+            get
+            {
+                return ResourceManager.GetString("saveAndCloseModalPopUp", resourceCulture);
+            }
+        }
     }
 }

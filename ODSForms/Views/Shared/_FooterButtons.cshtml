@@ -13,7 +13,14 @@
             }
             if (ViewBag.CurrentPage <= 15 && ViewBag.CurrentPage != 1)
             {
-                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
+                if (ViewBag.CurrentPage == 2)
+                {
+                    <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
+                }
+                else
+                {
+                    <input type="button" id="saveAndCloseBtnReport" name="saveAndCloseBtn" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" onclick="showModal('@(ViewBag.CurrentPage)')" />
+                }
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" class="btn btn-success btn-footer" />
             }
             if (ViewBag.CurrentPage == 1)
@@ -40,7 +47,46 @@
     </div>
 </div>
 
+<!-- Modal -->
+<div id="myModal3" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" id="model3Title"></h4>
+            </div>
+            <div class="modal-body">
+                <br />
+                <span><b>@ODSForms.Resources.Resource.saveAndCloseModalPopUp</b></span>
+                <br />
+            </div>
+            <div class="modal-footer">
+                <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
+                <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="@ODSForms.Resources.Resource.label_run_qa" class="btn btn-success btn-footer" id="runQABtn" />
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    div.modal-backdrop.fade.in {
+        z-index: 100;
+    }
+</style>
+
 <script>
+    function showModal(currentPage){
+        //console.log(currentPage)
+        if(currentPage > 2){
+            var title = '<b>' + "Data validation" + '</b>';
+            $("#model3Title").html(title)
+            $("#myModal3").modal();
+        }
+    }
+
     function handleCLickPopupNoCookie() { //Method to remove a cookie with the state of the popup checkbox (check / uncheck)
 
         var isChecked = $("#preventDialogs").prop('checked');
