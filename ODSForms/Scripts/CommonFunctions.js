@@ -206,6 +206,7 @@ function fncUploadXMLToBDR(pBlob, pName) {
         success: function (data) {
             if (data.startsWith("1")) {
                 customAlert();//alert(msg_FileSaved);
+                //customAlertPopUp();//alert(msg_FileSaved);
             }
             else {
                 alert(errMsg_ErrorInBDR);
@@ -236,7 +237,8 @@ function fncUploadXMLToBDRAndClose(pBlob, pName) {
         },
         success: function (data) {
             if (data.startsWith("1")) {
-                customAlert();//alert(msg_FileSaved);
+                //customAlert();//alert(msg_FileSaved);
+                customAlertPopUp();//alert(msg_FileSaved);
                 window.location.href = urlEnvelope;
             }
             else {

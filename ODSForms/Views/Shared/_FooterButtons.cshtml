@@ -65,7 +65,7 @@
             <div class="modal-footer">
                 <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
                 <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="@ODSForms.Resources.Resource.label_run_qa" class="btn btn-success btn-footer" id="runQABtn" />
-                <div id="customAlertSave" class="customAlertClass">@Html.Raw(ODSForms.Resources.Resource.msg_FileSaved)</div>
+                <div id="customAlertSavePopUp" class="customAlertClassPopUp">@Html.Raw(ODSForms.Resources.Resource.msg_FileSaved)</div>
             </div>
         </div>
 
@@ -75,6 +75,23 @@
 <style>
     div.modal-backdrop.fade.in {
         z-index: 100;
+    }
+    .customAlertClassPopUp {
+        display: inline-block;
+        visibility: hidden;
+        text-align: center;
+        margin: auto;
+        padding: 6px 12px;
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 1.428571429;
+        color: #ffffff;
+        background-color: #5cb85c;
+        border-color: #4cae4c;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        width: auto;
+        min-width: 131px;
     }
 </style>
 
@@ -87,6 +104,18 @@
             $("#myModal4").modal();
         }
     }
+
+    function customAlertPopUp() {
+
+            //display the box
+            var customAlert = document.getElementById("customAlertSavePopUp");
+            customAlert.style.visibility = 'visible';
+
+            //set up a timer to hide it, setTimeout()
+            setTimeout(function () {
+                customAlert.style.visibility = 'hidden';
+            }, hideTimeout)
+        }
 
     function handleCLickPopupNoCookie() { //Method to remove a cookie with the state of the popup checkbox (check / uncheck)
 
