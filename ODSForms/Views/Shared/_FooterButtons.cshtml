@@ -48,14 +48,14 @@
 </div>
 
 <!-- Modal -->
-<div id="myModal3" class="modal fade" role="dialog">
+<div id="myModal4" class="modal fade" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" id="closeBtn" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title" id="model3Title"></h4>
+                <h4 class="modal-title" id="model4Title"></h4>
             </div>
             <div class="modal-body">
                 <br />
@@ -65,6 +65,7 @@
             <div class="modal-footer">
                 <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
                 <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="@ODSForms.Resources.Resource.label_run_qa" class="btn btn-success btn-footer" id="runQABtn" />
+                <div id="customAlertSave" class="customAlertClass">@Html.Raw(ODSForms.Resources.Resource.msg_FileSaved)</div>
             </div>
         </div>
 
@@ -82,8 +83,8 @@
         //console.log(currentPage)
         if(currentPage > 2){
             var title = '<b>' + "Data validation" + '</b>';
-            $("#model3Title").html(title)
-            $("#myModal3").modal();
+            $("#model4Title").html(title)
+            $("#myModal4").modal();
         }
     }
 
