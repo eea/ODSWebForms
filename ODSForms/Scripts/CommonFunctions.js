@@ -352,6 +352,13 @@ $(document).on("click", "#saveAndCloseBtnReportInfo", function (e) {
     SaveAjaxFormReportInfo(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
 });
 
+$(document).on("click", "#saveAndCloseBtnSubstances", function (e) {
+    var url = $(this).data("url");
+    //urlEnvelope = $(this).data("return");
+    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
+    document.cookie = "hidePopups=" + false;
+});
+
 $(document).on("click", "#nextStepBtn", function (e) {
     var url = $("#reportForm").attr("action");
     var form = $("form[id=reportForm]").serialize();
