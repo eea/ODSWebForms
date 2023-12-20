@@ -62,6 +62,7 @@ namespace ODSForms.Objects
         public ODSEntities.ODSReporting loadFromXML(XmlDocument pDoc, string pCompanyCode, string pCompanyOldCode, string pEnvelope)
         {
             XmlElement root = pDoc.DocumentElement;
+            string schemaFromXML = root.GetAttribute("xsi:noNamespaceSchemaLocation");
             List<string> _errors = new List<string>();
             ODSEntities.ODSReporting myReport = null;
             long reportId = -1;
@@ -71,36 +72,42 @@ namespace ODSForms.Objects
                 Log.info("loadFromXML Init the load on Db");
                 int companyId = checkCompany(root.SelectSingleNode("GeneralReportData/Company"), pCompanyCode, pCompanyOldCode);
                 Log.info("loadFromXML companyId: " + companyId);
-                myReport = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId, root.SelectSingleNode("Comments"), pEnvelope);
+                if(schemaFromXML == Constants.schemaODSReporting)
+                    myReport = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId, root.SelectSingleNode("Comments"), pEnvelope, schemaFromXML); // UPDATE
+                else
+                    myReport = loadGralInfo(root.SelectSingleNode("GeneralReportData"), companyId, root.SelectSingleNode("GeneralReportData/Comments"), pEnvelope, schemaFromXML); // UPDATE
                 reportId = myReport.idODSReporting;
                 Log.info("loadFromXML reportId: " + reportId);
                 loadContacts(root.SelectNodes("GeneralReportData/Company/ContactInfo"), companyId, reportId);
                 Log.info("loadFromXML loadContacts done ");
-                nSubstances = loadSubstances(root.SelectNodes("ODSSubstances/Substance"), reportId);
-                Log.info("loadFromXML loadSubstances: " + nSubstances.ToString());
-                loadTotalProduction(root.SelectSingleNode("ODSQuantities/TotalProduction"), reportId);
-                Log.info("loadFromXML loadTotalProduction done ");
-                loadIndustrialRationalisation(root.SelectSingleNode("ODSQuantities/IndustrialRationalisation"), reportId);
-                Log.info("loadFromXML loadIndustrialRationalisation done ");
-                loadRecycledReclaimed(root.SelectSingleNode("ODSQuantities/RecycledReclaimed"), reportId);
-                Log.info("loadFromXML loadRecycledReclaimed done ");
-                loadTotalRecieved(root.SelectSingleNode("ODSQuantities/TotalRecieved"), reportId);
-                Log.info("loadFromXML loadTotalRecieved done ");
-                loadTotalImports(root.SelectSingleNode("ODSQuantities/TotalImports"), reportId);
-                Log.info("loadFromXML loadTotalImports done ");
-                loadTotalStocks(root.SelectSingleNode("ODSQuantities/TotalStocks"), reportId);
-                Log.info("loadFromXML loadTotalStocks done ");
-                loadProducerStocks(root.SelectSingleNode("ODSQuantities/ProducerStocks"), reportId);
-                Log.info("loadFromXML loadProducerStocks done ");
-                loadSalesEUMarket(root.SelectSingleNode("ODSQuantities/SalesEUMarket"), reportId);
-                Log.info("loadFromXML loadSalesEUMarket done ");
-                loadExportFromEU(root.SelectSingleNode("ODSQuantities/ExportFromEU"), reportId);
-                Log.info("loadFromXML loadExportFromEU done ");
-                loadPauFdst(root.SelectSingleNode("ODSQuantities/PauFdst"), reportId);
-                Log.info("loadFromXML loadPauFdst done ");
-                loadDestruction(root.SelectSingleNode("ODSQuantities/Destruction"), reportId);
-                Log.info("loadFromXML loadDestruction done ");
-                storeInDB();
+                if (schemaFromXML == Constants.schemaODSReporting)
+                {
+                    nSubstances = loadSubstances(root.SelectNodes("ODSSubstances/Substance"), reportId); // UPDATE
+                    Log.info("loadFromXML loadSubstances: " + nSubstances.ToString());
+                    loadTotalProduction(root.SelectSingleNode("ODSQuantities/TotalProduction"), reportId);
+                    Log.info("loadFromXML loadTotalProduction done ");
+                    loadIndustrialRationalisation(root.SelectSingleNode("ODSQuantities/IndustrialRationalisation"), reportId);
+                    Log.info("loadFromXML loadIndustrialRationalisation done ");
+                    loadRecycledReclaimed(root.SelectSingleNode("ODSQuantities/RecycledReclaimed"), reportId);
+                    Log.info("loadFromXML loadRecycledReclaimed done ");
+                    loadTotalRecieved(root.SelectSingleNode("ODSQuantities/TotalRecieved"), reportId);
+                    Log.info("loadFromXML loadTotalRecieved done ");
+                    loadTotalImports(root.SelectSingleNode("ODSQuantities/TotalImports"), reportId);
+                    Log.info("loadFromXML loadTotalImports done ");
+                    loadTotalStocks(root.SelectSingleNode("ODSQuantities/TotalStocks"), reportId);
+                    Log.info("loadFromXML loadTotalStocks done ");
+                    loadProducerStocks(root.SelectSingleNode("ODSQuantities/ProducerStocks"), reportId);
+                    Log.info("loadFromXML loadProducerStocks done ");
+                    loadSalesEUMarket(root.SelectSingleNode("ODSQuantities/SalesEUMarket"), reportId);
+                    Log.info("loadFromXML loadSalesEUMarket done ");
+                    loadExportFromEU(root.SelectSingleNode("ODSQuantities/ExportFromEU"), reportId);
+                    Log.info("loadFromXML loadExportFromEU done ");
+                    loadPauFdst(root.SelectSingleNode("ODSQuantities/PauFdst"), reportId);
+                    Log.info("loadFromXML loadPauFdst done ");
+                    loadDestruction(root.SelectSingleNode("ODSQuantities/Destruction"), reportId);
+                    Log.info("loadFromXML loadDestruction done ");
+                }
+                    storeInDB();
 
             }
             catch (Exception ex)
@@ -117,9 +124,8 @@ namespace ODSForms.Objects
 
         }
 
-        private ODSEntities.ODSReporting loadGralInfo(XmlNode pNode, int pCompanyId, XmlNode pNodeFinishComments, String pEnvelope)
+        private ODSEntities.ODSReporting loadGralInfo(XmlNode pNode, int pCompanyId, XmlNode pNodeFinishComments, String pEnvelope, String schemaFromXML)
         {
-
             ODSEntities.ODSReporting myReport = new ODSEntities.ODSReporting();
             //1 GeneralReport Data
             string code = pNode.Attributes["status"].Value;
@@ -174,13 +180,29 @@ namespace ODSForms.Objects
             }
             myReport.transactionYear_valid = ((pNode.SelectSingleNode("TransactionYear").Attributes["valid"].Value == "true") ? true : false);
             //1.1.3 Company actor data
-            myReport.actor_NoReporting = ((pNode.SelectSingleNode("Company/Actor/NoReporting").InnerText == "true") ? true : false);
-            myReport.actor_Producer = ((pNode.SelectSingleNode("Company/Actor/Producer").InnerText == "true") ? true : false);
-            myReport.actor_Importer = ((pNode.SelectSingleNode("Company/Actor/Importer").InnerText == "true") ? true : false);
-            myReport.actor_Exporter = ((pNode.SelectSingleNode("Company/Actor/Exporter").InnerText == "true") ? true : false);
-            myReport.actor_ProcessAgent = ((pNode.SelectSingleNode("Company/Actor/ProcessAgent").InnerText == "true") ? true : false);
-            myReport.actorFeedstock = ((pNode.SelectSingleNode("Company/Actor/Feedstock").InnerText == "true") ? true : false);
-            myReport.actor_Destruction = ((pNode.SelectSingleNode("Company/Actor/Destruction").InnerText == "true") ? true : false);
+            if (schemaFromXML == Constants.schemaODSReporting)
+            {
+                myReport.actor_NoReporting = ((pNode.SelectSingleNode("Company/Actor/NoReporting").InnerText == "true") ? true : false); // UPDATE
+                myReport.actor_Producer = ((pNode.SelectSingleNode("Company/Actor/Producer").InnerText == "true") ? true : false);
+                myReport.actor_Importer = ((pNode.SelectSingleNode("Company/Actor/Importer").InnerText == "true") ? true : false);
+                myReport.actor_Exporter = ((pNode.SelectSingleNode("Company/Actor/Exporter").InnerText == "true") ? true : false);
+                myReport.actor_ProcessAgent = ((pNode.SelectSingleNode("Company/Actor/ProcessAgent").InnerText == "true") ? true : false);
+                myReport.actorFeedstock = ((pNode.SelectSingleNode("Company/Actor/Feedstock").InnerText == "true") ? true : false);
+                myReport.actor_Destruction = ((pNode.SelectSingleNode("Company/Actor/Destruction").InnerText == "true") ? true : false);
+                myReport.actor_NoReporting = false;
+            }
+            else
+            {
+                myReport.actor_NoReporting = false;//DATE
+                myReport.actor_Producer = false;
+                myReport.actor_Importer = false;
+                myReport.actor_Exporter = false;
+                myReport.actor_ProcessAgent = false;
+                myReport.actorFeedstock = false;
+                myReport.actor_Destruction = false;
+                myReport.actor_NoReporting = ((pNode.SelectSingleNode("Company/NoReporting").InnerText == "true") ? true : false);
+            }
+
             myReport.company = pCompanyId;
             myReport.envelope = pEnvelope;
 
