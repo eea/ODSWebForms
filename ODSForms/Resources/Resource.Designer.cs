@@ -1204,6 +1204,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Does your company have stocks from previous imports or production? If this should be the case, please report total stocks in Table 8 and do not select NIL option..
+        /// </summary>
+        public static string nil_popup_message {
+            get {
+                return ResourceManager.GetString("nil_popup_message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a No errors found..
         /// </summary>
         public static string no_err {
@@ -2896,6 +2905,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a You are saving data without validating it. In order to validate it, please, click on RunQA button. Otherwise, click on Save and close button..
+        /// </summary>
+        public static string saveAndCloseModalPopUp {
+            get {
+                return ResourceManager.GetString("saveAndCloseModalPopUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Select company.
         /// </summary>
         public static string selectCompany {
@@ -3252,17 +3270,6 @@ namespace ODSForms.Resources {
         public static string vat_missing {
             get {
                 return ResourceManager.GetString("vat_missing", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Busca una cadena traducida similar a VAT Code is missing. The VAT number can only be updated via contact to BDR Helpdesk..
-        /// </summary>
-        public static string saveAndCloseModalPopUp
-        {
-            get
-            {
-                return ResourceManager.GetString("saveAndCloseModalPopUp", resourceCulture);
             }
         }
     }
