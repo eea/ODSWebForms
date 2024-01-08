@@ -64,7 +64,10 @@
             </div>
             <div class="modal-footer">
                 <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
-                <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="@ODSForms.Resources.Resource.label_run_qa" class="btn btn-success btn-footer" id="runQABtn" />
+                @if (ViewBag.RoleTitle != "")
+                {
+                    <input type="button" name="Run QA" data-url="@Url.Action("Save")" value="@ODSForms.Resources.Resource.label_run_qa" class="btn btn-success btn-footer" id="runQABtn" />
+                }
                 <div id="customAlertSavePopUp" class="customAlertClassPopUp">@Html.Raw(ODSForms.Resources.Resource.msg_FileSaved)</div>
             </div>
         </div>

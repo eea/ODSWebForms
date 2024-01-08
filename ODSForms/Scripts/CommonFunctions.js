@@ -157,7 +157,7 @@ function fncGetXMLFile() {
     });
 }
 
-function fncGetXMLFileAndGo(buttonName) {
+function fncGetXMLFileAndGo() {
     $('#overlay').css("display", "block");
     $.ajax({
         url: urlGenXML, //'@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
@@ -169,7 +169,7 @@ function fncGetXMLFileAndGo(buttonName) {
             var filename = defaultFileName
             if (data.startsWith("<?xml")) {
                 var blob = getFileFromBLOB([data], filename, type);
-                fncUploadXMLToBDRAndClose(blob, filename, buttonName);
+                fncUploadXMLToBDRAndClose(blob, filename);
             }
             else if (data.startsWith("<html")) {
                 alert("ODS session is lost. The data will be not uploaded in BDR.");
@@ -220,7 +220,7 @@ function fncUploadXMLToBDR(pBlob, pName) {
     });
 }
 
-function fncUploadXMLToBDRAndClose(pBlob, pName, buttonName) {
+function fncUploadXMLToBDRAndClose(pBlob, pName) {
     var form_data = new FormData();
     form_data.append('file', pBlob);
     form_data.append('file_id', pName);
@@ -237,10 +237,11 @@ function fncUploadXMLToBDRAndClose(pBlob, pName, buttonName) {
         },
         success: function (data) {
             if (data.startsWith("1")) {
-                if(buttonName=="saveAndCloseBtnSubstances")
+                customAlert();//alert(msg_FileSaved);
+                /*if(buttonName=="saveAndCloseBtnSubstances")
                     customAlert();//alert(msg_FileSaved);
-                else
-                    customAlertPopUp();//alert(msg_FileSaved);
+                else if(buttonName=="saveAndCloseBtn")
+                    customAlertPopUp();//alert(msg_FileSaved);*/
                 window.location.href = urlEnvelope;
             }
             else {
@@ -344,20 +345,20 @@ $(document).ready(function () {
 $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
     //urlEnvelope = $(this).data("return");
-    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo("saveAndCloseBtn"));
+    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
     document.cookie = "hidePopups=" + false;
 });
 
 $(document).on("click", "#saveAndCloseBtnReportInfo", function (e) {
     var url = $(this).data("url");
     //urlEnvelope = $(this).data("return");
-    SaveAjaxFormReportInfo(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo("saveAndCloseBtnReportInfo"));
+    SaveAjaxFormReportInfo(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
 });
 
 $(document).on("click", "#saveAndCloseBtnSubstances", function (e) {
     var url = $(this).data("url");
     //urlEnvelope = $(this).data("return");
-    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo("saveAndCloseBtnSubstances"));
+    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
     document.cookie = "hidePopups=" + false;
 });
 
