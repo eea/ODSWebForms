@@ -1150,7 +1150,7 @@
     <value>Comment of the Finish table</value>
   </data>
   <data name="p14_label_textarea_comment" xml:space="preserve">
-    <value>Provide here any further comments or explanations related to CTC destruction.</value>
+    <value>Provide here any further comments or explanations related to destruction.</value>
   </data>
   <data name="ErrorTitle" xml:space="preserve">
     <value>Error</value>
