@@ -63,6 +63,9 @@ namespace ODSForms.Controllers
                     base.Initialize(HttpContext.Request.RequestContext);
 
                     envelope = ((Request.Params.AllKeys.Contains("envelope")) ? Request.Params["envelope"] : "");
+                    //test change 3
+                    //string urlTest = Request.Params["envelope"]+"/xml";
+                    //System.Net.WebRequest.Create(urlTest);
                     Log.info("Envelope in request " + envelope);
                     countryCode = "";
                     if (envelope != "" && envelope.Replace("//", "/").Split('/').Length >= 3) {
@@ -273,7 +276,7 @@ namespace ODSForms.Controllers
                     //xml = new StreamReader(webRequest.GetResponse().GetResponseStream()).ReadToEnd();
                     xml = HTTPCaller.callToSecureGet2(_traveldata.Envelope + "/" + Request.Params["file_id"], getGingerSnap(), getBakerSesion());
                     Log.info("HomeCotroller:index Readed: " + xml);
-                    xml = xml.Replace(System.Configuration.ConfigurationManager.AppSettings["ODSXSD"], System.Configuration.ConfigurationManager.AppSettings["LOCALODSXSD"]);
+                    //xml = xml.Replace(System.Configuration.ConfigurationManager.AppSettings["ODSXSD"], System.Configuration.ConfigurationManager.AppSettings["LOCALODSXSD"]);
 
                     //And create the xml object
                     System.Xml.XmlDocument doc = new System.Xml.XmlDocument();

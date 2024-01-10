@@ -44,6 +44,13 @@
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 
+<style>
+    iframe{
+        width: 102% !important; 
+        height: 300vh !important;
+    }
+</style>
+
 <div class="container-fluid" id="workarea">
     <div class="row">
         <h1 style="float:left; margin-left:15px">@ODSForms.Resources.Resource.h1</h1>
@@ -111,7 +118,7 @@
         <div class="row">
             <div class="col-lg-2"></div>
             <div class="col-lg-8">
-                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { width = "102%"})
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer)
             </div>
             <div class="col-lg-2"></div>
         </div>
