@@ -188,6 +188,37 @@ function fncGetXMLFileAndGo() {
     });
 }
 
+function fncGetXMLFileAndGoFromPopUp() {
+    $('#overlay').css("display", "block");
+    $.ajax({
+        url: urlGenXML, //'@Url.Action("Index","GenerateXML", new { pid = ((ODSForms.Objects.Traveler)Session["TRAVELER"]).ReportId.ToString() })',
+        type: "GET",
+        dataType: "text",
+        async: false,
+        success: function (data) {
+            var type = "application/xml";
+            var filename = defaultFileName
+            if (data.startsWith("<?xml")) {
+                var blob = getFileFromBLOB([data], filename, type);
+                fncUploadXMLToBDRAndCloseFromPopUp(blob, filename);
+            }
+            else if (data.startsWith("<html")) {
+                alert("ODS session is lost. The data will be not uploaded in BDR.");
+                $('#overlay').css("display", "none");
+                window.location.href = urlEnvelope;
+            }
+            else {
+                alert(errMsg_ErrorInXML);
+                $('#overlay').css("display", "none");
+            }
+        },
+        error: function () {
+            alert(errMsg_ErrorInXML);
+            $('#overlay').css("display", "none");
+        }
+    });
+}
+
 function fncUploadXMLToBDR(pBlob, pName) {
     var form_data = new FormData();
     form_data.append('file', pBlob);
@@ -238,10 +269,38 @@ function fncUploadXMLToBDRAndClose(pBlob, pName) {
         success: function (data) {
             if (data.startsWith("1")) {
                 customAlert();//alert(msg_FileSaved);
-                /*if(buttonName=="saveAndCloseBtnSubstances")
-                    customAlert();//alert(msg_FileSaved);
-                else if(buttonName=="saveAndCloseBtn")
-                    customAlertPopUp();//alert(msg_FileSaved);*/
+                window.location.href = urlEnvelope;
+            }
+            else {
+                alert(errMsg_ErrorInBDR);
+                $('#overlay').css("display", "none");
+            }
+        },
+        error: function () {
+            alert(errMsg_ErrorInAJAX);
+            $('#overlay').css("display", "none");
+        }
+    });
+}
+
+function fncUploadXMLToBDRAndCloseFromPopUp(pBlob, pName) {
+    var form_data = new FormData();
+    form_data.append('file', pBlob);
+    form_data.append('file_id', pName);
+    $.ajax({
+        url: urlSaveXML,// "@Model.EnvelopeSaveXML",
+        type: "POST",
+        data: form_data,
+        contentType: false,
+        cache: false,
+        async: false,
+        processData: false,
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function (data) {
+            if (data.startsWith("1")) {
+                customAlertPopUp();//alert(msg_FileSaved);
                 window.location.href = urlEnvelope;
             }
             else {
@@ -345,7 +404,7 @@ $(document).ready(function () {
 $(document).on("click", "#saveAndCloseBtn", function (e) {
     var url = $(this).data("url");
     //urlEnvelope = $(this).data("return");
-    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGo);
+    SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFileAndGoFromPopUp);
     document.cookie = "hidePopups=" + false;
 });
 
