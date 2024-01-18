@@ -1204,7 +1204,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Does your company have stocks from previous imports or production? If this should be the case, please report total stocks in Table 8 and do not select NIL option..
+        ///   Looks up a localized string similar to Does your company have stocks from previous imports or production? Please then select the corresponding activity to report your stocks in Table 8..
         /// </summary>
         public static string nil_popup_message {
             get {

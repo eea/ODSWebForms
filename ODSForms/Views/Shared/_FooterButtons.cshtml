@@ -19,7 +19,14 @@
                 }
                 else
                 {
-                    <input type="button" id="saveAndCloseBtnReport" name="saveAndCloseBtn" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" onclick="showModal('@(ViewBag.CurrentPage)')" />
+                    if (ViewBag.RoleTitle != "")
+                    {
+                        <input type="button" id="saveAndCloseBtnReport" name="saveAndCloseBtn" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" onclick="showModal('@(ViewBag.CurrentPage)')" />
+                    }
+                    else
+                    {
+                        <input type="button" id="saveAndCloseBtn" name="saveAndCloseBtn" data-url="@Url.Action("Save")" data-return="@Model.Envelope" value="@ODSForms.Resources.Resource.btn_saveAndClose" class="btn btn-success btn-footer" />
+                    }
                 }
                 <input type="button" id="saveBtn" name="save" value="@ODSForms.Resources.Resource.btn_save" data-url="@Url.Action("Save")" class="btn btn-success btn-footer" />
             }

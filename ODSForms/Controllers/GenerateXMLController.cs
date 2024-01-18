@@ -151,7 +151,7 @@ namespace ODSForms.Controllers
                                            select new
                                            {
                                                usetype = useType.useType,
-                                               subject = (ls == null ? string.Empty : ls.subject),
+                                               subject = (useType.useType != 15 ? string.Empty : useType.subject),
                                                code = sir.Substances.code,
                                                quantity = (ls == null ? -1 : ls.quantity),
                                                virgin = sir.Substances.virgin,
@@ -244,7 +244,7 @@ namespace ODSForms.Controllers
                                            select new
                                            {
                                                usetype = company.useType,
-                                               subject = (ls == null ? string.Empty : ls.subject),
+                                               subject = (company.useType != 15 ? string.Empty : company.subject),
                                                code = sir.Substances.code,
                                                quantity = (ls == null ? -1 : ls.quantity),
                                                virgin = sir.Substances.virgin,
@@ -416,7 +416,7 @@ namespace ODSForms.Controllers
                                         select new
                                         {
                                             usetype = company.useType,
-                                            subject = (ls == null ? string.Empty : ls.subject),
+                                            subject = (company.useType != 15 ? string.Empty : company.subject),
                                             code = sir.Substances.code,
                                             quantity = (ls == null ? -1 : ls.quantity),
                                             virgin = sir.Substances.virgin,
@@ -516,7 +516,7 @@ namespace ODSForms.Controllers
                                        select new
                                        {
                                            usetype = company.useType,
-                                           subject = (ls == null ? string.Empty : ls.subject),
+                                           subject = (company.useType != 15 ? string.Empty : company.subject),
                                            code = sir.Substances.code,
                                            quantity = (ls == null ? -1 : ls.quantity),
                                            virgin = sir.Substances.virgin,
@@ -783,7 +783,7 @@ namespace ODSForms.Controllers
 
                                  select new
                                  {
-                                     subject = (ls == null ? string.Empty : ls.subject),
+                                     subject = (company.useType != 15 ? string.Empty : company.subject),
                                      code = sir.Substances.code,
                                      quantity = (ls == null ? -1 : ls.quantity),
                                      virgin = sir.Substances.virgin,
@@ -882,7 +882,7 @@ namespace ODSForms.Controllers
 
                                 select new
                                 {
-                                    subject = (ls == null ? string.Empty : ls.subject),
+                                    subject = (country.useType != 15 ? string.Empty : country.subject),
                                     code = sir.Substances.code,
                                     quantity = (ls == null ? -1 : ls.quantity),
                                     virgin = sir.Substances.virgin,
@@ -1111,7 +1111,7 @@ namespace ODSForms.Controllers
                                 virgin = sir.Substances.virgin,
                                 col = sir.col,
                                 destructionTechs_code = destruction.destructionCode,
-                                subject = (ls == null ? string.Empty : ls.subject)
+                                subject = (ls == null && destruction.destructionCode != 12 ? string.Empty : destruction.subject)
                             }
 
                             ).OrderBy(p => p.col).ToList();

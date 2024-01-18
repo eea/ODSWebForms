@@ -1186,6 +1186,6 @@
     <value>You are saving data without validating it. In order to validate it, please, click on RunQA button. Otherwise, click on Save and close button.</value>
   </data>
   <data name="nil_popup_message" xml:space="preserve">
-    <value>Does your company have stocks from previous imports or production? If this should be the case, please report total stocks in Table 8 and do not select NIL option.</value>
+    <value>Does your company have stocks from previous imports or production? Please then select the corresponding activity to report your stocks in Table 8.</value>
   </data>
 </root>

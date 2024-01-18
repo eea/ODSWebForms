@@ -97,7 +97,7 @@
 
     $(document).on("click", "#saveOnRemoveSubstance", function (e) {
         var url = $(this).data("url");
-        SaveAjaxDb(url, 'POST', $("form").serialize(), fncGetXMLFile);
+        SaveAjaxForm(url, 'POST', $("form").serialize(), fncGetXMLFile);
     })
 
 
