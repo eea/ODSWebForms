@@ -1183,7 +1183,7 @@
     <value>Do not display this pop-up again</value>
   </data>
   <data name="saveAndCloseModalPopUp" xml:space="preserve">
-    <value>You are saving data without validating it. In order to validate it, please, click on RunQA button. Otherwise, click on Save and close button.</value>
+    <value>Please make sure validating your data using the Run QA button before submitting your envelope. If you want to proceed, hit the Save &amp; Close button.</value>
   </data>
   <data name="nil_popup_message" xml:space="preserve">
     <value>Does your company have stocks from previous imports or production? Please then select the corresponding activity to report your stocks in Table 8.</value>

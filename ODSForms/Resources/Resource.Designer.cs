@@ -2905,7 +2905,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You are saving data without validating it. In order to validate it, please, click on RunQA button. Otherwise, click on Save and close button..
+        ///   Looks up a localized string similar to Please make sure validating your data using the Run QA button before submitting your envelope. If you want to proceed, hit the Save &amp; Close button..
         /// </summary>
         public static string saveAndCloseModalPopUp {
             get {
