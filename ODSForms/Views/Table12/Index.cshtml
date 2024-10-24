@@ -85,7 +85,7 @@
         if (checkCompleteness() && integrity()) {
             var rowId = Date.now();
             var rowCode = rowId + "." + $("#selUseTypes option:selected").val()
-            var pattern = "<tr id=\"row1_[ROWPROCESSCODE]\"><td rowspan=\"4\">[PROCESSDESC]<input type=\"hidden\" class=\"[CLASS]\" id=\"hdn_[PROCESSCODE]\" name=\"hdn_[PROCESSCODE]\" value=\"[DESC]\"><input type=\"hidden\" id=\"hdnC_[PROCESSCODE]\" name=\"hdnC_[PROCESSCODE]\" value=\"[CONTAINMENT]\"></td><td rowspan=\"2\"><b>Make-up</b><br><br>Estimation next year</td>[MAKEUPS]<td rowspan=\"4\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[ROWPROCESSCODE]','[PROCCODE]')\"></span></td></tr><tr id=\"row2_[ROWPROCESSCODE]\">[MAKEUPSESTIMATED]</tr><tr id=\"row3_[ROWPROCESSCODE]\"><td rowspan=\"2\"><b>Emissions</b><br><br>Estimation next year</td>[EMISSIONS]</tr><tr  id=\"row4_[ROWPROCESSCODE]\">[EMISSIONSESTIMATED]</tr>";
+            var pattern = "<tr id=\"row1_[ROWPROCESSCODE]\"><td rowspan=\"4\">[PROCESSDESC]<input type=\"hidden\" class=\"[CLASS]\" id=\"hdn_[PROCESSCODE]\" name=\"hdn_[PROCESSCODE]\" value=\"[DESC]\"><input type=\"hidden\" id=\"hdnC_[PROCESSCODE]\" name=\"hdnC_[PROCESSCODE]\" value=\"[CONTAINMENT]\"><br><input type=\"hidden\" id=\"hdnA_[PROCESSCODE]\" name=\"hdnA_[PROCESSCODE]\" value=\"[ALTERNATIVES]\"/></td><td rowspan=\"2\"><b>Make-up</b><br><br>Estimation next year</td>[MAKEUPS]<td rowspan=\"4\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[ROWPROCESSCODE]','[PROCCODE]')\"></span></td></tr><tr id=\"row2_[ROWPROCESSCODE]\">[MAKEUPSESTIMATED]</tr><tr id=\"row3_[ROWPROCESSCODE]\"><td rowspan=\"2\"><b>Emissions</b><br><br>Estimation next year</td>[EMISSIONS]</tr><tr  id=\"row4_[ROWPROCESSCODE]\">[EMISSIONSESTIMATED]</tr>";
 
             var newRow = pattern.replace(/\[PROCESSCODE\]/g, rowCode);
             newRow = newRow.replace(/\[ROWPROCESSCODE\]/g, rowCode.replace(".","_"));
@@ -97,7 +97,15 @@
             text = text.replace(" (specify the ODS used and the chemical produced (with CAS number) in the comments field)", "");
             text = text.replace(" (chemical name and CAS specified in the comments field)", "");
             text = text.replace("(chemical name and CAS specified in the comments field)", "");
-            newRow = newRow.replace("[PROCESSDESC]", text + "<br/>" + $("#txtComments").val() + "</br>" + $("#txtContainment").val());
+
+            let comments = $("#txtComments").val() != "" ? "<strong>Comments</strong><br/>" + $("#txtComments").val() + "<br/>" : "";
+            let containment = $("#txtContainment").val() != "" ? "<strong>Containment</strong><br/>" + $("#txtContainment").val() + "<br/>" : "";
+            let alternatives = $("#txtAlternatives").val() != "" ? "<strong>Alternatives</strong><br/>" + $("#txtAlternatives").val() + "<br/>" : "";
+            let textContent = text + "<br/>" + comments + containment + alternatives;
+            textContent = textContent.replace(/<br\/>$/, "");
+            newRow = newRow.replace("[PROCESSDESC]", textContent);
+
+            //newRow = newRow.replace("[PROCESSDESC]", text + "<br/>" + ($("#txtComments").val() != "" ? "Comments" + "<br/>" : "") + $("#txtComments").val() + "<br/>" + ($("#txtContainment").val() != "" ? "Containment" + "<br/>" : "") + $("#txtContainment").val() + "<br/>" + ($("#txtAlternatives").val() != "" ? "Alternatives" + "<br/>" : "") +  $("#txtAlternatives").val());
 
             var isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field") || $("#selUseTypes option:selected").text().includes("FDST CTC - Aluminiumtrichloride"));
 
@@ -114,6 +122,7 @@
             isOther = ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther");
 
             newRow = newRow.replace("[CONTAINMENT]", $("#txtContainment").val());
+            newRow = newRow.replace("[ALTERNATIVES]", $("#txtAlternatives").val());
             var makeup = "";
             var makeupE = "";
             var emission = "";
@@ -148,6 +157,7 @@
             $("#txtComments").attr("hidden", "true");
             $("#otherTypeLa").attr("hidden", "true");
             $("#txtContainment ").val("");
+            $("#txtAlternatives ").val("");
             refreshPattern();
         }
     }
@@ -324,10 +334,31 @@
 
                                 <tr id="row1_@rowCode.Replace(".","_")">
                                     <td rowspan="4">
-                                        @Model.clearDescription(row.Process.description.Trim()) <br /> @((row.comment == null) ? "" : row.comment.Trim())<br /> @row.containment
+                                        @Model.clearDescription(row.Process.description.Trim()) <br />
+
+                                        @if (row.comment != null && row.comment != "")
+                                        {
+                                            @Html.Raw("<strong>Comments</strong><br/>")
+                                            @Html.Raw(row.comment.Trim() + "<br/>")
+                                        }
+
+                                        @if (!string.IsNullOrEmpty(row.containment))
+                                        {
+                                            @Html.Raw("<strong>Containment</strong><br/>")
+                                            @Html.Raw(row.containment.Trim() + "<br/>")
+                                        }
+
+                                        @if (row.alternatives != null && row.alternatives != "")
+                                        {
+                                            @Html.Raw("<strong>Alternatives</strong><br/>")
+                                            @Html.Raw(row.alternatives.Trim())
+                                        }
+
                                         <input type="hidden" class="hiddenDescription" name="hdn_@rowCode" id="hdn_@rowCode" value="@row.comment" />
                                         <input type="hidden" class="hiddenDescription" name="hdnC_@rowCode" id="hdnC_@rowCode" value="@row.containment" />
+                                        <input type="hidden" class="hiddenDescription" name="hdnA_@rowCode" id="hdnA_@rowCode" value="@row.alternatives" />
                                     </td>
+
                                     <td rowspan="2" style="text-align:left; margin-top:10%; "><b>@ODSForms.Resources.Resource.td_strong_make_up</b><br /><br style="line-height:2em;" />@ODSForms.Resources.Resource.td_estimation_next_year</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
@@ -465,6 +496,12 @@
                                 <div class="col-lg-4">@ODSForms.Resources.Resource.p12_containment</div>
                                 <div class="col-lg-8">
                                     @Html.TextArea("txtContainment", "", new { @style = "width:100%;" })
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-4">@ODSForms.Resources.Resource.p12_alternatives</div>
+                                <div class="col-lg-8">
+                                    @Html.TextArea("txtAlternatives", "", new { @style = "width:100%;" })
                                 </div>
                             </div>
                         </div>

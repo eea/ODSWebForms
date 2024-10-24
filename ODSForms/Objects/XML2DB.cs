@@ -1167,6 +1167,7 @@ namespace ODSForms.Objects
                         myElement.idProcessCode = process;
                         myElement.comment = element.SelectSingleNode("Process").Attributes["comment"].Value;
                         myElement.containment = element.SelectSingleNode("Process").Attributes["containment"].Value;
+                        myElement.alternatives = element.SelectSingleNode("Process").Attributes["alternatives"].Value;
                         //element.SelectSingleNode("Process").Attributes["code"].Value has the short description of the process
                         myElement.code = db.Process.Find(process).code;
                         db.ProcessByQyt.Add(myElement);

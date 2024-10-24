@@ -1870,6 +1870,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Alternatives available.
+        /// </summary>
+        public static string p12_alternatives {
+            get {
+                return ResourceManager.GetString("p12_alternatives", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Comments.
         /// </summary>
         public static string p12_Comments {

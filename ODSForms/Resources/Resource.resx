@@ -1188,4 +1188,7 @@
   <data name="nil_popup_message" xml:space="preserve">
     <value>Does your company have stocks from previous imports or production? Please then select the corresponding activity to report your stocks in Table 8.</value>
   </data>
+  <data name="p12_alternatives" xml:space="preserve">
+    <value>Alternatives available</value>
+  </data>
 </root>

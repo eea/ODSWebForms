@@ -123,6 +123,7 @@ namespace ODSForms.Controllers
                         newProcess.code = db.Process.Find(idProcess).code;
                         newProcess.comment = pForm["hdn_" + rowCode+ "." + idProcess.ToString()];
                         newProcess.containment = pForm["hdnC_" + rowCode  + "." + idProcess.ToString()];
+                        newProcess.alternatives = pForm["hdnA_" + rowCode + "." + idProcess.ToString()];
                         db.ProcessByQyt.Add(newProcess);
                         storeInDB();
                     }

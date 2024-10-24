@@ -12,6 +12,7 @@ namespace ODSForms.Objects
         private String processDescription = "";
         private String processComment = "";
         private String processContaiment = "";
+        private String processAlternatives = "";
         private List<ODSEntities.ReportSubstancesProcess> _reportSubstancesProcess = new List<ODSEntities.ReportSubstancesProcess>();
 
         public string ProcessDescription
@@ -53,6 +54,19 @@ namespace ODSForms.Objects
             }
         }
 
+        public string ProcessAlternatives
+        {
+            get
+            {
+                return processAlternatives;
+            }
+
+            set
+            {
+                processAlternatives = value;
+            }
+        }
+
         public List<ODSEntities.ReportSubstancesProcess> ReportSubstancesProcess
         {
             get
@@ -82,6 +96,7 @@ namespace ODSForms.Objects
         private string processCode = "";
         private string processComment = "";
         private string processContaiment = "";
+        private string processAlternatives = "";
 
         private int _usetype = 0;
         private string _usetypeName = "";
@@ -137,6 +152,11 @@ namespace ODSForms.Objects
         {
             get { return processContaiment; }
             set { processContaiment = value; }
+        }
+        public string ProcessAlternatives
+        {
+            get { return processAlternatives; }
+            set { processAlternatives = value; }
         }
         public int UseType
         {

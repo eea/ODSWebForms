@@ -158,6 +158,7 @@
           <Property Name="code" Type="nvarchar" MaxLength="15" />
           <Property Name="comment" Type="nvarchar" MaxLength="2000" />
           <Property Name="containment" Type="nvarchar" MaxLength="2000" />
+          <Property Name="alternatives" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="ReportSections">
           <Key>
@@ -810,6 +811,7 @@
           <NavigationProperty Name="ODSReporting" Relationship="ODSModel.FK_ProcessByQyt_ODSReporting" FromRole="ProcessByQyt" ToRole="ODSReporting" />
           <NavigationProperty Name="Process" Relationship="ODSModel.FK_ProcessByQyt_Process" FromRole="ProcessByQyt" ToRole="Process" />
           <NavigationProperty Name="ReportSubstancesProcess" Relationship="ODSModel.FK_ReportSubstances_ProcessByQty" FromRole="ProcessByQyt" ToRole="ReportSubstancesProcess" />
+          <Property Name="alternatives" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="ReportSubstances">
           <Key>
@@ -1545,6 +1547,7 @@
           <EntitySetMapping Name="ProcessByQyt">
             <EntityTypeMapping TypeName="ODSModel.ProcessByQyt">
               <MappingFragment StoreEntitySet="ProcessByQyt">
+                <ScalarProperty Name="alternatives" ColumnName="alternatives" />
                 <ScalarProperty Name="idProcessCode" ColumnName="idProcessCode" />
                 <ScalarProperty Name="idODSReporting" ColumnName="idODSReporting" />
                 <ScalarProperty Name="id" ColumnName="id" />
