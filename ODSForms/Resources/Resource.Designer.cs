@@ -2293,7 +2293,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to * Tables affected: Table 3, 4, 6, 7, 10 and 11.
+        ///   Looks up a localized string similar to * Tables affected: Table 3, 6, 7, 10 and 11.
         /// </summary>
         public static string p17_introtext_6 {
             get {
