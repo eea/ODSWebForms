@@ -639,7 +639,7 @@
     <value>Prima di compilare il modulo, leggere attentamente il manuale disponibile sul nostro sito:</value>
   </data>
         <data name="p17_introtext_6" xml:space="preserve">
-    <value>* Tables affected: Table 3, 4, 6, 7, 10 and 11</value>
+    <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
   </data>  
         <data name="p_first_select_use" xml:space="preserve">
     <value>Per iniziare, selezionare un uso cliccando sul pulsante "Aggiungi".</value>
