@@ -86,8 +86,8 @@ namespace ODSForms.Objects
                     Log.info("loadFromXML loadSubstances: " + nSubstances.ToString());
                     loadTotalProduction(root.SelectSingleNode("ODSQuantities/TotalProduction"), reportId);
                     Log.info("loadFromXML loadTotalProduction done ");
-                    loadIndustrialRationalisation(root.SelectSingleNode("ODSQuantities/IndustrialRationalisation"), reportId);
-                    Log.info("loadFromXML loadIndustrialRationalisation done ");
+                    //loadIndustrialRationalisation(root.SelectSingleNode("ODSQuantities/IndustrialRationalisation"), reportId); 278687. Webform adjustments - delete table 4.
+                    //Log.info("loadFromXML loadIndustrialRationalisation done "); 278687. Webform adjustments - delete table 4.
                     loadRecycledReclaimed(root.SelectSingleNode("ODSQuantities/RecycledReclaimed"), reportId);
                     Log.info("loadFromXML loadRecycledReclaimed done ");
                     loadTotalRecieved(root.SelectSingleNode("ODSQuantities/TotalRecieved"), reportId);

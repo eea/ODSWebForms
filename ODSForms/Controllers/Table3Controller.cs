@@ -228,7 +228,7 @@ namespace ODSForms.Controllers
 
                 if (pForm["submit"].Contains("Next"))
                 {
-                    return Content(Url.Action("Index", "Table4"));
+                    return Content(Url.Action("Index", "Table5"));
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {

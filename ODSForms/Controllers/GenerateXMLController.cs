@@ -216,7 +216,8 @@ namespace ODSForms.Controllers
             //xml.ODSQuantities.TotalProduction.Comments = pODSReporting.Table3Comments;
             //IndustrialRationalisation
 
-            foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3).Select(rs => new { rs.useType, rs.company, rs.subject, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
+            // 278687. Webform adjustments - delete table 4.
+            /*foreach (var company in db.ReportSubstances.Where(rs => rs.idODSReporting == pODSReporting.idODSReporting && rs.idSection == 3).Select(rs => new { rs.useType, rs.company, rs.subject, rs.col }).Distinct().OrderBy(rs => rs.col).ToList())
             {
                 ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity = new ODSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity();
                 //Company
@@ -311,7 +312,7 @@ namespace ODSForms.Controllers
 
                 xml.ODSQuantities.IndustrialRationalisation.CompanyQuantity.Add(oDSReportingODSQuantitiesIndustrialRationalisationCompanyQuantity);
 
-            }
+            }*/
 
             //RecycledReclaimed
 

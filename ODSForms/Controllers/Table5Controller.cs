@@ -160,7 +160,7 @@ namespace ODSForms.Controllers
                 }
                 else if (pForm["submit"].Contains("Previous"))
                 {
-                    return Content(Url.Action("Index", "Table4"));
+                    return Content(Url.Action("Index", "Table3"));
                 }
                 else
                 {
