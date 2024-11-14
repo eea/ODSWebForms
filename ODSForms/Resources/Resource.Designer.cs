@@ -3031,6 +3031,24 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Emissions from storage.
+        /// </summary>
+        public static string table8_emissions_storage {
+            get {
+                return ResourceManager.GetString("table8_emissions_storage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emissions from transport, including the transfer from one container to another.
+        /// </summary>
+        public static string table8_emissions_transport {
+            get {
+                return ResourceManager.GetString("table8_emissions_transport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Estimation next year.
         /// </summary>
         public static string td_estimation_next_year {

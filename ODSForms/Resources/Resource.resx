@@ -1191,4 +1191,10 @@
   <data name="p12_alternatives" xml:space="preserve">
     <value>Alternatives available</value>
   </data>
+  <data name="table8_emissions_storage" xml:space="preserve">
+    <value>Emissions from storage</value>
+  </data>
+  <data name="table8_emissions_transport" xml:space="preserve">
+    <value>Emissions from transport, including the transfer from one container to another</value>
+  </data>
 </root>

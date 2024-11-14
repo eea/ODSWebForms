@@ -448,6 +448,14 @@ namespace ODSForms.Controllers
                                         }
                                         rowReport.Comment = row2.Comment;
                                     }
+                                    else if ((row2.ErrCode == "000807" || row2.ErrCode == "000808"))
+                                    {
+                                        if (myModel.Comment == null || myModel.Comment == "")
+                                        {
+                                            providedCommentaries = false;
+                                        }
+                                        rowReport.Comment = null;
+                                    }
                                     else
                                     {
                                         rowReport.Comment = row2.Comment;

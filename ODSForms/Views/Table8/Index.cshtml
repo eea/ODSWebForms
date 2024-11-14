@@ -447,7 +447,79 @@
                                     }
                                 }
                                 <!--<td>&nbsp;</td>-->
-                            </tr>
+                            </tr>   
+                                <tr>
+                                    <td><b>@ODSForms.Resources.Resource.table8_emissions_storage</b></td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        var value = "";
+                                        if (Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()))
+                                        {
+                                            if (Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()))
+                                            {
+                                                value = Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()) ? (Model.DataTable["emissionsFromStorage." + substance.Id.ToString()]).ToString() : "";
+                                                if (value == "-1")
+                                                {
+                                                    value = "";
+                                                }
+                                            }
+                                        }
+                                        <td><input type="text" class="quantity" min="0" step="1" id="emissionsFromStorage.@substance.Id.ToString()" name="emissionsFromStorage.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                    }
+                                    <!--<td>&nbsp;</td>-->
+                                </tr>
+                                <tr>
+
+                                    <td>@ODSForms.Resources.Resource.comments</td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        var comment = "";
+                                        if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromStorage." + substance.Id.ToString()))
+                                        {
+                                            if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromStorage." + substance.Id.ToString()))
+                                            {
+                                                comment = (Model.DataTableCommnet["comment_emissionsFromStorage." + substance.Id.ToString()]).ToString();
+                                            }
+                                        }
+                                        <td><input type="text" id="comment_emissionsFromStorage.@substance.Id.ToString()" name="comment_emissionsFromStorage.@substance.Id.ToString()" value="@comment" /></td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td><b>@ODSForms.Resources.Resource.table8_emissions_transport</b></td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        var value = "";
+                                        if (Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()))
+                                        {
+                                            if (Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()))
+                                            {
+                                                value = Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()) ? (Model.DataTable["emissionsFromTransport." + substance.Id.ToString()]).ToString() : "";
+                                                if (value == "-1")
+                                                {
+                                                    value = "";
+                                                }
+                                            }
+                                        }
+                                        <td><input type="text" class="quantity" min="0" step="1" id="emissionsFromTransport.@substance.Id.ToString()" name="emissionsFromTransport.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                    }
+                                    <!--<td>&nbsp;</td>-->
+                                </tr>
+                                <tr>
+
+                                    <td>@ODSForms.Resources.Resource.comments</td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        var comment = "";
+                                        if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromTransport." + substance.Id.ToString()))
+                                        {
+                                            if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromTransport." + substance.Id.ToString()))
+                                            {
+                                                comment = (Model.DataTableCommnet["comment_emissionsFromTransport." + substance.Id.ToString()]).ToString();
+                                            }
+                                        }
+                                        <td><input type="text" id="comment_emissionsFromTransport.@substance.Id.ToString()" name="comment_emissionsFromTransport.@substance.Id.ToString()" value="@comment" /></td>
+                                    }
+                                </tr>
                         </tbody>
                         <tfoot>
                             <tr>

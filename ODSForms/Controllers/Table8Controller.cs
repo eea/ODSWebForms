@@ -42,6 +42,7 @@ namespace ODSForms.Controllers
             //Get all the records for this table (idSection)
             List<ReportSubstances> recordsJan = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "01-01").OrderBy(rs => rs.useType).ToList();
             List<ReportSubstances> recordsDec = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "12-31").OrderBy(rs => rs.useType).ToList();
+            List<ReportSubstances> recordsEmissions = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && (rs.useType == 35 || rs.useType == 36)).OrderBy(rs => rs.useType).ToList();
 
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in recordsJan) {
@@ -84,7 +85,6 @@ namespace ODSForms.Controllers
                 row.Name = record.UseTypes.usetype;
                 row.OtherDescription = record.subject;
                 row.Comment = record.comment;
-                
 
                 //If doesn't exist in the relation of usetypes add row
                 //if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType))
@@ -110,10 +110,18 @@ namespace ODSForms.Controllers
                 {
                     myModel.TotalDecemberRow[record.idSubstance] = 0;
                 }
+               
+            }
+
+            foreach (ReportSubstances record in recordsEmissions)
+            {    
+                
+                myModel.DataTable.Add((record.useType == 35 ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString() , (int)(record.quantity.GetValueOrDefault()));
+                myModel.DataTableCommnet.Add("comment_" + (record.useType == 35 ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString(), ((record.comment != null) ? record.comment : ""));
 
             }
 
-            foreach(long key in myModel.TotalJanuaryRow.Keys)
+                foreach (long key in myModel.TotalJanuaryRow.Keys)
             {
 
                 myModel.TotalRow[key] = myModel.TotalJanuaryRow[key] - myModel.TotalDecemberRow[key];
@@ -184,7 +192,33 @@ namespace ODSForms.Controllers
                 mySubstance.comment = comment;
                 db.ReportSubstances.Add(mySubstance);
             }
-            storeInDB();
+
+            foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("emissions") && !ak.Contains("comment")))
+            {
+
+                int substance = int.Parse(key.Replace(" ", "").Split('.')[1]);
+                string comment = pForm["comment_" + key].ToString();
+
+                ODSEntities.ReportSubstances mySubstance = new ODSEntities.ReportSubstances();
+                mySubstance.idODSReporting = reportId;
+                mySubstance.idSection = PageId; //To know in which section we should store
+                mySubstance.idSubstance = substance;
+                mySubstance.useType = key.Contains("Storage") ? db.UseTypes.First(e => e.usetype == "Emissions from storage").id : db.UseTypes.First(e => e.usetype == "Emissions from transport").id;
+                mySubstance.subject = "";
+                if (string.IsNullOrEmpty(pForm[key].ToString()))
+                {
+                    ViewBag.EmptyQty = true;
+                    mySubstance.quantity = -1;
+                }
+                else
+                {
+                    mySubstance.quantity = decimal.Parse(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
+                }
+                mySubstance.comment = comment;
+                db.ReportSubstances.Add(mySubstance);
+            }
+
+                storeInDB();
         }
 
         [HttpPost]
