@@ -111,6 +111,7 @@ namespace ODSForms.Controllers
                     var customsProcedure = "";
                     var destinationCountry = "";
                     var containment = "";
+                    var alternatives = "";
                     var table12section = "";
                     var t12processComment = "";
                     var subject = "";
@@ -184,17 +185,34 @@ namespace ODSForms.Controllers
                     {
                         useType = db.Process.Where(p => p.id == record.idUsetype).FirstOrDefault().description;
                         containment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
+                        alternatives = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.idProcessCode == record.idUsetype).FirstOrDefault().alternatives;
                         table12section = record.sectionInRunQA.ToString();
                         comment = db.ODSReporting.Where(odsr => odsr.idODSReporting == pModel.ReportId).FirstOrDefault().PauFdstcomments;
 
                         if (record.errCode != "001203" && record.errCode != "001204" /*&& record.errCode != "001205"*/)
                         {
-                            t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().comment;
-                            t12processComment += ((t12processComment != "") ? "\n" : "") + db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section).FirstOrDefault().containment;
+                            t12processComment = "Comment:\n" + db.ProcessByQyt
+                                .Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section)
+                                .FirstOrDefault().comment;
+
+                            t12processComment += ((t12processComment != "") ? "\n" : "") + "Containment:\n" + db.ProcessByQyt
+                                .Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section)
+                                .FirstOrDefault().containment;
+
+                            t12processComment += ((t12processComment != "") ? "\n" : "") + "Alternatives:\n" + db.ProcessByQyt
+                                .Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section)
+                                .FirstOrDefault().alternatives;
+
                         }
                         else
                         {
-                            t12processComment = db.ProcessByQyt.Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.idProcessCode == record.idUsetype).FirstOrDefault().containment;
+                            t12processComment += ((t12processComment != "") ? "\n" : "") + "Containment:\n" + db.ProcessByQyt
+                                .Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section)
+                                .FirstOrDefault().containment;
+
+                            t12processComment += ((t12processComment != "") ? "\n" : "") + "Alternatives:\n" + db.ProcessByQyt
+                                .Where(pbq => pbq.idODSReporting == pModel.ReportId && pbq.id == record.table12section)
+                                .FirstOrDefault().alternatives;
                         }
                     }
                     else

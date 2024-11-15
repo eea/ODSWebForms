@@ -24,6 +24,7 @@ namespace ODSForms.Objects
         private string destinationCountry;
         private string customsProcedure;
         private string containment;
+        private string alternatives;
         private string table12section;
         private string t12processComment;
         private string subject;
@@ -105,6 +106,12 @@ namespace ODSForms.Objects
         {
             get { return containment; }
             set { containment = value; }
+        }
+
+        public string Alternatives
+        {
+            get { return alternatives; }
+            set { alternatives = value; }
         }
 
         public string Table12Section
