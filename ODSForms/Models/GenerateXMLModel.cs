@@ -3131,6 +3131,8 @@ namespace ODSForms.Models
 
         private string containmentField;
 
+        private string alternativesField;
+
         private string substanceField;
 
         private string valueField;
@@ -3174,6 +3176,20 @@ namespace ODSForms.Models
             set
             {
                 this.containmentField = value;
+            }
+        }
+
+        /// <remarks/>
+        [System.Xml.Serialization.XmlAttributeAttribute()]
+        public string alternatives
+        {
+            get
+            {
+                return this.alternativesField;
+            }
+            set
+            {
+                this.alternativesField = value;
             }
         }
 

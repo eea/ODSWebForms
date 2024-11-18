@@ -964,7 +964,7 @@ namespace ODSForms.Controllers
                 reportingODSQuantitiesPauFdstProcessQuantity.Process.code = paufdst.Process.shortdesc;
                 reportingODSQuantitiesPauFdstProcessQuantity.Process.comment = paufdst.comment;
                 reportingODSQuantitiesPauFdstProcessQuantity.Process.containment = paufdst.containment;
-                reportingODSQuantitiesPauFdstProcessQuantity.Process.containment = paufdst.alternatives;
+                reportingODSQuantitiesPauFdstProcessQuantity.Process.alternatives = paufdst.alternatives;
                 reportingODSQuantitiesPauFdstProcessQuantity.Process.substance = paufdst.Process.SubstanceCode;
                 reportingODSQuantitiesPauFdstProcessQuantity.Process.Value = paufdst.Process.description;
 
