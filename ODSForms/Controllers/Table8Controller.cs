@@ -42,7 +42,9 @@ namespace ODSForms.Controllers
             //Get all the records for this table (idSection)
             List<ReportSubstances> recordsJan = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "01-01").OrderBy(rs => rs.useType).ToList();
             List<ReportSubstances> recordsDec = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && rs.stocksDate == "12-31").OrderBy(rs => rs.useType).ToList();
-            List<ReportSubstances> recordsEmissions = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && (rs.useType == 35 || rs.useType == 36)).OrderBy(rs => rs.useType).ToList();
+            var transportId = db.UseTypes.Where(e => e.usetype == "Emissions from transport").First().id;
+            var storageId = db.UseTypes.Where(e => e.usetype == "Emissions from storage").First().id;
+            List<ReportSubstances> recordsEmissions = db.ReportSubstances.Where(rs => rs.idODSReporting == myModel.ReportId && rs.idSection == PageId && (rs.useType == storageId || rs.useType == transportId)).OrderBy(rs => rs.useType).ToList();
 
             //We create a key using the combination for each row (useType) and colunm (substance)
             foreach (ReportSubstances record in recordsJan) {
