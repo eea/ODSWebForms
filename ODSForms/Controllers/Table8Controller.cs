@@ -116,10 +116,11 @@ namespace ODSForms.Controllers
             }
 
             foreach (ReportSubstances record in recordsEmissions)
-            {    
-                
-                myModel.DataTable.Add((record.useType == 35 ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString() , (int)(record.quantity.GetValueOrDefault()));
-                myModel.DataTableCommnet.Add("comment_" + (record.useType == 35 ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString(), ((record.comment != null) ? record.comment : ""));
+            {
+
+                var useType = db.UseTypes.Where(e => e.id == record.useType).First().usetype;
+                myModel.DataTable.Add((useType == "Emissions from storage" ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString() , (int)(record.quantity.GetValueOrDefault()));
+                myModel.DataTableCommnet.Add("comment_" + (useType == "Emissions from storage" ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString(), ((record.comment != null) ? record.comment : ""));
 
             }
 
