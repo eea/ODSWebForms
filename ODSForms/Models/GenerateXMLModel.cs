@@ -2097,7 +2097,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute("StockQuantity")]
+        [System.Xml.Serialization.XmlElementAttribute("Emissions")]
         public List<ODSReportingODSQuantitiesTotalStocksStockQuantity> Emissions
         {
             get
