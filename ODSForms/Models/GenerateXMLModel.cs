@@ -2095,6 +2095,20 @@ namespace ODSForms.Models
                 this.stocksQuantityField = value;
             }
         }
+
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute("StockQuantity")]
+        public List<ODSReportingODSQuantitiesTotalStocksStockQuantity> Emissions
+        {
+            get
+            {
+                return this.stocksQuantityField;
+            }
+            set
+            {
+                this.stocksQuantityField = value;
+            }
+        }
     }
     /// <remarks/>
     [System.SerializableAttribute()]

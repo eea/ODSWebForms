@@ -676,7 +676,10 @@ namespace ODSForms.Controllers
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.date = date;
                 oDSReportingODSQuantitiesTotalStocksStockQuantity.Subject.usetype = subjectUsetype;
 
-                xml.ODSQuantities.TotalStocks.StocksQuantity.Add(oDSReportingODSQuantitiesTotalStocksStockQuantity);
+                if(subjectUsetype == "Emissions from storage" || subjectUsetype == "Emissions from transport")
+                    xml.ODSQuantities.TotalStocks.StocksQuantity.Add(oDSReportingODSQuantitiesTotalStocksStockQuantity);
+                else
+                    xml.ODSQuantities.TotalStocks.Emissions.Add(oDSReportingODSQuantitiesTotalStocksStockQuantity);
 
             }
             //ProducerStocks
