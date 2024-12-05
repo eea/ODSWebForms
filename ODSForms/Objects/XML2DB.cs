@@ -801,7 +801,7 @@ namespace ODSForms.Objects
 
 
                 List<ReportSubstances> records = new List<ReportSubstances>();
-                foreach (XmlNode element in pNode.SelectNodes("StockQuantity"))
+                foreach (XmlNode element in pNode.SelectNodes("StockQuantity | Emissions"))
                 {
                     long usetype = getUseTypeId(element.SelectSingleNode("Subject").Attributes["usetype"].Value);
                     if (usetype > -1)
