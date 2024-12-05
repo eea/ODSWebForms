@@ -819,8 +819,8 @@ namespace ODSForms.Objects
                                     myElement.useType = (int)usetype;
                                     myElement.subject = element.SelectSingleNode("Subject").InnerText;
                                     myElement.idSubstance = substance;
-                                    //myElement.estimatedQuantity = (quantity.Attributes["stocksPrevYear"].Value == "")? (int?)(null) : int.Parse(quantity.Attributes["stocksPrevYear"].Value);
-                                    myElement.stocksDate = element.Attributes["date"].Value;
+                                    //myElement.estimatedQuantity = (quantity.Attributes["stocksPrevYear"].Value == "")? (int?)(null) : int.Parse(quantity.Attributes["stocksPrevYear"].Value);     
+                                    myElement.stocksDate = element.Name != "Emissions" ? element.Attributes["date"].Value : "";
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     if (quantity.ChildNodes.Count == 3)
                                     {
