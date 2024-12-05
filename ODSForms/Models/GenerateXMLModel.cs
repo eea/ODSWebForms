@@ -2079,8 +2079,8 @@ namespace ODSForms.Models
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]
     public partial class ODSReportingODSQuantitiesTotalStocks
     {
-
         private List<ODSReportingODSQuantitiesTotalStocksStockQuantity> stocksQuantityField = new List<ODSReportingODSQuantitiesTotalStocksStockQuantity>();
+        private List<ODSReportingODSQuantitiesTotalStocksStockQuantity> emissionsField = new List<ODSReportingODSQuantitiesTotalStocksStockQuantity>();
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("StockQuantity")]
@@ -2093,6 +2093,8 @@ namespace ODSForms.Models
             set
             {
                 this.stocksQuantityField = value;
+                // If stockquantity, emissions must be null
+                if (value != null) this.emissionsField = null;
             }
         }
 
@@ -2102,14 +2104,17 @@ namespace ODSForms.Models
         {
             get
             {
-                return this.stocksQuantityField;
+                return this.emissionsField;
             }
             set
             {
-                this.stocksQuantityField = value;
+                this.emissionsField = value;
+                // If emissions, stockquantity node must be null
+                if (value != null) this.stocksQuantityField = null;
             }
         }
     }
+
     /// <remarks/>
     [System.SerializableAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
