@@ -18,6 +18,8 @@ namespace ODSForms.Models
         Dictionary<string, string> _dataTableComment = new Dictionary<string, string>();
         List<Objects.DestructionLazy> _selectedDestruction = new List<Objects.DestructionLazy>();
         Dictionary<long, int> _totalRow = new Dictionary<long, int>();
+        Dictionary<string, int> _emissionsLinkedDestruction = new Dictionary<string, int>();
+        Dictionary<string, string> _emissionsComments = new Dictionary<string, string>();
 
         private string _rowCode = "";
         private string comments = "";
@@ -133,6 +135,31 @@ namespace ODSForms.Models
             set
             {
                 comments = value;
+            }
+        }
+
+        public Dictionary<string, int> EmissionsLinkedDestruction
+        {
+            get
+            {
+                return _emissionsLinkedDestruction;
+            }
+
+            set
+            {
+                _emissionsLinkedDestruction = value;
+            }
+        }
+
+        public Dictionary<string, string> EmissionsComments
+        {
+            get
+            {
+                return _emissionsComments;
+            }
+            set
+            {
+                _emissionsComments = value;
             }
         }
     }

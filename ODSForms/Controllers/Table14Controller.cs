@@ -56,8 +56,7 @@ namespace ODSForms.Controllers
                 row.Desc = record.DestructionTechs.desc;
                 row.Comment = record.comment;
                 row.OtherDescription = record.subject;
-                row.RowCode = myModel.getHash(true);
-
+                row.RowCode = myModel.getHash(true);       
                 //If doesn't exist in the relation of usetypes
                 if (!myModel.SelectedDestruction.Any(sut => sut.Code == row.Code && sut.OtherDescription == row.OtherDescription))
                 {
@@ -85,6 +84,18 @@ namespace ODSForms.Controllers
                  {
                      myModel.TotalRow[record.idSubstance] = 0;
                  }
+
+                if (!myModel.EmissionsLinkedDestruction.ContainsKey("emissions_" + record.idSubstance.ToString()))
+                {
+                    myModel.EmissionsLinkedDestruction.Add("emissions_" + record.idSubstance.ToString(), 0);
+                }
+                myModel.EmissionsLinkedDestruction["emissions_" + record.idSubstance.ToString()] = (int)record.Table14Emissions.GetValueOrDefault();              
+
+                if (!myModel.EmissionsComments.ContainsKey("commentsEmissions_" + record.idSubstance.ToString()))
+                {
+                    myModel.EmissionsComments.Add("commentsEmissions_" + record.idSubstance.ToString(), "");
+                }
+                myModel.EmissionsComments["commentsEmissions_" + record.idSubstance.ToString()] = record.Table14EmissionsComment;
             }
 
             return View(myModel);
@@ -127,7 +138,8 @@ namespace ODSForms.Controllers
                     //mySubstance.subject = pForm["hdnC_" + code + "." + destructionCode.ToString()];
                     mySubstance.subject = (destructionCode == Constants.cteDestructionOther) ? pForm["hdnOD_" + code + "." + destructionCode].ToString() : "";
                     mySubstance.col = order[code];
-                   
+                    mySubstance.Table14Emissions = !string.IsNullOrEmpty(pForm["emissions_" + substance]) ? decimal.Parse(pForm["emissions_" + substance].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;
+                    mySubstance.Table14EmissionsComment = !string.IsNullOrEmpty("commentsEmissions_" + substance) ? pForm["commentsEmissions_" + substance] : "";
                     if (string.IsNullOrEmpty(pForm[key]))
                     {
                         ViewBag.EmptyQty = true;

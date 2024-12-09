@@ -283,6 +283,52 @@
                                 }
                                 <td>&nbsp;</td>
                             </tr>
+                            <tr>
+                                <td>
+                                    <b>Emissions linked to destruction</b>
+                                </td>
+
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    //<td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@(Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+
+                                    var value = "";
+
+                                    if (Model.EmissionsLinkedDestruction.ContainsKey("emissions_"+ substance.Id.ToString()))
+                                    {
+                                        value = Model.EmissionsLinkedDestruction.ContainsKey("emissions_"+ substance.Id.ToString()) ? Model.EmissionsLinkedDestruction["emissions_"+ substance.Id.ToString()].ToString() : "";
+
+                                        if (value == "-1")
+                                        {
+                                            value = "";
+                                        }
+                                    }
+
+                                    <td><input type="text" min="0" step="1" class="quantity" id="emissions_@substance.Id.ToString()" name="emissions_@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                }
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Comments</b>
+                                </td>
+
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    //<td><input type="number" min="0" step="1" id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()" value="@(Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())  ? Model.DataTable[row.RowCode + "." +row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "")" /></td>
+
+                                    var comment = "";
+                                    if (Model.EmissionsComments.ContainsKey("commentsEmissions_" + substance.Id.ToString()))
+                                    {
+                                        if (Model.EmissionsComments.ContainsKey("commentsEmissions_" + substance.Id.ToString()))
+                                        {
+                                            comment = (Model.EmissionsComments["commentsEmissions_" + substance.Id.ToString()]).ToString();
+                                        }
+                                    }
+                                    <td><input type="text" id="commentsEmissions_@substance.Id.ToString()" name="commentsEmissions_@substance.Id.ToString()" value="@comment" /></td>
+                                }
+                                <td>&nbsp;</td>
+                            </tr>
                         </tfoot>
                     </table>
 
