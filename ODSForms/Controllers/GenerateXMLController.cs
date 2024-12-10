@@ -213,7 +213,7 @@ namespace ODSForms.Controllers
                 xml.ODSQuantities.TotalProduction.ProductionQuantity.Add(oDSReportingODSQuantitiesTotalProduction);
             }
 
-            //xml.ODSQuantities.TotalProduction.Comments = pODSReporting.Table3Comments;
+            xml.ODSQuantities.TotalProduction.Comments = pODSReporting.Table3Comments;
             //IndustrialRationalisation
 
             // 278687. Webform adjustments - delete table 4.
