@@ -75,6 +75,7 @@ namespace ODSForms.Controllers
 
             //Lists for Report Viewer
             List<SubstanceLazy> listReport2 = new List<SubstanceLazy>();
+            List<ValidationLazy> listReport3 = new List<ValidationLazy>();
             List<ValidationLazy> listReport6 = new List<ValidationLazy>();
             List<ValidationLazy> listReport7 = new List<ValidationLazy>();
             List<ValidationLazy> listReport8 = new List<ValidationLazy>();
@@ -349,6 +350,40 @@ namespace ODSForms.Controllers
                     bool providedCommentaries = false;
                     switch (group.Key.OrderInReport)
                     {
+                        case 3:
+                            string commentTable3 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table3Comments;
+                            foreach (var row in group.GroupBy(g => g.ErrCode))
+                            {
+                                foreach (var row2 in row)
+                                {
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    rowReport = new Objects.ValidationLazy();
+                                    rowReport.Substance = row2.Substance;
+                                    rowReport.UseType = row2.UseType;
+                                    rowReport.Quantity = quantity;
+                                    rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
+                                    rowReport.Message = row2.Message;
+                                    if (row2.UseType.Contains("Other"))
+                                    {
+                                        rowReport.UseType = rowReport.UseType.Replace("(specify in comments field)", "") + ": " + row2.Subject;
+                                    }
+                                    /*if ((row2.ErrCode.Equals("001403") || row2.ErrCode.Equals("001402")) && (commentTable3 == null || commentTable3 == ""))
+                                    {
+                                        providedCommentaries = true;
+                                    }
+
+                                    if (!providedCommentaries && row2.ErrCode.Equals("001402"))
+                                    {
+                                        rowReport.Containment = commentTable3;
+                                    }
+                                    if (providedCommentaries)
+                                    {
+                                        //rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 14.";
+                                    }*/
+                                    listReport3.Add(rowReport);
+                                }
+                            }
+                            break;
                         case 6:
                             foreach (var row in group.GroupBy(g => g.ErrCode))
                             {
@@ -786,6 +821,7 @@ namespace ODSForms.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetResult", listResultReport));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetCompanyInfo", companyDataForReportList));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetContactInfo", contactRecords));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable14", listReport3));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable6", listReport6));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable7", listReport7));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable8", listReport8));

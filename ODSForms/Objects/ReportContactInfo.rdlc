@@ -1540,8 +1540,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable8</DataSetName>
-            <Top>18.26486cm</Top>
-            <Left>0.84628cm</Left>
+            <Top>20.4727cm</Top>
+            <Left>0.85951cm</Left>
             <Height>1.63066cm</Height>
             <Width>16.36766cm</Width>
             <ZIndex>1</ZIndex>
@@ -2278,8 +2278,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable7</DataSetName>
-            <Top>15.49203cm</Top>
-            <Left>0.8463cm</Left>
+            <Top>17.69987cm</Top>
+            <Left>0.85953cm</Left>
             <Height>2.10367cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>3</ZIndex>
@@ -2712,8 +2712,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable9</DataSetName>
-            <Top>21.02468cm</Top>
-            <Left>0.84628cm</Left>
+            <Top>23.23252cm</Top>
+            <Left>0.85951cm</Left>
             <Height>1.58833cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>4</ZIndex>
@@ -3334,8 +3334,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable11</DataSetName>
-            <Top>25.54702cm</Top>
-            <Left>0.8463cm</Left>
+            <Top>27.75486cm</Top>
+            <Left>0.85953cm</Left>
             <Height>2.18833cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>5</ZIndex>
@@ -3929,8 +3929,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable16</DataSetName>
-            <Top>38.19736cm</Top>
-            <Left>0.83296cm</Left>
+            <Top>40.4052cm</Top>
+            <Left>0.84619cm</Left>
             <Height>2.91533cm</Height>
             <Width>16.35439cm</Width>
             <ZIndex>6</ZIndex>
@@ -4414,8 +4414,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable12</DataSetName>
-            <Top>28.53886cm</Top>
-            <Left>0.81967cm</Left>
+            <Top>30.7467cm</Top>
+            <Left>0.8329cm</Left>
             <Height>2.10367cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>7</ZIndex>
@@ -5010,8 +5010,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable15</DataSetName>
-            <Top>34.44351cm</Top>
-            <Left>0.81969cm</Left>
+            <Top>36.65135cm</Top>
+            <Left>0.83292cm</Left>
             <Height>3cm</Height>
             <Width>16.34113cm</Width>
             <ZIndex>8</ZIndex>
@@ -6001,8 +6001,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable6</DataSetName>
-            <Top>13.09456cm</Top>
-            <Left>0.85958cm</Left>
+            <Top>15.3024cm</Top>
+            <Left>0.87281cm</Left>
             <Height>1.65183cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>11</ZIndex>
@@ -6435,8 +6435,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable10</DataSetName>
-            <Top>23.23421cm</Top>
-            <Left>0.85958cm</Left>
+            <Top>25.44205cm</Top>
+            <Left>0.87281cm</Left>
             <Height>1.673cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>12</ZIndex>
@@ -6512,8 +6512,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable8</DataSetName>
-            <Top>19.89552cm</Top>
-            <Left>0.87288cm</Left>
+            <Top>22.10336cm</Top>
+            <Left>0.88611cm</Left>
             <Height>0.49417cm</Height>
             <Width>16.32774cm</Width>
             <ZIndex>13</ZIndex>
@@ -6933,8 +6933,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetCommentsFinish</DataSetName>
-            <Top>41.90803cm</Top>
-            <Left>0.84628cm</Left>
+            <Top>44.11587cm</Top>
+            <Left>0.85951cm</Left>
             <Height>1.1365cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>15</ZIndex>
@@ -7425,8 +7425,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable14</DataSetName>
-            <Top>31.27587cm</Top>
-            <Left>0.81967cm</Left>
+            <Top>33.48371cm</Top>
+            <Left>0.8329cm</Left>
             <Height>2.31533cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>16</ZIndex>
@@ -7439,8 +7439,455 @@
               </Border>
             </Style>
           </Tablix>
+          <Tablix Name="Tablix18">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>2.08726cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>3.26821cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.17114cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.5133cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>6.30113cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.6cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox55">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>3. Total production</Value>
+                                  <Style>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox53</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>5</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.55767cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox57">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Substance</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox56</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox78">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Destruction technology</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox73</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox81">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Quantity</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox76</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox83">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Error Code</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox77</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox85">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Error Message</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox79</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.55766cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Substance8">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Substance.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Substance7</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UseType7">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!UseType.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>UseType6</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Quantity8">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Quantity.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <Color>=IIf(Fields!ErrCode.Value.ToString().Contains("Blocker"), "Tomato", IIf(Fields!ErrCode.Value.ToString().Contains("Warning"), "Orange", "Black"))</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Quantity7</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ErrCode8">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!ErrCode.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>ErrCode7</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Message8">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Message.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Message7</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="Details17" />
+                  <TablixMembers>
+                    <TablixMember />
+                  </TablixMembers>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSetTable14</DataSetName>
+            <Top>12.98069cm</Top>
+            <Left>0.88611cm</Left>
+            <Height>1.71533cm</Height>
+            <Width>16.34104cm</Width>
+            <ZIndex>17</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(CountRows()&gt;0,false,true)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
         </ReportItems>
-        <Height>16.95821in</Height>
+        <Height>17.82423in</Height>
         <Style />
       </Body>
       <Width>7.19782in</Width>

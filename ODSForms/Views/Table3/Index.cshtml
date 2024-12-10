@@ -65,6 +65,20 @@
                     }
 
                     $("#dataTable tbody").append(newRow);
+
+                    if ($("#dataTable tbody #row_4").length === 0) {
+                        var emissionsText = $("#selUseTypes option[value='4']").text();
+                        var emissionsRow = "<tr id=\"row_4\"><td>" + emissionsText + "</td>";
+
+                        @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances) {
+                            <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" /></td>";</text>
+                        }
+                        emissionsRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','4')\"></span></td></tr>";
+
+                        $("#selUseTypes option[value=" + 4 + "]").attr('disabled', '');
+                        $("#dataTable tbody").append(emissionsRow);
+                    }
+
                     $("#selUseTypes").val(1);
                     $("#otherType").val("");
                     $("#otherType").attr("hidden", "true");
@@ -357,7 +371,7 @@
             </div>
         </div>
 
-        @*<div class="row">
+        <div class="row">
             <div class="cal-lg-12">
                 <fieldset>
                     <h2>@ODSForms.Resources.Resource.p14_label_textarea_comment</h2>
@@ -368,7 +382,7 @@
                     </div>
                 </fieldset>
             </div>
-        </div>*@
+        </div>
     </div>
      @Html.Partial("_FooterButtons")
     }
