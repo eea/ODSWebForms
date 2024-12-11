@@ -1116,7 +1116,9 @@ namespace ODSForms.Controllers
                                 virgin = sir.Substances.virgin,
                                 col = sir.col,
                                 destructionTechs_code = destruction.destructionCode,
-                                subject = (ls == null && destruction.destructionCode != 12 ? string.Empty : destruction.subject)
+                                subject = (ls == null && destruction.destructionCode != 12 ? string.Empty : destruction.subject),
+                                emissions = ls.Table14Emissions,
+                                emissionsComment = ls.Table14EmissionsComment
                             }
 
                             ).OrderBy(p => p.col).ToList();
@@ -1159,10 +1161,18 @@ namespace ODSForms.Controllers
                         quantity = ((int)reportSubstance.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
+                    var emissions = "";
+                    if (reportSubstance.emissions != null && reportSubstance.emissions != -1 && reportSubstance.emissions != (decimal)-1.0000000)
+                    {
+                        emissions = ((int)reportSubstance.emissions).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Value = quantity;
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Table14Emissions = emissions;
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Table14EmissionsComment = reportSubstance.emissionsComment != null ? reportSubstance.emissionsComment : "";
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantity.Quantity.Add(oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity);
                 }

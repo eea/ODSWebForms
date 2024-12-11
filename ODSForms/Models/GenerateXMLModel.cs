@@ -3550,6 +3550,8 @@ namespace ODSForms.Models
         private ODSReportingODSQuantitiesDestructionDestructionQuantityQuantitySubstanceCode substanceCodeField;
 
         private string valueField;
+        private string table14Emissions;
+        private string table14EmissionsComment;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesDestructionDestructionQuantityQuantitySubstanceCode SubstanceCode
@@ -3574,6 +3576,32 @@ namespace ODSForms.Models
             set
             {
                 this.valueField = value;
+            }
+        }
+
+        /// <remarks/>
+        public string Table14Emissions
+        {
+            get
+            {
+                return this.table14Emissions;
+            }
+            set
+            {
+                this.table14Emissions = value;
+            }
+        }
+
+        /// <remarks/>
+        public string Table14EmissionsComment
+        {
+            get
+            {
+                return this.table14EmissionsComment;
+            }
+            set
+            {
+                this.table14EmissionsComment = value;
             }
         }
     }

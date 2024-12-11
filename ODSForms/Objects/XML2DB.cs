@@ -1320,6 +1320,8 @@ namespace ODSForms.Objects
                                     //myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(null) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     //In order to store a logical "no value" in the database
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
+                                    myElement.Table14Emissions = (quantity.SelectSingleNode("Table14Emissions").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Table14Emissions").InnerText);
+                                    myElement.Table14EmissionsComment = quantity.SelectSingleNode("Table14EmissionsComment").InnerText;
                                     records.Add(myElement);
                                     
                                 }
