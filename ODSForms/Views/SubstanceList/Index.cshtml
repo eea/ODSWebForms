@@ -178,7 +178,7 @@
                             </div>
                             <div class="col-lg-6">
                                 <select id="selSubstances" size="238" style="width:60%;min-height:initial;height:32em;" onclick="selectThis(this.value)">
-                                   *@foreach (var substance in Model.Substances.OrderBy(s => s.tabOrder))
+                                   *@foreach (var substance in Model.Substances.GroupBy(s => s.code).SelectMany(g => g.OrderByDescending(s => s.virgin)).OrderBy(s => s.tabOrder))
                                     {
                                         <option value="@substance.id" id="op_@substance.id" @((Model.SelectedSubstances.Find(o => o.Id == @substance.id) != null) ? " disabled=disabled" : "") title="@substance.code @((substance.virgin) ? "(virgin)" : "(non-virgin)")">
                                             @((substance.code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.code)
