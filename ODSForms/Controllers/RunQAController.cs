@@ -367,19 +367,19 @@ namespace ODSForms.Controllers
                                     {
                                         rowReport.UseType = rowReport.UseType.Replace("(specify in comments field)", "") + ": " + row2.Subject;
                                     }
-                                    /*if ((row2.ErrCode.Equals("001403") || row2.ErrCode.Equals("001402")) && (commentTable3 == null || commentTable3 == ""))
+                                    if ((row2.ErrCode.Equals("000303") ||row2.ErrCode.Equals("000304") || row2.ErrCode.Equals("000305")) && (commentTable3 == null || commentTable3 == ""))
                                     {
                                         providedCommentaries = true;
                                     }
 
-                                    if (!providedCommentaries && row2.ErrCode.Equals("001402"))
+                                    if (!providedCommentaries && row2.ErrCode.Equals("000305"))
                                     {
                                         rowReport.Containment = commentTable3;
                                     }
                                     if (providedCommentaries)
                                     {
-                                        //rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 14.";
-                                    }*/
+                                        rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 3.";
+                                    }
                                     listReport3.Add(rowReport);
                                 }
                             }
@@ -821,7 +821,7 @@ namespace ODSForms.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetResult", listResultReport));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetCompanyInfo", companyDataForReportList));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetContactInfo", contactRecords));
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable14", listReport3));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable3", listReport3));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable6", listReport6));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable7", listReport7));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable8", listReport8));

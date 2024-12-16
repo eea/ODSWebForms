@@ -651,6 +651,46 @@
         <rd:TableAdapterName />
       </rd:DataSetInfo>
     </DataSet>
+    <DataSet Name="DataSetTable3">
+      <Query>
+        <DataSourceName>DataSetContactInfo</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Substance">
+          <DataField>Substance</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ErrCode">
+          <DataField>ErrCode</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Message">
+          <DataField>Message</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Containment">
+          <DataField>Containment</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="UseType">
+          <DataField>UseType</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Quantity">
+          <DataField>Quantity</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DataSetContactInfo</rd:DataSetName>
+        <rd:SchemaPath>C:\Proyectos\ODSWebformsReportViewerCorrections\ODSWebForms\ODSForms\Objects\DataSetContactInfo.xsd</rd:SchemaPath>
+        <rd:TableName>3. Total Production</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
   </DataSets>
   <ReportSections>
     <ReportSection>
@@ -1540,7 +1580,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable8</DataSetName>
-            <Top>20.4727cm</Top>
+            <Top>20.9807cm</Top>
             <Left>0.85951cm</Left>
             <Height>1.63066cm</Height>
             <Width>16.36766cm</Width>
@@ -1656,8 +1696,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetSubstances</DataSetName>
-            <Top>11.28637cm</Top>
-            <Left>0.85956cm</Left>
+            <Top>11.03237cm</Top>
+            <Left>0.88613cm</Left>
             <Height>1.05183cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>2</ZIndex>
@@ -2278,7 +2318,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable7</DataSetName>
-            <Top>17.69987cm</Top>
+            <Top>18.20787cm</Top>
             <Left>0.85953cm</Left>
             <Height>2.10367cm</Height>
             <Width>16.34104cm</Width>
@@ -2712,7 +2752,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable9</DataSetName>
-            <Top>23.23252cm</Top>
+            <Top>23.74052cm</Top>
             <Left>0.85951cm</Left>
             <Height>1.58833cm</Height>
             <Width>16.34104cm</Width>
@@ -3334,7 +3374,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable11</DataSetName>
-            <Top>27.75486cm</Top>
+            <Top>28.26286cm</Top>
             <Left>0.85953cm</Left>
             <Height>2.18833cm</Height>
             <Width>16.34104cm</Width>
@@ -3929,7 +3969,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable16</DataSetName>
-            <Top>40.4052cm</Top>
+            <Top>40.9132cm</Top>
             <Left>0.84619cm</Left>
             <Height>2.91533cm</Height>
             <Width>16.35439cm</Width>
@@ -4414,7 +4454,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable12</DataSetName>
-            <Top>30.7467cm</Top>
+            <Top>31.2547cm</Top>
             <Left>0.8329cm</Left>
             <Height>2.10367cm</Height>
             <Width>16.34104cm</Width>
@@ -5010,7 +5050,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable15</DataSetName>
-            <Top>36.65135cm</Top>
+            <Top>37.15935cm</Top>
             <Left>0.83292cm</Left>
             <Height>3cm</Height>
             <Width>16.34113cm</Width>
@@ -6001,7 +6041,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable6</DataSetName>
-            <Top>15.3024cm</Top>
+            <Top>15.8104cm</Top>
             <Left>0.87281cm</Left>
             <Height>1.65183cm</Height>
             <Width>16.34104cm</Width>
@@ -6435,7 +6475,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable10</DataSetName>
-            <Top>25.44205cm</Top>
+            <Top>25.95005cm</Top>
             <Left>0.87281cm</Left>
             <Height>1.673cm</Height>
             <Width>16.34104cm</Width>
@@ -6512,7 +6552,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable8</DataSetName>
-            <Top>22.10336cm</Top>
+            <Top>22.61136cm</Top>
             <Left>0.88611cm</Left>
             <Height>0.49417cm</Height>
             <Width>16.32774cm</Width>
@@ -6933,7 +6973,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetCommentsFinish</DataSetName>
-            <Top>44.11587cm</Top>
+            <Top>44.62387cm</Top>
             <Left>0.85951cm</Left>
             <Height>1.1365cm</Height>
             <Width>16.34104cm</Width>
@@ -7425,7 +7465,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSetTable14</DataSetName>
-            <Top>33.48371cm</Top>
+            <Top>33.99171cm</Top>
             <Left>0.8329cm</Left>
             <Height>2.31533cm</Height>
             <Width>16.34104cm</Width>
@@ -7439,7 +7479,7 @@
               </Border>
             </Style>
           </Tablix>
-          <Tablix Name="Tablix18">
+          <Tablix Name="Tablix20">
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
@@ -7464,14 +7504,14 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox55">
+                        <Textbox Name="Textbox62">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>3. Total production</Value>
+                                  <Value>3. Total Production</Value>
                                   <Style>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
@@ -7508,7 +7548,7 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox57">
+                        <Textbox Name="Textbox66">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7542,14 +7582,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox78">
+                        <Textbox Name="Textbox89">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Destruction technology</Value>
+                                  <Value>Use Type</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -7576,7 +7616,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox81">
+                        <Textbox Name="Textbox92">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7610,7 +7650,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox83">
+                        <Textbox Name="Textbox93">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7644,7 +7684,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox85">
+                        <Textbox Name="Textbox96">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7683,7 +7723,7 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Substance8">
+                        <Textbox Name="Substance9">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7715,7 +7755,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="UseType7">
+                        <Textbox Name="UseType8">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7747,7 +7787,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Quantity8">
+                        <Textbox Name="Quantity9">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7780,7 +7820,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="ErrCode8">
+                        <Textbox Name="ErrCode9">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7812,7 +7852,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Message8">
+                        <Textbox Name="Message9">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -7844,6 +7884,48 @@
                     </TablixCell>
                   </TablixCells>
                 </TablixRow>
+                <TablixRow>
+                  <Height>0.6cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Containment4">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Containment.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Containment3</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>5</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
               </TablixRows>
             </TablixBody>
             <TablixColumnHierarchy>
@@ -7864,17 +7946,20 @@
                   <KeepWithGroup>After</KeepWithGroup>
                 </TablixMember>
                 <TablixMember>
-                  <Group Name="Details17" />
+                  <Group Name="Details18" />
                   <TablixMembers>
                     <TablixMember />
                   </TablixMembers>
                 </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>Before</KeepWithGroup>
+                </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
-            <DataSetName>DataSetTable14</DataSetName>
-            <Top>12.98069cm</Top>
+            <DataSetName>DataSetTable3</DataSetName>
+            <Top>12.81731cm</Top>
             <Left>0.88611cm</Left>
-            <Height>1.71533cm</Height>
+            <Height>2.31533cm</Height>
             <Width>16.34104cm</Width>
             <ZIndex>17</ZIndex>
             <Visibility>
@@ -7887,7 +7972,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>17.82423in</Height>
+        <Height>18.01589in</Height>
         <Style />
       </Body>
       <Width>7.19782in</Width>

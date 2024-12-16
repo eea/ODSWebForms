@@ -66,16 +66,20 @@
 
                     $("#dataTable tbody").append(newRow);
 
-                    if ($("#dataTable tbody #row_4").length === 0) {
+                    if ($("#selUseTypes option[value=" + 4 + "]").is(":enabled")) {
                         var emissionsText = $("#selUseTypes option[value='4']").text();
                         var emissionsRow = "<tr id=\"row_4\"><td>" + emissionsText + "</td>";
 
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances) {
-                            <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" /></td>";</text>
+                            <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"1\" step=\"1\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" /></td>";</text>
                         }
-                        emissionsRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_" + rowId + "','4')\"></span></td></tr>";
+                        emissionsRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_4" + "','4')\"></span></td></tr>";
 
                         $("#selUseTypes option[value=" + 4 + "]").attr('disabled', '');
+                        $("#dataTable tbody").append(emissionsRow);
+                    } else {
+                        // Move row emissions to keep it always as last row
+                        var emissionsRow = $("#dataTable tbody #row_4").detach();
                         $("#dataTable tbody").append(emissionsRow);
                     }
 
@@ -273,9 +277,23 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (ODSForms.Objects.Table3Row row in Model.SelectedUseTypes)
+                            @{
+                                // Keep emissions in the bottom
+                                var orderedRows = Model.SelectedUseTypes
+                                    .OrderBy(row => row.UseType == 4 ? int.MaxValue : row.UseType);
+                            }
+                            @foreach (ODSForms.Objects.Table3Row row in orderedRows)
                             {
-                                <tr id="row_@row.RowCode">
+                                // Set RowCode to 4 if UseType is 4
+                                var rowCode = "";
+                                if (row.UseType == 4)
+                                {
+                                    rowCode = "4";
+                                }
+                                else {
+                                    rowCode = row.RowCode;
+                                }
+                                <tr id="row_@rowCode">
                                     @if (row.UseType == ODSForms.Objects.Constants.cteUseTypeOther)
                                     {
 
@@ -309,11 +327,18 @@
                                         }
                                         else
                                         {
-                                            <td><input type="text" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                            if (row.UseType == 4)
+                                            {
+                                                <td><input type="text" min="1" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                            }
+                                            else
+                                            {
+                                                <td><input type="text" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                            }
                                         }
 
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@row.RowCode, @row.Id, @row.UseType)" /></td>
+                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@rowCode, @row.Id, @row.UseType)" /></td>
                                 </tr>
                             }
                         </tbody>
