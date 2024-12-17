@@ -220,10 +220,25 @@
     function updateQuantitiesTableJanuary(fId) {
         var total = 0.0;
         var rows = $("#dataTable tbody tr");
-        var totalName = fId.substring(fId.indexOf(".") + 1);
+        var totalName = fId.includes("emissions") ? "12-31." + fId.substring(fId.indexOf(".") + 1) : fId.substring(fId.indexOf(".") + 1);
+        var emissionsTotalName = fId.substring(fId.lastIndexOf(".") + 1);
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input.quantity[type='text'][name*='" + totalName + "']");
+            var emissionsStorageTotal = 0;
+            var emissionsTransportTotal = 0;
+            $("input[id^='emissionsFromStorage.'][id$='." + emissionsTotalName + "']").each(function () {
+                var value = parseFloat($(this).val());
+                if (!isNaN(value)) {
+                    emissionsStorageTotal += value;
+                }
+            });
+            $("input[id^='emissionsFromTransport.'][id$='." + emissionsTotalName + "']").each(function () {
+                var value = parseFloat($(this).val());
+                if (!isNaN(value)) {
+                    emissionsTransportTotal += value;
+                }
+            });
             for (j = 0; j < inputs.length; j++) {
                 if (rowIndex == 0) {
                     total;
@@ -234,7 +249,12 @@
                 }
             }
         }
-        $(document.getElementById("tot_" + totalName)).html(total);
+        if(fId.includes("emissions"))
+            $(document.getElementById("tot_" + totalName)).html(total - (emissionsStorageTotal + emissionsTransportTotal));
+        else if(fId.includes("12-31"))
+            $(document.getElementById("tot_" + totalName)).html(total - (emissionsStorageTotal + emissionsTransportTotal));
+        else
+            $(document.getElementById("tot_" + totalName)).html(total);
 
     }
 
@@ -247,7 +267,6 @@
         var totalName = fId.substring(fId.lastIndexOf(".") + 1);
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-
             var inputsTotJan = $(rows[rowIndex]).find("th[id*='tot_01-01." + totalName + "']");
             var inputsTotDec = $(rows[rowIndex]).find("th[id*='tot_12-31." + totalName + "']");
 
@@ -258,7 +277,7 @@
                 }
             }
             for (j = 0; j < inputsTotDec.length; j++) {
-                //if (rowIndex == 0) {total2;}
+                //if (rowIndex == 0) total2 += emissionsStorageTotal
                 if (!inputsTotDec[j].disabled && inputsTotDec[j].textContent !== "" && inputsTotDec[j].value !== -1) {
                     total2 += parseFloat(inputsTotDec[j].textContent);
                 }
