@@ -91,11 +91,11 @@ namespace ODSForms.Controllers
                 }
                 myModel.EmissionsLinkedDestruction["emissions_" + record.idSubstance.ToString()] = (int)record.Table14Emissions.GetValueOrDefault();              
 
-                if (!myModel.EmissionsComments.ContainsKey("commentsEmissions_" + record.idSubstance.ToString()))
+                /*if (!myModel.EmissionsComments.ContainsKey("commentsEmissions_" + record.idSubstance.ToString()))
                 {
                     myModel.EmissionsComments.Add("commentsEmissions_" + record.idSubstance.ToString(), "");
                 }
-                myModel.EmissionsComments["commentsEmissions_" + record.idSubstance.ToString()] = record.Table14EmissionsComment;
+                myModel.EmissionsComments["commentsEmissions_" + record.idSubstance.ToString()] = record.Table14EmissionsComment;*/
             }
 
             return View(myModel);
@@ -139,7 +139,7 @@ namespace ODSForms.Controllers
                     mySubstance.subject = (destructionCode == Constants.cteDestructionOther) ? pForm["hdnOD_" + code + "." + destructionCode].ToString() : "";
                     mySubstance.col = order[code];
                     mySubstance.Table14Emissions = !string.IsNullOrEmpty(pForm["emissions_" + substance]) ? decimal.Parse(pForm["emissions_" + substance].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;
-                    mySubstance.Table14EmissionsComment = !string.IsNullOrEmpty("commentsEmissions_" + substance) ? pForm["commentsEmissions_" + substance] : "";
+                    //mySubstance.Table14EmissionsComment = !string.IsNullOrEmpty("commentsEmissions_" + substance) ? pForm["commentsEmissions_" + substance] : "";
                     if (string.IsNullOrEmpty(pForm[key]))
                     {
                         ViewBag.EmptyQty = true;
