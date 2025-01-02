@@ -31,6 +31,8 @@ namespace ODSEntities
         public Nullable<int> col { get; set; }
         public Nullable<decimal> Table14Emissions { get; set; }
         public string Table14EmissionsComment { get; set; }
+        public Nullable<decimal> DestructionByq { get; set; }
+        public Nullable<decimal> DestructionEq { get; set; }
     
         public virtual DestructionTechs DestructionTechs { get; set; }
         public virtual ODSReporting ODSReporting { get; set; }

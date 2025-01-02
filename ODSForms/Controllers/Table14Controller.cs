@@ -70,9 +70,11 @@ namespace ODSForms.Controllers
                 else {
                     row.RowCode = rowsByDestructionTech[row.Code.ToString() + row.OtherDescription];
                 }
-                myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
+                //myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
+                myModel.DataTableByP.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_ByP", (int)record.DestructionByq.GetValueOrDefault());
+                myModel.DataTableEq.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_Eq", (int)record.DestructionEq.GetValueOrDefault());
                 //myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (record.comment != null)?record.comment:"");
-                
+
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
@@ -118,11 +120,13 @@ namespace ODSForms.Controllers
                 db.ODSReporting.Find(reportId).Table14Comments = pForm["txtDestructionComments14"];
                 foreach (string key in pForm.AllKeys.Where(ak => ak.Contains("val_")))
                 {
-                    string sKey = key.Substring(key.IndexOf(".") + 1);
+                    string sKey = key.Substring(key.IndexOf(".") + 1).Contains("_") ? key.Substring(key.IndexOf(".") + 1).Split('_')[0] : key.Substring(key.IndexOf(".") + 1);
                     string code = key.Replace("val_", "").Replace("." + sKey, "");
                     int destructionCode = int.Parse(sKey.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(sKey.Replace("val_", "").Split('.')[1]);
-                    
+                    decimal DestructionByP = -1;
+                    decimal DestructionEq = -1;
+
                     if (!order.ContainsKey(code))
                     {
                         order.Add(code, i);
@@ -147,7 +151,18 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
+                        if (pForm[key.Replace("val_", "checkbox_")] == "on") {
+                            DestructionByP = !string.IsNullOrEmpty(pForm[key]) ? decimal.Parse(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;
+                        }
+                        mySubstance.DestructionByq = DestructionByP;
+                        if (pForm[key.Replace("val_", "checkbox_").Replace("_byP", "_eq")] == "on")
+                        {
+                            DestructionEq = !string.IsNullOrEmpty(pForm[key.Replace("val_", "").Replace("_byP", "_eq")]) ? decimal.Parse(pForm[key.Replace("val_", "").Replace("_byP", "_eq")].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;                           
+                        }
+                        mySubstance.DestructionEq = DestructionEq;
+                        mySubstance.quantity = (DestructionByP == -1 ? 0 : DestructionByP) + (DestructionEq == -1 ? 0 : DestructionEq);
+                        if (DestructionByP == -1 && DestructionEq == -1)
+                            mySubstance.quantity = -1;
                     }
                     newSubstances.Add(mySubstance);
                 }
