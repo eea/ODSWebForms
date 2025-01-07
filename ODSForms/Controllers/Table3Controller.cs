@@ -73,7 +73,7 @@ namespace ODSForms.Controllers
                         row.RowCode = rowsByUseType[record.useType.ToString() + row.OtherDescription];
                     }
 
-                    if (record.useType == Constants.cteUseTypeLabUseInEU || record.useType == Constants.cteUseTypeLabUseOutsideEU) { //use types “lab use in EU” and “lab use outside EU”
+                    if (record.useType == Constants.cteUseTypeLabUseInEU || record.useType == Constants.cteUseTypeLabUseOutsideEU || record.useType == 4) { //use types “lab use in EU” and “lab use outside EU”
                         myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (decimal)record.quantity.GetValueOrDefault());
                     } else {
                         myModel.DataTable.Add(record.useType.ToString() + "." + record.idSubstance.ToString() + "." + row.RowCode, (int)record.quantity.GetValueOrDefault());

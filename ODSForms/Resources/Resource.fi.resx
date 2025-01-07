@@ -118,1603 +118,816 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Yrityksen tiedot ovat puutteelliset. Vuosi on ilmoitettava kokonaislukuna, joka on vuoden 2007 ja tämän raportointivuoden välinen vuosiluku.</value>
-  </data>
-    
-        <data name="h1" xml:space="preserve">
-    <value>Otsonikerrosta heikentäviä aineita koskeva ilmoitus</value>
-  </data>
-        <data name="h_language" xml:space="preserve">
-    <value>Language:</value>
-  </data>
-        <data name="total" xml:space="preserve">
-    <value>Yhteensä</value>
-  </data>
-        <data name="usetype" xml:space="preserve">
-    <value>Käyttötyyppi</value>
-  </data>
-        <data name="comments" xml:space="preserve">
-    <value>Huomautukset</value>
-  </data>
-        <data name="comments_heding" xml:space="preserve">
-    <value>Anna lisätietoja, jos kyseessä on virhe</value>
-  </data>
-        <data name="p_nostocks" xml:space="preserve">
-    <value>ei varastoja</value>
-  </data>
-        <data name="explanation" xml:space="preserve">
-    <value>Anna lisätietoja, jos kyseessä on virhe</value>
-  </data>
-        <data name="p1_h2" xml:space="preserve">
-    <value>Yrityksen tiedot</value>
-  </data>
-        <data name="companyId" xml:space="preserve">
-    <value>Yrityksen käyttäjätunnus</value>
-  </data>
-        <data name="selectCompany" xml:space="preserve">
-    <value>Valitse yritys</value>
-  </data>
-        <data name="companyName" xml:space="preserve">
-    <value>Yrityksen nimi</value>
-  </data>
-        <data name="companyAddress" xml:space="preserve">
-    <value>Yrityksen osoite</value>
-  </data>
-        <data name="postalCode" xml:space="preserve">
-    <value>Postinumero</value>
-  </data>
-        <data name="country" xml:space="preserve">
-    <value>Maa</value>
-  </data>
-        <data name="city" xml:space="preserve">
-    <value>Postitoimipaikka</value>
-  </data>
-        <data name="p_EoriCode" xml:space="preserve">
-    <value>EORI_numero:</value>
-  </data>
-        <data name="p_EoriCode_helpText_title" xml:space="preserve">
-    <value>Talouden toimijoiden rekisteröinti_ ja tunnistenumero (EORI)</value>
-  </data>
-        <data name="p_EoriCode_helpText" xml:space="preserve">
-    <value>Kaikilla EU:hun sijoittautuneilla toimijoilla on oltava EORI_numero. Ellet tiedä yrityksesi EORI_numeroa, yrityksen tulliasioista ja logistiikasta vastaava yksikkö voi auttaa.</value>
-  </data>
-        <data name="p_EoriCode_message" xml:space="preserve">
-    <value>EORI_numero on välttämätön tuontiin ja vientiin liittyviä toimia koskevia ilmoituksia tehtäessä.</value>
-  </data>
-        <data name="p_EoriCode_helpdesk" xml:space="preserve">
-    <value>Tarvittaessa ota yhteyttä:</value>
-  </data>
-        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
-    <value> BDR_helpdesk</value>
-  </data>
-        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
-    <value>Jos yritys toteutti raportointivuonna tuontiin/vientiin liittyviä toimia, EORI_numero on pakollinen. Tarkista yrityksen tiedot ennen kuin jatkat ilmoituksen täyttämistä.</value>
-  </data>
-        <data name="p_more_details" xml:space="preserve">
-    <value>Lisätietoja</value>
-  </data>
-        <data name="p_VatCode" xml:space="preserve">
-    <value>Alv_numero:</value>
-  </data>
-        <data name="p_Close_btn" xml:space="preserve">
-    <value>Sulje</value>
-  </data>
-        <data name="p_complete_company_info_btn" xml:space="preserve">
-    <value>Vahvista toimia koskevat tiedot (vuosi, toimet)</value>
-  </data>
-        <data name="p_complete_company_info_text" xml:space="preserve">
-    <value>Ennen toimia koskevien tietojen vahvistamista on vahvistettava yrityksen tiedot.</value>
-  </data>
-        <data name="contactPerson" xml:space="preserve">
-    <value>Yhteyshenkilö</value>
-  </data>
-        <data name="phoneNumber" xml:space="preserve">
-    <value>Puhelinnumero</value>
-  </data>
-        <data name="faxNumber" xml:space="preserve">
-    <value>Faksinumero</value>
-  </data>
-        <data name="emailAddress" xml:space="preserve">
-    <value>Sähköpostiosoite</value>
-  </data>
-        <data name="transactionYear" xml:space="preserve">
-    <value>Soveltamisvuosi</value>
-  </data>
-        <data name="transactionYear_hint" xml:space="preserve">
-    <value>(Vuosi, jota selvitys koskee)</value>
-  </data>
-        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
-    <value>2007 &lt;= VUOSI &lt;= </value>
-  </data>
-        <data name="dateOfSubmission" xml:space="preserve">
-    <value>Selvityksen toimittamispäivä</value>
-  </data>
-        <data name="sub_transactions" xml:space="preserve">
-    <value>Otsonikerrosta heikentäviin aineisiin liittyvät toimet</value>
-  </data>
-        <data name="producion" xml:space="preserve">
-    <value>Tuotanto</value>
-  </data>
-        <data name="import" xml:space="preserve">
-    <value>Tuonti</value>
-  </data>
-        <data name="export" xml:space="preserve">
-    <value>Vienti</value>
-  </data>
-        <data name="noreporting" xml:space="preserve">
-    <value>Ei ilmoitusvelvollisuutta (nollailmoitus)</value>
-  </data>
-        <data name="noreporting_text" xml:space="preserve">
-    <value>*Ei mitään toimia kyseisenä vuonna tai ainoastaan sellaisten tuotteiden ja laitteiden tuontiin ja/tai vientiin liittyviä toimia, jotka sisältävät otsonikerrosta heikentäviä aineita tai perustuvat niihin</value>
-  </data>
-        <data name="destruction" xml:space="preserve">
-    <value>Hävittäminen</value>
-  </data>
-        <data name="Feedstock" xml:space="preserve">
-    <value>Käyttö raaka_aineena</value>
-  </data>
-        <data name="ProcessAgent" xml:space="preserve">
-    <value>Käyttö prosessireagensseina</value>
-  </data>
-        <data name="p1_modify" xml:space="preserve">
-    <value>Ilmoituksen teko keskeytyy, ja järjestelmä ohjaa sinut toiselle verkkosivulle, jossa voit muuttaa yrityksen tietoja. Haluatko varmasti muuttaa yrityksen tietoja?</value>
-  </data>
-        <data name="p1_usertext1" xml:space="preserve">
-    <value>1. Ilmoittajayritys</value>
-  </data>
-        <data name="p1_usertext2" xml:space="preserve">
-    <value>Ilmoita tällä lomakkeella ainoastaan seuraavassa mainittua oikeushenkilöä koskevat tiedot – ei esimerkiksi tytär_ tai sisaryhtiöiden tietoja. Kunkin oikeushenkilön on täytettävä erillinen lomake.</value>
-  </data>
-        <data name="p1_certify" xml:space="preserve">
-    <value>Vakuutan olevani yrityksen valtuutettu edustaja ja perehtyneeni henkilökohtaisesti tässä lomakkeessa ja kaikissa liitteissä esitettyihin tietoihin. Vahvistan, että kaikki tiedot ovat parhaan tietämykseni mukaan todenmukaiset, täsmälliset ja täydelliset.</value>
-  </data>
-        <data name="p_certified_h2" xml:space="preserve">
-    <value>Selvitys on vahvistettu</value>
-  </data>
-        <data name="p_certified_text" xml:space="preserve">
-    <value>Selvitys on vahvistettu ja tallennettu BDR_kirjekuorikansioon. Suorita automaattinen tarkistus ennen ilmoituksen lähettämistä. Ilmoitusta voi muuttaa napsauttamalla "Avaa lomake uudelleen" _painiketta.</value>
-  </data>
-        <data name="p_note1" xml:space="preserve">
-    <value>Huom.</value>
-  </data>
-        <data name="p_note2" xml:space="preserve">
-    <value>Varmista, että kaikki tällä sivulla annetut tiedot ovat oikein ennen kuin napsautat Vahvista_painiketta. Tämän jälkeen et voi enää muuttaa yrityksen tietoja.</value>
-  </data>
-        <data name="p_note3" xml:space="preserve">
-    <value>Jos haluat muuttaa antamiasi tietoja, napsauta Muokkaa_painiketta ja korjaa yrityksen tiedot. Tämän jälkeen voit jatkaa lomakkeen täyttämistä.</value>
-  </data>
-        <data name="p_info_text" xml:space="preserve">
-    <value> Oikeellisuuden vahvistamisen jälkeen ilmoitus tallennetaan BDR_kirjekuorikansioon. Viimeistele ilmoituksen teko napsauttamalla "Lähetä ilmastotoimien pääosastolle / EYK:lle" _painiketta.</value>
-  </data>
-        <data name="btn_save" xml:space="preserve">
-    <value>Tallenna</value>
-  </data>
-        <data name="btn_saveAndClose" xml:space="preserve">
-    <value>Tallenna ja sulje</value>
-  </data>
-        <data name="btn_getXml" xml:space="preserve">
-    <value>Luo xml</value>
-  </data>
-        <data name="btn_backToEnvelope1" xml:space="preserve">
-    <value>Peruuta</value>
-  </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
-    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
-  </data>
-        <data name="btn_page1" xml:space="preserve">
-    <value>Yritystä koskevat tiedot</value>
-  </data>
-        <data name="btn_page2" xml:space="preserve">
-    <value>Aineet</value>
-  </data>
-        <data name="btn_page999" xml:space="preserve">
-    <value>Taulukko |-|</value>
-  </data>
-        <data name="btn_page3" xml:space="preserve">
-    <value>Taulukko 3</value>
-  </data>
-        <data name="btn_page4" xml:space="preserve">
-    <value>Taulukko 4</value>
-  </data>
-        <data name="btn_page5" xml:space="preserve">
-    <value>Taulukko 5</value>
-  </data>
-        <data name="btn_page6" xml:space="preserve">
-    <value>Taulukko 6</value>
-  </data>
-        <data name="btn_page7" xml:space="preserve">
-    <value>Taulukko 7</value>
-  </data>
-        <data name="btn_page8" xml:space="preserve">
-    <value>Taulukko 8</value>
-  </data>
-        <data name="btn_page9" xml:space="preserve">
-    <value>Taulukko 9</value>
-  </data>
-        <data name="btn_page10" xml:space="preserve">
-    <value>Taulukko 10</value>
-  </data>
-        <data name="btn_page11" xml:space="preserve">
-    <value>Taulukko 11</value>
-  </data>
-        <data name="btn_page12a" xml:space="preserve">
-    <value>Taulukko 12</value>
-  </data>
-        <data name="btn_page12" xml:space="preserve">
-    <value>Taulukko 13</value>
-  </data>
-        <data name="btn_page13" xml:space="preserve">
-    <value>Taulukko 14</value>
-  </data>
-        <data name="btn_page14" xml:space="preserve">
-    <value>Tase</value>
-  </data>
-        <data name="btn_page15" xml:space="preserve">
-    <value>Huomautukset</value>
-  </data>
-        <data name="btn_page16" xml:space="preserve">
-    <value>Valmis</value>
-  </data>
-        <data name="btn_page17" xml:space="preserve">
-    <value>Johdanto</value>
-  </data>
-        <data name="btn_confirm" xml:space="preserve">
-    <value>Vahvista</value>
-  </data>
-        <data name="btn_modify" xml:space="preserve">
-    <value>Muokkaa</value>
-  </data>
-        <data name="btn_yes" xml:space="preserve">
-    <value>Kyllä</value>
-  </data>
-        <data name="btn_no" xml:space="preserve">
-    <value>Ei</value>
-  </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
-    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
-  </data>
-        <data name="p2_h2" xml:space="preserve">
-    <value>2. Aineiden määritelmä</value>
-  </data>
-        <data name="p2_formHelpText" xml:space="preserve">
-    <value>Lisää/poista ilmoitettavia aineita</value>
-  </data>
-        <data name="p2_substances_list" xml:space="preserve">
-    <value>Valitse aine</value>
-  </data>
-        <data name="p2_other_substance" xml:space="preserve">
-    <value>Muu aine</value>
-  </data>
-        <data name="p3_h2" xml:space="preserve">
-    <value>3. Kokonaistuotanto</value>
-  </data>
-        <data name="p3_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
-  </data>
-        <data name="p4_h2" xml:space="preserve">
-    <value>4. Tuotanto teollisuuden järkeistämisen yhteydessä</value>
-  </data>
-        <data name="p4_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
-  </data>
-        <data name="p4_undertaking" xml:space="preserve">
-    <value>Siirtävä yritys</value>
-  </data>
-        <data name="p4_use" xml:space="preserve">
-    <value>Käyttö</value>
-  </data>
-        <data name="p5_h2" xml:space="preserve">
-    <value>5. Kierrätys ja regenerointi tuottajien toimesta</value>
-  </data>
-        <data name="p5_th1" xml:space="preserve">
-    <value>Kierrätys ja regenerointi (kaikki käyttötarkoitukset EU:ssa tai sen ulkopuolella)</value>
-  </data>
-        <data name="p5_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä.)</value>
-  </data>
-        <data name="p5_recycled" xml:space="preserve">
-    <value>Kierrätetty määrä yhteensä</value>
-  </data>
-        <data name="p5_reclaimed" xml:space="preserve">
-    <value>Regeneroitu määrä yhteensä</value>
-  </data>
-        <data name="p6_h2" xml:space="preserve">
-    <value>6. EU:n yrityksiltä vastaanotetut määrät (esim. ostot)</value>
-  </data>
-        <data name="p6_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
-  </data>
-        <data name="p6_supplier" xml:space="preserve">
-    <value>Toimittaja</value>
-  </data>
-        <data name="p7_h2" xml:space="preserve">
-    <value>7. Vienti EU:n ulkopuolisista maista tai alueilta</value>
-  </data>
-        <data name="p7_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
-  </data>
-        <data name="p7_title1" xml:space="preserve">
-    <value>Tullimenettely</value>
-  </data>
-        <data name="p7_title2" xml:space="preserve">
-    <value>Lähtömaa</value>
-  </data>
-        <data name="p8_h2" xml:space="preserve">
-    <value>8. Varastojen kokonaismäärä</value>
-  </data>
-        <data name="p8_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p8_label_CommentText" xml:space="preserve">
-    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
-  </data>
-        <data name="p8_Total_stocks" xml:space="preserve">
-    <value>Varastojen kokonaismäärä raportointivuoden alussa / lopussa</value>
-  </data>
-        <data name="p8_total_january" xml:space="preserve">
-    <value>Kokonaismäärä 1. tammikuuta</value>
-  </data>
-        <data name="p8_total_december" xml:space="preserve">
-    <value>Kokonaismäärä 31. joulukuuta</value>
-  </data>
-        <data name="p8_Stocks_consumed" xml:space="preserve">
-    <value>Kulutetut varastot</value>
-  </data>
-        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
-    <value> _kohdan arvon olisi oltava yhtä suuri kuin</value>
-  </data>
-        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
-    <value> _kohdan arvon edelliseltä vuodelta. Jos määrät eivät ole yhtä suuret, tarkista tammikuun 1. päivän varastotiedot tai esitä selvitys tilanteesta.</value>
-  </data>
-        <data name="p8_1January" xml:space="preserve">
-    <value>"varastot 1. tammikuuta"</value>
-  </data>
-        <data name="p8_31December" xml:space="preserve">
-    <value>"varastot 31. joulukuuta"</value>
-  </data>
-        <data name="p8_prevyear_stocks_value" xml:space="preserve">
-    <value>Määrä kohdassa "Varastot 31. joulukuuta" (edellinen raportointivuosi) =</value>
-  </data>
-        <data name="p8_thisyear_stocks_value" xml:space="preserve">
-    <value>Määrä kohdassa "Varastot 1. tammikuuta" =</value>
-  </data>
-        <data name="p8_description_hint" xml:space="preserve">
-    <value>Kohtaa pääsee muokkaamaan napsauttamalla sitä.</value>
-  </data>
-        <data name="p9_h2" xml:space="preserve">
-    <value>9. Tuottajien hallussa olevat varastot valittuihin käyttötarkoituksiin</value>
-  </data>
-        <data name="p9_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p9_Stocks_reported" xml:space="preserve">
-    <value>Taulukossa 8 ilmoitetut varastot, jotka ovat syntyneet tuotannossa raportointivuonna:</value>
-  </data>
-        <data name="p9_total_december" xml:space="preserve">
-    <value>Kokonaismäärä 31. joulukuuta</value>
-  </data>
-        <data name="p10_h2" xml:space="preserve">
-    <value>10. Saattaminen EU:n markkinoille raportointivuonna (myynti ym.)</value>
-  </data>
-        <data name="p10_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
-  </data>
-        <data name="p10_recipient" xml:space="preserve">
-    <value>Vastaanottaja</value>
-  </data>
-        <data name="p10_total_sales" xml:space="preserve">
-    <value>Myynnin kokonaismäärä (myynti EU:hun)</value>
-  </data>
-        <data name="p11_h2" xml:space="preserve">
-    <value>11. Vienti EU:n ulkopuolisiin maihin ja alueille</value>
-  </data>
-        <data name="p11_destination_country" xml:space="preserve">
-    <value>Määrämaa</value>
-  </data>
-        <data name="p11_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
-  </data>
-        <data name="p11_note" xml:space="preserve">
-    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
-  </data>
-		<data name="p12_h2" xml:space="preserve">
-    <value>12. Käyttö raaka_aineena ja käyttö prosessireagensseina ilmoittajayrityksessä</value>
-  </data>
-        <data name="p12_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p12_protcesses" xml:space="preserve">
-    <value>Prosessit</value>
-  </data>
-        <data name="p12_description_hint" xml:space="preserve">
-    <value>Kohtaa pääsee muokkaamaan napsauttamalla sitä.</value>
-  </data>
-        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
-    <value>Seuraavan raportointivuoden arvio</value>
-  </data>
-        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
-    <value>Seuraavan raportointivuoden arvio</value>
-  </data>
-        <data name="p12_emissions_description" xml:space="preserve">
-    <value>Päästöarvoja koskeva kommentti</value>
-  </data>
-        <data name="p12_makeup_description" xml:space="preserve">
-    <value>Prosessireagenssikoostumusarvoja koskeva kommentti</value>
-  </data>
-        <data name="p12_restrictions_of_EC" xml:space="preserve">
-    <value>EY:n rajoitukset</value>
-  </data>
-        <data name="p12_makeup" xml:space="preserve">
-    <value>Prosessireagenssikoostumus</value>
-  </data>
-        <data name="p12_emission" xml:space="preserve">
-    <value>Päästö</value>
-  </data>
-        <data name="p12_containment" xml:space="preserve">
-    <value>Containment technologies used to minimise emissions(if applicable)</value>
-  </data>
-        <data name="p13_h2" xml:space="preserve">
-    <value>14. Yrityksen laitoksessa hävitetyt määrät</value>
-  </data>
-        <data name="p13_formHelpText" xml:space="preserve">
-    <value>Ilmoita ainoastaan yrityksen omassa laitoksessa hävitetyt määrät. Muualle hävitettäväksi lähetetyt määrät on ilmoitettava taulukossa 10.</value>
-  </data>
-        <data name="p13_formHelpText2" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p13_destruction" xml:space="preserve">
-    <value>Tekninen hävittämismenetelmä</value>
-  </data>
-        <data name="p13_destruction_technology" xml:space="preserve">
-    <value>Tekninen hävittämismenetelmä</value>
-  </data>
-        <data name="p13_label_textarea_comment" xml:space="preserve">
-    <value>Mahdolliset lisäkommentit ja selvitykset käytöstä raaka_aineena ja prosessireagensseina</value>
-  </data>
-        <data name="p12a_warning" xml:space="preserve">
-    <value>Table 13 is no longer applicable</value>
-  </data>
-        <data name="p12a_h2" xml:space="preserve">
-    <value>13. Käyttö ilmoittajayrityksessä muihin tarkoituksiin kuin raaka_aineina tai prosessireagensseina</value>
-  </data>
-        <data name="p12a_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p16_h2" xml:space="preserve">
-    <value>Vahvista oikeellisuus</value>
-  </data>
-        <data name="p16_success" xml:space="preserve">
-    <value>Ilmoitus on lähetetty</value>
-  </data>
-        <data name="p16_submitted_text" xml:space="preserve">
-    <value>Ilmoitetut tiedot on tallennettu BDR_kirjekuorikansioon. Palaa kansioon ja suorita automaattinen tarkistus ennen ilmoituksen lähettämistä.</value>
-  </data>
-        <data name="p16_comment" xml:space="preserve">
-    <value>Mahdolliset lisäkommentit ja selvitykset ilmoitetuista tiedoista</value>
-  </data>
-        <data name="p17_h2" xml:space="preserve">
-    <value>Johdanto</value>
-  </data>
-        <data name="p17_introtext_1" xml:space="preserve">
-    <value>Tämä lomake on tarkoitettu</value>
-  </data>
-        <data name="p17_producers" xml:space="preserve">
-    <value>valvottavien aineiden tuottajille</value>
-  </data>
-        <data name="p17_producers_text" xml:space="preserve">
-    <value>;</value>
-  </data>
-        <data name="p17_importers" xml:space="preserve">
-    <value>valvottavien ja uusien aineiden tuojille,</value>
-  </data>
-        <data name="p17_importers_text" xml:space="preserve">
-    <value>myös hävitettäväksi tarkoitetun tuonnin tapauksessa;</value>
-  </data>
-        <data name="p17_exporters" xml:space="preserve">
-    <value>valvottavien ja uusien aineiden viejille</value>
-  </data>
-        <data name="p17_exporters_text" xml:space="preserve">
-    <value>;</value>
-  </data>
-        <data name="p17_dest" xml:space="preserve">
-    <value>valvottavien aineiden hävittämislaitoksille</value>
-  </data>
-        <data name="p17_dest_text" xml:space="preserve">
-    <value>;</value>
-  </data>
-        <data name="p17_fdstpau" xml:space="preserve">
-    <value>valvottavia aineita raaka_aineina ja/tai prosessireagensseina käyttäville</value>
-  </data>
-        <data name="p17_fdstpau_text" xml:space="preserve">
-    <value>.</value>
-  </data>
-        <data name="p17_introtext_2" xml:space="preserve">
-    <value>Tällä lomakkeella ilmoitetaan tiedot kunkin aineen tuotannosta, myynnistä, tuonnista, varastoista, viennistä, käytöstä ja hävittämisestä sen mukaan, mitkä toimet täyttäjä valitsee. Ainoastaan järjestelmän tuottamat taulukot on täytettävä.</value>
-  </data>
-        <data name="p17_introtext_3" xml:space="preserve">
-    <value>Käytettävät lyhenteet ja määritelmät esitetään otsoniasetuksessa:</value>
-  </data>
-        <data name="p17_introtext_4" xml:space="preserve">
-    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
-  </data>
-        <data name="p17_introtext_5" xml:space="preserve">
-    <value>Ennen lomakkeen täyttämistä tutustu verkkosivuillamme olevaan täyttöoppaaseen:</value>
-  </data>
-		<data name="p17_introtext_6" xml:space="preserve">
-    <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
-  </data>
-        <data name="p_first_select_use" xml:space="preserve">
-    <value>Valitse käyttötarkoitus napsauttamalla "Lisää" _painiketta.</value>
-  </data>
-        <data name="p_first_select_process" xml:space="preserve">
-    <value>Valitse prosessi napsauttamalla "Lisää" _painiketta.</value>
-  </data>
-        <data name="p_first_select_destruction" xml:space="preserve">
-    <value>Valitse hävittäminen napsauttamalla "Lisää" _painiketta.</value>
-  </data>
-        <data name="no_err" xml:space="preserve">
-    <value>Ei havaittuja virheitä</value>
-  </data>
-        <data name="err_numberField" xml:space="preserve">
-    <value>Luvun on oltava ei_negatiivinen kokonaisluku</value>
-  </data>
-        <data name="err_numberFieldNonNeg" xml:space="preserve">
-    <value>Ei_negatiivinen kokonaisluku</value>
-  </data>
-        <data name="err_removeRow" xml:space="preserve">
-    <value>Ennen rivin poistoa on poistettava ilmoitetut arvot.</value>
-  </data>
-        <data name="alert_without_decimal_digits" xml:space="preserve">
-    <value>Huom. Määrä on ilmoitettava kokonaislukuna ilman desimaaleja. Älä käytä pilkkuja, pisteitä tai välilyöntejä.</value>
-  </data>
-        <data name="alert_non_negative_without_decimal" xml:space="preserve">
-    <value>Huom. Määrä on ilmoitettava ei_negatiivisena kokonaislukuna ilman desimaaleja. Älä käytä pilkkuja, pisteitä tai välilyöntejä. Päästöt_kenttä: 0 ei ole hyväksyttävä luku.</value>
-  </data>
-        <data name="alert_non_negative_figure" xml:space="preserve">
-    <value>Huom. Arvon on oltava ei_negatiivinen luku.</value>
-  </data>
-        <data name="alert_should_be_figure" xml:space="preserve">
-    <value>Huom. Arvon on oltava numero.</value>
-  </data>
-        <data name="alert_contains_more_digits" xml:space="preserve">
-    <value>Huom. Annetussa arvossa on sallittua enemmän desimaaleja. Määrät voidaan ilmoittaa enintään kolmen desimaalin tarkkuudella.</value>
-  </data>
-        <data name="context_lable_confirmed" xml:space="preserve">
-    <value>Vahvistettu</value>
-  </data>
-        <data name="context_lable_modified" xml:space="preserve">
-    <value>Muokattu</value>
-  </data>
-        <data name="context_lable_confirm_or_modify" xml:space="preserve">
-    <value>Vahvista tai muokkaa</value>
-  </data>
-        <data name="vat_missing" xml:space="preserve">
-    <value>VAT Code is missing. Please update the company info.</value>
-  </data>
-        <data name="customprocedure_free_circulation" xml:space="preserve">
-    <value>Vapaa liikkuvuus</value>
-  </data>
-        <data name="customprocedure_re_export" xml:space="preserve">
-    <value>Jälleenvienti</value>
-  </data>
-        <data name="customprocedure_re_import" xml:space="preserve">
-    <value>Jälleentuonti</value>
-  </data>
-        <data name="customprocedure_transit" xml:space="preserve">
-    <value>Passitus</value>
-  </data>
-        <data name="label_content_saved" xml:space="preserve">
-    <value>Sisältö tallennettu:</value>
-  </data>
-        <data name="labe_save_failed" xml:space="preserve">
-    <value>Tallennus epäonnistui:</value>
-  </data>
-        <data name="span_language" xml:space="preserve">
-    <value>Kieli</value>
-  </data>
-        <data name="label_validation_errors" xml:space="preserve">
-    <value>Lomakkeen validointivirhe</value>
-  </data>
-        <data name="label_hide" xml:space="preserve">
-    <value>Piilota</value>
-  </data>
-        <data name="label_complete_info" xml:space="preserve">
-    <value>Yrityksen tiedot valmiit</value>
-  </data>
-        <data name="label_edit_info" xml:space="preserve">
-    <value>Muokkaa yrityksen tietoja</value>
-  </data>
-        <data name="label_substances" xml:space="preserve">
-    <value>Aineet</value>
-  </data>
-        <data name="label_substance" xml:space="preserve">
-    <value>Aine</value>
-  </data>
-        <data name="hint_delete_substance" xml:space="preserve">
-    <value>Poista valittu aine</value>
-  </data>
-        <data name="label_add" xml:space="preserve">
-    <value>Lisää</value>
-  </data>
-        <data name="alert_already_added" xml:space="preserve">
-    <value>Aine on jo luettelossa.</value>
-  </data>
-        <data name="hint_insert_other" xml:space="preserve">
-    <value>Lisää muu aine</value>
-  </data>
-        <data name="label_add_other" xml:space="preserve">
-    <value>Lisää muu</value>
-  </data>
-        <data name="label_delete_subs" xml:space="preserve">
-    <value>Poista aine</value>
-  </data>
-        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
-    <value>Aine on poistettu.</value>
-  </data>
-        <data name="label_ok" xml:space="preserve">
-    <value> OK</value>
-  </data>
-        <data name="div_deleting_in_progress" xml:space="preserve">
-    <value>Ainetta poistetaan...</value>
-  </data>
-        <data name="span_selected_subs_is" xml:space="preserve">
-    <value>Haluatko varmasti poistaa valitun aineen kaikista lomakkeista? Valittu aine on:</value>
-  </data>
-        <data name="label_delete" xml:space="preserve">
-    <value>Poista</value>
-  </data>
-        <data name="label_cancle" xml:space="preserve">
-    <value>Peruuta</value>
-  </data>
-        <data name="label_inportant" xml:space="preserve">
-    <value>Huom!</value>
-  </data>
-        <data name="span_remove_subs" xml:space="preserve">
-    <value>Haluat poistaa seuraavan aineen:</value>
-  </data>
-        <data name="span_delete_values" xml:space="preserve">
-    <value>. Ennen tätä on poistettava lomakkeissa jo ilmoitetut arvot:</value>
-  </data>
-        <data name="hint_delete_selected" xml:space="preserve">
-    <value>Poista valitut</value>
-  </data>
-        <data name="label_add_row" xml:space="preserve">
-    <value>Lisää uusi rivi</value>
-  </data>
-        <data name="label_other" xml:space="preserve">
-    <value>Muu</value>
-  </data>
-        <data name="td_strong_make_up" xml:space="preserve">
-    <value>Prosessireagenssikoostumus</value>
-  </data>
-        <data name="td_estimation_next_year" xml:space="preserve">
-    <value>Seuraavan vuoden arvio</value>
-  </data>
-        <data name="td_strong_emission" xml:space="preserve">
-    <value>Päästö</value>
-  </data>
-        <data name="label_certify_correctness" xml:space="preserve">
-    <value>Vahvista oikeellisuus</value>
-  </data>
-        <data name="hint_save_envelope" xml:space="preserve">
-    <value>Tiedot vahvistetaan ja tallennetaan BDR_kirjekuorikansioon.</value>
-  </data>
-        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
-    <value>Oikeellisuuden vahvistamisen jälkeen ilmoitus tallennetaan BDR_kirjekuorikansioon.</value>
-  </data>
-        <data name="hint_continue_envelope" xml:space="preserve">
-    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
-  </data>
-        <data name="span_or" xml:space="preserve">
-    <value> tai</value>
-  </data>
-        <data name="label_reopen_form" xml:space="preserve">
-    <value>Avaa lomake uudelleen</value>
-  </data>
-        <data name="label_previous_form" xml:space="preserve">
-    <value>Edellinen lomake</value>
-  </data>
-        <data name="label_next_form" xml:space="preserve">
-    <value>Seuraava lomake</value>
-  </data>
-        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
-    <value>Tallentaa tiedoston nykytilassaan BDR_kirjekuorikansioon ilman, että web_lomakkeesta poistutaan</value>
-  </data>
-        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
-    <value>Tallentaa tiedoston BDR_kirjekuorikansioon ja avaa kirjekuorisivun</value>
-  </data>
-        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
-    <value>Palaa BDR_kirjekuorisivulle tallentamatta</value>
-  </data>
-        <data name="label_print_preview" xml:space="preserve">
-    <value>Tulostuksen esikatselu</value>
-  </data>
-        <data name="label_run_qa" xml:space="preserve">
-    <value>Suorita automaattinen tarkistus</value>
-  </data>
-        <data name="value_table_3" xml:space="preserve">
-    <value>Taulukko 3: Kokonaistuotanto – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_4" xml:space="preserve">
-    <value>Taulukko 4: Tuotanto teollisuuden järkeistämisen yhteydessä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_5" xml:space="preserve">
-    <value>Taulukko 5: Kierrätys ja regenerointi tuottajien toimesta – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_6" xml:space="preserve">
-    <value>Taulukko 6: EU:n yrityksiltä vastaanotetut määrät (esim. ostot) – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="usetype_value_table_6" xml:space="preserve">
-    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
-  </data>
-        <data name="value_table_7" xml:space="preserve">
-    <value>Taulukko 7: Kokonaistuonti EU:n ulkopuolisista maista tai alueilta – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_8_non_negative" xml:space="preserve">
-    <value>Taulukko 8: Varastojen kokonaismäärä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
-    <value>Taulukko 8: Varastojen kokonaismäärä – Ilmoitetut varastot 1. tammikuuta eivät ole yhtä suuret kuin 31. joulukuuta. Miksi?</value>
-  </data>
-        <data name="value_table_9" xml:space="preserve">
-    <value>Taulukko 9: Tuottajien hallussa olevat varastot valittuihin käyttötarkoituksiin – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_10" xml:space="preserve">
-    <value>Taulukko 10: Saattaminen EU:n markkinoille raportointivuonna (myynti ym.) – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="usetype_value_table_10" xml:space="preserve">
-    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
-  </data>
-        <data name="value_table_11" xml:space="preserve">
-    <value>Taulukko 11: Vienti EU:n ulkopuolisiin maihin ja alueille – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_12_makeup" xml:space="preserve">
-    <value>Taulukko 12: Käyttö ilmoittajayrityksessä / Prosessireagenssikoostumus – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_12_emission" xml:space="preserve">
-    <value>Taulukko 12: Käyttö ilmoittajayrityksessä / Päästö – Arvon on oltava ei_negatiivinen luku ilman desimaaleja. 0 ei ole hyväksyttävä luku.</value>
-  </data>
-        <data name="value_table_13" xml:space="preserve">
-    <value>Taulukko 13: Käyttö ilmoittajayrityksessä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_14" xml:space="preserve">
-    <value>Taulukko 14: Hävittäminen – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="table_16_comments_incomplete_error" xml:space="preserve">
-    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
-  </data>
-        <data name="company_information" xml:space="preserve">
-    <value>Yrityksen tiedot</value>
-  </data>
-        <data name="transaction_info" xml:space="preserve">
-    <value>Ilmoitettavia toimia koskevat tiedot (vuosi, toimet)</value>
-  </data>
-        <data name="msg_fix_validation_errors" xml:space="preserve">
-    <value>Korjaa lomakkeen yläosassa näytetyt virheet ennen kuin poistut lomakkeesta.</value>
-  </data>
-        <data name="msg_fix_cert_errors" xml:space="preserve">
-    <value>Korjaa virheet ennen tietojen vahvistamista.</value>
-  </data>
-        <data name="msg_save_error" xml:space="preserve">
-    <value>Virhe tietojen tallennuksessa.</value>
-  </data>
-        <data name="msg_loading_error" xml:space="preserve">
-    <value>Virhe esiintymän tietojen latauksessa</value>
-  </data>
-        <data name="msg_missing_value" xml:space="preserve">
-    <value>Pakollinen arvo puuttuu.</value>
-  </data>
-        <data name="msg_solvent_usetype_warning" xml:space="preserve">
-    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
-  </data>
-        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
-    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
-  </data>
-        <data name="msg_table12_factor" xml:space="preserve">
-    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
-  </data>
-        <data name="form_validation" xml:space="preserve">
-    <value>Lomakkeen validointi</value>
-  </data>
-        <data name="hint_help" xml:space="preserve">
-    <value>Ohje</value>
-  </data>
-        <data name="msg_substance_alrady_added" xml:space="preserve">
-    <value>Aine on jo luettelossa.</value>
-  </data>
-        <data name="delete_in_progress" xml:space="preserve">
-    <value>Ainetta poistetaan...</value>
-  </data>
-        <data name="msg_cannot_select_nil" xml:space="preserve">
-    <value>Cannot select NIL report if any activity is already selected.</value>
-  </data>
-        <data name="msg_activity_or_nil" xml:space="preserve">
-    <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
-  </data>
-        <data name="msg_sub_cannot_empty" xml:space="preserve">
-    <value>The substance code cannot be empty.</value>
-  </data>
-        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
     <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
-  </data> <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Yrityksen tiedot ovat puutteelliset. Vuosi on ilmoitettava kokonaislukuna, joka on vuoden 2007 ja tämän raportointivuoden välinen vuosiluku.</value>
   </data>
-    
-        <data name="h1" xml:space="preserve">
+  <data name="h1" xml:space="preserve">
     <value>Otsonikerrosta heikentäviä aineita koskeva ilmoitus</value>
   </data>
-        <data name="h_language" xml:space="preserve">
+  <data name="h_language" xml:space="preserve">
     <value>Language:</value>
   </data>
-        <data name="total" xml:space="preserve">
+  <data name="total" xml:space="preserve">
     <value>Yhteensä</value>
   </data>
-        <data name="usetype" xml:space="preserve">
+  <data name="usetype" xml:space="preserve">
     <value>Käyttötyyppi</value>
   </data>
-        <data name="comments" xml:space="preserve">
+  <data name="comments" xml:space="preserve">
     <value>Huomautukset</value>
   </data>
-        <data name="comments_heding" xml:space="preserve">
+  <data name="comments_heding" xml:space="preserve">
     <value>Anna lisätietoja, jos kyseessä on virhe</value>
   </data>
-        <data name="p_nostocks" xml:space="preserve">
+  <data name="p_nostocks" xml:space="preserve">
     <value>ei varastoja</value>
   </data>
-        <data name="explanation" xml:space="preserve">
+  <data name="explanation" xml:space="preserve">
     <value>Anna lisätietoja, jos kyseessä on virhe</value>
   </data>
-        <data name="p1_h2" xml:space="preserve">
+  <data name="p1_h2" xml:space="preserve">
     <value>Yrityksen tiedot</value>
   </data>
-        <data name="companyId" xml:space="preserve">
+  <data name="companyId" xml:space="preserve">
     <value>Yrityksen käyttäjätunnus</value>
   </data>
-        <data name="selectCompany" xml:space="preserve">
+  <data name="selectCompany" xml:space="preserve">
     <value>Valitse yritys</value>
   </data>
-        <data name="companyName" xml:space="preserve">
+  <data name="companyName" xml:space="preserve">
     <value>Yrityksen nimi</value>
   </data>
-        <data name="companyAddress" xml:space="preserve">
+  <data name="companyAddress" xml:space="preserve">
     <value>Yrityksen osoite</value>
   </data>
-        <data name="postalCode" xml:space="preserve">
+  <data name="postalCode" xml:space="preserve">
     <value>Postinumero</value>
   </data>
-        <data name="country" xml:space="preserve">
+  <data name="country" xml:space="preserve">
     <value>Maa</value>
   </data>
-        <data name="city" xml:space="preserve">
+  <data name="city" xml:space="preserve">
     <value>Postitoimipaikka</value>
   </data>
-        <data name="p_EoriCode" xml:space="preserve">
+  <data name="p_EoriCode" xml:space="preserve">
     <value>EORI_numero:</value>
   </data>
-        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+  <data name="p_EoriCode_helpText_title" xml:space="preserve">
     <value>Talouden toimijoiden rekisteröinti_ ja tunnistenumero (EORI)</value>
   </data>
-        <data name="p_EoriCode_helpText" xml:space="preserve">
+  <data name="p_EoriCode_helpText" xml:space="preserve">
     <value>Kaikilla EU:hun sijoittautuneilla toimijoilla on oltava EORI_numero. Ellet tiedä yrityksesi EORI_numeroa, yrityksen tulliasioista ja logistiikasta vastaava yksikkö voi auttaa.</value>
   </data>
-        <data name="p_EoriCode_message" xml:space="preserve">
+  <data name="p_EoriCode_message" xml:space="preserve">
     <value>EORI_numero on välttämätön tuontiin ja vientiin liittyviä toimia koskevia ilmoituksia tehtäessä.</value>
   </data>
-        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk" xml:space="preserve">
     <value>Tarvittaessa ota yhteyttä:</value>
   </data>
-        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
     <value> BDR_helpdesk</value>
   </data>
-        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+  <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
     <value>Jos yritys toteutti raportointivuonna tuontiin/vientiin liittyviä toimia, EORI_numero on pakollinen. Tarkista yrityksen tiedot ennen kuin jatkat ilmoituksen täyttämistä.</value>
   </data>
-        <data name="p_more_details" xml:space="preserve">
+  <data name="p_more_details" xml:space="preserve">
     <value>Lisätietoja</value>
   </data>
-        <data name="p_VatCode" xml:space="preserve">
+  <data name="p_VatCode" xml:space="preserve">
     <value>Alv_numero:</value>
   </data>
-        <data name="p_Close_btn" xml:space="preserve">
+  <data name="p_Close_btn" xml:space="preserve">
     <value>Sulje</value>
   </data>
-        <data name="p_complete_company_info_btn" xml:space="preserve">
+  <data name="p_complete_company_info_btn" xml:space="preserve">
     <value>Vahvista toimia koskevat tiedot (vuosi, toimet)</value>
   </data>
-        <data name="p_complete_company_info_text" xml:space="preserve">
+  <data name="p_complete_company_info_text" xml:space="preserve">
     <value>Ennen toimia koskevien tietojen vahvistamista on vahvistettava yrityksen tiedot.</value>
   </data>
-        <data name="contactPerson" xml:space="preserve">
+  <data name="contactPerson" xml:space="preserve">
     <value>Yhteyshenkilö</value>
   </data>
-        <data name="phoneNumber" xml:space="preserve">
+  <data name="phoneNumber" xml:space="preserve">
     <value>Puhelinnumero</value>
   </data>
-        <data name="faxNumber" xml:space="preserve">
+  <data name="faxNumber" xml:space="preserve">
     <value>Faksinumero</value>
   </data>
-        <data name="emailAddress" xml:space="preserve">
+  <data name="emailAddress" xml:space="preserve">
     <value>Sähköpostiosoite</value>
   </data>
-        <data name="transactionYear" xml:space="preserve">
+  <data name="transactionYear" xml:space="preserve">
     <value>Soveltamisvuosi</value>
   </data>
-        <data name="transactionYear_hint" xml:space="preserve">
+  <data name="transactionYear_hint" xml:space="preserve">
     <value>(Vuosi, jota selvitys koskee)</value>
   </data>
-        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+  <data name="alert_generalInfo_transactionYear" xml:space="preserve">
     <value>2007 &lt;= VUOSI &lt;= </value>
   </data>
-        <data name="dateOfSubmission" xml:space="preserve">
+  <data name="dateOfSubmission" xml:space="preserve">
     <value>Selvityksen toimittamispäivä</value>
   </data>
-        <data name="sub_transactions" xml:space="preserve">
+  <data name="sub_transactions" xml:space="preserve">
     <value>Otsonikerrosta heikentäviin aineisiin liittyvät toimet</value>
   </data>
-        <data name="producion" xml:space="preserve">
+  <data name="producion" xml:space="preserve">
     <value>Tuotanto</value>
   </data>
-        <data name="import" xml:space="preserve">
+  <data name="import" xml:space="preserve">
     <value>Tuonti</value>
   </data>
-        <data name="export" xml:space="preserve">
+  <data name="export" xml:space="preserve">
     <value>Vienti</value>
   </data>
-        <data name="noreporting" xml:space="preserve">
+  <data name="noreporting" xml:space="preserve">
     <value>Ei ilmoitusvelvollisuutta (nollailmoitus)</value>
   </data>
-        <data name="noreporting_text" xml:space="preserve">
+  <data name="noreporting_text" xml:space="preserve">
     <value>*Ei mitään toimia kyseisenä vuonna tai ainoastaan sellaisten tuotteiden ja laitteiden tuontiin ja/tai vientiin liittyviä toimia, jotka sisältävät otsonikerrosta heikentäviä aineita tai perustuvat niihin</value>
   </data>
-        <data name="destruction" xml:space="preserve">
+  <data name="destruction" xml:space="preserve">
     <value>Hävittäminen</value>
   </data>
-        <data name="Feedstock" xml:space="preserve">
+  <data name="Feedstock" xml:space="preserve">
     <value>Käyttö raaka_aineena</value>
   </data>
-        <data name="ProcessAgent" xml:space="preserve">
+  <data name="ProcessAgent" xml:space="preserve">
     <value>Käyttö prosessireagensseina</value>
   </data>
-        <data name="p1_modify" xml:space="preserve">
+  <data name="p1_modify" xml:space="preserve">
     <value>Ilmoituksen teko keskeytyy, ja järjestelmä ohjaa sinut toiselle verkkosivulle, jossa voit muuttaa yrityksen tietoja. Haluatko varmasti muuttaa yrityksen tietoja?</value>
   </data>
-        <data name="p1_usertext1" xml:space="preserve">
+  <data name="p1_usertext1" xml:space="preserve">
     <value>1. Ilmoittajayritys</value>
   </data>
-        <data name="p1_usertext2" xml:space="preserve">
+  <data name="p1_usertext2" xml:space="preserve">
     <value>Ilmoita tällä lomakkeella ainoastaan seuraavassa mainittua oikeushenkilöä koskevat tiedot – ei esimerkiksi tytär_ tai sisaryhtiöiden tietoja. Kunkin oikeushenkilön on täytettävä erillinen lomake.</value>
   </data>
-        <data name="p1_certify" xml:space="preserve">
+  <data name="p1_certify" xml:space="preserve">
     <value>Vakuutan olevani yrityksen valtuutettu edustaja ja perehtyneeni henkilökohtaisesti tässä lomakkeessa ja kaikissa liitteissä esitettyihin tietoihin. Vahvistan, että kaikki tiedot ovat parhaan tietämykseni mukaan todenmukaiset, täsmälliset ja täydelliset.</value>
   </data>
-        <data name="p_certified_h2" xml:space="preserve">
+  <data name="p_certified_h2" xml:space="preserve">
     <value>Selvitys on vahvistettu</value>
   </data>
-        <data name="p_certified_text" xml:space="preserve">
+  <data name="p_certified_text" xml:space="preserve">
     <value>Selvitys on vahvistettu ja tallennettu BDR_kirjekuorikansioon. Suorita automaattinen tarkistus ennen ilmoituksen lähettämistä. Ilmoitusta voi muuttaa napsauttamalla "Avaa lomake uudelleen" _painiketta.</value>
   </data>
-        <data name="p_note1" xml:space="preserve">
+  <data name="p_note1" xml:space="preserve">
     <value>Huom.</value>
   </data>
-        <data name="p_note2" xml:space="preserve">
+  <data name="p_note2" xml:space="preserve">
     <value>Varmista, että kaikki tällä sivulla annetut tiedot ovat oikein ennen kuin napsautat Vahvista_painiketta. Tämän jälkeen et voi enää muuttaa yrityksen tietoja.</value>
   </data>
-        <data name="p_note3" xml:space="preserve">
+  <data name="p_note3" xml:space="preserve">
     <value>Jos haluat muuttaa antamiasi tietoja, napsauta Muokkaa_painiketta ja korjaa yrityksen tiedot. Tämän jälkeen voit jatkaa lomakkeen täyttämistä.</value>
   </data>
-        <data name="p_info_text" xml:space="preserve">
-    <value> Oikeellisuuden vahvistamisen jälkeen ilmoitus tallennetaan BDR_kirjekuorikansioon. Viimeistele ilmoituksen teko napsauttamalla "Lähetä ilmastotoimien pääosastolle / EYK:lle" _painiketta.</value>
-  </data>
-        <data name="btn_save" xml:space="preserve">
-    <value>Tallenna</value>
-  </data>
-        <data name="btn_saveAndClose" xml:space="preserve">
-    <value>Tallenna ja sulje</value>
-  </data>
-        <data name="btn_getXml" xml:space="preserve">
-    <value>Luo xml</value>
-  </data>
-        <data name="btn_backToEnvelope1" xml:space="preserve">
-    <value>Peruuta</value>
-  </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
-    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
-  </data>
-        <data name="btn_page1" xml:space="preserve">
-    <value>Yritystä koskevat tiedot</value>
-  </data>
-        <data name="btn_page2" xml:space="preserve">
-    <value>Aineet</value>
-  </data>
-        <data name="btn_page3" xml:space="preserve">
-    <value>Taulukko 3</value>
-  </data>
-        <data name="btn_page4" xml:space="preserve">
-    <value>Taulukko 4</value>
-  </data>
-        <data name="btn_page5" xml:space="preserve">
-    <value>Taulukko 5</value>
-  </data>
-        <data name="btn_page6" xml:space="preserve">
-    <value>Taulukko 6</value>
-  </data>
-        <data name="btn_page7" xml:space="preserve">
-    <value>Taulukko 7</value>
-  </data>
-        <data name="btn_page8" xml:space="preserve">
-    <value>Taulukko 8</value>
-  </data>
-        <data name="btn_page9" xml:space="preserve">
-    <value>Taulukko 9</value>
-  </data>
-        <data name="btn_page10" xml:space="preserve">
-    <value>Taulukko 10</value>
-  </data>
-        <data name="btn_page11" xml:space="preserve">
-    <value>Taulukko 11</value>
-  </data>
-        <data name="btn_page12a" xml:space="preserve">
-    <value>Taulukko 12</value>
-  </data>
-        <data name="btn_page12" xml:space="preserve">
-    <value>Taulukko 13</value>
-  </data>
-        <data name="btn_page13" xml:space="preserve">
-    <value>Taulukko 14</value>
-  </data>
-        <data name="btn_page14" xml:space="preserve">
-    <value>Tase</value>
-  </data>
-        <data name="btn_page15" xml:space="preserve">
-    <value>Huomautukset</value>
-  </data>
-        <data name="btn_page16" xml:space="preserve">
-    <value>Valmis</value>
-  </data>
-        <data name="btn_page17" xml:space="preserve">
-    <value>Johdanto</value>
-  </data>
-        <data name="btn_confirm" xml:space="preserve">
-    <value>Vahvista</value>
-  </data>
-        <data name="btn_modify" xml:space="preserve">
-    <value>Muokkaa</value>
-  </data>
-        <data name="btn_yes" xml:space="preserve">
-    <value>Kyllä</value>
-  </data>
-        <data name="btn_no" xml:space="preserve">
-    <value>Ei</value>
-  </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
-    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
-  </data>
-        <data name="p2_h2" xml:space="preserve">
-    <value>2. Aineiden määritelmä</value>
-  </data>
-        <data name="p2_formHelpText" xml:space="preserve">
-    <value>Lisää/poista ilmoitettavia aineita</value>
-  </data>
-        <data name="p2_substances_list" xml:space="preserve">
-    <value>Valitse aine</value>
-  </data>
-        <data name="p2_other_substance" xml:space="preserve">
-    <value>Muu aine</value>
-  </data>
-        <data name="p3_h2" xml:space="preserve">
-    <value>3. Kokonaistuotanto</value>
-  </data>
-        <data name="p4_h2" xml:space="preserve">
-    <value>4. Tuotanto teollisuuden järkeistämisen yhteydessä</value>
-  </data>
-        <data name="p4_undertaking" xml:space="preserve">
-    <value>Siirtävä yritys</value>
-  </data>
-        <data name="p4_use" xml:space="preserve">
-    <value>Käyttö</value>
-  </data>
-        <data name="p5_h2" xml:space="preserve">
-    <value>5. Kierrätys ja regenerointi tuottajien toimesta</value>
-  </data>
-        <data name="p5_th1" xml:space="preserve">
-    <value>Kierrätys ja regenerointi (kaikki käyttötarkoitukset EU:ssa tai sen ulkopuolella)</value>
-  </data>
-        <data name="p5_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä.)</value>
-  </data>
-        <data name="p5_recycled" xml:space="preserve">
-    <value>Kierrätetty määrä yhteensä</value>
-  </data>
-        <data name="p5_reclaimed" xml:space="preserve">
-    <value>Regeneroitu määrä yhteensä</value>
-  </data>
-        <data name="p6_h2" xml:space="preserve">
-    <value>6. EU:n yrityksiltä vastaanotetut määrät (esim. ostot)</value>
-  </data>
-        <data name="p6_supplier" xml:space="preserve">
-    <value>Toimittaja</value>
-  </data>
-        <data name="p7_h2" xml:space="preserve">
-    <value>7. Vienti EU:n ulkopuolisista maista tai alueilta</value>
-  </data>
-        <data name="p7_title1" xml:space="preserve">
-    <value>Tullimenettely</value>
-  </data>
-        <data name="p7_title2" xml:space="preserve">
-    <value>Lähtömaa</value>
-  </data>
-        <data name="p8_h2" xml:space="preserve">
-    <value>8. Varastojen kokonaismäärä</value>
-  </data>
-        <data name="p8_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p8_label_CommentText" xml:space="preserve">
-    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
-  </data>
-        <data name="p8_Total_stocks" xml:space="preserve">
-    <value>Varastojen kokonaismäärä raportointivuoden alussa / lopussa</value>
-  </data>
-        <data name="p8_total_january" xml:space="preserve">
-    <value>Kokonaismäärä 1. tammikuuta</value>
-  </data>
-        <data name="p8_total_december" xml:space="preserve">
-    <value>Kokonaismäärä 31. joulukuuta</value>
-  </data>
-        <data name="p8_Stocks_consumed" xml:space="preserve">
-    <value>Kulutetut varastot</value>
-  </data>
-        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
-    <value> _kohdan arvon olisi oltava yhtä suuri kuin</value>
-  </data>
-        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
-    <value> _kohdan arvon edelliseltä vuodelta. Jos määrät eivät ole yhtä suuret, tarkista tammikuun 1. päivän varastotiedot tai esitä selvitys tilanteesta.</value>
-  </data>
-        <data name="p8_1January" xml:space="preserve">
-    <value>"varastot 1. tammikuuta"</value>
-  </data>
-        <data name="p8_31December" xml:space="preserve">
-    <value>"varastot 31. joulukuuta"</value>
-  </data>
-        <data name="p8_prevyear_stocks_value" xml:space="preserve">
-    <value>Määrä kohdassa "Varastot 31. joulukuuta" (edellinen raportointivuosi) =</value>
-  </data>
-        <data name="p8_thisyear_stocks_value" xml:space="preserve">
-    <value>Määrä kohdassa "Varastot 1. tammikuuta" =</value>
-  </data>
-        <data name="p8_description_hint" xml:space="preserve">
-    <value>Kohtaa pääsee muokkaamaan napsauttamalla sitä.</value>
-  </data>
-        <data name="p9_h2" xml:space="preserve">
-    <value>9. Tuottajien hallussa olevat varastot valittuihin käyttötarkoituksiin</value>
-  </data>
-        <data name="p9_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p9_Stocks_reported" xml:space="preserve">
-    <value>Taulukossa 8 ilmoitetut varastot, jotka ovat syntyneet tuotannossa raportointivuonna:</value>
-  </data>
-        <data name="p9_total_december" xml:space="preserve">
-    <value>Kokonaismäärä 31. joulukuuta</value>
-  </data>
-        <data name="p10_h2" xml:space="preserve">
-    <value>10. Saattaminen EU:n markkinoille raportointivuonna (myynti ym.)</value>
-  </data>
-        <data name="p10_recipient" xml:space="preserve">
-    <value>Vastaanottaja</value>
-  </data>
-        <data name="p10_total_sales" xml:space="preserve">
-    <value>Myynnin kokonaismäärä (myynti EU:hun)</value>
-  </data>
-        <data name="p11_h2" xml:space="preserve">
-    <value>11. Vienti EU:n ulkopuolisiin maihin ja alueille</value>
-  </data>
-        <data name="p11_destination_country" xml:space="preserve">
-    <value>Määrämaa</value>
-  </data>
-        <data name="p12_h2" xml:space="preserve">
-    <value>12. Käyttö raaka_aineena ja käyttö prosessireagensseina ilmoittajayrityksessä</value>
-  </data>
-        <data name="p12_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p12_protcesses" xml:space="preserve">
-    <value>Prosessit</value>
-  </data>
-        <data name="p12_description_hint" xml:space="preserve">
-    <value>Kohtaa pääsee muokkaamaan napsauttamalla sitä.</value>
-  </data>
-        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
-    <value>Seuraavan raportointivuoden arvio</value>
-  </data>
-        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
-    <value>Seuraavan raportointivuoden arvio</value>
-  </data>
-        <data name="p12_emissions_description" xml:space="preserve">
-    <value>Päästöarvoja koskeva kommentti</value>
-  </data>
-        <data name="p12_makeup_description" xml:space="preserve">
-    <value>Prosessireagenssikoostumusarvoja koskeva kommentti</value>
-  </data>
-        <data name="p12_restrictions_of_EC" xml:space="preserve">
-    <value>EY:n rajoitukset</value>
-  </data>
-        <data name="p12_makeup" xml:space="preserve">
-    <value>Prosessireagenssikoostumus</value>
-  </data>
-        <data name="p12_emission" xml:space="preserve">
-    <value>Päästö</value>
-  </data>
-        <data name="p12_containment" xml:space="preserve">
-    <value>Containment technologies used to minimise emissions(if applicable)</value>
-  </data>
-        <data name="p13_h2" xml:space="preserve">
-    <value>14. Yrityksen laitoksessa hävitetyt määrät</value>
-  </data>
-        <data name="p13_formHelpText" xml:space="preserve">
-    <value>Ilmoita ainoastaan yrityksen omassa laitoksessa hävitetyt määrät. Muualle hävitettäväksi lähetetyt määrät on ilmoitettava taulukossa 10.</value>
-  </data>
-        <data name="p13_formHelpText2" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p13_destruction" xml:space="preserve">
-    <value>Tekninen hävittämismenetelmä</value>
-  </data>
-        <data name="p13_destruction_technology" xml:space="preserve">
-    <value>Tekninen hävittämismenetelmä</value>
-  </data>
-        <data name="p13_label_textarea_comment" xml:space="preserve">
-    <value>Mahdolliset lisäkommentit ja selvitykset käytöstä raaka_aineena ja prosessireagensseina</value>
-  </data>
-        <data name="p12a_warning" xml:space="preserve">
-    <value>Table 13 is no longer applicable</value>
-  </data>
-        <data name="p12a_h2" xml:space="preserve">
-    <value>13. Käyttö ilmoittajayrityksessä muihin tarkoituksiin kuin raaka_aineina tai prosessireagensseina</value>
-  </data>
-        <data name="p12a_formHelpText" xml:space="preserve">
-    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
-  </data>
-        <data name="p16_h2" xml:space="preserve">
-    <value>Vahvista oikeellisuus</value>
-  </data>
-        <data name="p16_success" xml:space="preserve">
-    <value>Ilmoitus on lähetetty</value>
-  </data>
-        <data name="p16_submitted_text" xml:space="preserve">
-    <value>Ilmoitetut tiedot on tallennettu BDR_kirjekuorikansioon. Palaa kansioon ja suorita automaattinen tarkistus ennen ilmoituksen lähettämistä.</value>
-  </data>
-        <data name="p16_comment" xml:space="preserve">
-    <value>Mahdolliset lisäkommentit ja selvitykset ilmoitetuista tiedoista</value>
-  </data>
-        <data name="p17_h2" xml:space="preserve">
-    <value>Johdanto</value>
-  </data>
-        <data name="p17_introtext_1" xml:space="preserve">
-    <value>Tämä lomake on tarkoitettu</value>
-  </data>
-        <data name="p17_producers" xml:space="preserve">
-    <value>valvottavien aineiden tuottajille</value>
-  </data>
-        <data name="p17_producers_text" xml:space="preserve">
-    <value>;</value>
-  </data>
-        <data name="p17_importers" xml:space="preserve">
-    <value>valvottavien ja uusien aineiden tuojille,</value>
-  </data>
-        <data name="p17_importers_text" xml:space="preserve">
-    <value>myös hävitettäväksi tarkoitetun tuonnin tapauksessa;</value>
-  </data>
-        <data name="p17_exporters" xml:space="preserve">
-    <value>valvottavien ja uusien aineiden viejille</value>
-  </data>
-        <data name="p17_exporters_text" xml:space="preserve">
-    <value>;</value>
-  </data>
-        <data name="p17_dest" xml:space="preserve">
-    <value>valvottavien aineiden hävittämislaitoksille</value>
-  </data>
-        <data name="p17_dest_text" xml:space="preserve">
-    <value>;</value>
-  </data>
-        <data name="p17_fdstpau" xml:space="preserve">
-    <value>valvottavia aineita raaka_aineina ja/tai prosessireagensseina käyttäville</value>
-  </data>
-        <data name="p17_fdstpau_text" xml:space="preserve">
-    <value>.</value>
-  </data>
-        <data name="p_first_select_use" xml:space="preserve">
-    <value>Valitse käyttötarkoitus napsauttamalla "Lisää" _painiketta.</value>
-  </data>
-        <data name="p_first_select_process" xml:space="preserve">
-    <value>Valitse prosessi napsauttamalla "Lisää" _painiketta.</value>
-  </data>
-        <data name="p_first_select_destruction" xml:space="preserve">
-    <value>Valitse hävittäminen napsauttamalla "Lisää" _painiketta.</value>
-  </data>
-        <data name="no_err" xml:space="preserve">
-    <value>Ei havaittuja virheitä</value>
-  </data>
-        <data name="err_numberField" xml:space="preserve">
-    <value>Luvun on oltava ei_negatiivinen kokonaisluku</value>
-  </data>
-        <data name="err_numberFieldNonNeg" xml:space="preserve">
-    <value>Ei_negatiivinen kokonaisluku</value>
-  </data>
-        <data name="err_removeRow" xml:space="preserve">
-    <value>Ennen rivin poistoa on poistettava ilmoitetut arvot.</value>
-  </data>
-        <data name="alert_without_decimal_digits" xml:space="preserve">
-    <value>Huom. Määrä on ilmoitettava kokonaislukuna ilman desimaaleja. Älä käytä pilkkuja, pisteitä tai välilyöntejä.</value>
-  </data>
-        <data name="alert_non_negative_without_decimal" xml:space="preserve">
-    <value>Huom. Määrä on ilmoitettava ei_negatiivisena kokonaislukuna ilman desimaaleja. Älä käytä pilkkuja, pisteitä tai välilyöntejä. Päästöt_kenttä: 0 ei ole hyväksyttävä luku.</value>
-  </data>
-        <data name="alert_non_negative_figure" xml:space="preserve">
-    <value>Huom. Arvon on oltava ei_negatiivinen luku.</value>
-  </data>
-        <data name="alert_should_be_figure" xml:space="preserve">
-    <value>Huom. Arvon on oltava numero.</value>
-  </data>
-        <data name="alert_contains_more_digits" xml:space="preserve">
-    <value>Huom. Annetussa arvossa on sallittua enemmän desimaaleja. Määrät voidaan ilmoittaa enintään kolmen desimaalin tarkkuudella.</value>
-  </data>
-        <data name="context_lable_confirmed" xml:space="preserve">
-    <value>Vahvistettu</value>
-  </data>
-        <data name="context_lable_modified" xml:space="preserve">
-    <value>Muokattu</value>
-  </data>
-        <data name="context_lable_confirm_or_modify" xml:space="preserve">
-    <value>Vahvista tai muokkaa</value>
-  </data>
-        <data name="vat_missing" xml:space="preserve">
-    <value>VAT Code is missing. Please update the company info.</value>
-  </data>
-        <data name="customprocedure_free_circulation" xml:space="preserve">
-    <value>Vapaa liikkuvuus</value>
-  </data>
-        <data name="customprocedure_re_export" xml:space="preserve">
-    <value>Jälleenvienti</value>
-  </data>
-        <data name="customprocedure_re_import" xml:space="preserve">
-    <value>Jälleentuonti</value>
-  </data>
-        <data name="customprocedure_transit" xml:space="preserve">
-    <value>Passitus</value>
-  </data>
-        <data name="label_content_saved" xml:space="preserve">
-    <value>Sisältö tallennettu:</value>
-  </data>
-        <data name="labe_save_failed" xml:space="preserve">
-    <value>Tallennus epäonnistui:</value>
-  </data>
-        <data name="label_validation_errors" xml:space="preserve">
-    <value>Lomakkeen validointivirhe</value>
-  </data>
-        <data name="label_hide" xml:space="preserve">
-    <value>Piilota</value>
-  </data>
-        <data name="label_complete_info" xml:space="preserve">
-    <value>Yrityksen tiedot valmiit</value>
-  </data>
-        <data name="label_edit_info" xml:space="preserve">
-    <value>Muokkaa yrityksen tietoja</value>
-  </data>
-        <data name="label_substances" xml:space="preserve">
-    <value>Aineet</value>
-  </data>
-        <data name="label_substance" xml:space="preserve">
-    <value>Aine</value>
-  </data>
-        <data name="hint_delete_substance" xml:space="preserve">
-    <value>Poista valittu aine</value>
-  </data>
-        <data name="label_add" xml:space="preserve">
-    <value>Lisää</value>
-  </data>
-        <data name="alert_already_added" xml:space="preserve">
-    <value>Aine on jo luettelossa.</value>
-  </data>
-        <data name="hint_insert_other" xml:space="preserve">
-    <value>Lisää muu aine</value>
-  </data>
-        <data name="label_add_other" xml:space="preserve">
-    <value>Lisää muu</value>
-  </data>
-        <data name="label_delete_subs" xml:space="preserve">
-    <value>Poista aine</value>
-  </data>
-        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
-    <value>Aine on poistettu.</value>
-  </data>
-        <data name="label_ok" xml:space="preserve">
-    <value> OK</value>
-  </data>
-        <data name="div_deleting_in_progress" xml:space="preserve">
-    <value>Ainetta poistetaan...</value>
-  </data>
-        <data name="span_selected_subs_is" xml:space="preserve">
-    <value>Haluatko varmasti poistaa valitun aineen kaikista lomakkeista? Valittu aine on:</value>
-  </data>
-        <data name="label_delete" xml:space="preserve">
-    <value>Poista</value>
-  </data>
-        <data name="label_cancle" xml:space="preserve">
-    <value>Peruuta</value>
-  </data>
-        <data name="label_inportant" xml:space="preserve">
-    <value>Huom!</value>
-  </data>
-        <data name="span_remove_subs" xml:space="preserve">
-    <value>Haluat poistaa seuraavan aineen:</value>
-  </data>
-        <data name="span_delete_values" xml:space="preserve">
-    <value>. Ennen tätä on poistettava lomakkeissa jo ilmoitetut arvot:</value>
-  </data>
-        <data name="hint_delete_selected" xml:space="preserve">
-    <value>Poista valitut</value>
-  </data>
-        <data name="label_add_row" xml:space="preserve">
-    <value>Lisää uusi rivi</value>
-  </data>
-        <data name="label_other" xml:space="preserve">
-    <value>Muu</value>
-  </data>
-        <data name="td_strong_make_up" xml:space="preserve">
-    <value>Prosessireagenssikoostumus</value>
-  </data>
-        <data name="td_estimation_next_year" xml:space="preserve">
-    <value>Seuraavan vuoden arvio</value>
-  </data>
-        <data name="td_strong_emission" xml:space="preserve">
-    <value>Päästö</value>
-  </data>
-        <data name="label_certify_correctness" xml:space="preserve">
-    <value>Vahvista oikeellisuus</value>
-  </data>
-        <data name="hint_save_envelope" xml:space="preserve">
-    <value>Tiedot vahvistetaan ja tallennetaan BDR_kirjekuorikansioon.</value>
-  </data>
-        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
-    <value>Oikeellisuuden vahvistamisen jälkeen ilmoitus tallennetaan BDR_kirjekuorikansioon.</value>
-  </data>
-        <data name="hint_continue_envelope" xml:space="preserve">
-    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
-  </data>
-        <data name="span_or" xml:space="preserve">
-    <value> tai</value>
-  </data>
-        <data name="label_reopen_form" xml:space="preserve">
-    <value>Avaa lomake uudelleen</value>
-  </data>
-        <data name="label_previous_form" xml:space="preserve">
-    <value>Edellinen lomake</value>
-  </data>
-        <data name="label_next_form" xml:space="preserve">
-    <value>Seuraava lomake</value>
-  </data>
-        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
-    <value>Tallentaa tiedoston nykytilassaan BDR_kirjekuorikansioon ilman, että web_lomakkeesta poistutaan</value>
-  </data>
-        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
-    <value>Tallentaa tiedoston BDR_kirjekuorikansioon ja avaa kirjekuorisivun</value>
-  </data>
-        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
-    <value>Palaa BDR_kirjekuorisivulle tallentamatta</value>
-  </data>
-        <data name="label_print_preview" xml:space="preserve">
-    <value>Tulostuksen esikatselu</value>
-  </data>
-        <data name="label_run_qa" xml:space="preserve">
-    <value>Suorita automaattinen tarkistus</value>
-  </data>
-        <data name="value_table_3" xml:space="preserve">
-    <value>Taulukko 3: Kokonaistuotanto – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_4" xml:space="preserve">
-    <value>Taulukko 4: Tuotanto teollisuuden järkeistämisen yhteydessä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_5" xml:space="preserve">
-    <value>Taulukko 5: Kierrätys ja regenerointi tuottajien toimesta – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_6" xml:space="preserve">
-    <value>Taulukko 6: EU:n yrityksiltä vastaanotetut määrät (esim. ostot) – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="usetype_value_table_6" xml:space="preserve">
-    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
-  </data>
-        <data name="value_table_7" xml:space="preserve">
-    <value>Taulukko 7: Kokonaistuonti EU:n ulkopuolisista maista tai alueilta – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_8_non_negative" xml:space="preserve">
-    <value>Taulukko 8: Varastojen kokonaismäärä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
-    <value>Taulukko 8: Varastojen kokonaismäärä – Ilmoitetut varastot 1. tammikuuta eivät ole yhtä suuret kuin 31. joulukuuta. Miksi?</value>
-  </data>
-        <data name="value_table_9" xml:space="preserve">
-    <value>Taulukko 9: Tuottajien hallussa olevat varastot valittuihin käyttötarkoituksiin – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_10" xml:space="preserve">
-    <value>Taulukko 10: Saattaminen EU:n markkinoille raportointivuonna (myynti ym.) – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="usetype_value_table_10" xml:space="preserve">
-    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
-  </data>
-        <data name="value_table_11" xml:space="preserve">
-    <value>Taulukko 11: Vienti EU:n ulkopuolisiin maihin ja alueille – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_12_makeup" xml:space="preserve">
-    <value>Taulukko 12: Käyttö ilmoittajayrityksessä / Prosessireagenssikoostumus – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_12_emission" xml:space="preserve">
-    <value>Taulukko 12: Käyttö ilmoittajayrityksessä / Päästö – Arvon on oltava ei_negatiivinen luku ilman desimaaleja. 0 ei ole hyväksyttävä luku.</value>
-  </data>
-        <data name="value_table_13" xml:space="preserve">
-    <value>Taulukko 13: Käyttö ilmoittajayrityksessä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="value_table_14" xml:space="preserve">
-    <value>Taulukko 14: Hävittäminen – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
-  </data>
-        <data name="table_16_comments_incomplete_error" xml:space="preserve">
-    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
-  </data>
-        <data name="company_information" xml:space="preserve">
-    <value>Yrityksen tiedot</value>
-  </data>
-        <data name="transaction_info" xml:space="preserve">
-    <value>Ilmoitettavia toimia koskevat tiedot (vuosi, toimet)</value>
-  </data>
-        <data name="msg_fix_validation_errors" xml:space="preserve">
-    <value>Korjaa lomakkeen yläosassa näytetyt virheet ennen kuin poistut lomakkeesta.</value>
-  </data>
-        <data name="msg_fix_cert_errors" xml:space="preserve">
-    <value>Korjaa virheet ennen tietojen vahvistamista.</value>
-  </data>
-        <data name="msg_save_error" xml:space="preserve">
-    <value>Virhe tietojen tallennuksessa.</value>
-  </data>
-        <data name="msg_loading_error" xml:space="preserve">
-    <value>Virhe esiintymän tietojen latauksessa</value>
-  </data>
-        <data name="msg_missing_value" xml:space="preserve">
-    <value>Pakollinen arvo puuttuu.</value>
-  </data>
-        <data name="msg_solvent_usetype_warning" xml:space="preserve">
-    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
-  </data>
-        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
-    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
-  </data>
-        <data name="msg_table12_factor" xml:space="preserve">
-    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
-  </data>
-        <data name="form_validation" xml:space="preserve">
-    <value>Lomakkeen validointi</value>
-  </data>
-        <data name="hint_help" xml:space="preserve">
-    <value>Ohje</value>
-  </data>
-        <data name="msg_substance_alrady_added" xml:space="preserve">
-    <value>Aine on jo luettelossa.</value>
-  </data>
-        <data name="delete_in_progress" xml:space="preserve">
-    <value>Ainetta poistetaan...</value>
-  </data>
-        <data name="p_info_text" xml:space="preserve">
+  <data name="p_info_text" xml:space="preserve">
     <value>After certifying correctness the report will be stored in BDR's envelope. Continue with BDR envelope to finalise the submission by clicking "Submit to DG CLIMA/EEA" button.</value>
   </data>
-        <data name="msg_cannot_select_nil" xml:space="preserve">
+  <data name="btn_save" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="btn_saveAndClose" xml:space="preserve">
+    <value>Tallenna ja sulje</value>
+  </data>
+  <data name="btn_getXml" xml:space="preserve">
+    <value>Luo xml</value>
+  </data>
+  <data name="btn_backToEnvelope1" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="btn_backToEnvelope2" xml:space="preserve">
+    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
+  </data>
+  <data name="btn_page1" xml:space="preserve">
+    <value>Yritystä koskevat tiedot</value>
+  </data>
+  <data name="btn_page2" xml:space="preserve">
+    <value>Aineet</value>
+  </data>
+  <data name="btn_page999" xml:space="preserve">
+    <value>Taulukko |-|</value>
+  </data>
+  <data name="btn_page3" xml:space="preserve">
+    <value>Taulukko 3</value>
+  </data>
+  <data name="btn_page4" xml:space="preserve">
+    <value>Taulukko 4</value>
+  </data>
+  <data name="btn_page5" xml:space="preserve">
+    <value>Taulukko 5</value>
+  </data>
+  <data name="btn_page6" xml:space="preserve">
+    <value>Taulukko 6</value>
+  </data>
+  <data name="btn_page7" xml:space="preserve">
+    <value>Taulukko 7</value>
+  </data>
+  <data name="btn_page8" xml:space="preserve">
+    <value>Taulukko 8</value>
+  </data>
+  <data name="btn_page9" xml:space="preserve">
+    <value>Taulukko 9</value>
+  </data>
+  <data name="btn_page10" xml:space="preserve">
+    <value>Taulukko 10</value>
+  </data>
+  <data name="btn_page11" xml:space="preserve">
+    <value>Taulukko 11</value>
+  </data>
+  <data name="btn_page12a" xml:space="preserve">
+    <value>Taulukko 12</value>
+  </data>
+  <data name="btn_page12" xml:space="preserve">
+    <value>Taulukko 13</value>
+  </data>
+  <data name="btn_page13" xml:space="preserve">
+    <value>Taulukko 14</value>
+  </data>
+  <data name="btn_page14" xml:space="preserve">
+    <value>Tase</value>
+  </data>
+  <data name="btn_page15" xml:space="preserve">
+    <value>Huomautukset</value>
+  </data>
+  <data name="btn_page16" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="btn_page17" xml:space="preserve">
+    <value>Johdanto</value>
+  </data>
+  <data name="btn_confirm" xml:space="preserve">
+    <value>Vahvista</value>
+  </data>
+  <data name="btn_modify" xml:space="preserve">
+    <value>Muokkaa</value>
+  </data>
+  <data name="btn_yes" xml:space="preserve">
+    <value>Kyllä</value>
+  </data>
+  <data name="btn_no" xml:space="preserve">
+    <value>Ei</value>
+  </data>
+  <data name="p2_h2" xml:space="preserve">
+    <value>2. Aineiden määritelmä</value>
+  </data>
+  <data name="p2_formHelpText" xml:space="preserve">
+    <value>Lisää/poista ilmoitettavia aineita</value>
+  </data>
+  <data name="p2_substances_list" xml:space="preserve">
+    <value>Valitse aine</value>
+  </data>
+  <data name="p2_other_substance" xml:space="preserve">
+    <value>Muu aine</value>
+  </data>
+  <data name="p3_h2" xml:space="preserve">
+    <value>3. Kokonaistuotanto</value>
+  </data>
+  <data name="p3_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types and emissions linked to production in which case use a point to indicate decimal)</value>
+  </data>
+  <data name="p4_h2" xml:space="preserve">
+    <value>4. Tuotanto teollisuuden järkeistämisen yhteydessä</value>
+  </data>
+  <data name="p4_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
+  </data>
+  <data name="p4_undertaking" xml:space="preserve">
+    <value>Siirtävä yritys</value>
+  </data>
+  <data name="p4_use" xml:space="preserve">
+    <value>Käyttö</value>
+  </data>
+  <data name="p5_h2" xml:space="preserve">
+    <value>5. Kierrätys ja regenerointi tuottajien toimesta</value>
+  </data>
+  <data name="p5_th1" xml:space="preserve">
+    <value>Kierrätys ja regenerointi (kaikki käyttötarkoitukset EU:ssa tai sen ulkopuolella)</value>
+  </data>
+  <data name="p5_formHelpText" xml:space="preserve">
+    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä.)</value>
+  </data>
+  <data name="p5_recycled" xml:space="preserve">
+    <value>Kierrätetty määrä yhteensä</value>
+  </data>
+  <data name="p5_reclaimed" xml:space="preserve">
+    <value>Regeneroitu määrä yhteensä</value>
+  </data>
+  <data name="p6_h2" xml:space="preserve">
+    <value>6. EU:n yrityksiltä vastaanotetut määrät (esim. ostot)</value>
+  </data>
+  <data name="p6_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
+  </data>
+  <data name="p6_supplier" xml:space="preserve">
+    <value>Toimittaja</value>
+  </data>
+  <data name="p7_h2" xml:space="preserve">
+    <value>7. Vienti EU:n ulkopuolisista maista tai alueilta</value>
+  </data>
+  <data name="p7_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
+  </data>
+  <data name="p7_title1" xml:space="preserve">
+    <value>Tullimenettely</value>
+  </data>
+  <data name="p7_title2" xml:space="preserve">
+    <value>Lähtömaa</value>
+  </data>
+  <data name="p8_h2" xml:space="preserve">
+    <value>8. Varastojen kokonaismäärä</value>
+  </data>
+  <data name="p8_formHelpText" xml:space="preserve">
+    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
+  </data>
+  <data name="p8_label_CommentText" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
+  </data>
+  <data name="p8_Total_stocks" xml:space="preserve">
+    <value>Varastojen kokonaismäärä raportointivuoden alussa / lopussa</value>
+  </data>
+  <data name="p8_total_january" xml:space="preserve">
+    <value>Kokonaismäärä 1. tammikuuta</value>
+  </data>
+  <data name="p8_total_december" xml:space="preserve">
+    <value>Kokonaismäärä 31. joulukuuta</value>
+  </data>
+  <data name="p8_Stocks_consumed" xml:space="preserve">
+    <value>Kulutetut varastot</value>
+  </data>
+  <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+    <value> _kohdan arvon olisi oltava yhtä suuri kuin</value>
+  </data>
+  <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+    <value> _kohdan arvon edelliseltä vuodelta. Jos määrät eivät ole yhtä suuret, tarkista tammikuun 1. päivän varastotiedot tai esitä selvitys tilanteesta.</value>
+  </data>
+  <data name="p8_1January" xml:space="preserve">
+    <value>"varastot 1. tammikuuta"</value>
+  </data>
+  <data name="p8_31December" xml:space="preserve">
+    <value>"varastot 31. joulukuuta"</value>
+  </data>
+  <data name="p8_prevyear_stocks_value" xml:space="preserve">
+    <value>Määrä kohdassa "Varastot 31. joulukuuta" (edellinen raportointivuosi) =</value>
+  </data>
+  <data name="p8_thisyear_stocks_value" xml:space="preserve">
+    <value>Määrä kohdassa "Varastot 1. tammikuuta" =</value>
+  </data>
+  <data name="p8_description_hint" xml:space="preserve">
+    <value>Kohtaa pääsee muokkaamaan napsauttamalla sitä.</value>
+  </data>
+  <data name="p9_h2" xml:space="preserve">
+    <value>9. Tuottajien hallussa olevat varastot valittuihin käyttötarkoituksiin</value>
+  </data>
+  <data name="p9_formHelpText" xml:space="preserve">
+    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
+  </data>
+  <data name="p9_Stocks_reported" xml:space="preserve">
+    <value>Taulukossa 8 ilmoitetut varastot, jotka ovat syntyneet tuotannossa raportointivuonna:</value>
+  </data>
+  <data name="p9_total_december" xml:space="preserve">
+    <value>Kokonaismäärä 31. joulukuuta</value>
+  </data>
+  <data name="p10_h2" xml:space="preserve">
+    <value>10. Saattaminen EU:n markkinoille raportointivuonna (myynti ym.)</value>
+  </data>
+  <data name="p10_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
+  </data>
+  <data name="p10_recipient" xml:space="preserve">
+    <value>Vastaanottaja</value>
+  </data>
+  <data name="p10_total_sales" xml:space="preserve">
+    <value>Myynnin kokonaismäärä (myynti EU:hun)</value>
+  </data>
+  <data name="p11_h2" xml:space="preserve">
+    <value>11. Vienti EU:n ulkopuolisiin maihin ja alueille</value>
+  </data>
+  <data name="p11_destination_country" xml:space="preserve">
+    <value>Määrämaa</value>
+  </data>
+  <data name="p11_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
+  </data>
+  <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+  <data name="p12_h2" xml:space="preserve">
+    <value>12. Käyttö raaka_aineena ja käyttö prosessireagensseina ilmoittajayrityksessä</value>
+  </data>
+  <data name="p12_formHelpText" xml:space="preserve">
+    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
+  </data>
+  <data name="p12_protcesses" xml:space="preserve">
+    <value>Prosessit</value>
+  </data>
+  <data name="p12_description_hint" xml:space="preserve">
+    <value>Kohtaa pääsee muokkaamaan napsauttamalla sitä.</value>
+  </data>
+  <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+    <value>Seuraavan raportointivuoden arvio</value>
+  </data>
+  <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+    <value>Seuraavan raportointivuoden arvio</value>
+  </data>
+  <data name="p12_emissions_description" xml:space="preserve">
+    <value>Päästöarvoja koskeva kommentti</value>
+  </data>
+  <data name="p12_makeup_description" xml:space="preserve">
+    <value>Prosessireagenssikoostumusarvoja koskeva kommentti</value>
+  </data>
+  <data name="p12_restrictions_of_EC" xml:space="preserve">
+    <value>EY:n rajoitukset</value>
+  </data>
+  <data name="p12_makeup" xml:space="preserve">
+    <value>Prosessireagenssikoostumus</value>
+  </data>
+  <data name="p12_emission" xml:space="preserve">
+    <value>Päästö</value>
+  </data>
+  <data name="p12_containment" xml:space="preserve">
+    <value>Containment technologies used to minimise emissions(if applicable)</value>
+  </data>
+  <data name="p13_h2" xml:space="preserve">
+    <value>14. Yrityksen laitoksessa hävitetyt määrät</value>
+  </data>
+  <data name="p13_formHelpText" xml:space="preserve">
+    <value>Ilmoita ainoastaan yrityksen omassa laitoksessa hävitetyt määrät. Muualle hävitettäväksi lähetetyt määrät on ilmoitettava taulukossa 10.</value>
+  </data>
+  <data name="p13_formHelpText2" xml:space="preserve">
+    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
+  </data>
+  <data name="p13_destruction" xml:space="preserve">
+    <value>Tekninen hävittämismenetelmä</value>
+  </data>
+  <data name="p13_destruction_technology" xml:space="preserve">
+    <value>Tekninen hävittämismenetelmä</value>
+  </data>
+  <data name="p13_label_textarea_comment" xml:space="preserve">
+    <value>Mahdolliset lisäkommentit ja selvitykset käytöstä raaka_aineena ja prosessireagensseina</value>
+  </data>
+  <data name="p12a_warning" xml:space="preserve">
+    <value>Table 13 is no longer applicable</value>
+  </data>
+  <data name="p12a_h2" xml:space="preserve">
+    <value>13. Käyttö ilmoittajayrityksessä muihin tarkoituksiin kuin raaka_aineina tai prosessireagensseina</value>
+  </data>
+  <data name="p12a_formHelpText" xml:space="preserve">
+    <value>(Määrät ilmoitetaan kilogrammoina ilman pilkkuja, pisteitä tai välilyöntejä. Ilmoita muut kuin käyttämättömät materiaalit erikseen.)</value>
+  </data>
+  <data name="p16_h2" xml:space="preserve">
+    <value>Vahvista oikeellisuus</value>
+  </data>
+  <data name="p16_success" xml:space="preserve">
+    <value>Ilmoitus on lähetetty</value>
+  </data>
+  <data name="p16_submitted_text" xml:space="preserve">
+    <value>Ilmoitetut tiedot on tallennettu BDR_kirjekuorikansioon. Palaa kansioon ja suorita automaattinen tarkistus ennen ilmoituksen lähettämistä.</value>
+  </data>
+  <data name="p16_comment" xml:space="preserve">
+    <value>Mahdolliset lisäkommentit ja selvitykset ilmoitetuista tiedoista</value>
+  </data>
+  <data name="p17_h2" xml:space="preserve">
+    <value>Johdanto</value>
+  </data>
+  <data name="p17_introtext_1" xml:space="preserve">
+    <value>Tämä lomake on tarkoitettu</value>
+  </data>
+  <data name="p17_producers" xml:space="preserve">
+    <value>valvottavien aineiden tuottajille</value>
+  </data>
+  <data name="p17_producers_text" xml:space="preserve">
+    <value>;</value>
+  </data>
+  <data name="p17_importers" xml:space="preserve">
+    <value>valvottavien ja uusien aineiden tuojille,</value>
+  </data>
+  <data name="p17_importers_text" xml:space="preserve">
+    <value>myös hävitettäväksi tarkoitetun tuonnin tapauksessa;</value>
+  </data>
+  <data name="p17_exporters" xml:space="preserve">
+    <value>valvottavien ja uusien aineiden viejille</value>
+  </data>
+  <data name="p17_exporters_text" xml:space="preserve">
+    <value>;</value>
+  </data>
+  <data name="p17_dest" xml:space="preserve">
+    <value>valvottavien aineiden hävittämislaitoksille</value>
+  </data>
+  <data name="p17_dest_text" xml:space="preserve">
+    <value>;</value>
+  </data>
+  <data name="p17_fdstpau" xml:space="preserve">
+    <value>valvottavia aineita raaka_aineina ja/tai prosessireagensseina käyttäville</value>
+  </data>
+  <data name="p17_fdstpau_text" xml:space="preserve">
+    <value>.</value>
+  </data>
+  <data name="p17_introtext_2" xml:space="preserve">
+    <value>Tällä lomakkeella ilmoitetaan tiedot kunkin aineen tuotannosta, myynnistä, tuonnista, varastoista, viennistä, käytöstä ja hävittämisestä sen mukaan, mitkä toimet täyttäjä valitsee. Ainoastaan järjestelmän tuottamat taulukot on täytettävä.</value>
+  </data>
+  <data name="p17_introtext_3" xml:space="preserve">
+    <value>Käytettävät lyhenteet ja määritelmät esitetään otsoniasetuksessa:</value>
+  </data>
+  <data name="p17_introtext_4" xml:space="preserve">
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
+  </data>
+  <data name="p17_introtext_5" xml:space="preserve">
+    <value>Ennen lomakkeen täyttämistä tutustu verkkosivuillamme olevaan täyttöoppaaseen:</value>
+  </data>
+  <data name="p17_introtext_6" xml:space="preserve">
+    <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
+  </data>
+  <data name="p_first_select_use" xml:space="preserve">
+    <value>Valitse käyttötarkoitus napsauttamalla "Lisää" _painiketta.</value>
+  </data>
+  <data name="p_first_select_process" xml:space="preserve">
+    <value>Valitse prosessi napsauttamalla "Lisää" _painiketta.</value>
+  </data>
+  <data name="p_first_select_destruction" xml:space="preserve">
+    <value>Valitse hävittäminen napsauttamalla "Lisää" _painiketta.</value>
+  </data>
+  <data name="no_err" xml:space="preserve">
+    <value>Ei havaittuja virheitä</value>
+  </data>
+  <data name="err_numberField" xml:space="preserve">
+    <value>Luvun on oltava ei_negatiivinen kokonaisluku</value>
+  </data>
+  <data name="err_numberFieldNonNeg" xml:space="preserve">
+    <value>Ei_negatiivinen kokonaisluku</value>
+  </data>
+  <data name="err_removeRow" xml:space="preserve">
+    <value>Ennen rivin poistoa on poistettava ilmoitetut arvot.</value>
+  </data>
+  <data name="alert_without_decimal_digits" xml:space="preserve">
+    <value>Huom. Määrä on ilmoitettava kokonaislukuna ilman desimaaleja. Älä käytä pilkkuja, pisteitä tai välilyöntejä.</value>
+  </data>
+  <data name="alert_non_negative_without_decimal" xml:space="preserve">
+    <value>Huom. Määrä on ilmoitettava ei_negatiivisena kokonaislukuna ilman desimaaleja. Älä käytä pilkkuja, pisteitä tai välilyöntejä. Päästöt_kenttä: 0 ei ole hyväksyttävä luku.</value>
+  </data>
+  <data name="alert_non_negative_figure" xml:space="preserve">
+    <value>Huom. Arvon on oltava ei_negatiivinen luku.</value>
+  </data>
+  <data name="alert_should_be_figure" xml:space="preserve">
+    <value>Huom. Arvon on oltava numero.</value>
+  </data>
+  <data name="alert_contains_more_digits" xml:space="preserve">
+    <value>Huom. Annetussa arvossa on sallittua enemmän desimaaleja. Määrät voidaan ilmoittaa enintään kolmen desimaalin tarkkuudella.</value>
+  </data>
+  <data name="context_lable_confirmed" xml:space="preserve">
+    <value>Vahvistettu</value>
+  </data>
+  <data name="context_lable_modified" xml:space="preserve">
+    <value>Muokattu</value>
+  </data>
+  <data name="context_lable_confirm_or_modify" xml:space="preserve">
+    <value>Vahvista tai muokkaa</value>
+  </data>
+  <data name="vat_missing" xml:space="preserve">
+    <value>VAT Code is missing. Please update the company info.</value>
+  </data>
+  <data name="customprocedure_free_circulation" xml:space="preserve">
+    <value>Vapaa liikkuvuus</value>
+  </data>
+  <data name="customprocedure_re_export" xml:space="preserve">
+    <value>Jälleenvienti</value>
+  </data>
+  <data name="customprocedure_re_import" xml:space="preserve">
+    <value>Jälleentuonti</value>
+  </data>
+  <data name="customprocedure_transit" xml:space="preserve">
+    <value>Passitus</value>
+  </data>
+  <data name="label_content_saved" xml:space="preserve">
+    <value>Sisältö tallennettu:</value>
+  </data>
+  <data name="labe_save_failed" xml:space="preserve">
+    <value>Tallennus epäonnistui:</value>
+  </data>
+  <data name="span_language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="label_validation_errors" xml:space="preserve">
+    <value>Lomakkeen validointivirhe</value>
+  </data>
+  <data name="label_hide" xml:space="preserve">
+    <value>Piilota</value>
+  </data>
+  <data name="label_complete_info" xml:space="preserve">
+    <value>Yrityksen tiedot valmiit</value>
+  </data>
+  <data name="label_edit_info" xml:space="preserve">
+    <value>Muokkaa yrityksen tietoja</value>
+  </data>
+  <data name="label_substances" xml:space="preserve">
+    <value>Aineet</value>
+  </data>
+  <data name="label_substance" xml:space="preserve">
+    <value>Aine</value>
+  </data>
+  <data name="hint_delete_substance" xml:space="preserve">
+    <value>Poista valittu aine</value>
+  </data>
+  <data name="label_add" xml:space="preserve">
+    <value>Lisää</value>
+  </data>
+  <data name="alert_already_added" xml:space="preserve">
+    <value>Aine on jo luettelossa.</value>
+  </data>
+  <data name="hint_insert_other" xml:space="preserve">
+    <value>Lisää muu aine</value>
+  </data>
+  <data name="label_add_other" xml:space="preserve">
+    <value>Lisää muu</value>
+  </data>
+  <data name="label_delete_subs" xml:space="preserve">
+    <value>Poista aine</value>
+  </data>
+  <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+    <value>Aine on poistettu.</value>
+  </data>
+  <data name="label_ok" xml:space="preserve">
+    <value> OK</value>
+  </data>
+  <data name="div_deleting_in_progress" xml:space="preserve">
+    <value>Ainetta poistetaan...</value>
+  </data>
+  <data name="span_selected_subs_is" xml:space="preserve">
+    <value>Haluatko varmasti poistaa valitun aineen kaikista lomakkeista? Valittu aine on:</value>
+  </data>
+  <data name="label_delete" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="label_cancle" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="label_inportant" xml:space="preserve">
+    <value>Huom!</value>
+  </data>
+  <data name="span_remove_subs" xml:space="preserve">
+    <value>Haluat poistaa seuraavan aineen:</value>
+  </data>
+  <data name="span_delete_values" xml:space="preserve">
+    <value>. Ennen tätä on poistettava lomakkeissa jo ilmoitetut arvot:</value>
+  </data>
+  <data name="hint_delete_selected" xml:space="preserve">
+    <value>Poista valitut</value>
+  </data>
+  <data name="label_add_row" xml:space="preserve">
+    <value>Lisää uusi rivi</value>
+  </data>
+  <data name="label_other" xml:space="preserve">
+    <value>Muu</value>
+  </data>
+  <data name="td_strong_make_up" xml:space="preserve">
+    <value>Prosessireagenssikoostumus</value>
+  </data>
+  <data name="td_estimation_next_year" xml:space="preserve">
+    <value>Seuraavan vuoden arvio</value>
+  </data>
+  <data name="td_strong_emission" xml:space="preserve">
+    <value>Päästö</value>
+  </data>
+  <data name="label_certify_correctness" xml:space="preserve">
+    <value>Vahvista oikeellisuus</value>
+  </data>
+  <data name="hint_save_envelope" xml:space="preserve">
+    <value>Tiedot vahvistetaan ja tallennetaan BDR_kirjekuorikansioon.</value>
+  </data>
+  <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+    <value>Oikeellisuuden vahvistamisen jälkeen ilmoitus tallennetaan BDR_kirjekuorikansioon.</value>
+  </data>
+  <data name="hint_continue_envelope" xml:space="preserve">
+    <value>Jatka BDR_kirjekuorikansion käsittelyä</value>
+  </data>
+  <data name="span_or" xml:space="preserve">
+    <value> tai</value>
+  </data>
+  <data name="label_reopen_form" xml:space="preserve">
+    <value>Avaa lomake uudelleen</value>
+  </data>
+  <data name="label_previous_form" xml:space="preserve">
+    <value>Edellinen lomake</value>
+  </data>
+  <data name="label_next_form" xml:space="preserve">
+    <value>Seuraava lomake</value>
+  </data>
+  <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+    <value>Tallentaa tiedoston nykytilassaan BDR_kirjekuorikansioon ilman, että web_lomakkeesta poistutaan</value>
+  </data>
+  <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+    <value>Tallentaa tiedoston BDR_kirjekuorikansioon ja avaa kirjekuorisivun</value>
+  </data>
+  <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+    <value>Palaa BDR_kirjekuorisivulle tallentamatta</value>
+  </data>
+  <data name="label_print_preview" xml:space="preserve">
+    <value>Tulostuksen esikatselu</value>
+  </data>
+  <data name="label_run_qa" xml:space="preserve">
+    <value>Suorita automaattinen tarkistus</value>
+  </data>
+  <data name="value_table_3" xml:space="preserve">
+    <value>Taulukko 3: Kokonaistuotanto – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_4" xml:space="preserve">
+    <value>Taulukko 4: Tuotanto teollisuuden järkeistämisen yhteydessä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_5" xml:space="preserve">
+    <value>Taulukko 5: Kierrätys ja regenerointi tuottajien toimesta – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_6" xml:space="preserve">
+    <value>Taulukko 6: EU:n yrityksiltä vastaanotetut määrät (esim. ostot) – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="usetype_value_table_6" xml:space="preserve">
+    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+  <data name="value_table_7" xml:space="preserve">
+    <value>Taulukko 7: Kokonaistuonti EU:n ulkopuolisista maista tai alueilta – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_8_non_negative" xml:space="preserve">
+    <value>Taulukko 8: Varastojen kokonaismäärä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+    <value>Taulukko 8: Varastojen kokonaismäärä – Ilmoitetut varastot 1. tammikuuta eivät ole yhtä suuret kuin 31. joulukuuta. Miksi?</value>
+  </data>
+  <data name="value_table_9" xml:space="preserve">
+    <value>Taulukko 9: Tuottajien hallussa olevat varastot valittuihin käyttötarkoituksiin – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_10" xml:space="preserve">
+    <value>Taulukko 10: Saattaminen EU:n markkinoille raportointivuonna (myynti ym.) – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="usetype_value_table_10" xml:space="preserve">
+    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+  <data name="value_table_11" xml:space="preserve">
+    <value>Taulukko 11: Vienti EU:n ulkopuolisiin maihin ja alueille – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_12_makeup" xml:space="preserve">
+    <value>Taulukko 12: Käyttö ilmoittajayrityksessä / Prosessireagenssikoostumus – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_12_emission" xml:space="preserve">
+    <value>Taulukko 12: Käyttö ilmoittajayrityksessä / Päästö – Arvon on oltava ei_negatiivinen luku ilman desimaaleja. 0 ei ole hyväksyttävä luku.</value>
+  </data>
+  <data name="value_table_13" xml:space="preserve">
+    <value>Taulukko 13: Käyttö ilmoittajayrityksessä – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="value_table_14" xml:space="preserve">
+    <value>Taulukko 14: Hävittäminen – Arvon on oltava ei_negatiivinen luku ilman desimaaleja.</value>
+  </data>
+  <data name="table_16_comments_incomplete_error" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
+  <data name="company_information" xml:space="preserve">
+    <value>Yrityksen tiedot</value>
+  </data>
+  <data name="transaction_info" xml:space="preserve">
+    <value>Ilmoitettavia toimia koskevat tiedot (vuosi, toimet)</value>
+  </data>
+  <data name="msg_fix_validation_errors" xml:space="preserve">
+    <value>Korjaa lomakkeen yläosassa näytetyt virheet ennen kuin poistut lomakkeesta.</value>
+  </data>
+  <data name="msg_fix_cert_errors" xml:space="preserve">
+    <value>Korjaa virheet ennen tietojen vahvistamista.</value>
+  </data>
+  <data name="msg_save_error" xml:space="preserve">
+    <value>Virhe tietojen tallennuksessa.</value>
+  </data>
+  <data name="msg_loading_error" xml:space="preserve">
+    <value>Virhe esiintymän tietojen latauksessa</value>
+  </data>
+  <data name="msg_missing_value" xml:space="preserve">
+    <value>Pakollinen arvo puuttuu.</value>
+  </data>
+  <data name="msg_solvent_usetype_warning" xml:space="preserve">
+    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+  </data>
+  <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
+  <data name="msg_table12_factor" xml:space="preserve">
+    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+  </data>
+  <data name="form_validation" xml:space="preserve">
+    <value>Lomakkeen validointi</value>
+  </data>
+  <data name="hint_help" xml:space="preserve">
+    <value>Ohje</value>
+  </data>
+  <data name="msg_substance_alrady_added" xml:space="preserve">
+    <value>Aine on jo luettelossa.</value>
+  </data>
+  <data name="delete_in_progress" xml:space="preserve">
+    <value>Ainetta poistetaan...</value>
+  </data>
+  <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>
-        <data name="msg_activity_or_nil" xml:space="preserve">
+  <data name="msg_activity_or_nil" xml:space="preserve">
     <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
   </data>
-        <data name="msg_sub_cannot_empty" xml:space="preserve">
+  <data name="msg_sub_cannot_empty" xml:space="preserve">
     <value>The substance code cannot be empty.</value>
-  </data>
-        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
 </root>

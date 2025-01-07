@@ -2356,7 +2356,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to (all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals).
+        ///   Looks up a localized string similar to (all quantities to be provided in kilograms, except for laboratory use types and emissions linked to production in which case use a point to indicate decimal).
         /// </summary>
         public static string p3_formHelpText {
             get {

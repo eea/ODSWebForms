@@ -118,823 +118,816 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Údaje o společnosti nelze dokončit. Rok transakce musí být celé číslo mezi rokem 2007 a aktuálním rokem, za nějž se zpráva podává.</value>
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
-        <data name="h1" xml:space="preserve">
+  <data name="h1" xml:space="preserve">
     <value>Zpráva – Látky poškozující ozonovou vrstvu</value>
   </data>
-        <data name="h_language" xml:space="preserve">
+  <data name="h_language" xml:space="preserve">
     <value>Language:</value>
   </data>
-        <data name="total" xml:space="preserve">
+  <data name="total" xml:space="preserve">
     <value>Celkem</value>
   </data>
-        <data name="usetype" xml:space="preserve">
+  <data name="usetype" xml:space="preserve">
     <value>Typ použití</value>
   </data>
-        <data name="comments" xml:space="preserve">
+  <data name="comments" xml:space="preserve">
     <value>Připomínky</value>
   </data>
-        <data name="comments_heding" xml:space="preserve">
+  <data name="comments_heding" xml:space="preserve">
     <value>V případě, že se vyskytne chyba, připojte vysvětlení zde.</value>
   </data>
-        <data name="p_nostocks" xml:space="preserve">
+  <data name="p_nostocks" xml:space="preserve">
     <value>žádné zásoby</value>
   </data>
-        <data name="explanation" xml:space="preserve">
+  <data name="explanation" xml:space="preserve">
     <value>V případě, že se vyskytne chyba, připojte vysvětlení zde.</value>
   </data>
-        <data name="p1_h2" xml:space="preserve">
+  <data name="p1_h2" xml:space="preserve">
     <value>Informace o společnosti</value>
   </data>
-        <data name="companyId" xml:space="preserve">
+  <data name="companyId" xml:space="preserve">
     <value>ID společnosti</value>
   </data>
-        <data name="selectCompany" xml:space="preserve">
+  <data name="selectCompany" xml:space="preserve">
     <value>Vyberte společnost</value>
   </data>
-        <data name="companyName" xml:space="preserve">
+  <data name="companyName" xml:space="preserve">
     <value>Název společnosti</value>
   </data>
-        <data name="companyAddress" xml:space="preserve">
+  <data name="companyAddress" xml:space="preserve">
     <value>Adresa společnosti</value>
   </data>
-        <data name="postalCode" xml:space="preserve">
+  <data name="postalCode" xml:space="preserve">
     <value>PSČ</value>
   </data>
-        <data name="country" xml:space="preserve">
+  <data name="country" xml:space="preserve">
     <value>Země</value>
   </data>
-        <data name="city" xml:space="preserve">
+  <data name="city" xml:space="preserve">
     <value>Město/obec</value>
   </data>
-        <data name="p_EoriCode" xml:space="preserve">
+  <data name="p_EoriCode" xml:space="preserve">
     <value>Kód EORI:</value>
   </data>
-        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+  <data name="p_EoriCode_helpText_title" xml:space="preserve">
     <value>Registrační a identifikační číslo hospodářských subjektů (EORI)</value>
   </data>
-        <data name="p_EoriCode_helpText" xml:space="preserve">
+  <data name="p_EoriCode_helpText" xml:space="preserve">
     <value>Číslo EORI musejí mít všechny hospodářské subjekty usazené v EU. Pokud číslo EORI neznáte, obraťte se na vaše pracovníky logistiky (příjem a odesílání zboží), kteří se věnují celním záležitostem.</value>
   </data>
-        <data name="p_EoriCode_message" xml:space="preserve">
+  <data name="p_EoriCode_message" xml:space="preserve">
     <value>Chcete_li zadávat údaje o činnosti související s dovozem či vývozem, je třeba zadat kód EORI.</value>
   </data>
-        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk" xml:space="preserve">
     <value>Pokud potřebujete další informace, obraťte se na</value>
   </data>
-        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
     <value> asistenční službu BDR.</value>
   </data>
-        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+  <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
     <value>Pro společnosti, které vykazují činnosti související s dovozem či vývozem, je uvedení kódu EORI povinné. Zkontrolujte prosím údaje o vaší společnosti.</value>
   </data>
-        <data name="p_more_details" xml:space="preserve">
+  <data name="p_more_details" xml:space="preserve">
     <value>Další podrobnosti</value>
   </data>
-        <data name="p_VatCode" xml:space="preserve">
+  <data name="p_VatCode" xml:space="preserve">
     <value>DIČ:</value>
   </data>
-        <data name="p_Close_btn" xml:space="preserve">
+  <data name="p_Close_btn" xml:space="preserve">
     <value>Zavřít</value>
   </data>
-        <data name="p_complete_company_info_btn" xml:space="preserve">
+  <data name="p_complete_company_info_btn" xml:space="preserve">
     <value>Potvrzení údajů o transakcích (rok, činnosti)</value>
   </data>
-        <data name="p_complete_company_info_text" xml:space="preserve">
+  <data name="p_complete_company_info_text" xml:space="preserve">
     <value>Chcete_li potvrdit údaje o transakcích, musíte nejdřív potvrdit informace o vaší společnosti.</value>
   </data>
-        <data name="contactPerson" xml:space="preserve">
+  <data name="contactPerson" xml:space="preserve">
     <value>Kontaktní osoba</value>
   </data>
-        <data name="phoneNumber" xml:space="preserve">
+  <data name="phoneNumber" xml:space="preserve">
     <value>Telefonní číslo</value>
   </data>
-        <data name="faxNumber" xml:space="preserve">
+  <data name="faxNumber" xml:space="preserve">
     <value>Číslo faxu</value>
   </data>
-        <data name="emailAddress" xml:space="preserve">
+  <data name="emailAddress" xml:space="preserve">
     <value>E_mailová adresa</value>
   </data>
-        <data name="transactionYear" xml:space="preserve">
+  <data name="transactionYear" xml:space="preserve">
     <value>Rok transakce</value>
   </data>
-        <data name="transactionYear_hint" xml:space="preserve">
+  <data name="transactionYear_hint" xml:space="preserve">
     <value>(rok, na který se tato zpráva vztahuje):</value>
   </data>
-        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+  <data name="alert_generalInfo_transactionYear" xml:space="preserve">
     <value>2007 &lt;= ROK &lt;= </value>
   </data>
-        <data name="dateOfSubmission" xml:space="preserve">
+  <data name="dateOfSubmission" xml:space="preserve">
     <value>Datum předložení</value>
   </data>
-        <data name="sub_transactions" xml:space="preserve">
+  <data name="sub_transactions" xml:space="preserve">
     <value>Transakce s látkami poškozujícími ozonovou vrstvu</value>
   </data>
-        <data name="producion" xml:space="preserve">
+  <data name="producion" xml:space="preserve">
     <value>Výroba</value>
   </data>
-        <data name="import" xml:space="preserve">
+  <data name="import" xml:space="preserve">
     <value>Dovoz</value>
   </data>
-        <data name="export" xml:space="preserve">
+  <data name="export" xml:space="preserve">
     <value>Vývoz</value>
   </data>
-        <data name="noreporting" xml:space="preserve">
+  <data name="noreporting" xml:space="preserve">
     <value>Povinnost podání zprávy nevznikla (nulová zpráva)</value>
   </data>
-        <data name="noreporting_text" xml:space="preserve">
+  <data name="noreporting_text" xml:space="preserve">
     <value>* Za tento rok neproběhla žádná činnost nebo pouze činnost související s dovozem či vývozem výrobků nebo zařízení obsahujících nebo využívajících látky poškozující ozonovou vrstvu.</value>
   </data>
-        <data name="destruction" xml:space="preserve">
+  <data name="destruction" xml:space="preserve">
     <value>Zničení</value>
   </data>
-        <data name="Feedstock" xml:space="preserve">
+  <data name="Feedstock" xml:space="preserve">
     <value>Použito jako vstupní suroviny</value>
   </data>
-        <data name="ProcessAgent" xml:space="preserve">
+  <data name="ProcessAgent" xml:space="preserve">
     <value>Použito jako technologické činidlo</value>
   </data>
-        <data name="p1_modify" xml:space="preserve">
+  <data name="p1_modify" xml:space="preserve">
     <value>Vyplňování zprávy bude v této fázi ukončeno. Budete přesměrováni na jinou stránku, kde se zadávají informace o vaší společnosti. Chcete skutečně změnit informace o vaší měnit společnosti?</value>
   </data>
-        <data name="p1_usertext1" xml:space="preserve">
+  <data name="p1_usertext1" xml:space="preserve">
     <value>1. Podnik podávající zprávu</value>
   </data>
-        <data name="p1_usertext2" xml:space="preserve">
+  <data name="p1_usertext2" xml:space="preserve">
     <value>Neuvádějte žádné údaje o jiných právních subjektech,než které jsou uvedeny níže (například o dceřiných nebo sesterských společnostech). Každý právní subjekt musí vyplnit vlastní formulář.</value>
   </data>
-        <data name="p1_certify" xml:space="preserve">
+  <data name="p1_certify" xml:space="preserve">
     <value>Potvrzuji, že jsem odpovědným zástupcem této společnosti a že jsem osobně zkontroloval informace uvedené v tomto dokumentu a ve všech přiložených dokumentech a že jsem s uvedenými informacemi obeznámen. Podle mého nejlepšího vědomí jsou všechny předložené informace pravdivé, správné a úplné.</value>
   </data>
-        <data name="p_certified_h2" xml:space="preserve">
+  <data name="p_certified_h2" xml:space="preserve">
     <value>Zpráva byla potvrzena</value>
   </data>
-        <data name="p_certified_text" xml:space="preserve">
+  <data name="p_certified_text" xml:space="preserve">
     <value>Zpráva byla potvrzena a úspěšně uložena do složky BDR. Pokračujte ve složce BDR – před odesláním nechte zprávu zkontrolovat automatickou kontrolou chyb. Chcete_li se vrátit k rozpracované zprávě, klikněte na „Pokračovat ve vyplňování formuláře“.</value>
   </data>
-        <data name="p_note1" xml:space="preserve">
+  <data name="p_note1" xml:space="preserve">
     <value>Důležité:</value>
   </data>
-        <data name="p_note2" xml:space="preserve">
+  <data name="p_note2" xml:space="preserve">
     <value>Před kliknutím na „Potvrdit“ ověřte správnost všech údajů na této straně. Poté již nebude množné údaje o vaší společnosti měnit.</value>
   </data>
-        <data name="p_note3" xml:space="preserve">
+  <data name="p_note3" xml:space="preserve">
     <value>Pokud nyní potřebujete zadané údaje změnit, klikněte na „Upravit“. Po provedení oprav informace můžete pokračovat v dotazníku ve složce BDR.</value>
   </data>
-        <data name="p_info_text" xml:space="preserve">
+  <data name="p_info_text" xml:space="preserve">
     <value> Po potvrzení správnosti bude zpráva uložena do složky BDR. Pokračovat ve složce BDR – odeslání dokončíte kliknutím na tlačítko „Odeslat GŘ CLIMA/EHP“.</value>
   </data>
-        <data name="btn_save" xml:space="preserve">
+  <data name="btn_save" xml:space="preserve">
     <value>Uložit</value>
   </data>
-        <data name="btn_saveAndClose" xml:space="preserve">
+  <data name="btn_saveAndClose" xml:space="preserve">
     <value>Uložit a zavřít</value>
   </data>
-        <data name="btn_getXml" xml:space="preserve">
+  <data name="btn_getXml" xml:space="preserve">
     <value>Vygenerovat XML</value>
   </data>
-        <data name="btn_backToEnvelope1" xml:space="preserve">
+  <data name="btn_backToEnvelope1" xml:space="preserve">
     <value>Zrušit</value>
   </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
+  <data name="btn_backToEnvelope2" xml:space="preserve">
     <value>Pokračovat ve složce BDR</value>
   </data>
-        <data name="btn_page1" xml:space="preserve">
+  <data name="btn_page1" xml:space="preserve">
     <value>Údaje o společnosti</value>
   </data>
-
-        <data name="btn_page2" xml:space="preserve">
+  <data name="btn_page2" xml:space="preserve">
     <value>Látky</value>
   </data>
-          <data name="btn_page999" xml:space="preserve">
+  <data name="btn_page999" xml:space="preserve">
     <value>Tabulka |-|</value>
   </data>
-        <data name="btn_page3" xml:space="preserve">
+  <data name="btn_page3" xml:space="preserve">
     <value>Tabulka 3</value>
   </data>
-        <data name="btn_page4" xml:space="preserve">
+  <data name="btn_page4" xml:space="preserve">
     <value>Tabulka 4</value>
   </data>
-        <data name="btn_page5" xml:space="preserve">
+  <data name="btn_page5" xml:space="preserve">
     <value>Tabulka 5</value>
   </data>
-        <data name="btn_page6" xml:space="preserve">
+  <data name="btn_page6" xml:space="preserve">
     <value>Tabulka 6</value>
   </data>
-        <data name="btn_page7" xml:space="preserve">
+  <data name="btn_page7" xml:space="preserve">
     <value>Tabulka 7</value>
   </data>
-        <data name="btn_page8" xml:space="preserve">
+  <data name="btn_page8" xml:space="preserve">
     <value>Tabulka 8</value>
   </data>
-        <data name="btn_page9" xml:space="preserve">
+  <data name="btn_page9" xml:space="preserve">
     <value>Tabulka 9</value>
   </data>
-        <data name="btn_page10" xml:space="preserve">
+  <data name="btn_page10" xml:space="preserve">
     <value>Tabulka 10</value>
   </data>
-        <data name="btn_page11" xml:space="preserve">
+  <data name="btn_page11" xml:space="preserve">
     <value>Tabulka 11</value>
   </data>
-        <data name="btn_page12a" xml:space="preserve">
+  <data name="btn_page12a" xml:space="preserve">
     <value>Tabulka 12</value>
   </data>
-        <data name="btn_page12" xml:space="preserve">
+  <data name="btn_page12" xml:space="preserve">
     <value>Tabulka 13</value>
   </data>
-        <data name="btn_page13" xml:space="preserve">
+  <data name="btn_page13" xml:space="preserve">
     <value>Tabulka 14</value>
   </data>
-        <data name="btn_page14" xml:space="preserve">
+  <data name="btn_page14" xml:space="preserve">
     <value>Účetnictví</value>
   </data>
-        <data name="btn_page15" xml:space="preserve">
+  <data name="btn_page15" xml:space="preserve">
     <value>Připomínky</value>
   </data>
-        <data name="btn_page16" xml:space="preserve">
+  <data name="btn_page16" xml:space="preserve">
     <value>Dokončit</value>
   </data>
-        <data name="btn_page17" xml:space="preserve">
+  <data name="btn_page17" xml:space="preserve">
     <value>Úvod</value>
   </data>
-        <data name="btn_confirm" xml:space="preserve">
+  <data name="btn_confirm" xml:space="preserve">
     <value>Potvrdit</value>
   </data>
-        <data name="btn_modify" xml:space="preserve">
+  <data name="btn_modify" xml:space="preserve">
     <value>Upravit</value>
   </data>
-        <data name="btn_yes" xml:space="preserve">
+  <data name="btn_yes" xml:space="preserve">
     <value>Ano</value>
   </data>
-        <data name="btn_no" xml:space="preserve">
+  <data name="btn_no" xml:space="preserve">
     <value>Ne</value>
   </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
-    <value>Pokračovat ve složce BDR</value>
-  </data>
-        <data name="p2_h2" xml:space="preserve">
+  <data name="p2_h2" xml:space="preserve">
     <value>2. Definice látek</value>
   </data>
-        <data name="p2_formHelpText" xml:space="preserve">
+  <data name="p2_formHelpText" xml:space="preserve">
     <value>Přidat/odstranit látky zahrnuté do zprávy</value>
   </data>
-        <data name="p2_substances_list" xml:space="preserve">
+  <data name="p2_substances_list" xml:space="preserve">
     <value>Vyberte látku</value>
   </data>
-        <data name="p2_other_substance" xml:space="preserve">
+  <data name="p2_other_substance" xml:space="preserve">
     <value>Jiná látka</value>
   </data>
-        <data name="p3_h2" xml:space="preserve">
+  <data name="p3_h2" xml:space="preserve">
     <value>3. Výroba celkem</value>
   </data>
-        <data name="p3_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
+  <data name="p3_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types and emissions linked to production in which case use a point to indicate decimal)</value>
   </data>
-        <data name="p4_h2" xml:space="preserve">
+  <data name="p4_h2" xml:space="preserve">
     <value>4. Výroba v rámci průmyslové racionalizace</value>
   </data>
-        <data name="p4_formHelpText" xml:space="preserve">
+  <data name="p4_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
-        <data name="p4_undertaking" xml:space="preserve">
+  <data name="p4_undertaking" xml:space="preserve">
     <value>Převádějící podnik</value>
   </data>
-        <data name="p4_use" xml:space="preserve">
+  <data name="p4_use" xml:space="preserve">
     <value>Použití</value>
   </data>
-        <data name="p5_h2" xml:space="preserve">
+  <data name="p5_h2" xml:space="preserve">
     <value>5. Recyklace nebo regenerace ze strany výrobců</value>
   </data>
-        <data name="p5_th1" xml:space="preserve">
+  <data name="p5_th1" xml:space="preserve">
     <value>Recyklace nebo regenerace (pro veškerá použití v rámci či mimo EU)</value>
   </data>
-        <data name="p5_formHelpText" xml:space="preserve">
+  <data name="p5_formHelpText" xml:space="preserve">
     <value>(všechna množství v kilogramech, v číselných údajích nepoužívejte čárky, tečky ani mezery).</value>
   </data>
-        <data name="p5_recycled" xml:space="preserve">
+  <data name="p5_recycled" xml:space="preserve">
     <value>Celkové recyklované množství</value>
   </data>
-        <data name="p5_reclaimed" xml:space="preserve">
+  <data name="p5_reclaimed" xml:space="preserve">
     <value>Celkové regenerované množství</value>
   </data>
-        <data name="p6_h2" xml:space="preserve">
+  <data name="p6_h2" xml:space="preserve">
     <value>6. Množství získané od podniků v EU (například nákupem)</value>
   </data>
-        <data name="p6_formHelpText" xml:space="preserve">
+  <data name="p6_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p6_supplier" xml:space="preserve">
+  <data name="p6_supplier" xml:space="preserve">
     <value>Dodavatel</value>
   </data>
-        <data name="p7_h2" xml:space="preserve">
+  <data name="p7_h2" xml:space="preserve">
     <value>7. Celkový dovoz ze zemí či území mimo EU.</value>
   </data>
-        <data name="p7_formHelpText" xml:space="preserve">
+  <data name="p7_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p7_title1" xml:space="preserve">
+  <data name="p7_title1" xml:space="preserve">
     <value>Celní režim</value>
   </data>
-        <data name="p7_title2" xml:space="preserve">
+  <data name="p7_title2" xml:space="preserve">
     <value>Země původu</value>
   </data>
-        <data name="p8_h2" xml:space="preserve">
+  <data name="p8_h2" xml:space="preserve">
     <value>8. Zásoby celkem</value>
   </data>
-        <data name="p8_formHelpText" xml:space="preserve">
+  <data name="p8_formHelpText" xml:space="preserve">
     <value>(všechna množství v kilogramech, v číselných údajích nepoužívejte čárky, tečky ani mezery, množství jiného než nově vyrobeného materiálu uvádějte zvlášť).</value>
   </data>
-        <data name="p8_label_CommentText" xml:space="preserve">
+  <data name="p8_label_CommentText" xml:space="preserve">
     <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
   </data>
-        <data name="p8_Total_stocks" xml:space="preserve">
+  <data name="p8_Total_stocks" xml:space="preserve">
     <value>Celkový objem zásob na začátku / konci vykazovaného roku</value>
   </data>
-        <data name="p8_total_january" xml:space="preserve">
+  <data name="p8_total_january" xml:space="preserve">
     <value>Celkem k 1. lednu</value>
   </data>
-        <data name="p8_total_december" xml:space="preserve">
+  <data name="p8_total_december" xml:space="preserve">
     <value>Celkem k 31. prosinci</value>
   </data>
-        <data name="p8_Stocks_consumed" xml:space="preserve">
+  <data name="p8_Stocks_consumed" xml:space="preserve">
     <value>Spotřebovávaných zásob</value>
   </data>
-        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+  <data name="p8_prevyear_stocks_description1" xml:space="preserve">
     <value> se musí rovnat</value>
   </data>
-        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+  <data name="p8_prevyear_stocks_description2" xml:space="preserve">
     <value> z předchozího roku. Pokud se nerovná, zkontrolujte údaje o zásobách z 1. ledna, nebo zde připojte vysvětlení.</value>
   </data>
-        <data name="p8_1January" xml:space="preserve">
+  <data name="p8_1January" xml:space="preserve">
     <value>"zásoby k 1. lednu"</value>
   </data>
-        <data name="p8_31December" xml:space="preserve">
+  <data name="p8_31December" xml:space="preserve">
     <value>"zásoby k 31. prosinci"</value>
   </data>
-        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+  <data name="p8_prevyear_stocks_value" xml:space="preserve">
     <value>Hodnota „zásoby k 31. prosinci“ (nahlášená vloni) =</value>
   </data>
-        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+  <data name="p8_thisyear_stocks_value" xml:space="preserve">
     <value>(Nahlašovaná) hodnota „zásoby k 1. lednu“ =</value>
   </data>
-        <data name="p8_description_hint" xml:space="preserve">
+  <data name="p8_description_hint" xml:space="preserve">
     <value>Chcete_li upravit popis, klikněte na box s textem.</value>
   </data>
-        <data name="p9_h2" xml:space="preserve">
+  <data name="p9_h2" xml:space="preserve">
     <value>9. Zásoby pro vybraná použití skladované výrobci</value>
   </data>
-        <data name="p9_formHelpText" xml:space="preserve">
+  <data name="p9_formHelpText" xml:space="preserve">
     <value>(všechna množství v kilogramech, v číselných údajích nepoužívejte čárky, tečky ani mezery, množství jiného než nově vyrobeného materiálu uvádějte zvlášť).</value>
   </data>
-        <data name="p9_Stocks_reported" xml:space="preserve">
+  <data name="p9_Stocks_reported" xml:space="preserve">
     <value>Stavy zásob vykázané v tabulce 8 vyplývající z produkce za vykazovaný rok:</value>
   </data>
-        <data name="p9_total_december" xml:space="preserve">
+  <data name="p9_total_december" xml:space="preserve">
     <value>K 31. prosinci celkem</value>
   </data>
-        <data name="p10_h2" xml:space="preserve">
+  <data name="p10_h2" xml:space="preserve">
     <value>10. Uvádění na trh EU během vykazovaného roku (prodej atd.)</value>
   </data>
-        <data name="p10_formHelpText" xml:space="preserve">
+  <data name="p10_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p10_recipient" xml:space="preserve">
+  <data name="p10_recipient" xml:space="preserve">
     <value>Příjemce</value>
   </data>
-        <data name="p10_total_sales" xml:space="preserve">
+  <data name="p10_total_sales" xml:space="preserve">
     <value>Celkový prodej (do EU)</value>
   </data>
-        <data name="p11_h2" xml:space="preserve">
+  <data name="p11_h2" xml:space="preserve">
     <value>11. Vývoz do zemí a území mimo EU</value>
   </data>
-        <data name="p11_destination_country" xml:space="preserve">
+  <data name="p11_destination_country" xml:space="preserve">
     <value>Země určení</value>
   </data>
-        <data name="p11_formHelpText" xml:space="preserve">
+  <data name="p11_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p11_note" xml:space="preserve">
+  <data name="p11_note" xml:space="preserve">
     <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
   </data>
-		<data name="p12_h2" xml:space="preserve">
+  <data name="p12_h2" xml:space="preserve">
     <value>12. Použito jako vstupní surovina nebo technologické činidlo v rámci vykazujícího podniku</value>
   </data>
-        <data name="p12_formHelpText" xml:space="preserve">
+  <data name="p12_formHelpText" xml:space="preserve">
     <value>(všechna množství v kilogramech, v číselných údajích nepoužívejte čárky, tečky ani mezery, množství jiného než nově vyrobeného materiálu uvádějte zvlášť).</value>
   </data>
-        <data name="p12_protcesses" xml:space="preserve">
+  <data name="p12_protcesses" xml:space="preserve">
     <value>Postupy</value>
   </data>
-        <data name="p12_description_hint" xml:space="preserve">
+  <data name="p12_description_hint" xml:space="preserve">
     <value>Chcete_li upravit popis, klikněte na box s textem.</value>
   </data>
-        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+  <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
     <value>Odhad pro následující vykazovaný rok</value>
   </data>
-        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+  <data name="p12_estimated_value_emission_hint" xml:space="preserve">
     <value>Odhad pro následující vykazovaný rok</value>
   </data>
-        <data name="p12_emissions_description" xml:space="preserve">
+  <data name="p12_emissions_description" xml:space="preserve">
     <value>Připomínky k hodnotě emisí</value>
   </data>
-        <data name="p12_makeup_description" xml:space="preserve">
+  <data name="p12_makeup_description" xml:space="preserve">
     <value>Připomínky k hodnotě upraveného množství</value>
   </data>
-        <data name="p12_restrictions_of_EC" xml:space="preserve">
+  <data name="p12_restrictions_of_EC" xml:space="preserve">
     <value>Omezení EK</value>
   </data>
-        <data name="p12_makeup" xml:space="preserve">
+  <data name="p12_makeup" xml:space="preserve">
     <value>Upravené množství</value>
   </data>
-        <data name="p12_emission" xml:space="preserve">
+  <data name="p12_emission" xml:space="preserve">
     <value>Emise</value>
   </data>
-        <data name="p12_containment" xml:space="preserve">
+  <data name="p12_containment" xml:space="preserve">
     <value>Containment technologies used to minimise emissions(if applicable)</value>
   </data>
-        <data name="p13_h2" xml:space="preserve">
+  <data name="p13_h2" xml:space="preserve">
     <value>14. Množství zneškodněná ve vašem zařízení.</value>
   </data>
-        <data name="p13_formHelpText" xml:space="preserve">
+  <data name="p13_formHelpText" xml:space="preserve">
     <value>Uvádějte pouze množství zneškodněné ve vašem zařízení. Množství zaslaná k likvidaci jinde se vyplňují v tabulce 10.</value>
   </data>
-        <data name="p13_formHelpText2" xml:space="preserve">
+  <data name="p13_formHelpText2" xml:space="preserve">
     <value>(všechna množství v kilogramech, v číselných údajích nepoužívejte čárky, tečky ani mezery).</value>
   </data>
-        <data name="p13_destruction" xml:space="preserve">
+  <data name="p13_destruction" xml:space="preserve">
     <value>Technologie zneškodnění</value>
   </data>
-        <data name="p13_destruction_technology" xml:space="preserve">
+  <data name="p13_destruction_technology" xml:space="preserve">
     <value>Technologie zneškodnění</value>
   </data>
-        <data name="p13_label_textarea_comment" xml:space="preserve">
+  <data name="p13_label_textarea_comment" xml:space="preserve">
     <value>Zde uveďte případné další připomínky nebo vysvětlení týkající se použití jako vstupní suroviny nebo technologického činidla.</value>
   </data>
-        <data name="p12a_warning" xml:space="preserve">
+  <data name="p12a_warning" xml:space="preserve">
     <value>Table 13 is no longer applicable</value>
   </data>
-        <data name="p12a_h2" xml:space="preserve">
+  <data name="p12a_h2" xml:space="preserve">
     <value>13. Jiná použití v daném podniku než použití jako vstupní surovina nebo jako technologické činidlo</value>
   </data>
-        <data name="p12a_formHelpText" xml:space="preserve">
+  <data name="p12a_formHelpText" xml:space="preserve">
     <value>(všechna množství v kilogramech, v číselných údajích nepoužívejte čárky, tečky ani mezery, množství jiného než nově vyrobeného materiálu uvádějte zvlášť).</value>
   </data>
-        <data name="p16_h2" xml:space="preserve">
+  <data name="p16_h2" xml:space="preserve">
     <value>Potvrďte správnost</value>
   </data>
-        <data name="p16_success" xml:space="preserve">
+  <data name="p16_success" xml:space="preserve">
     <value>Úspěšně odesláno</value>
   </data>
-        <data name="p16_submitted_text" xml:space="preserve">
+  <data name="p16_submitted_text" xml:space="preserve">
     <value>Vykazované údaje byly úspěšně uloženy ve složce BDR. Vraťte se do složky BDR. Před jejím odesláním nechte zprávu zkontrolovat automatickou kontrolou chyb.</value>
   </data>
-        <data name="p16_comment" xml:space="preserve">
+  <data name="p16_comment" xml:space="preserve">
     <value>Zde uveďte případné další připomínky nebo vysvětlení ohledně vykazovaných údajů.</value>
   </data>
-        <data name="p17_h2" xml:space="preserve">
+  <data name="p17_h2" xml:space="preserve">
     <value>Úvod</value>
   </data>
-        <data name="p17_introtext_1" xml:space="preserve">
+  <data name="p17_introtext_1" xml:space="preserve">
     <value>Tento formulář je určen pro:</value>
   </data>
-        <data name="p17_producers" xml:space="preserve">
+  <data name="p17_producers" xml:space="preserve">
     <value>výrobce</value>
   </data>
-        <data name="p17_producers_text" xml:space="preserve">
+  <data name="p17_producers_text" xml:space="preserve">
     <value>regulovaných látek;</value>
   </data>
-        <data name="p17_importers" xml:space="preserve">
+  <data name="p17_importers" xml:space="preserve">
     <value>dovozce</value>
   </data>
-        <data name="p17_importers_text" xml:space="preserve">
+  <data name="p17_importers_text" xml:space="preserve">
     <value>regulovaných a nových látek, včetně dovozu za účelem zneškodnění;</value>
   </data>
-        <data name="p17_exporters" xml:space="preserve">
+  <data name="p17_exporters" xml:space="preserve">
     <value>vývozce</value>
   </data>
-        <data name="p17_exporters_text" xml:space="preserve">
+  <data name="p17_exporters_text" xml:space="preserve">
     <value>regulovaných a nových látek;</value>
   </data>
-        <data name="p17_dest" xml:space="preserve">
+  <data name="p17_dest" xml:space="preserve">
     <value>zařízení,</value>
   </data>
-        <data name="p17_dest_text" xml:space="preserve">
+  <data name="p17_dest_text" xml:space="preserve">
     <value>která provádějí zneškodnění regulovaných látek;</value>
   </data>
-        <data name="p17_fdstpau" xml:space="preserve">
+  <data name="p17_fdstpau" xml:space="preserve">
     <value>Subjekty, které regulované látky používají jako</value>
   </data>
-        <data name="p17_fdstpau_text" xml:space="preserve">
+  <data name="p17_fdstpau_text" xml:space="preserve">
     <value>vstupní suroviny jako technologická činidla</value>
   </data>
-        <data name="p17_introtext_2" xml:space="preserve">
+  <data name="p17_introtext_2" xml:space="preserve">
     <value>V závislosti na vybraných činnostech se v tomto formuláři vykazuje u jednotlivých látek výroba, prodej, dovoz, zásoby, vývoz, použití a zneškodňování. Vyplňujte pouze ty tabulky, které vám systém odemkne.</value>
   </data>
-        <data name="p17_introtext_3" xml:space="preserve">
+  <data name="p17_introtext_3" xml:space="preserve">
     <value>Zkratky a definice najdete v nařízení, které je k dispozici na adrese</value>
   </data>
-        <data name="p17_introtext_4" xml:space="preserve">
+  <data name="p17_introtext_4" xml:space="preserve">
     <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
-        <data name="p17_introtext_5" xml:space="preserve">
+  <data name="p17_introtext_5" xml:space="preserve">
     <value>Před vyplněním tohoto formuláře si projděte příručku, která je k dispozici na našich stránkách:</value>
   </data>
-        <data name="p17_introtext_6" xml:space="preserve">
+  <data name="p17_introtext_6" xml:space="preserve">
     <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
   </data>
-		<data name="p_first_select_use" xml:space="preserve">
+  <data name="p_first_select_use" xml:space="preserve">
     <value>Začněte tak, že zvolíte konkrétní použití kliknutím na tlačítko „Přidat“ níže.</value>
   </data>
-        <data name="p_first_select_process" xml:space="preserve">
+  <data name="p_first_select_process" xml:space="preserve">
     <value>Začněte tak, že zvolíte konkrétní postup kliknutím na tlačítko „Přidat“ níže.</value>
   </data>
-        <data name="p_first_select_destruction" xml:space="preserve">
+  <data name="p_first_select_destruction" xml:space="preserve">
     <value>Začněte tak, že zvolíte konkrétní zneškodnění kliknutím na tlačítko „Přidat“ níže.</value>
   </data>
-        <data name="no_err" xml:space="preserve">
+  <data name="no_err" xml:space="preserve">
     <value>Nebyly nalezeny žádné chyby.</value>
   </data>
-        <data name="err_numberField" xml:space="preserve">
+  <data name="err_numberField" xml:space="preserve">
     <value>Musí být nezáporné celé číslo.</value>
   </data>
-        <data name="err_numberFieldNonNeg" xml:space="preserve">
+  <data name="err_numberFieldNonNeg" xml:space="preserve">
     <value>Nezáporné celé číslo</value>
   </data>
-        <data name="err_removeRow" xml:space="preserve">
+  <data name="err_removeRow" xml:space="preserve">
     <value>Před odstraněním řádku musíte vymazat hodnoty, které již byly nahlášeny.</value>
   </data>
-        <data name="alert_without_decimal_digits" xml:space="preserve">
+  <data name="alert_without_decimal_digits" xml:space="preserve">
     <value>Pozor! Číslo musí být hodnota bez desetinných míst — nepoužívejte čárky, tečky ani mezery.</value>
   </data>
-        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+  <data name="alert_non_negative_without_decimal" xml:space="preserve">
     <value>Pozor! Číslo musí být nezáporná hodnota bez desetinných míst — nepoužívejte čárky, tečky ani mezery. Pole Emise: nesmí být 0</value>
   </data>
-        <data name="alert_non_negative_figure" xml:space="preserve">
+  <data name="alert_non_negative_figure" xml:space="preserve">
     <value>Pozor! Hodnota musí být nezáporné číslo.</value>
   </data>
-        <data name="alert_should_be_figure" xml:space="preserve">
+  <data name="alert_should_be_figure" xml:space="preserve">
     <value>Pozor! Hodnota musí být číslo.</value>
   </data>
-        <data name="alert_contains_more_digits" xml:space="preserve">
+  <data name="alert_contains_more_digits" xml:space="preserve">
     <value>Upozornění! Vložená hodnota obsahuje více desetinných míst, než je povoleno. Hodnota smí obsahovat maximálně 3 desetinná místa.</value>
   </data>
-        <data name="context_lable_confirmed" xml:space="preserve">
+  <data name="context_lable_confirmed" xml:space="preserve">
     <value>Potvrzeno</value>
   </data>
-        <data name="context_lable_modified" xml:space="preserve">
+  <data name="context_lable_modified" xml:space="preserve">
     <value>Upraveno</value>
   </data>
-        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+  <data name="context_lable_confirm_or_modify" xml:space="preserve">
     <value>Potvrdit nebo upravit</value>
   </data>
-        <data name="customprocedure_free_circulation" xml:space="preserve">
+  <data name="customprocedure_free_circulation" xml:space="preserve">
     <value>Volný oběh</value>
   </data>
-        <data name="vat_missing" xml:space="preserve">
+  <data name="vat_missing" xml:space="preserve">
     <value>VAT Code is missing. Please update the company info.</value>
   </data>
-        <data name="customprocedure_re_export" xml:space="preserve">
+  <data name="customprocedure_re_export" xml:space="preserve">
     <value>Zpětný vývoz</value>
   </data>
-        <data name="customprocedure_re_import" xml:space="preserve">
+  <data name="customprocedure_re_import" xml:space="preserve">
     <value>Zpětný dovoz</value>
   </data>
-        <data name="customprocedure_transit" xml:space="preserve">
+  <data name="customprocedure_transit" xml:space="preserve">
     <value>Tranzit</value>
   </data>
-        <data name="label_content_saved" xml:space="preserve">
+  <data name="label_content_saved" xml:space="preserve">
     <value>Uložený obsah:</value>
   </data>
-        <data name="labe_save_failed" xml:space="preserve">
+  <data name="labe_save_failed" xml:space="preserve">
     <value>Uložení neproběhlo úspěšně:</value>
   </data>
-        <data name="span_language" xml:space="preserve">
+  <data name="span_language" xml:space="preserve">
     <value>Jazyk</value>
   </data>
-        <data name="label_validation_errors" xml:space="preserve">
+  <data name="label_validation_errors" xml:space="preserve">
     <value>Chyby nalezené při ověřování formuláře</value>
   </data>
-        <data name="label_hide" xml:space="preserve">
+  <data name="label_hide" xml:space="preserve">
     <value>Skrýt</value>
   </data>
-        <data name="label_complete_info" xml:space="preserve">
+  <data name="label_complete_info" xml:space="preserve">
     <value>Informace o společnosti úplné</value>
   </data>
-        <data name="label_edit_info" xml:space="preserve">
+  <data name="label_edit_info" xml:space="preserve">
     <value>Upravit informace o společnosti</value>
   </data>
-        <data name="label_substances" xml:space="preserve">
+  <data name="label_substances" xml:space="preserve">
     <value>Látky</value>
   </data>
-        <data name="label_substance" xml:space="preserve">
+  <data name="label_substance" xml:space="preserve">
     <value>Látka</value>
   </data>
-        <data name="hint_delete_substance" xml:space="preserve">
+  <data name="hint_delete_substance" xml:space="preserve">
     <value>Odstranit vybranou látku</value>
   </data>
-        <data name="label_add" xml:space="preserve">
+  <data name="label_add" xml:space="preserve">
     <value>Přidat</value>
   </data>
-        <data name="alert_already_added" xml:space="preserve">
+  <data name="alert_already_added" xml:space="preserve">
     <value>Tato látka již na seznamu je.</value>
   </data>
-        <data name="hint_insert_other" xml:space="preserve">
+  <data name="hint_insert_other" xml:space="preserve">
     <value>Zadejte jinou látku</value>
   </data>
-        <data name="label_add_other" xml:space="preserve">
+  <data name="label_add_other" xml:space="preserve">
     <value>Přidat jinou</value>
   </data>
-        <data name="label_delete_subs" xml:space="preserve">
+  <data name="label_delete_subs" xml:space="preserve">
     <value>Odstranit látku</value>
   </data>
-        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+  <data name="span_subs_deleted_succsessfully" xml:space="preserve">
     <value>Látka odstraněna</value>
   </data>
-        <data name="label_ok" xml:space="preserve">
+  <data name="label_ok" xml:space="preserve">
     <value> OK</value>
   </data>
-        <data name="div_deleting_in_progress" xml:space="preserve">
+  <data name="div_deleting_in_progress" xml:space="preserve">
     <value>Probíhá odstranění látky...</value>
   </data>
-        <data name="span_selected_subs_is" xml:space="preserve">
+  <data name="span_selected_subs_is" xml:space="preserve">
     <value>Opravdu chcete vybranou látky odstranit ze všech formulářů? Vybrané látka:</value>
   </data>
-        <data name="label_delete" xml:space="preserve">
+  <data name="label_delete" xml:space="preserve">
     <value>Odstranit</value>
   </data>
-        <data name="label_cancle" xml:space="preserve">
+  <data name="label_cancle" xml:space="preserve">
     <value>Zrušit</value>
   </data>
-        <data name="label_inportant" xml:space="preserve">
+  <data name="label_inportant" xml:space="preserve">
     <value>Důležité!</value>
   </data>
-        <data name="span_remove_subs" xml:space="preserve">
+  <data name="span_remove_subs" xml:space="preserve">
     <value>Chcete odstranit látku</value>
   </data>
-        <data name="span_delete_values" xml:space="preserve">
+  <data name="span_delete_values" xml:space="preserve">
     <value>. Než tak učiníte, musí nejdříve odstranit hodnoty, které jste již zadali ve formulářích:</value>
   </data>
-        <data name="hint_delete_selected" xml:space="preserve">
+  <data name="hint_delete_selected" xml:space="preserve">
     <value>Smazat vybrané</value>
   </data>
-        <data name="label_add_row" xml:space="preserve">
+  <data name="label_add_row" xml:space="preserve">
     <value>Přidat nový řádek</value>
   </data>
-        <data name="label_other" xml:space="preserve">
+  <data name="label_other" xml:space="preserve">
     <value>Jiné</value>
   </data>
-        <data name="td_strong_make_up" xml:space="preserve">
+  <data name="td_strong_make_up" xml:space="preserve">
     <value>Upravené množství</value>
   </data>
-        <data name="td_estimation_next_year" xml:space="preserve">
+  <data name="td_estimation_next_year" xml:space="preserve">
     <value>Odhad na příští rok</value>
   </data>
-        <data name="td_strong_emission" xml:space="preserve">
+  <data name="td_strong_emission" xml:space="preserve">
     <value>Emise</value>
   </data>
-        <data name="label_certify_correctness" xml:space="preserve">
+  <data name="label_certify_correctness" xml:space="preserve">
     <value>Potvrďte správnost</value>
   </data>
-        <data name="hint_save_envelope" xml:space="preserve">
+  <data name="hint_save_envelope" xml:space="preserve">
     <value>Údaje budou potvrzeny a uloženy ve složce BDR.</value>
   </data>
-        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+  <data name="div_certifyied_and_save_envelope" xml:space="preserve">
     <value>Po potvrzení správnosti bude zpráva potvrzena a uložena do složky BDR.</value>
   </data>
-        <data name="hint_continue_envelope" xml:space="preserve">
+  <data name="hint_continue_envelope" xml:space="preserve">
     <value>Pokračovat ve složce BDR</value>
   </data>
-        <data name="span_or" xml:space="preserve">
+  <data name="span_or" xml:space="preserve">
     <value> nebo</value>
   </data>
-        <data name="label_reopen_form" xml:space="preserve">
+  <data name="label_reopen_form" xml:space="preserve">
     <value>Znovu otevřít formulář</value>
   </data>
-        <data name="label_previous_form" xml:space="preserve">
+  <data name="label_previous_form" xml:space="preserve">
     <value>Předchozí formulář</value>
   </data>
-        <data name="label_next_form" xml:space="preserve">
+  <data name="label_next_form" xml:space="preserve">
     <value>Další formulář</value>
   </data>
-        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+  <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
     <value>Uloží aktuální verzi do složky BDR, aniž bude přerušeno vyplňování formuláře.</value>
   </data>
-        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+  <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
     <value>Uloží aktuální verzi do složky BDR a otevře stránku se složkou.</value>
   </data>
-        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+  <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
     <value>Vrátit se na stránku složky BDR bez uložení</value>
   </data>
-        <data name="label_print_preview" xml:space="preserve">
+  <data name="label_print_preview" xml:space="preserve">
     <value>Náhled tisku</value>
   </data>
-        <data name="label_run_qa" xml:space="preserve">
+  <data name="label_run_qa" xml:space="preserve">
     <value>Spustit kontrolu chyb</value>
   </data>
-        <data name="value_table_3" xml:space="preserve">
+  <data name="value_table_3" xml:space="preserve">
     <value>Tabulka 3: Celková produkce – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_4" xml:space="preserve">
+  <data name="value_table_4" xml:space="preserve">
     <value>Tabulka 4: Celková produkce v rámci průmyslové racionalizace – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_5" xml:space="preserve">
+  <data name="value_table_5" xml:space="preserve">
     <value>Tabulka 5: Recyklace nebo regenerace výrobci – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_6" xml:space="preserve">
+  <data name="value_table_6" xml:space="preserve">
     <value>Tabulka 6: Množství získaná od podniků v EU (například nákupem) – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="usetype_value_table_6" xml:space="preserve">
+  <data name="usetype_value_table_6" xml:space="preserve">
     <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
   </data>
-        <data name="value_table_7" xml:space="preserve">
+  <data name="value_table_7" xml:space="preserve">
     <value>Tabulka 7: Celkový dovoz ze zemí či území mimo EU. – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_8_non_negative" xml:space="preserve">
+  <data name="value_table_8_non_negative" xml:space="preserve">
     <value>Tabulka 8: Celkové zásoby – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+  <data name="value_table_8_january_not_equal_december" xml:space="preserve">
     <value>Tabulka 8: Celkové zásoby – hodnota k 1. lednu neodpovídá hodnotě k 31. prosinci předchozího roku. Proč?</value>
   </data>
-        <data name="value_table_9" xml:space="preserve">
+  <data name="value_table_9" xml:space="preserve">
     <value>Tabulka 9: Zásoby pro vybraná použití skladované výrobci – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_10" xml:space="preserve">
+  <data name="value_table_10" xml:space="preserve">
     <value>Tabulka 10: Uvádění na trh EU během vykazovaného roku (prodej atd.) – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="usetype_value_table_10" xml:space="preserve">
+  <data name="usetype_value_table_10" xml:space="preserve">
     <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
   </data>
-        <data name="value_table_11" xml:space="preserve">
+  <data name="value_table_11" xml:space="preserve">
     <value>Tabulka 11: Vývoz do zemí a území mimo EU – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_12_makeup" xml:space="preserve">
+  <data name="value_table_12_makeup" xml:space="preserve">
     <value>Tabulka 12: Použití v rámci vykazujícího podniku: Upravené množství – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_12_emission" xml:space="preserve">
+  <data name="value_table_12_emission" xml:space="preserve">
     <value>Tabulka 12: Použití v rámci vykazujícího podniku: Emise – hodnota musí být nezáporné číslo bez desetinných míst. nesmí být 0</value>
   </data>
-        <data name="value_table_13" xml:space="preserve">
+  <data name="value_table_13" xml:space="preserve">
     <value>Tabulka 13: Použití v rámci vykazujícího podniku – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="value_table_14" xml:space="preserve">
+  <data name="value_table_14" xml:space="preserve">
     <value>Tabulka 14: Zneškodnění – hodnota musí být nezáporné číslo bez desetinných míst.</value>
   </data>
-        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+  <data name="table_16_comments_incomplete_error" xml:space="preserve">
     <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
   </data>
-        <data name="company_information" xml:space="preserve">
+  <data name="company_information" xml:space="preserve">
     <value>Informace o společnosti</value>
   </data>
-        <data name="transaction_info" xml:space="preserve">
+  <data name="transaction_info" xml:space="preserve">
     <value>Informace o transakcích, které je třeba uvést (rok, aktivita):</value>
   </data>
-        <data name="msg_fix_validation_errors" xml:space="preserve">
+  <data name="msg_fix_validation_errors" xml:space="preserve">
     <value>Před dokončením formuláře opravte chyby odhalené při kontrole. Zobrazují se v horní části formuláře.</value>
   </data>
-        <data name="msg_fix_cert_errors" xml:space="preserve">
+  <data name="msg_fix_cert_errors" xml:space="preserve">
     <value>Před potvrzením správnosti opravte chyby odhalené při kontrole.</value>
   </data>
-        <data name="msg_save_error" xml:space="preserve">
+  <data name="msg_save_error" xml:space="preserve">
     <value>Chyba při ukládání dat</value>
   </data>
-        <data name="msg_loading_error" xml:space="preserve">
+  <data name="msg_loading_error" xml:space="preserve">
     <value>Při přenosu dat se vyskytla chyba.</value>
   </data>
-        <data name="msg_missing_value" xml:space="preserve">
+  <data name="msg_missing_value" xml:space="preserve">
     <value>Chybí některá povinná hodnota</value>
   </data>
-        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+  <data name="msg_solvent_usetype_warning" xml:space="preserve">
     <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
   </data>
-        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+  <data name="msg_imports_exports_halon_warning" xml:space="preserve">
     <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
   </data>
-        <data name="msg_table12_factor" xml:space="preserve">
+  <data name="msg_table12_factor" xml:space="preserve">
     <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
   </data>
-        <data name="form_validation" xml:space="preserve">
+  <data name="form_validation" xml:space="preserve">
     <value>Ověření formuláře</value>
   </data>
-        <data name="hint_help" xml:space="preserve">
+  <data name="hint_help" xml:space="preserve">
     <value>Nápověda</value>
   </data>
-        <data name="msg_substance_alrady_added" xml:space="preserve">
+  <data name="msg_substance_alrady_added" xml:space="preserve">
     <value>Tato látka již na seznamu je.</value>
   </data>
-        <data name="delete_in_progress" xml:space="preserve">
+  <data name="delete_in_progress" xml:space="preserve">
     <value>Probíhá odstranění látky...</value>
   </data>
-        <data name="msg_cannot_select_nil" xml:space="preserve">
+  <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>
-        <data name="msg_activity_or_nil" xml:space="preserve">
+  <data name="msg_activity_or_nil" xml:space="preserve">
     <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
   </data>
-        <data name="msg_sub_cannot_empty" xml:space="preserve">
+  <data name="msg_sub_cannot_empty" xml:space="preserve">
     <value>The substance code cannot be empty.</value>
-  </data>
-        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
 </root>

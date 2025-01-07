@@ -118,823 +118,816 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Η συμπλήρωση των στοιχείων της εταιρείας δεν μπορεί να ολοκληρωθεί. Το έτος συναλλαγών πρέπει να είναι μεταξύ του 2007 και του έτους της παρούσας έκθεσης</value>
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
-    
-        <data name="h1" xml:space="preserve">
+  <data name="h1" xml:space="preserve">
     <value>Έκθεση για τις ουσίες που καταστρέφουν το όζον</value>
   </data>
-        <data name="h_language" xml:space="preserve">
+  <data name="h_language" xml:space="preserve">
     <value>Language:</value>
   </data>
-        <data name="total" xml:space="preserve">
+  <data name="total" xml:space="preserve">
     <value>Σύνολο</value>
   </data>
-        <data name="usetype" xml:space="preserve">
+  <data name="usetype" xml:space="preserve">
     <value>Τύπος χρήσης</value>
   </data>
-        <data name="comments" xml:space="preserve">
+  <data name="comments" xml:space="preserve">
     <value>Παρατηρήσεις</value>
   </data>
-        <data name="comments_heding" xml:space="preserve">
+  <data name="comments_heding" xml:space="preserve">
     <value>Σε περίπτωση σφάλματος, αιτιολογήστε</value>
   </data>
-        <data name="p_nostocks" xml:space="preserve">
+  <data name="p_nostocks" xml:space="preserve">
     <value>δεν υπάρχουν αποθέματα</value>
   </data>
-        <data name="explanation" xml:space="preserve">
+  <data name="explanation" xml:space="preserve">
     <value>Σε περίπτωση σφάλματος, αιτιολογήστε</value>
   </data>
-        <data name="p1_h2" xml:space="preserve">
+  <data name="p1_h2" xml:space="preserve">
     <value>Στοιχεία της εταιρείας</value>
   </data>
-        <data name="companyId" xml:space="preserve">
+  <data name="companyId" xml:space="preserve">
     <value>Ταυτότητα εταιρείας</value>
   </data>
-        <data name="selectCompany" xml:space="preserve">
+  <data name="selectCompany" xml:space="preserve">
     <value>Επιλογή εταιρείας</value>
   </data>
-        <data name="companyName" xml:space="preserve">
+  <data name="companyName" xml:space="preserve">
     <value>Επωνυμία εταιρείας</value>
   </data>
-        <data name="companyAddress" xml:space="preserve">
+  <data name="companyAddress" xml:space="preserve">
     <value>Διεύθυνση εταιρείας</value>
   </data>
-        <data name="postalCode" xml:space="preserve">
+  <data name="postalCode" xml:space="preserve">
     <value>Ταχυδρομικός κώδικας</value>
   </data>
-        <data name="country" xml:space="preserve">
+  <data name="country" xml:space="preserve">
     <value>Χώρα</value>
   </data>
-        <data name="city" xml:space="preserve">
+  <data name="city" xml:space="preserve">
     <value>Πόλη</value>
   </data>
-        <data name="p_EoriCode" xml:space="preserve">
+  <data name="p_EoriCode" xml:space="preserve">
     <value>Κωδικός EORI:</value>
   </data>
-        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+  <data name="p_EoriCode_helpText_title" xml:space="preserve">
     <value>Αριθμός καταχώρισης και αναγνώρισης οικονομικών φορέων (EORI)</value>
   </data>
-        <data name="p_EoriCode_helpText" xml:space="preserve">
+  <data name="p_EoriCode_helpText" xml:space="preserve">
     <value>Κάθε οικονομικός φορέας εγκατεστημένος στην ΕΕ πρέπει να έχει αριθμό EORI. Αν δεν γνωρίζετε τον αριθμό EORI της εταιρείας σας επικοινωνήστε με το τμήμα εφοδιαστικής (παραλαβή και αποστολή εμπορευμάτων) που ασχολείται με τελωνειακά θέματα.</value>
   </data>
-        <data name="p_EoriCode_message" xml:space="preserve">
+  <data name="p_EoriCode_message" xml:space="preserve">
     <value>Πρέπει να δώσετε κωδικό EORI εάν πρόκειται να υποβάλετε στοιχεία για δραστηριότητες σχετικές με εισαγωγές/εξαγωγές!!</value>
   </data>
-        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk" xml:space="preserve">
     <value>Για περαιτέρω βοήθεια επικοινωνήστε με την</value>
   </data>
-        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
     <value> υπηρεσία υποστήριξης BDR</value>
   </data>
-        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+  <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
     <value>για εταιρείες που είχαν δραστηριότητες σχετικές με εισαγωγές/εξαγωγές κατά το έτος της υποβολής στοιχείων, η αναγραφή του κωδικού EORI είναι υποχρεωτική. Ελέγξτε τα στοιχεία της εταιρείας σας πριν προχωρήσετε.</value>
   </data>
-        <data name="p_more_details" xml:space="preserve">
+  <data name="p_more_details" xml:space="preserve">
     <value>Περισσότερα</value>
   </data>
-        <data name="p_VatCode" xml:space="preserve">
+  <data name="p_VatCode" xml:space="preserve">
     <value>Κωδικός ΦΠΑ:</value>
   </data>
-        <data name="p_Close_btn" xml:space="preserve">
+  <data name="p_Close_btn" xml:space="preserve">
     <value>Κλείσιμο</value>
   </data>
-        <data name="p_complete_company_info_btn" xml:space="preserve">
+  <data name="p_complete_company_info_btn" xml:space="preserve">
     <value>Επιβεβαίωση των πληροφοριών για τις συναλλαγές (έτος, δραστηριότητες)</value>
   </data>
-        <data name="p_complete_company_info_text" xml:space="preserve">
+  <data name="p_complete_company_info_text" xml:space="preserve">
     <value>Για την «επιβεβαίωση των πληροφοριών σχετικά με συναλλαγές» πρέπει πρώτα να επιβεβαιώσετε τα στοιχεία της εταιρείας σας.</value>
   </data>
-        <data name="contactPerson" xml:space="preserve">
+  <data name="contactPerson" xml:space="preserve">
     <value>Αρμόδιος επικοινωνίας</value>
   </data>
-        <data name="phoneNumber" xml:space="preserve">
+  <data name="phoneNumber" xml:space="preserve">
     <value>Αριθ. τηλεφώνου</value>
   </data>
-        <data name="faxNumber" xml:space="preserve">
+  <data name="faxNumber" xml:space="preserve">
     <value>Αριθμός φαξ</value>
   </data>
-        <data name="emailAddress" xml:space="preserve">
+  <data name="emailAddress" xml:space="preserve">
     <value>Ηλεκτρονική διεύθυνση</value>
   </data>
-        <data name="transactionYear" xml:space="preserve">
+  <data name="transactionYear" xml:space="preserve">
     <value>Έτος συναλλαγών</value>
   </data>
-        <data name="transactionYear_hint" xml:space="preserve">
+  <data name="transactionYear_hint" xml:space="preserve">
     <value>(Έτος που αφορά η παρούσα υποβολή στοιχείων)</value>
   </data>
-        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+  <data name="alert_generalInfo_transactionYear" xml:space="preserve">
     <value>2007 &lt;= ΕΤΟΣ &lt;= </value>
   </data>
-        <data name="dateOfSubmission" xml:space="preserve">
+  <data name="dateOfSubmission" xml:space="preserve">
     <value>Ημερομηνία υποβολής</value>
   </data>
-        <data name="sub_transactions" xml:space="preserve">
+  <data name="sub_transactions" xml:space="preserve">
     <value>Συναλλαγές ουσιών που καταστρέφουν το όζον</value>
   </data>
-        <data name="producion" xml:space="preserve">
+  <data name="producion" xml:space="preserve">
     <value>Παραγωγή</value>
   </data>
-        <data name="import" xml:space="preserve">
+  <data name="import" xml:space="preserve">
     <value>Εισαγωγές</value>
   </data>
-        <data name="export" xml:space="preserve">
+  <data name="export" xml:space="preserve">
     <value>Εξαγωγή</value>
   </data>
-        <data name="noreporting" xml:space="preserve">
+  <data name="noreporting" xml:space="preserve">
     <value>Μη υποχρεωτική υποβολή στοιχείων (μηδενική έκθεση)*</value>
   </data>
-        <data name="noreporting_text" xml:space="preserve">
+  <data name="noreporting_text" xml:space="preserve">
     <value>*Καμία δραστηριότητα αυτό το έτος ή μόνο δραστηριότητες σχετικές με εισαγωγές ή/και εξαγωγές προϊόντων και εξοπλισμού που περιέχουν ή βασίζονται σε ΟΚΟ</value>
   </data>
-        <data name="destruction" xml:space="preserve">
+  <data name="destruction" xml:space="preserve">
     <value>Καταστροφή</value>
   </data>
-        <data name="Feedstock" xml:space="preserve">
+  <data name="Feedstock" xml:space="preserve">
     <value>Χρήση πρώτων υλών</value>
   </data>
-        <data name="ProcessAgent" xml:space="preserve">
+  <data name="ProcessAgent" xml:space="preserve">
     <value>Χρήση μέσων επεξεργασίας</value>
   </data>
-        <data name="p1_modify" xml:space="preserve">
+  <data name="p1_modify" xml:space="preserve">
     <value>Η υποβολή στοιχείων θα λήξει σε αυτό το στάδιο και θα μεταφερθείτε σε άλλη ιστοσελίδα όπου μπορείτε να τροποποιήσετε τα στοιχεία της εταιρείας σας. Θέλετε σίγουρα να τροποποιήσετε τα στοιχεία της εταιρείας;</value>
   </data>
-        <data name="p1_usertext1" xml:space="preserve">
+  <data name="p1_usertext1" xml:space="preserve">
     <value>1. Εταιρεία που υποβάλλει την έκθεση</value>
   </data>
-        <data name="p1_usertext2" xml:space="preserve">
+  <data name="p1_usertext2" xml:space="preserve">
     <value>Μην συμπεριλάβετε πληροφορίες από νομικές οντότητες άλλες από αυτή που αναφέρεται παρακάτω (π.χ. θυγατρικές ή αδελφές εταιρείες). Κάθε νομική οντότητα πρέπει να συμπληρώσει ατομικό δελτίο.</value>
   </data>
-        <data name="p1_certify" xml:space="preserve">
+  <data name="p1_certify" xml:space="preserve">
     <value>Βεβαιώνω ότι είμαι ο εξουσιοδοτημένος εκπρόσωπος της εταιρείας και ότι έχω προσωπικά εξετάσει και γνωρίζω τα στοιχεία που περιέχει το παρόν δελτίο καθώς και σε όλα τα επισυναπτόμενα έγγραφα. Απ’ ό,τι γνωρίζω, όλα τα υποβληθέντα στοιχεία είναι αληθή, ακριβή και πλήρη.</value>
   </data>
-        <data name="p_certified_h2" xml:space="preserve">
+  <data name="p_certified_h2" xml:space="preserve">
     <value>Η έκθεση πιστοποιήθηκε</value>
   </data>
-        <data name="p_certified_text" xml:space="preserve">
+  <data name="p_certified_text" xml:space="preserve">
     <value>Η έκθεση πιστοποιήθηκε και αποθηκεύτηκε με επιτυχία στον φάκελο BDR. Ενεργοποιήστε τον αυτόματο έλεγχο ποιότητας πριν από την οριστική υποβολή του φακέλου. Πατήστε "εκ νέου άνοιγμα του δελτίου" για να τροποποιήσετε την υποβολή στοιχείων.</value>
   </data>
-        <data name="p_note1" xml:space="preserve">
+  <data name="p_note1" xml:space="preserve">
     <value>Προσοχή:</value>
   </data>
-        <data name="p_note2" xml:space="preserve">
+  <data name="p_note2" xml:space="preserve">
     <value>Προτού πατήσετε "επιβεβαίωση", ελέγξτε ότι όλα τα στοιχεία στην παρούσα σελίδα είναι σωστά. Μετά το σημείο αυτό δεν θα μπορείτε να τροποποιήσετε τα στοιχεία της εταιρείας σας.</value>
   </data>
-        <data name="p_note3" xml:space="preserve">
+  <data name="p_note3" xml:space="preserve">
     <value>Αν χρειαστεί να τροποποιήσετε τα στοιχεία που δώσατε, πατήστε "τροποποίηση" και αφού διορθώσετε τα στοιχεία της εταιρείας σας συνεχίστε με το ερωτηματολόγιο στον φάκελο BDR.</value>
   </data>
-        <data name="p_info_text" xml:space="preserve">
+  <data name="p_info_text" xml:space="preserve">
     <value> Αφού επιβεβαιωθεί η ορθότητά τους, τα υποβαλλόμενα στοιχεία θα αποθηκευτούν στον φάκελο BDR. Συνεχίστε με τον φάκελο BDR για να ολοκληρώσετε την υποβολή στοιχείων, πατώντας το κουμπί "Υποβολή στη ΓΔ CLIMA/στον ΕΟΠ"</value>
   </data>
-        <data name="btn_save" xml:space="preserve">
+  <data name="btn_save" xml:space="preserve">
     <value>Αποθήκευση</value>
   </data>
-        <data name="btn_saveAndClose" xml:space="preserve">
+  <data name="btn_saveAndClose" xml:space="preserve">
     <value>Αποθήκευση &amp; κλείσιμο</value>
   </data>
-        <data name="btn_getXml" xml:space="preserve">
+  <data name="btn_getXml" xml:space="preserve">
     <value>Μορφή XML</value>
   </data>
-        <data name="btn_backToEnvelope1" xml:space="preserve">
+  <data name="btn_backToEnvelope1" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
+  <data name="btn_backToEnvelope2" xml:space="preserve">
     <value>Συνέχιση με τον φάκελο BDR</value>
   </data>
-        <data name="btn_page1" xml:space="preserve">
+  <data name="btn_page1" xml:space="preserve">
     <value>Στοιχεία της εταιρείας</value>
   </data>
-        <data name="btn_page2" xml:space="preserve">
+  <data name="btn_page2" xml:space="preserve">
     <value>Ουσίες</value>
   </data>
-        <data name="btn_page999" xml:space="preserve">
+  <data name="btn_page999" xml:space="preserve">
     <value>Πίνακας |-|</value>
   </data>
-        <data name="btn_page3" xml:space="preserve">
+  <data name="btn_page3" xml:space="preserve">
     <value>Πίνακας 3</value>
   </data>
-        <data name="btn_page4" xml:space="preserve">
+  <data name="btn_page4" xml:space="preserve">
     <value>Πίνακας 4</value>
   </data>
-        <data name="btn_page5" xml:space="preserve">
+  <data name="btn_page5" xml:space="preserve">
     <value>Πίνακας 5</value>
   </data>
-        <data name="btn_page6" xml:space="preserve">
+  <data name="btn_page6" xml:space="preserve">
     <value>Πίνακας 6</value>
   </data>
-        <data name="btn_page7" xml:space="preserve">
+  <data name="btn_page7" xml:space="preserve">
     <value>Πίνακας 7</value>
   </data>
-        <data name="btn_page8" xml:space="preserve">
+  <data name="btn_page8" xml:space="preserve">
     <value>Πίνακας 8</value>
   </data>
-        <data name="btn_page9" xml:space="preserve">
+  <data name="btn_page9" xml:space="preserve">
     <value>Πίνακας 9</value>
   </data>
-        <data name="btn_page10" xml:space="preserve">
+  <data name="btn_page10" xml:space="preserve">
     <value>Πίνακας 10</value>
   </data>
-        <data name="btn_page11" xml:space="preserve">
+  <data name="btn_page11" xml:space="preserve">
     <value>Πίνακας 11</value>
   </data>
-        <data name="btn_page12a" xml:space="preserve">
+  <data name="btn_page12a" xml:space="preserve">
     <value>Πίνακας 12</value>
   </data>
-        <data name="btn_page12" xml:space="preserve">
+  <data name="btn_page12" xml:space="preserve">
     <value>Πίνακας 13</value>
   </data>
-        <data name="btn_page13" xml:space="preserve">
+  <data name="btn_page13" xml:space="preserve">
     <value>Πίνακας 14</value>
   </data>
-        <data name="btn_page14" xml:space="preserve">
+  <data name="btn_page14" xml:space="preserve">
     <value>Λογιστική</value>
   </data>
-        <data name="btn_page15" xml:space="preserve">
+  <data name="btn_page15" xml:space="preserve">
     <value>Παρατηρήσεις</value>
   </data>
-        <data name="btn_page16" xml:space="preserve">
+  <data name="btn_page16" xml:space="preserve">
     <value>Περάτωση</value>
   </data>
-        <data name="btn_page17" xml:space="preserve">
+  <data name="btn_page17" xml:space="preserve">
     <value>Εισαγωγή</value>
   </data>
-        <data name="btn_confirm" xml:space="preserve">
+  <data name="btn_confirm" xml:space="preserve">
     <value>Επιβεβαίωση</value>
   </data>
-        <data name="btn_modify" xml:space="preserve">
+  <data name="btn_modify" xml:space="preserve">
     <value>Τροποποίηση</value>
   </data>
-        <data name="btn_yes" xml:space="preserve">
+  <data name="btn_yes" xml:space="preserve">
     <value>Ναι</value>
   </data>
-        <data name="btn_no" xml:space="preserve">
+  <data name="btn_no" xml:space="preserve">
     <value>Όχι</value>
   </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
-    <value>Συνέχιση με τον φάκελο BDR</value>
-  </data>
-        <data name="p2_h2" xml:space="preserve">
+  <data name="p2_h2" xml:space="preserve">
     <value>2. Ορισμός ουσιών</value>
   </data>
-        <data name="p2_formHelpText" xml:space="preserve">
+  <data name="p2_formHelpText" xml:space="preserve">
     <value>Προσθήκη ή αφαίρεση ουσιών για υποβολή στοιχείων</value>
   </data>
-        <data name="p2_substances_list" xml:space="preserve">
+  <data name="p2_substances_list" xml:space="preserve">
     <value>Επιλογή ουσίας</value>
   </data>
-        <data name="p2_other_substance" xml:space="preserve">
+  <data name="p2_other_substance" xml:space="preserve">
     <value>Άλλες ουσίες</value>
   </data>
-        <data name="p3_h2" xml:space="preserve">
+  <data name="p3_h2" xml:space="preserve">
     <value>3. Συνολική παραγωγή</value>
   </data>
-        <data name="p3_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
+  <data name="p3_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types and emissions linked to production in which case use a point to indicate decimal)</value>
   </data>
-        <data name="p4_h2" xml:space="preserve">
+  <data name="p4_h2" xml:space="preserve">
     <value>4. Παραγωγή βάσει βιομηχανικού εξορθολογισμού</value>
   </data>
-        <data name="p4_formHelpText" xml:space="preserve">
+  <data name="p4_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
-        <data name="p4_undertaking" xml:space="preserve">
+  <data name="p4_undertaking" xml:space="preserve">
     <value>Μεταφέρουσα εταιρεία</value>
   </data>
-        <data name="p4_use" xml:space="preserve">
+  <data name="p4_use" xml:space="preserve">
     <value>Χρήσεις</value>
   </data>
-        <data name="p5_h2" xml:space="preserve">
+  <data name="p5_h2" xml:space="preserve">
     <value>5. Ανακύκλωση και ανάκτηση από παραγωγούς</value>
   </data>
-        <data name="p5_th1" xml:space="preserve">
+  <data name="p5_th1" xml:space="preserve">
     <value>Ανακύκλωση και ανάκτηση (για κάθε χρήση εντός ή εκτός της ΕΕ)</value>
   </data>
-        <data name="p5_formHelpText" xml:space="preserve">
+  <data name="p5_formHelpText" xml:space="preserve">
     <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα).</value>
   </data>
-        <data name="p5_recycled" xml:space="preserve">
+  <data name="p5_recycled" xml:space="preserve">
     <value>Συνολική ανακυκλωθείσα ποσότητα</value>
   </data>
-        <data name="p5_reclaimed" xml:space="preserve">
+  <data name="p5_reclaimed" xml:space="preserve">
     <value>Συνολική ανακτηθείσα ποσότητα</value>
   </data>
-        <data name="p6_h2" xml:space="preserve">
+  <data name="p6_h2" xml:space="preserve">
     <value>6. Ποσότητες που λήφθηκαν από εταιρείες στην ΕΕ (π.χ. αγορές)</value>
   </data>
-        <data name="p6_formHelpText" xml:space="preserve">
+  <data name="p6_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p6_supplier" xml:space="preserve">
+  <data name="p6_supplier" xml:space="preserve">
     <value>Προμηθευτής</value>
   </data>
-        <data name="p7_h2" xml:space="preserve">
+  <data name="p7_h2" xml:space="preserve">
     <value>7. Συνολικές εισαγωγές από χώρες ή εδάφη εκτός ΕΕ.</value>
   </data>
-        <data name="p7_formHelpText" xml:space="preserve">
+  <data name="p7_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p7_title1" xml:space="preserve">
+  <data name="p7_title1" xml:space="preserve">
     <value>Τελωνειακό καθεστώς</value>
   </data>
-        <data name="p7_title2" xml:space="preserve">
+  <data name="p7_title2" xml:space="preserve">
     <value>Χώρα προέλευσης</value>
   </data>
-        <data name="p8_h2" xml:space="preserve">
+  <data name="p8_h2" xml:space="preserve">
     <value>8. Συνολικά αποθέματα</value>
   </data>
-        <data name="p8_formHelpText" xml:space="preserve">
+  <data name="p8_formHelpText" xml:space="preserve">
     <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά)</value>
   </data>
-        <data name="p8_label_CommentText" xml:space="preserve">
+  <data name="p8_label_CommentText" xml:space="preserve">
     <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
   </data>
-        <data name="p8_Total_stocks" xml:space="preserve">
+  <data name="p8_Total_stocks" xml:space="preserve">
     <value>Σύνολο αποθεμάτων στην αρχή/στο τέλος του έτους υποβολής στοιχείων</value>
   </data>
-        <data name="p8_total_january" xml:space="preserve">
+  <data name="p8_total_january" xml:space="preserve">
     <value>Σύνολο την 1η Ιανουαρίου</value>
   </data>
-        <data name="p8_total_december" xml:space="preserve">
+  <data name="p8_total_december" xml:space="preserve">
     <value>Σύνολο την 31η Δεκεμβρίου</value>
   </data>
-        <data name="p8_Stocks_consumed" xml:space="preserve">
+  <data name="p8_Stocks_consumed" xml:space="preserve">
     <value>Τα καταναλωθέντα αποθέματα</value>
   </data>
-        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+  <data name="p8_prevyear_stocks_description1" xml:space="preserve">
     <value> πρέπει να ισούνται με</value>
   </data>
-        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+  <data name="p8_prevyear_stocks_description2" xml:space="preserve">
     <value> από το προηγούμενο έτος. Εάν δεν ισούνται, αναθεωρήστε τα στοιχεία για τα αποθέματα της 1ης Ιανουαρίου ή αιτιολογήστε εδώ.</value>
   </data>
-        <data name="p8_1January" xml:space="preserve">
+  <data name="p8_1January" xml:space="preserve">
     <value>«Αποθέματα 1ης Ιανουαρίου»</value>
   </data>
-        <data name="p8_31December" xml:space="preserve">
+  <data name="p8_31December" xml:space="preserve">
     <value>«Αποθέματα 31ης Δεκεμβρίου»</value>
   </data>
-        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+  <data name="p8_prevyear_stocks_value" xml:space="preserve">
     <value>Τιμή «Αποθέματα 31ης Δεκεμβρίου» (προηγούμενο έτος) =</value>
   </data>
-        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+  <data name="p8_thisyear_stocks_value" xml:space="preserve">
     <value>τιμή «αποθέματα 1ης Ιανουαρίου» (υποβληθέντα) =</value>
   </data>
-        <data name="p8_description_hint" xml:space="preserve">
+  <data name="p8_description_hint" xml:space="preserve">
     <value>Κάντε κλικ στο πλαίσιο κειμένου για να δείτε την περιγραφή.</value>
   </data>
-        <data name="p9_h2" xml:space="preserve">
+  <data name="p9_h2" xml:space="preserve">
     <value>9. Αποθέματα που κατέχουν οι παραγωγοί για επιλεγμένες χρήσεις</value>
   </data>
-        <data name="p9_formHelpText" xml:space="preserve">
+  <data name="p9_formHelpText" xml:space="preserve">
     <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά)</value>
   </data>
-        <data name="p9_Stocks_reported" xml:space="preserve">
+  <data name="p9_Stocks_reported" xml:space="preserve">
     <value>Αποθέματα που αναφέρονται στον πίνακα 8 και προέκυψαν από παραγωγή το έτος της υποβολής στοιχείων:</value>
   </data>
-        <data name="p9_total_december" xml:space="preserve">
+  <data name="p9_total_december" xml:space="preserve">
     <value>Στις 31 Δεκεμβρίου σύνολο</value>
   </data>
-        <data name="p10_h2" xml:space="preserve">
+  <data name="p10_h2" xml:space="preserve">
     <value>10. Διάθεση στην αγορά της ΕΕ κατά το έτος υποβολής στοιχείων (πωλήσεις κ.λπ)</value>
   </data>
-        <data name="p10_formHelpText" xml:space="preserve">
+  <data name="p10_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p10_recipient" xml:space="preserve">
+  <data name="p10_recipient" xml:space="preserve">
     <value>Δικαιούχος</value>
   </data>
-        <data name="p10_total_sales" xml:space="preserve">
+  <data name="p10_total_sales" xml:space="preserve">
     <value>Συνολικές πωλήσεις (στην ΕΕ)</value>
   </data>
-        <data name="p11_h2" xml:space="preserve">
+  <data name="p11_h2" xml:space="preserve">
     <value>11. Εξαγωγές σε χώρες και εδάφη εκτός ΕΕ</value>
   </data>
-        <data name="p11_destination_country" xml:space="preserve">
+  <data name="p11_destination_country" xml:space="preserve">
     <value>Χώρα προορισμού</value>
   </data>
-        <data name="p11_formHelpText" xml:space="preserve">
+  <data name="p11_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p11_note" xml:space="preserve">
+  <data name="p11_note" xml:space="preserve">
     <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
   </data>
-		<data name="p12_h2" xml:space="preserve">
+  <data name="p12_h2" xml:space="preserve">
     <value>12. Πρώτες ύλες και χρήση μέσων επεξεργασίας εντός της εταιρείας που υποβάλει τα στοιχεία</value>
   </data>
-        <data name="p12_formHelpText" xml:space="preserve">
+  <data name="p12_formHelpText" xml:space="preserve">
     <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά)</value>
   </data>
-        <data name="p12_protcesses" xml:space="preserve">
+  <data name="p12_protcesses" xml:space="preserve">
     <value>Επεξεργασίες</value>
   </data>
-        <data name="p12_description_hint" xml:space="preserve">
+  <data name="p12_description_hint" xml:space="preserve">
     <value>Κάντε κλικ στο πλαίσιο κειμένου για να δείτε την περιγραφή.</value>
   </data>
-        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+  <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
     <value>Εκτίμηση για το επόμενο έτος υποβολής στοιχείων</value>
   </data>
-        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+  <data name="p12_estimated_value_emission_hint" xml:space="preserve">
     <value>Εκτίμηση για το επόμενο έτος υποβολής στοιχείων</value>
   </data>
-        <data name="p12_emissions_description" xml:space="preserve">
+  <data name="p12_emissions_description" xml:space="preserve">
     <value>Σχόλια για την τιμή της εκπομπής</value>
   </data>
-        <data name="p12_makeup_description" xml:space="preserve">
+  <data name="p12_makeup_description" xml:space="preserve">
     <value>Σχόλια για την τιμή της σύνθεσης</value>
   </data>
-        <data name="p12_restrictions_of_EC" xml:space="preserve">
+  <data name="p12_restrictions_of_EC" xml:space="preserve">
     <value>Περιορισμοί ΕΕ</value>
   </data>
-        <data name="p12_makeup" xml:space="preserve">
+  <data name="p12_makeup" xml:space="preserve">
     <value>Σύνθεση</value>
   </data>
-        <data name="p12_emission" xml:space="preserve">
+  <data name="p12_emission" xml:space="preserve">
     <value>Εκπομπή</value>
   </data>
-        <data name="p12_containment" xml:space="preserve">
+  <data name="p12_containment" xml:space="preserve">
     <value>Containment technologies used to minimise emissions(if applicable)</value>
   </data>
-        <data name="p13_h2" xml:space="preserve">
+  <data name="p13_h2" xml:space="preserve">
     <value>14. Ποσότητες που καταστράφηκαν στη μονάδα σας</value>
   </data>
-        <data name="p13_formHelpText" xml:space="preserve">
+  <data name="p13_formHelpText" xml:space="preserve">
     <value>Δηλώστε μόνο τις ποσότητες που καταστράφηκαν στη μονάδα σας. Οι ποσότητες που στάλθηκαν αλλού για καταστροφή πρέπει να καταγραφούν στον πίνακα 10.</value>
   </data>
-        <data name="p13_formHelpText2" xml:space="preserve">
+  <data name="p13_formHelpText2" xml:space="preserve">
     <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα).</value>
   </data>
-        <data name="p13_destruction" xml:space="preserve">
+  <data name="p13_destruction" xml:space="preserve">
     <value>Τεχνολογία καταστροφής</value>
   </data>
-        <data name="p13_destruction_technology" xml:space="preserve">
+  <data name="p13_destruction_technology" xml:space="preserve">
     <value>Τεχνολογία καταστροφής</value>
   </data>
-        <data name="p13_label_textarea_comment" xml:space="preserve">
+  <data name="p13_label_textarea_comment" xml:space="preserve">
     <value>Παραθέστε εδώ επιπλέον σχόλια ή εξηγήσεις για τις πρώτες ύλες και τη χρήση μέσων επεξεργασίας</value>
   </data>
-        <data name="p12a_warning" xml:space="preserve">
+  <data name="p12a_warning" xml:space="preserve">
     <value>Table 13 is no longer applicable</value>
   </data>
-        <data name="p12a_h2" xml:space="preserve">
+  <data name="p12a_h2" xml:space="preserve">
     <value>13. Χρήση εντός της εταιρείας που υποβάλει τα στοιχεία, άλλη από αυτή για τα μέσα επεξεργασίας ή τις πρώτες ύλες</value>
   </data>
-        <data name="p12a_formHelpText" xml:space="preserve">
+  <data name="p12a_formHelpText" xml:space="preserve">
     <value>(όλες οι ποσότητες σε κιλά, μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα, αναγράψτε ποσότητες μη πρωτογενών υλικών ξεχωριστά)</value>
   </data>
-        <data name="p16_h2" xml:space="preserve">
+  <data name="p16_h2" xml:space="preserve">
     <value>Πιστοποίηση ορθότητας</value>
   </data>
-        <data name="p16_success" xml:space="preserve">
+  <data name="p16_success" xml:space="preserve">
     <value>Υποβλήθηκε επιτυχώς</value>
   </data>
-        <data name="p16_submitted_text" xml:space="preserve">
+  <data name="p16_submitted_text" xml:space="preserve">
     <value>Τα στοιχεία της έκθεσης αποθηκεύτηκαν επιτυχώς στον φάκελο BDR. Ενεργοποιήστε τον αυτόματο έλεγχο ποιότητας πριν από την οριστική υποβολή του φακέλου.</value>
   </data>
-        <data name="p16_comment" xml:space="preserve">
+  <data name="p16_comment" xml:space="preserve">
     <value>Παραθέστε εδώ περαιτέρω σχόλια ή εξηγήσεις σχετικά με τα υποβληθέντα στοιχεία.</value>
   </data>
-        <data name="p17_h2" xml:space="preserve">
+  <data name="p17_h2" xml:space="preserve">
     <value>Εισαγωγή</value>
   </data>
-        <data name="p17_introtext_1" xml:space="preserve">
+  <data name="p17_introtext_1" xml:space="preserve">
     <value>Το δελτίο αυτό πρέπει να χρησιμοποιείται από:</value>
   </data>
-        <data name="p17_producers" xml:space="preserve">
+  <data name="p17_producers" xml:space="preserve">
     <value>Παραγωγούς</value>
   </data>
-        <data name="p17_producers_text" xml:space="preserve">
+  <data name="p17_producers_text" xml:space="preserve">
     <value>ελεγχόμενων ουσιών·</value>
   </data>
-        <data name="p17_importers" xml:space="preserve">
+  <data name="p17_importers" xml:space="preserve">
     <value>Εισαγωγείς</value>
   </data>
-        <data name="p17_importers_text" xml:space="preserve">
+  <data name="p17_importers_text" xml:space="preserve">
     <value>ελεγχόμενων και νέων ουσιών, περιλαμβανομένων και εισαγωγών για καταστροφή·</value>
   </data>
-        <data name="p17_exporters" xml:space="preserve">
+  <data name="p17_exporters" xml:space="preserve">
     <value>Εξαγωγείς</value>
   </data>
-        <data name="p17_exporters_text" xml:space="preserve">
+  <data name="p17_exporters_text" xml:space="preserve">
     <value>ελεγχόμενων και νέων ουσιών·</value>
   </data>
-        <data name="p17_dest" xml:space="preserve">
+  <data name="p17_dest" xml:space="preserve">
     <value>Μονάδες καταστροφής</value>
   </data>
-        <data name="p17_dest_text" xml:space="preserve">
+  <data name="p17_dest_text" xml:space="preserve">
     <value>που καταστρέφουν ελεγχόμενες ουσίες·</value>
   </data>
-        <data name="p17_fdstpau" xml:space="preserve">
+  <data name="p17_fdstpau" xml:space="preserve">
     <value>Χρήστες πρώτων υλών ή/και μέσων επεξεργασίας</value>
   </data>
-        <data name="p17_fdstpau_text" xml:space="preserve">
+  <data name="p17_fdstpau_text" xml:space="preserve">
     <value>ελεγχόμενων ουσιών.</value>
   </data>
-        <data name="p17_introtext_2" xml:space="preserve">
+  <data name="p17_introtext_2" xml:space="preserve">
     <value>Ανάλογα με την επιλεγείσα δραστηριότητα, αυτό το δελτίο πρέπει να χρησιμοποιείται για την υποβολή στοιχείων σχετικά με την παραγωγή, τις πωλήσεις, τις εισαγωγές, τα αποθέματα, τις εξαγωγές, τη χρήση και την καταστροφή κάθε μεμονωμένης ουσίας. Πρέπει να συμπληρώσετε μόνο τους πίνακες που είναι προσβάσιμοι.</value>
   </data>
-        <data name="p17_introtext_3" xml:space="preserve">
+  <data name="p17_introtext_3" xml:space="preserve">
     <value>Για συντμήσεις και ορισμό των χρησιμοποιούμενων όρων, δείτε τον κανονισμό που εμφανίζεται</value>
   </data>
-        <data name="p17_introtext_4" xml:space="preserve">
+  <data name="p17_introtext_4" xml:space="preserve">
     <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
-        <data name="p17_introtext_5" xml:space="preserve">
+  <data name="p17_introtext_5" xml:space="preserve">
     <value>Προτού συμπληρώσετε αυτό το δελτίο διαβάστε τον οδηγό χρήσης που θα βρείτε στον ιστότοπό μας:</value>
   </data>
-        <data name="p17_introtext_6" xml:space="preserve">
+  <data name="p17_introtext_6" xml:space="preserve">
     <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
   </data>
-		<data name="p_first_select_use" xml:space="preserve">
+  <data name="p_first_select_use" xml:space="preserve">
     <value>Για να ξεκινήσετε, επιλέξτε μια χρήση πατώντας "προσθήκη".</value>
   </data>
-        <data name="p_first_select_process" xml:space="preserve">
+  <data name="p_first_select_process" xml:space="preserve">
     <value>Για να ξεκινήσετε, επιλέξτε μια χρήση πατώντας "προσθήκη".</value>
   </data>
-        <data name="p_first_select_destruction" xml:space="preserve">
+  <data name="p_first_select_destruction" xml:space="preserve">
     <value>Για να ξεκινήσετε, επιλέξτε μια χρήση πατώντας "προσθήκη".</value>
   </data>
-        <data name="no_err" xml:space="preserve">
+  <data name="no_err" xml:space="preserve">
     <value>Δεν διαπιστώθηκαν σφάλματα</value>
   </data>
-        <data name="err_numberField" xml:space="preserve">
+  <data name="err_numberField" xml:space="preserve">
     <value>Πρέπει να είναι μη αρνητικός πλήρης αριθμός</value>
   </data>
-        <data name="err_numberFieldNonNeg" xml:space="preserve">
+  <data name="err_numberFieldNonNeg" xml:space="preserve">
     <value>Μη αρνητικός πλήρης αριθμός</value>
   </data>
-        <data name="err_removeRow" xml:space="preserve">
+  <data name="err_removeRow" xml:space="preserve">
     <value>Προτού διαγράψετε τη σειρά πρέπει να διαγράψετε τις τιμές που έχουν ήδη καταχωριστεί.</value>
   </data>
-        <data name="alert_without_decimal_digits" xml:space="preserve">
+  <data name="alert_without_decimal_digits" xml:space="preserve">
     <value>Προσοχή! Η τιμή πρέπει να είναι αριθμός χωρίς δεκαδικά _ μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα.</value>
   </data>
-        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+  <data name="alert_non_negative_without_decimal" xml:space="preserve">
     <value>Προσοχή! Η τιμή πρέπει να είναι μη αρνητικός αριθμός χωρίς δεκαδικά _ μη χρησιμοποιείτε κόμματα, τελείες ή διαστήματα. Τομέας εκπομπών: 0 δεν είναι αποδεκτό.</value>
   </data>
-        <data name="alert_non_negative_figure" xml:space="preserve">
+  <data name="alert_non_negative_figure" xml:space="preserve">
     <value>Προσοχή! Η τιμή δεν πρέπει να είναι αρνητικός αριθμός.</value>
   </data>
-        <data name="alert_should_be_figure" xml:space="preserve">
+  <data name="alert_should_be_figure" xml:space="preserve">
     <value>Προσοχή! Η τιμή πρέπει να είναι αριθμός.</value>
   </data>
-        <data name="alert_contains_more_digits" xml:space="preserve">
+  <data name="alert_contains_more_digits" xml:space="preserve">
     <value>Προσοχή! Οι εισαχθείσες τιμές περιέχουν περισσότερα δεκαδικά από το αναμενόμενο. Ο μέγιστος επιτρεπόμενος αριθμός δεκαδικών είναι 3.</value>
   </data>
-        <data name="context_lable_confirmed" xml:space="preserve">
+  <data name="context_lable_confirmed" xml:space="preserve">
     <value>Επιβεβαιώθηκε</value>
   </data>
-        <data name="context_lable_modified" xml:space="preserve">
+  <data name="context_lable_modified" xml:space="preserve">
     <value>Τροποποιήθηκε</value>
   </data>
-        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+  <data name="context_lable_confirm_or_modify" xml:space="preserve">
     <value>Επιβεβαίωση ή τροποποίηση</value>
   </data>
-        <data name="vat_missing" xml:space="preserve">
+  <data name="vat_missing" xml:space="preserve">
     <value>VAT Code is missing. Please update the company info.</value>
   </data>
-        <data name="customprocedure_free_circulation" xml:space="preserve">
+  <data name="customprocedure_free_circulation" xml:space="preserve">
     <value>Ελεύθερη κυκλοφορία</value>
   </data>
-        <data name="customprocedure_re_export" xml:space="preserve">
+  <data name="customprocedure_re_export" xml:space="preserve">
     <value>Επανεξαγωγή</value>
   </data>
-        <data name="customprocedure_re_import" xml:space="preserve">
+  <data name="customprocedure_re_import" xml:space="preserve">
     <value>Επανεισαγωγή</value>
   </data>
-        <data name="customprocedure_transit" xml:space="preserve">
+  <data name="customprocedure_transit" xml:space="preserve">
     <value>Διαμετακόμιση</value>
   </data>
-        <data name="label_content_saved" xml:space="preserve">
+  <data name="label_content_saved" xml:space="preserve">
     <value>Αποθηκευμένο περιεχόμενο:</value>
   </data>
-        <data name="labe_save_failed" xml:space="preserve">
+  <data name="labe_save_failed" xml:space="preserve">
     <value>Η αποθήκευση απέτυχε:</value>
   </data>
-        <data name="span_language" xml:space="preserve">
+  <data name="span_language" xml:space="preserve">
     <value>Γλώσσα</value>
   </data>
-        <data name="label_validation_errors" xml:space="preserve">
+  <data name="label_validation_errors" xml:space="preserve">
     <value>Σφάλματα επικύρωσης δελτίου</value>
   </data>
-        <data name="label_hide" xml:space="preserve">
+  <data name="label_hide" xml:space="preserve">
     <value>Απόκρυψη</value>
   </data>
-        <data name="label_complete_info" xml:space="preserve">
+  <data name="label_complete_info" xml:space="preserve">
     <value>Συμπλήρωση στοιχείων εταιρείας</value>
   </data>
-        <data name="label_edit_info" xml:space="preserve">
+  <data name="label_edit_info" xml:space="preserve">
     <value>Επεξεργασία στοιχείων εταιρείας</value>
   </data>
-        <data name="label_substances" xml:space="preserve">
+  <data name="label_substances" xml:space="preserve">
     <value>Ουσίες</value>
   </data>
-        <data name="label_substance" xml:space="preserve">
+  <data name="label_substance" xml:space="preserve">
     <value>Ουσία</value>
   </data>
-        <data name="hint_delete_substance" xml:space="preserve">
+  <data name="hint_delete_substance" xml:space="preserve">
     <value>Διαγραφή επιλεχθείσας ουσίας</value>
   </data>
-        <data name="label_add" xml:space="preserve">
+  <data name="label_add" xml:space="preserve">
     <value>Προσθήκη</value>
   </data>
-        <data name="alert_already_added" xml:space="preserve">
+  <data name="alert_already_added" xml:space="preserve">
     <value>Η ουσία έχει ήδη προστεθεί στον κατάλογο.</value>
   </data>
-        <data name="hint_insert_other" xml:space="preserve">
+  <data name="hint_insert_other" xml:space="preserve">
     <value>Εισαγωγή άλλης ουσίας</value>
   </data>
-        <data name="label_add_other" xml:space="preserve">
+  <data name="label_add_other" xml:space="preserve">
     <value>Προσθήκη άλλης</value>
   </data>
-        <data name="label_delete_subs" xml:space="preserve">
+  <data name="label_delete_subs" xml:space="preserve">
     <value>Διαγραφή ουσίας</value>
   </data>
-        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+  <data name="span_subs_deleted_succsessfully" xml:space="preserve">
     <value>Η ουσία διαγράφηκε επιτυχώς.</value>
   </data>
-        <data name="label_ok" xml:space="preserve">
+  <data name="label_ok" xml:space="preserve">
     <value> ΟΚ</value>
   </data>
-        <data name="div_deleting_in_progress" xml:space="preserve">
+  <data name="div_deleting_in_progress" xml:space="preserve">
     <value>Διαγραφή ουσίας σε εξέλιξη...</value>
   </data>
-        <data name="span_selected_subs_is" xml:space="preserve">
+  <data name="span_selected_subs_is" xml:space="preserve">
     <value>Θέλετε σίγουρα να διαγράψετε την επιλεχθείσα ουσία από όλα τα δελτία; Η επιλεχθείσα ουσία είναι:</value>
   </data>
-        <data name="label_delete" xml:space="preserve">
+  <data name="label_delete" xml:space="preserve">
     <value>Διαγραφή</value>
   </data>
-        <data name="label_cancle" xml:space="preserve">
+  <data name="label_cancle" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
-        <data name="label_inportant" xml:space="preserve">
+  <data name="label_inportant" xml:space="preserve">
     <value>Προσοχή!</value>
   </data>
-        <data name="span_remove_subs" xml:space="preserve">
+  <data name="span_remove_subs" xml:space="preserve">
     <value>Θέλετε να αφαιρέσετε ουσία</value>
   </data>
-        <data name="span_delete_values" xml:space="preserve">
+  <data name="span_delete_values" xml:space="preserve">
     <value>. Προηγουμένως, πρέπει να διαγράψετε τις τιμές που έχουν ήδη περιληφθεί στα δελτία:</value>
   </data>
-        <data name="hint_delete_selected" xml:space="preserve">
+  <data name="hint_delete_selected" xml:space="preserve">
     <value>Διαγραφή επιλεγέντων</value>
   </data>
-        <data name="label_add_row" xml:space="preserve">
+  <data name="label_add_row" xml:space="preserve">
     <value>Προσθήκη νέας σειράς</value>
   </data>
-        <data name="label_other" xml:space="preserve">
+  <data name="label_other" xml:space="preserve">
     <value>Άλλο</value>
   </data>
-        <data name="td_strong_make_up" xml:space="preserve">
+  <data name="td_strong_make_up" xml:space="preserve">
     <value>Σύνθεση</value>
   </data>
-        <data name="td_estimation_next_year" xml:space="preserve">
+  <data name="td_estimation_next_year" xml:space="preserve">
     <value>Εκτίμηση για το επόμενο έτος</value>
   </data>
-        <data name="td_strong_emission" xml:space="preserve">
+  <data name="td_strong_emission" xml:space="preserve">
     <value>Εκπομπές</value>
   </data>
-        <data name="label_certify_correctness" xml:space="preserve">
+  <data name="label_certify_correctness" xml:space="preserve">
     <value>Πιστοποίηση ορθότητας</value>
   </data>
-        <data name="hint_save_envelope" xml:space="preserve">
+  <data name="hint_save_envelope" xml:space="preserve">
     <value>Τα στοιχεία θα επικυρωθούν και θα αποθηκευτούν στον φάκελο BDR.</value>
   </data>
-        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+  <data name="div_certifyied_and_save_envelope" xml:space="preserve">
     <value>Αφού επιβεβαιωθεί η ορθότητά τους, τα στοιχεία της έκθεσης θα αποθηκευθούν στον φάκελο BDR.</value>
   </data>
-        <data name="hint_continue_envelope" xml:space="preserve">
+  <data name="hint_continue_envelope" xml:space="preserve">
     <value>Συνέχιση με τον φάκελο BDR</value>
   </data>
-        <data name="span_or" xml:space="preserve">
+  <data name="span_or" xml:space="preserve">
     <value> ή</value>
   </data>
-        <data name="label_reopen_form" xml:space="preserve">
+  <data name="label_reopen_form" xml:space="preserve">
     <value>εκ νέου άνοιγμα δελτίου</value>
   </data>
-        <data name="label_previous_form" xml:space="preserve">
+  <data name="label_previous_form" xml:space="preserve">
     <value>προηγούμενο δελτίο</value>
   </data>
-        <data name="label_next_form" xml:space="preserve">
+  <data name="label_next_form" xml:space="preserve">
     <value>επόμενο δελτίο</value>
   </data>
-        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+  <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
     <value>Αποθηκεύει την τρέχουσα κατάσταση του αρχείου στον φάκελο BDR χωρίς να κλείνει το ηλεκτρονικό δελτίο</value>
   </data>
-        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+  <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
     <value>Αποθηκεύει το αρχείο στον φάκελο BDR και ανοίγει τη σελίδα του φακέλου</value>
   </data>
-        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+  <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
     <value>Επιστροφή στον φάκελο BDR χωρίς αποθήκευση</value>
   </data>
-        <data name="label_print_preview" xml:space="preserve">
+  <data name="label_print_preview" xml:space="preserve">
     <value>Προαπεικόνιση εκτύπωσης</value>
   </data>
-        <data name="label_run_qa" xml:space="preserve">
+  <data name="label_run_qa" xml:space="preserve">
     <value>Λειτουργία ελέγχου ποιότητας</value>
   </data>
-        <data name="value_table_3" xml:space="preserve">
+  <data name="value_table_3" xml:space="preserve">
     <value>Πίνακας 3: Συνολική παραγωγή _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_4" xml:space="preserve">
+  <data name="value_table_4" xml:space="preserve">
     <value>Πίνακας 4: Παραγωγή βάσει βιομηχανικού εξορθολογισμού _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_5" xml:space="preserve">
+  <data name="value_table_5" xml:space="preserve">
     <value>Πίνακας 5: Ανακύκλωση και ανάκτηση από παραγωγούς _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_6" xml:space="preserve">
+  <data name="value_table_6" xml:space="preserve">
     <value>Πίνακας 6: Ποσότητες που λήφθηκαν από εταιρείες στην ΕΕ (π.χ. αγορές) _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="usetype_value_table_6" xml:space="preserve">
+  <data name="usetype_value_table_6" xml:space="preserve">
     <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
   </data>
-        <data name="value_table_7" xml:space="preserve">
+  <data name="value_table_7" xml:space="preserve">
     <value>Πίνακας 7: Συνολικές εισαγωγές από χώρες ή εδάφη εκτός ΕΕ. _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_8_non_negative" xml:space="preserve">
+  <data name="value_table_8_non_negative" xml:space="preserve">
     <value>Πίνακας 8: Συνολικά αποθέματα _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+  <data name="value_table_8_january_not_equal_december" xml:space="preserve">
     <value>Πίνακας 8: Συνολικά αποθέματα _ τα αποθέματα της 1ης Ιανουαρίου δεν ισούνται με τα αποθέματα της 31ης Δεκεμβρίου του προηγούμενου έτους, αιτιολογήστε.</value>
   </data>
-        <data name="value_table_9" xml:space="preserve">
+  <data name="value_table_9" xml:space="preserve">
     <value>Πίνακας 9: Αποθέματα που κατέχουν οι παραγωγοί για επιλεγμένες χρήσεις _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_10" xml:space="preserve">
+  <data name="value_table_10" xml:space="preserve">
     <value>Πίνακας 10: Διάθεση στην αγορά της ΕΕ κατά το έτος υποβολής στοιχείων (πωλήσεις κ.λπ) _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="usetype_value_table_10" xml:space="preserve">
+  <data name="usetype_value_table_10" xml:space="preserve">
     <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
   </data>
-        <data name="value_table_11" xml:space="preserve">
+  <data name="value_table_11" xml:space="preserve">
     <value>Πίνακας 11: Εξαγωγές σε χώρες και εδάφη εκτός ΕΕ _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_12_makeup" xml:space="preserve">
+  <data name="value_table_12_makeup" xml:space="preserve">
     <value>Πίνακας 12: Χρήση εντός της εταιρείας που υποβάλει τα στοιχεία Σύνθεση _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_12_emission" xml:space="preserve">
+  <data name="value_table_12_emission" xml:space="preserve">
     <value>Πίνακας 12: Χρήση εντός της εταιρείας που υποβάλει τα στοιχεία Εκπομπή _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά. 0 δεν είναι αποδεκτό</value>
   </data>
-        <data name="value_table_13" xml:space="preserve">
+  <data name="value_table_13" xml:space="preserve">
     <value>Πίνακας 13: Χρήση εντός της εταιρείας που υποβάλει τα στοιχεία _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="value_table_14" xml:space="preserve">
+  <data name="value_table_14" xml:space="preserve">
     <value>Πίνακας 14: Καταστροφή _ Η τιμή πρέπει να είναι μη_αρνητικός αριθμός χωρίς δεκαδικά.</value>
   </data>
-        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+  <data name="table_16_comments_incomplete_error" xml:space="preserve">
     <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
   </data>
-        <data name="company_information" xml:space="preserve">
+  <data name="company_information" xml:space="preserve">
     <value>Πληροφορίες για την εταιρεία</value>
   </data>
-        <data name="transaction_info" xml:space="preserve">
+  <data name="transaction_info" xml:space="preserve">
     <value>Πληροφορίες για συναλλαγές που πρέπει να αναφερθούν (έτος, δραστηριότητα):</value>
   </data>
-        <data name="msg_fix_validation_errors" xml:space="preserve">
+  <data name="msg_fix_validation_errors" xml:space="preserve">
     <value>Διορθώστε τα σφάλματα της επικύρωσης που εμφανίζονται στο πάνω μέρος του δελτίου προτού κλείσετε το δελτίο.</value>
   </data>
-        <data name="msg_fix_cert_errors" xml:space="preserve">
+  <data name="msg_fix_cert_errors" xml:space="preserve">
     <value>Διορθώστε τα σφάλματα της επικύρωσης προτού πιστοποιήσετε τα στοιχεία.</value>
   </data>
-        <data name="msg_save_error" xml:space="preserve">
+  <data name="msg_save_error" xml:space="preserve">
     <value>Σφάλμα κατά την αποθήκευση στοιχείων.</value>
   </data>
-        <data name="msg_loading_error" xml:space="preserve">
+  <data name="msg_loading_error" xml:space="preserve">
     <value>Σημειώθηκε σφάλμα κατά την φόρτωση στοιχείων.</value>
   </data>
-        <data name="msg_missing_value" xml:space="preserve">
+  <data name="msg_missing_value" xml:space="preserve">
     <value>Λείπει υποχρεωτική τιμή.</value>
   </data>
-        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+  <data name="msg_solvent_usetype_warning" xml:space="preserve">
     <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
   </data>
-        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+  <data name="msg_imports_exports_halon_warning" xml:space="preserve">
     <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
   </data>
-        <data name="msg_table12_factor" xml:space="preserve">
+  <data name="msg_table12_factor" xml:space="preserve">
     <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
   </data>
-        <data name="form_validation" xml:space="preserve">
+  <data name="form_validation" xml:space="preserve">
     <value>Επικύρωση δελτίου</value>
   </data>
-        <data name="hint_help" xml:space="preserve">
+  <data name="hint_help" xml:space="preserve">
     <value>Βοήθεια</value>
   </data>
-        <data name="msg_substance_alrady_added" xml:space="preserve">
+  <data name="msg_substance_alrady_added" xml:space="preserve">
     <value>Η ουσία έχει ήδη προστεθεί στον κατάλογο.</value>
   </data>
-        <data name="delete_in_progress" xml:space="preserve">
+  <data name="delete_in_progress" xml:space="preserve">
     <value>Διαγραφή ουσίας σε εξέλιξη...</value>
   </data>
-        <data name="msg_cannot_select_nil" xml:space="preserve">
+  <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>
-        <data name="msg_activity_or_nil" xml:space="preserve">
+  <data name="msg_activity_or_nil" xml:space="preserve">
     <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
   </data>
-        <data name="msg_sub_cannot_empty" xml:space="preserve">
+  <data name="msg_sub_cannot_empty" xml:space="preserve">
     <value>The substance code cannot be empty.</value>
-  </data>
-        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
 </root>

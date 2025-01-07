@@ -117,815 +117,802 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-    <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Pateikti ne visi bendrovės duomenys. Sandorio metai turi būti sveikasis skaičius nuo 2007 m. iki dabartinių ataskaitinių metų.</value>
+  <data name="msg_generalInfo_transactionYear" xml:space="preserve">
+    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
-    
-        <data name="h1" xml:space="preserve">
+  <data name="h1" xml:space="preserve">
     <value>Ozono sluoksnį ardančių medžiagų ataskaita</value>
   </data>
-        <data name="h_language" xml:space="preserve">
+  <data name="h_language" xml:space="preserve">
     <value>Language:</value>
   </data>
-        <data name="total" xml:space="preserve">
+  <data name="total" xml:space="preserve">
     <value>Iš viso</value>
   </data>
-        <data name="usetype" xml:space="preserve">
+  <data name="usetype" xml:space="preserve">
     <value>Naudojimo būdai</value>
   </data>
-        <data name="comments" xml:space="preserve">
+  <data name="comments" xml:space="preserve">
     <value>Pastabos</value>
   </data>
-        <data name="comments_heding" xml:space="preserve">
+  <data name="comments_heding" xml:space="preserve">
     <value>Klaidos atveju čia pateikite paaiškinimą</value>
   </data>
-        <data name="p_nostocks" xml:space="preserve">
+  <data name="p_nostocks" xml:space="preserve">
     <value>atsargų nėra</value>
   </data>
-        <data name="explanation" xml:space="preserve">
+  <data name="explanation" xml:space="preserve">
     <value>Klaidos atveju čia pateikite paaiškinimą</value>
   </data>
-        <data name="p1_h2" xml:space="preserve">
+  <data name="p1_h2" xml:space="preserve">
     <value>Informacija apie bendrovę</value>
   </data>
-        <data name="companyId" xml:space="preserve">
+  <data name="companyId" xml:space="preserve">
     <value>Bendrovės identifikatorius</value>
   </data>
-        <data name="selectCompany" xml:space="preserve">
+  <data name="selectCompany" xml:space="preserve">
     <value>Pasirinkti bendrovę</value>
   </data>
-        <data name="companyName" xml:space="preserve">
+  <data name="companyName" xml:space="preserve">
     <value>Bendrovės pavadinimas</value>
   </data>
-        <data name="companyAddress" xml:space="preserve">
+  <data name="companyAddress" xml:space="preserve">
     <value>Bendrovės adresas</value>
   </data>
-        <data name="postalCode" xml:space="preserve">
+  <data name="postalCode" xml:space="preserve">
     <value>Pašto kodas</value>
   </data>
-        <data name="country" xml:space="preserve">
+  <data name="country" xml:space="preserve">
     <value>Šalis</value>
   </data>
-        <data name="city" xml:space="preserve">
+  <data name="city" xml:space="preserve">
     <value>Miestas</value>
   </data>
-        <data name="p_EoriCode" xml:space="preserve">
+  <data name="p_EoriCode" xml:space="preserve">
     <value>EORI kodas:</value>
   </data>
-        <data name="p_EoriCode_helpText_title" xml:space="preserve">
+  <data name="p_EoriCode_helpText_title" xml:space="preserve">
     <value>Ekonominės veiklos vykdytojų registracijos ir identifikacijos numeris (EORI)</value>
   </data>
-        <data name="p_EoriCode_helpText" xml:space="preserve">
+  <data name="p_EoriCode_helpText" xml:space="preserve">
     <value>Visi ES įsisteigę ekonominės veiklos vykdytojai privalo turėti EORI kodą. Jei savo bendrovės EORI kodo nežinote, kreipkitės į savo logistikos padalinį (prekių įvežimas ir išvežimas), atsakingą už muitinės reikalus.</value>
   </data>
-        <data name="p_EoriCode_message" xml:space="preserve">
+  <data name="p_EoriCode_message" xml:space="preserve">
     <value>EORI kodą turite pateikti, jei rengiatės pranešti apie veiklą, susijusią su importu arba eksportu.</value>
   </data>
-        <data name="p_EoriCode_helpdesk" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk" xml:space="preserve">
     <value>Jei reikėtų daugiau pagalbos, kreipkitės į</value>
   </data>
-        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+  <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
     <value> BDR pagalbos tarnybą</value>
   </data>
-        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+  <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
     <value>Bendrovės, kurios per ataskaitinius metus vykdė veiklą, susijusią su importu ir (arba) eksportu, EORI kodą pateikti privalo. Prieš tęsdami peržiūrėkite informaciją apie savo bendrovę.</value>
   </data>
-        <data name="p_more_details" xml:space="preserve">
+  <data name="p_more_details" xml:space="preserve">
     <value>Daugiau informacijos</value>
   </data>
-        <data name="p_VatCode" xml:space="preserve">
+  <data name="p_VatCode" xml:space="preserve">
     <value>PVM kodas:</value>
   </data>
-        <data name="p_Close_btn" xml:space="preserve">
+  <data name="p_Close_btn" xml:space="preserve">
     <value>Uždaryti</value>
   </data>
-        <data name="p_complete_company_info_btn" xml:space="preserve">
+  <data name="p_complete_company_info_btn" xml:space="preserve">
     <value>Patvirtinti informaciją apie sandorius (metai, veikla)</value>
   </data>
-        <data name="p_complete_company_info_text" xml:space="preserve">
+  <data name="p_complete_company_info_text" xml:space="preserve">
     <value>Kad patvirtintumėte informaciją apie sandorius, pirma turite patvirtinti informaciją apie savo bendrovę.</value>
   </data>
-        <data name="contactPerson" xml:space="preserve">
+  <data name="contactPerson" xml:space="preserve">
     <value>Kontaktinis asmuo</value>
   </data>
-        <data name="phoneNumber" xml:space="preserve">
+  <data name="phoneNumber" xml:space="preserve">
     <value>Telefono numeris</value>
   </data>
-        <data name="faxNumber" xml:space="preserve">
+  <data name="faxNumber" xml:space="preserve">
     <value>Fakso numeris</value>
   </data>
-        <data name="emailAddress" xml:space="preserve">
+  <data name="emailAddress" xml:space="preserve">
     <value>E. paštas</value>
   </data>
-        <data name="transactionYear" xml:space="preserve">
+  <data name="transactionYear" xml:space="preserve">
     <value>Sandorio sudarymo metai</value>
   </data>
-        <data name="transactionYear_hint" xml:space="preserve">
+  <data name="transactionYear_hint" xml:space="preserve">
     <value>(metai, kuriems taikoma ši ataskaita)</value>
   </data>
-        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+  <data name="alert_generalInfo_transactionYear" xml:space="preserve">
     <value>2007 &lt;= METAI &lt;= </value>
   </data>
-        <data name="dateOfSubmission" xml:space="preserve">
+  <data name="dateOfSubmission" xml:space="preserve">
     <value>Pateikimo data</value>
   </data>
-        <data name="sub_transactions" xml:space="preserve">
+  <data name="sub_transactions" xml:space="preserve">
     <value>Ozono sluoksnį ardančių medžiagų sandoriai</value>
   </data>
-        <data name="producion" xml:space="preserve">
+  <data name="producion" xml:space="preserve">
     <value>Gamyba</value>
   </data>
-        <data name="import" xml:space="preserve">
+  <data name="import" xml:space="preserve">
     <value>Importas</value>
   </data>
-        <data name="export" xml:space="preserve">
+  <data name="export" xml:space="preserve">
     <value>Eksportas</value>
   </data>
-        <data name="noreporting" xml:space="preserve">
+  <data name="noreporting" xml:space="preserve">
     <value>Ataskaitos teikti neprivaloma (tuščia ataskaita)*</value>
   </data>
-        <data name="noreporting_text" xml:space="preserve">
+  <data name="noreporting_text" xml:space="preserve">
     <value>*Šiais metais nebuvo vykdoma jokia veikla arba buvo vykdoma tik veikla, susijusi su produktų bei įrenginių, kuriuose yra OAM arba kuriems jos reikalingos, importu ir (arba) eksportu</value>
   </data>
-        <data name="destruction" xml:space="preserve">
+  <data name="destruction" xml:space="preserve">
     <value>Naikinimas</value>
   </data>
-        <data name="Feedstock" xml:space="preserve">
+  <data name="Feedstock" xml:space="preserve">
     <value>Žaliavų naudojimas</value>
   </data>
-        <data name="ProcessAgent" xml:space="preserve">
+  <data name="ProcessAgent" xml:space="preserve">
     <value>Technologijos agentų naudojimas</value>
   </data>
-        <data name="p1_modify" xml:space="preserve">
+  <data name="p1_modify" xml:space="preserve">
     <value>Ataskaitos rengimas bus sustabdytas. Būsite nukreipti į kitą tinklalapį, kuriame gali būti keičiama informacija apie bendrovę. Ar tikrai norite keisti informaciją apie bendrovę?</value>
   </data>
-        <data name="p1_usertext1" xml:space="preserve">
+  <data name="p1_usertext1" xml:space="preserve">
     <value>1. Ataskaitą teikianti įmonė</value>
   </data>
-        <data name="p1_usertext2" xml:space="preserve">
+  <data name="p1_usertext2" xml:space="preserve">
     <value>Neįtraukite kitų negu toliau nurodytas juridinių asmenų duomenų (pavyzdžiui, patronuojamųjų arba susijusių bendrovių). Kiekvienas juridinis asmuo turi užpildyti atskirą formą.</value>
   </data>
-        <data name="p1_certify" xml:space="preserve">
+  <data name="p1_certify" xml:space="preserve">
     <value>Patvirtinu, kad būdamas įgaliotasis šios bendrovės atstovas, esu asmeniškai išnagrinėjęs šiame ir visuose pridedamuose dokumentuose pateikiamą informaciją ir su ja susipažinęs. Kiek man žinoma, visa pateikiama informacija yra teisinga, tiksli ir išsami.</value>
   </data>
-        <data name="p_certified_h2" xml:space="preserve">
+  <data name="p_certified_h2" xml:space="preserve">
     <value>Ataskaita patvirtinta</value>
   </data>
-        <data name="p_certified_text" xml:space="preserve">
+  <data name="p_certified_text" xml:space="preserve">
     <value>Ataskaita patvirtinta ir saugoma BDR voke. Jame atlikite baigtos ataskaitos automatinį kokybės patikrinimą (QA) ir išsiųskite voką. Ataskaitą galite pataisyti spustelėję mygtuką „Vėl atidaryti formą“.</value>
   </data>
-        <data name="p_note1" xml:space="preserve">
+  <data name="p_note1" xml:space="preserve">
     <value>Svarbi pastaba.</value>
   </data>
-        <data name="p_note2" xml:space="preserve">
+  <data name="p_note2" xml:space="preserve">
     <value>Prieš spausdami mygtuką „Patvirtinti“ įsitikinkite, kad visa šiame puslapyje pateikta informacija yra teisinga. Po to savo bendrovės duomenų keisti negalėsite.</value>
   </data>
-        <data name="p_note3" xml:space="preserve">
+  <data name="p_note3" xml:space="preserve">
     <value>Jei norite pakeisti pateiktą informaciją, spauskite mygtuką „Keisti“. Pataisę informaciją apie bendrovę, galite toliau pildyti klausimyną BDR voke.</value>
   </data>
-        <data name="p_info_text" xml:space="preserve">
+  <data name="p_info_text" xml:space="preserve">
     <value> Patvirtinus teisingumą ataskaita bus saugoma BDR voke. Baigtą ataskaitą išsiųsite voke paspausdami mygtuką „Pateikti Klimato politikos GD/EAA“.</value>
   </data>
-        <data name="btn_save" xml:space="preserve">
+  <data name="btn_save" xml:space="preserve">
     <value>Išsaugoti</value>
   </data>
-        <data name="btn_saveAndClose" xml:space="preserve">
+  <data name="btn_saveAndClose" xml:space="preserve">
     <value>Išsaugoti ir uždaryti</value>
   </data>
-        <data name="btn_getXml" xml:space="preserve">
+  <data name="btn_getXml" xml:space="preserve">
     <value>Gauti XML</value>
   </data>
-        <data name="btn_backToEnvelope1" xml:space="preserve">
+  <data name="btn_backToEnvelope1" xml:space="preserve">
     <value>Atšaukti</value>
   </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
+  <data name="btn_backToEnvelope2" xml:space="preserve">
     <value>Toliau tvarkyti BDR voką</value>
   </data>
-        <data name="btn_page1" xml:space="preserve">
+  <data name="btn_page1" xml:space="preserve">
     <value>Bendrovės duomenys</value>
   </data>
-        <data name="btn_page2" xml:space="preserve">
+  <data name="btn_page2" xml:space="preserve">
     <value>Medžiagos</value>
   </data>
-        <data name="btn_page999" xml:space="preserve">
+  <data name="btn_page999" xml:space="preserve">
     <value>|-| lentelė</value>
   </data>
-        <data name="btn_page3" xml:space="preserve">
+  <data name="btn_page3" xml:space="preserve">
     <value>3 lentelė</value>
   </data>
-        <data name="btn_page4" xml:space="preserve">
+  <data name="btn_page4" xml:space="preserve">
     <value>4 lentelė</value>
   </data>
-        <data name="btn_page5" xml:space="preserve">
+  <data name="btn_page5" xml:space="preserve">
     <value>5 lentelė</value>
   </data>
-        <data name="btn_page6" xml:space="preserve">
+  <data name="btn_page6" xml:space="preserve">
     <value>6 lentelė</value>
   </data>
-        <data name="btn_page7" xml:space="preserve">
+  <data name="btn_page7" xml:space="preserve">
     <value>7 lentelė</value>
   </data>
-        <data name="btn_page8" xml:space="preserve">
+  <data name="btn_page8" xml:space="preserve">
     <value>8 lentelė</value>
   </data>
-        <data name="btn_page9" xml:space="preserve">
+  <data name="btn_page9" xml:space="preserve">
     <value>9 lentelė</value>
   </data>
-        <data name="btn_page10" xml:space="preserve">
+  <data name="btn_page10" xml:space="preserve">
     <value>10 lentelė</value>
   </data>
-        <data name="btn_page11" xml:space="preserve">
+  <data name="btn_page11" xml:space="preserve">
     <value>11 lentelė</value>
   </data>
-        <data name="btn_page12a" xml:space="preserve">
+  <data name="btn_page12a" xml:space="preserve">
     <value>12 lentelė</value>
   </data>
-        <data name="btn_page12" xml:space="preserve">
+  <data name="btn_page12" xml:space="preserve">
     <value>13 lentelė</value>
   </data>
-        <data name="btn_page13" xml:space="preserve">
+  <data name="btn_page13" xml:space="preserve">
     <value>14 lentelė</value>
   </data>
-        <data name="btn_page14" xml:space="preserve">
+  <data name="btn_page14" xml:space="preserve">
     <value>Apskaita</value>
   </data>
-        <data name="btn_page15" xml:space="preserve">
+  <data name="btn_page15" xml:space="preserve">
     <value>Pastabos</value>
   </data>
-        <data name="btn_page16" xml:space="preserve">
+  <data name="btn_page16" xml:space="preserve">
     <value>Baigti</value>
   </data>
-        <data name="btn_page17" xml:space="preserve">
+  <data name="btn_page17" xml:space="preserve">
     <value>Įžanga</value>
   </data>
-        <data name="btn_confirm" xml:space="preserve">
+  <data name="btn_confirm" xml:space="preserve">
     <value>Patvirtinti</value>
   </data>
-        <data name="btn_modify" xml:space="preserve">
+  <data name="btn_modify" xml:space="preserve">
     <value>Keisti</value>
   </data>
-        <data name="btn_yes" xml:space="preserve">
+  <data name="btn_yes" xml:space="preserve">
     <value>Taip</value>
   </data>
-        <data name="btn_no" xml:space="preserve">
+  <data name="btn_no" xml:space="preserve">
     <value>Ne</value>
   </data>
-        <data name="btn_backToEnvelope2" xml:space="preserve">
-    <value>Toliau tvarkyti BDR voką</value>
-  </data>
-        <data name="p2_h2" xml:space="preserve">
+  <data name="p2_h2" xml:space="preserve">
     <value>2. Medžiagų nurodymas</value>
   </data>
-        <data name="p2_formHelpText" xml:space="preserve">
+  <data name="p2_formHelpText" xml:space="preserve">
     <value>Pridėti / šalinti medžiagas, apie kurias teikiama ataskaita</value>
   </data>
-
-        <data name="p2_substances_list" xml:space="preserve">
+  <data name="p2_substances_list" xml:space="preserve">
     <value>Pasirinkite medžiagą</value>
   </data>
-        <data name="p2_other_substance" xml:space="preserve">
+  <data name="p2_other_substance" xml:space="preserve">
     <value>Kita medžiaga</value>
   </data>
-        <data name="p3_h2" xml:space="preserve">
+  <data name="p3_h2" xml:space="preserve">
     <value>3. Visas pagamintas kiekis</value>
   </data>
-        <data name="p3_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
+  <data name="p3_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types and emissions linked to production in which case use a point to indicate decimal)</value>
   </data>
-        <data name="p4_h2" xml:space="preserve">
+  <data name="p4_h2" xml:space="preserve">
     <value>4. Pagamintas kiekis racionalizavus gamybą</value>
   </data>
-        <data name="p4_formHelpText" xml:space="preserve">
+  <data name="p4_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
-        <data name="p4_undertaking" xml:space="preserve">
+  <data name="p4_undertaking" xml:space="preserve">
     <value>Teises perdavusi įmonė</value>
   </data>
-        <data name="p4_use" xml:space="preserve">
+  <data name="p4_use" xml:space="preserve">
     <value>Naudojimas</value>
   </data>
-        <data name="p5_h2" xml:space="preserve">
+  <data name="p5_h2" xml:space="preserve">
     <value>5. Gamintojų recirkuliuotas ir regeneruotas kiekis</value>
   </data>
-        <data name="p5_th1" xml:space="preserve">
+  <data name="p5_th1" xml:space="preserve">
     <value>Recirkuliuotas ir regeneruotas kiekis (bet kokiam naudojimui ES ar už jos ribų)</value>
   </data>
-        <data name="p5_formHelpText" xml:space="preserve">
+  <data name="p5_formHelpText" xml:space="preserve">
     <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių)</value>
   </data>
-        <data name="p5_recycled" xml:space="preserve">
+  <data name="p5_recycled" xml:space="preserve">
     <value>Bendras recirkuliuotas kiekis</value>
   </data>
-        <data name="p5_reclaimed" xml:space="preserve">
+  <data name="p5_reclaimed" xml:space="preserve">
     <value>Bendras regeneruotas kiekis</value>
   </data>
-        <data name="p6_h2" xml:space="preserve">
+  <data name="p6_h2" xml:space="preserve">
     <value>6. Iš ES įmonių gauti kiekiai (pvz., pirkti)</value>
   </data>
-        <data name="p6_formHelpText" xml:space="preserve">
+  <data name="p6_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p6_supplier" xml:space="preserve">
+  <data name="p6_supplier" xml:space="preserve">
     <value>Tiekėjas</value>
   </data>
-        <data name="p7_h2" xml:space="preserve">
+  <data name="p7_h2" xml:space="preserve">
     <value>7. Bendras importas iš ES nepriklausančių šalių arba iš teritorijų, esančių už geografinių ES ribų</value>
   </data>
-        <data name="p7_formHelpText" xml:space="preserve">
+  <data name="p7_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p7_title1" xml:space="preserve">
+  <data name="p7_title1" xml:space="preserve">
     <value>Muitinės procedūra</value>
   </data>
-        <data name="p7_title2" xml:space="preserve">
+  <data name="p7_title2" xml:space="preserve">
     <value>Šaltinio šalis</value>
   </data>
-        <data name="p8_h2" xml:space="preserve">
+  <data name="p8_h2" xml:space="preserve">
     <value>8. Visos atsargos</value>
   </data>
-        <data name="p8_formHelpText" xml:space="preserve">
+  <data name="p8_formHelpText" xml:space="preserve">
     <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai)</value>
   </data>
-        <data name="p8_label_CommentText" xml:space="preserve">
+  <data name="p8_label_CommentText" xml:space="preserve">
     <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
   </data>
-        <data name="p8_Total_stocks" xml:space="preserve">
+  <data name="p8_Total_stocks" xml:space="preserve">
     <value>Visos atsargos ataskaitinių metų pradžioje / pabaigoje</value>
   </data>
-        <data name="p8_total_january" xml:space="preserve">
+  <data name="p8_total_january" xml:space="preserve">
     <value>Iš viso sausio 1 d.</value>
   </data>
-        <data name="p8_total_december" xml:space="preserve">
+  <data name="p8_total_december" xml:space="preserve">
     <value>Iš viso gruodžio 31 d.</value>
   </data>
-        <data name="p8_Stocks_consumed" xml:space="preserve">
+  <data name="p8_Stocks_consumed" xml:space="preserve">
     <value>Išeikvotų atsargų kiekis</value>
   </data>
-        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+  <data name="p8_prevyear_stocks_description1" xml:space="preserve">
     <value> ir ankstesnių metų</value>
   </data>
-        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+  <data name="p8_prevyear_stocks_description2" xml:space="preserve">
     <value> kiekis turėtų būti vienodas. Jei jis nevienodas, peržiūrėkite sausio 1 d. atsargų duomenis arba pateikite paaiškinimą čia.</value>
   </data>
-        <data name="p8_1January" xml:space="preserve">
+  <data name="p8_1January" xml:space="preserve">
     <value>„Sausio 1 d. atsargų“</value>
   </data>
-        <data name="p8_31December" xml:space="preserve">
+  <data name="p8_31December" xml:space="preserve">
     <value>„gruodžio 31 d. atsargų“</value>
   </data>
-        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+  <data name="p8_prevyear_stocks_value" xml:space="preserve">
     <value>„Gruodžio 31 d. atsargų“ kiekis (praėjusiais metais) =</value>
   </data>
-        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+  <data name="p8_thisyear_stocks_value" xml:space="preserve">
     <value>„Sausio 1 d. atsargų“ kiekis (apie kurį pranešama) =</value>
   </data>
-        <data name="p8_description_hint" xml:space="preserve">
+  <data name="p8_description_hint" xml:space="preserve">
     <value>Jei norite taisyti aprašymą, spustelėkite teksto laukelį.</value>
   </data>
-        <data name="p9_h2" xml:space="preserve">
+  <data name="p9_h2" xml:space="preserve">
     <value>9. Tam tikros paskirties gamintojų atsargos</value>
   </data>
-        <data name="p9_formHelpText" xml:space="preserve">
+  <data name="p9_formHelpText" xml:space="preserve">
     <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai)</value>
   </data>
-        <data name="p9_Stocks_reported" xml:space="preserve">
+  <data name="p9_Stocks_reported" xml:space="preserve">
     <value>8 lentelėje nurodytos atsargos, susidariusios dėl gamybos ataskaitiniais metais</value>
   </data>
-        <data name="p9_total_december" xml:space="preserve">
+  <data name="p9_total_december" xml:space="preserve">
     <value>Gruodžio 31 d. iš viso</value>
   </data>
-        <data name="p10_h2" xml:space="preserve">
+  <data name="p10_h2" xml:space="preserve">
     <value>10. Pateikimas ES rinkai ataskaitiniais metais (pardavimas ir kt.)</value>
   </data>
-        <data name="p10_formHelpText" xml:space="preserve">
+  <data name="p10_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-        <data name="p10_recipient" xml:space="preserve">
+  <data name="p10_recipient" xml:space="preserve">
     <value>Gavėjas</value>
   </data>
-        <data name="p10_total_sales" xml:space="preserve">
+  <data name="p10_total_sales" xml:space="preserve">
     <value>Visas parduotas kiekis (ES)</value>
   </data>
-        <data name="p11_h2" xml:space="preserve">
+  <data name="p11_h2" xml:space="preserve">
     <value>11. Eksportas į ES nepriklausančias šalis ir teritorijas, esančias už geografinių ES ribų</value>
   </data>
-        <data name="p11_destination_country" xml:space="preserve">
+  <data name="p11_destination_country" xml:space="preserve">
     <value>Paskirties šalis</value>
   </data>
-        <data name="p11_formHelpText" xml:space="preserve">
+  <data name="p11_formHelpText" xml:space="preserve">
     <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
   </data>
-        <data name="p11_note" xml:space="preserve">
+  <data name="p11_note" xml:space="preserve">
     <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
   </data>
-		<data name="p12_h2" xml:space="preserve">
+  <data name="p12_h2" xml:space="preserve">
     <value>12. Ataskaitą teikiančios įmonės žaliavų ir technologijos agentų naudojimas</value>
   </data>
-        <data name="p12_formHelpText" xml:space="preserve">
+  <data name="p12_formHelpText" xml:space="preserve">
     <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai)</value>
   </data>
-        <data name="p12_protcesses" xml:space="preserve">
+  <data name="p12_protcesses" xml:space="preserve">
     <value>Procesai</value>
   </data>
-        <data name="p12_description_hint" xml:space="preserve">
+  <data name="p12_description_hint" xml:space="preserve">
     <value>Jei norite taisyti aprašymą, spustelėkite teksto laukelį.</value>
   </data>
-        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+  <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
     <value>Kitais ataskaitiniais metais numatomas kiekis</value>
   </data>
-        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+  <data name="p12_estimated_value_emission_hint" xml:space="preserve">
     <value>Kitais ataskaitiniais metais numatomas kiekis</value>
   </data>
-        <data name="p12_emissions_description" xml:space="preserve">
+  <data name="p12_emissions_description" xml:space="preserve">
     <value>Pastaba apie išmestą kiekį</value>
   </data>
-        <data name="p12_makeup_description" xml:space="preserve">
+  <data name="p12_makeup_description" xml:space="preserve">
     <value>Pastaba apie papildomą kiekį</value>
   </data>
-        <data name="p12_restrictions_of_EC" xml:space="preserve">
+  <data name="p12_restrictions_of_EC" xml:space="preserve">
     <value>EK apribojimai</value>
   </data>
-        <data name="p12_makeup" xml:space="preserve">
+  <data name="p12_makeup" xml:space="preserve">
     <value>Papildomas kiekis</value>
   </data>
-        <data name="p12_emission" xml:space="preserve">
+  <data name="p12_emission" xml:space="preserve">
     <value>Išmestas kiekis</value>
   </data>
-        <data name="p12_containment" xml:space="preserve">
+  <data name="p12_containment" xml:space="preserve">
     <value>Containment technologies used to minimise emissions(if applicable)</value>
   </data>
-        <data name="p13_h2" xml:space="preserve">
+  <data name="p13_h2" xml:space="preserve">
     <value>14. Jūsų įmonėje sunaikinti kiekiai</value>
   </data>
-        <data name="p13_formHelpText" xml:space="preserve">
+  <data name="p13_formHelpText" xml:space="preserve">
     <value>Nurodykite tik jūsų įmonėje sunaikintus kiekius. Kitur sunaikinti siunčiamus kiekius reikia nurodyti 10 lentelėje</value>
   </data>
-        <data name="p13_formHelpText2" xml:space="preserve">
+  <data name="p13_formHelpText2" xml:space="preserve">
     <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių).</value>
   </data>
-        <data name="p13_destruction" xml:space="preserve">
+  <data name="p13_destruction" xml:space="preserve">
     <value>Naikinimo technologija</value>
   </data>
-        <data name="p13_destruction_technology" xml:space="preserve">
+  <data name="p13_destruction_technology" xml:space="preserve">
     <value>Naikinimo technologija</value>
   </data>
-        <data name="p13_label_textarea_comment" xml:space="preserve">
+  <data name="p13_label_textarea_comment" xml:space="preserve">
     <value>Jei turite papildomų pastabų arba paaiškinimų apie žaliavų ir technologijos agentų naudojimą, juos pateikite čia.</value>
   </data>
-        <data name="p12a_warning" xml:space="preserve">
+  <data name="p12a_warning" xml:space="preserve">
     <value>Table 13 is no longer applicable</value>
   </data>
-        <data name="p12a_h2" xml:space="preserve">
+  <data name="p12a_h2" xml:space="preserve">
     <value>13. Ataskaitą teikiančios įmonės OAM naudojimas, išskyrus naudojimą kaip žaliavas ar kaip technologijos agentus</value>
   </data>
-        <data name="p12a_formHelpText" xml:space="preserve">
+  <data name="p12a_formHelpText" xml:space="preserve">
     <value>(visi kiekiai kilogramais, nerašykite kablelių, taškų, nedėkite tarpelių, negrynų medžiagų kiekius nurodykite atskirai)</value>
   </data>
-        <data name="p16_h2" xml:space="preserve">
+  <data name="p16_h2" xml:space="preserve">
     <value>Patvirtinti teisingumą</value>
   </data>
-        <data name="p16_success" xml:space="preserve">
+  <data name="p16_success" xml:space="preserve">
     <value>Pateikta</value>
   </data>
-        <data name="p16_submitted_text" xml:space="preserve">
+  <data name="p16_submitted_text" xml:space="preserve">
     <value>Nurodyti duomenys išsaugoti BDR voke. Jame atlikite baigtos ataskaitos automatinį kokybės patikrinimą (QA) ir voką išsiųskite.</value>
   </data>
-        <data name="p16_comment" xml:space="preserve">
+  <data name="p16_comment" xml:space="preserve">
     <value>Jei norite pateikti su nurodytais duomenimis susijusių papildomų pastabų ar paaiškinimų, tai padarykite čia.</value>
   </data>
-        <data name="p17_h2" xml:space="preserve">
+  <data name="p17_h2" xml:space="preserve">
     <value>Įžanga</value>
   </data>
-        <data name="p17_introtext_1" xml:space="preserve">
+  <data name="p17_introtext_1" xml:space="preserve">
     <value>Ši forma skirta:</value>
   </data>
-        <data name="p17_producers" xml:space="preserve">
+  <data name="p17_producers" xml:space="preserve">
     <value>kontroliuojamų medžiagų gamintojams;</value>
   </data>
-        <data name="p17_producers_text"/>
-        <data name="p17_importers" xml:space="preserve">
+  <data name="p17_producers_text" xml:space="preserve">
     <value>kontroliuojamų ir naujų medžiagų importuotojams, įskaitant importą sunaikinimo tikslu;</value>
   </data>
-        <data name="p17_importers_text"/>
-        <data name="p17_exporters" xml:space="preserve">
+  <data name="p17_importers_text" xml:space="preserve">
     <value>kontroliuojamų ir naujų medžiagų eksportuotojams;</value>
   </data>
-        <data name="p17_exporters_text"/>
-        <data name="p17_dest" xml:space="preserve">
+  <data name="p17_exporters_text" xml:space="preserve">
     <value>kontroliuojamų medžiagų naikinimo įmonėms;</value>
   </data>
-        <data name="p17_dest_text"/>
-        <data name="p17_fdstpau" xml:space="preserve">
+  <data name="p17_dest_text" xml:space="preserve">
     <value>kontroliuojamų medžiagų žaliavų ir (arba) technologijos agentų naudotojams.</value>
   </data>
-        <data name="p17_fdstpau_text"/>
-        <data name="p17_introtext_2" xml:space="preserve">
+  <data name="p17_fdstpau_text" xml:space="preserve">
     <value>Priklausomai nuo pasirinktos veiklos, ši forma turi būti naudojama pateikti kiekvienos medžiagos gamybos, pardavimo, importo, atsargų, eksporto, naudojimo ir naikinimo duomenims. Jums tereikia užpildyti lenteles, prie kurių turėsite prieigą.</value>
   </data>
-        <data name="p17_introtext_3" xml:space="preserve">
+  <data name="p17_introtext_3" xml:space="preserve">
     <value>Santrumpas ir vartojamų terminų apibrėžtis rasite reglamente:</value>
   </data>
-        <data name="p17_introtext_4" xml:space="preserve">
+  <data name="p17_introtext_4" xml:space="preserve">
     <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
   </data>
-        <data name="p17_introtext_5" xml:space="preserve">
+  <data name="p17_introtext_5" xml:space="preserve">
     <value>Prieš pildydami šią formą perskaitykite ataskaitų teikimo vadovą, kurį rasite mūsų interneto svetainėje</value>
   </data>
-        <data name="p17_introtext_6" xml:space="preserve">
+  <data name="p17_introtext_6" xml:space="preserve">
     <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
-  </data>  
-        <data name="p_first_select_use" xml:space="preserve">
+  </data>
+  <data name="p_first_select_use" xml:space="preserve">
     <value>Iš pradžių spustelėkite mygtuką „Pridėti“ ir pasirinkite naudojimo būdą.</value>
   </data>
-        <data name="p_first_select_process" xml:space="preserve">
+  <data name="p_first_select_process" xml:space="preserve">
     <value>Iš pradžių spustelėkite mygtuką „Pridėti“ ir pasirinkite procesą.</value>
   </data>
-        <data name="p_first_select_destruction" xml:space="preserve">
+  <data name="p_first_select_destruction" xml:space="preserve">
     <value>Iš pradžių spustelėkite mygtuką „Pridėti“ ir pasirinkite naikinimo būdą.</value>
   </data>
-        <data name="no_err" xml:space="preserve">
+  <data name="no_err" xml:space="preserve">
     <value>Klaidų nerasta.</value>
   </data>
-        <data name="err_numberField" xml:space="preserve">
+  <data name="err_numberField" xml:space="preserve">
     <value>Turėtų būti ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="err_numberFieldNonNeg" xml:space="preserve">
+  <data name="err_numberFieldNonNeg" xml:space="preserve">
     <value>Ne neigiamas sveikasis skaičius</value>
   </data>
-        <data name="err_removeRow" xml:space="preserve">
+  <data name="err_removeRow" xml:space="preserve">
     <value>Prieš pašalindami eilutę privalote pašalinti ataskaitoje jau nurodytas vertes.</value>
   </data>
-        <data name="alert_without_decimal_digits" xml:space="preserve">
+  <data name="alert_without_decimal_digits" xml:space="preserve">
     <value>Pastaba. Reikia įrašyti sveikąjį skaičių – nerašykite kablelių, taškų ir nedėkite tarpelių.</value>
   </data>
-        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+  <data name="alert_non_negative_without_decimal" xml:space="preserve">
     <value>Pastaba. Reikia įrašyti ne neigiamą skaičių ir nenurodyti dešimtųjų dalių – nerašykite kablelių, taškų ir nedėkite tarpelių. Išmesto kiekio laukelyje vertė „0“ netinka.</value>
   </data>
-        <data name="alert_non_negative_figure" xml:space="preserve">
+  <data name="alert_non_negative_figure" xml:space="preserve">
     <value>Pastaba. Turėtų būti įrašytas ne neigiamas skaičius.</value>
   </data>
-        <data name="alert_should_be_figure" xml:space="preserve">
+  <data name="alert_should_be_figure" xml:space="preserve">
     <value>Pastaba. Turėtų būti įrašytas skaičius.</value>
   </data>
-        <data name="alert_contains_more_digits" xml:space="preserve">
+  <data name="alert_contains_more_digits" xml:space="preserve">
     <value>Dėmesio! Skaitmenų po kablelio daugiau negu leidžiama. Jų gali būti ne daugiau kaip 3.</value>
   </data>
-        <data name="context_lable_confirmed" xml:space="preserve">
+  <data name="context_lable_confirmed" xml:space="preserve">
     <value>Patvirtinta</value>
   </data>
-        <data name="context_lable_modified" xml:space="preserve">
+  <data name="context_lable_modified" xml:space="preserve">
     <value>Pakeista</value>
   </data>
-        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+  <data name="context_lable_confirm_or_modify" xml:space="preserve">
     <value>Patvirtinkite arba pakeiskite</value>
   </data>
-        <data name="vat_missing" xml:space="preserve">
+  <data name="vat_missing" xml:space="preserve">
     <value>VAT Code is missing. Please update the company info.</value>
   </data>
-        <data name="customprocedure_free_circulation" xml:space="preserve">
+  <data name="customprocedure_free_circulation" xml:space="preserve">
     <value>Laisva apyvarta</value>
   </data>
-        <data name="customprocedure_re_export" xml:space="preserve">
+  <data name="customprocedure_re_export" xml:space="preserve">
     <value>Reeksportas</value>
   </data>
-        <data name="customprocedure_re_import" xml:space="preserve">
+  <data name="customprocedure_re_import" xml:space="preserve">
     <value>Reimportas</value>
   </data>
-        <data name="customprocedure_transit" xml:space="preserve">
+  <data name="customprocedure_transit" xml:space="preserve">
     <value>Tranzitas</value>
   </data>
-        <data name="label_content_saved" xml:space="preserve">
+  <data name="label_content_saved" xml:space="preserve">
     <value>Turinys išsaugotas:</value>
   </data>
-        <data name="labe_save_failed" xml:space="preserve">
+  <data name="labe_save_failed" xml:space="preserve">
     <value>Išsaugoti nepavyko:</value>
   </data>
-        <data name="span_language" xml:space="preserve">
+  <data name="span_language" xml:space="preserve">
     <value>Kalba</value>
   </data>
-        <data name="label_validation_errors" xml:space="preserve">
+  <data name="label_validation_errors" xml:space="preserve">
     <value>Formos patvirtinimo klaidos</value>
   </data>
-        <data name="label_hide" xml:space="preserve">
+  <data name="label_hide" xml:space="preserve">
     <value>Nerodyti</value>
   </data>
-        <data name="label_complete_info" xml:space="preserve">
+  <data name="label_complete_info" xml:space="preserve">
     <value>Įrašyta visa reikiama informaciją apie bendrovę</value>
   </data>
-        <data name="label_edit_info" xml:space="preserve">
+  <data name="label_edit_info" xml:space="preserve">
     <value>Redaguoti informaciją apie bendrovę</value>
   </data>
-        <data name="label_substances" xml:space="preserve">
+  <data name="label_substances" xml:space="preserve">
     <value>Medžiagos</value>
   </data>
-        <data name="label_substance" xml:space="preserve">
+  <data name="label_substance" xml:space="preserve">
     <value>Medžiaga</value>
   </data>
-        <data name="hint_delete_substance" xml:space="preserve">
+  <data name="hint_delete_substance" xml:space="preserve">
     <value>Šalinti pasirinktą medžiagą</value>
   </data>
-        <data name="label_add" xml:space="preserve">
+  <data name="label_add" xml:space="preserve">
     <value>Pridėti</value>
   </data>
-        <data name="alert_already_added" xml:space="preserve">
+  <data name="alert_already_added" xml:space="preserve">
     <value>Ši medžiaga į sąrašą jau įtraukta.</value>
   </data>
-        <data name="hint_insert_other" xml:space="preserve">
+  <data name="hint_insert_other" xml:space="preserve">
     <value>Pridėti kitą medžiagą</value>
   </data>
-        <data name="label_add_other" xml:space="preserve">
+  <data name="label_add_other" xml:space="preserve">
     <value>Pridėti kita</value>
   </data>
-        <data name="label_delete_subs" xml:space="preserve">
+  <data name="label_delete_subs" xml:space="preserve">
     <value>Šalinti medžiagą</value>
   </data>
-        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+  <data name="span_subs_deleted_succsessfully" xml:space="preserve">
     <value>Medžiaga pašalinta.</value>
   </data>
-        <data name="label_ok" xml:space="preserve">
+  <data name="label_ok" xml:space="preserve">
     <value> Gerai</value>
   </data>
-        <data name="div_deleting_in_progress" xml:space="preserve">
+  <data name="div_deleting_in_progress" xml:space="preserve">
     <value>Medžiaga šalinama...</value>
   </data>
-        <data name="span_selected_subs_is" xml:space="preserve">
+  <data name="span_selected_subs_is" xml:space="preserve">
     <value>Ar tikrai norite pašalinti pasirinktą medžiagą iš visų formų? Pasirinkta medžiaga:</value>
   </data>
-        <data name="label_delete" xml:space="preserve">
+  <data name="label_delete" xml:space="preserve">
     <value>Pašalinti</value>
   </data>
-        <data name="label_cancle" xml:space="preserve">
+  <data name="label_cancle" xml:space="preserve">
     <value>Atšaukti</value>
   </data>
-        <data name="label_inportant" xml:space="preserve">
+  <data name="label_inportant" xml:space="preserve">
     <value>Dėmesio!</value>
   </data>
-        <data name="span_remove_subs" xml:space="preserve">
+  <data name="span_remove_subs" xml:space="preserve">
     <value>Jūs norite pašalinti medžiagą.</value>
   </data>
-        <data name="span_delete_values" xml:space="preserve">
+  <data name="span_delete_values" xml:space="preserve">
     <value> Prieš tai turite pašalinti formose jau nurodytas vertes:</value>
   </data>
-        <data name="hint_delete_selected" xml:space="preserve">
+  <data name="hint_delete_selected" xml:space="preserve">
     <value>Šalinti tai, kas pasirinkta</value>
   </data>
-        <data name="label_add_row" xml:space="preserve">
+  <data name="label_add_row" xml:space="preserve">
     <value>Pridėti naują eilutę</value>
   </data>
-        <data name="label_other" xml:space="preserve">
+  <data name="label_other" xml:space="preserve">
     <value>Kita</value>
   </data>
-        <data name="td_strong_make_up" xml:space="preserve">
+  <data name="td_strong_make_up" xml:space="preserve">
     <value>Papildomas kiekis</value>
   </data>
-        <data name="td_estimation_next_year" xml:space="preserve">
+  <data name="td_estimation_next_year" xml:space="preserve">
     <value>Kitais metais numatytas kiekis</value>
   </data>
-        <data name="td_strong_emission" xml:space="preserve">
+  <data name="td_strong_emission" xml:space="preserve">
     <value>Išmestas kiekis</value>
   </data>
-        <data name="label_certify_correctness" xml:space="preserve">
+  <data name="label_certify_correctness" xml:space="preserve">
     <value>Patvirtinti teisingumą</value>
   </data>
-        <data name="hint_save_envelope" xml:space="preserve">
+  <data name="hint_save_envelope" xml:space="preserve">
     <value>Duomenys bus patvirtinti ir saugomi BDR voke.</value>
   </data>
-        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+  <data name="div_certifyied_and_save_envelope" xml:space="preserve">
     <value>Patvirtinus teisingumą ataskaita bus saugoma BDR voke.</value>
   </data>
-        <data name="hint_continue_envelope" xml:space="preserve">
+  <data name="hint_continue_envelope" xml:space="preserve">
     <value>Toliau tvarkyti BDR voką</value>
   </data>
-        <data name="span_or" xml:space="preserve">
+  <data name="span_or" xml:space="preserve">
     <value> arba</value>
   </data>
-        <data name="label_reopen_form" xml:space="preserve">
+  <data name="label_reopen_form" xml:space="preserve">
     <value>Vėl atidaryti formą</value>
   </data>
-        <data name="label_previous_form" xml:space="preserve">
+  <data name="label_previous_form" xml:space="preserve">
     <value>Ankstesnė forma</value>
   </data>
-        <data name="label_next_form" xml:space="preserve">
+  <data name="label_next_form" xml:space="preserve">
     <value>Kita forma</value>
   </data>
-        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+  <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
     <value>Dabartinės būsenos rinkmena išsaugoma BDR voke ir toliau liekate internetinės formos puslapyje</value>
   </data>
-        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+  <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
     <value>Rinkmena išsaugoma BDR voke ir atidaromas voko puslapis</value>
   </data>
-        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+  <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
     <value>Grįžti į BDR voko puslapį neišsaugojus duomenų</value>
   </data>
-        <data name="label_print_preview" xml:space="preserve">
+  <data name="label_print_preview" xml:space="preserve">
     <value>Spaudinio peržiūra</value>
   </data>
-        <data name="label_run_qa" xml:space="preserve">
+  <data name="label_run_qa" xml:space="preserve">
     <value>Tikrinti kokybę</value>
   </data>
-        <data name="value_table_3" xml:space="preserve">
+  <data name="value_table_3" xml:space="preserve">
     <value>3 lentelė. Visas pagamintas kiekis. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_4" xml:space="preserve">
+  <data name="value_table_4" xml:space="preserve">
     <value>4 lentelė. Pagamintas kiekis racionalizavus gamybą. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_5" xml:space="preserve">
+  <data name="value_table_5" xml:space="preserve">
     <value>5 lentelė. Gamintojų recirkuliuotas ir regeneruotas kiekis. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_6" xml:space="preserve">
+  <data name="value_table_6" xml:space="preserve">
     <value>6 lentelė. Iš ES įmonių gauti kiekiai (pvz., pirkti). Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="usetype_value_table_6" xml:space="preserve">
+  <data name="usetype_value_table_6" xml:space="preserve">
     <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
   </data>
-        <data name="value_table_7" xml:space="preserve">
+  <data name="value_table_7" xml:space="preserve">
     <value>7 lentelė. Bendras importas iš ES nepriklausančių šalių arba iš teritorijų, esančių už geografinių ES ribų Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_8_non_negative" xml:space="preserve">
+  <data name="value_table_8_non_negative" xml:space="preserve">
     <value>8 lentelė. Visos atsargos. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+  <data name="value_table_8_january_not_equal_december" xml:space="preserve">
     <value>8 lentelė. Visos atsargos. Sausio 1 d. atsargų kiekis nelygus ankstesnių metų gruodžio 31 d. žaliavų kiekiui. Paaiškinkite, kodėl.</value>
   </data>
-        <data name="value_table_9" xml:space="preserve">
+  <data name="value_table_9" xml:space="preserve">
     <value>9 lentelė. Tam tikros paskirties gamintojų atsargos. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_10" xml:space="preserve">
+  <data name="value_table_10" xml:space="preserve">
     <value>10 lentelė. Pateikimas ES rinkai ataskaitiniais metais (pardavimas ir kt.). Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="usetype_value_table_10" xml:space="preserve">
+  <data name="usetype_value_table_10" xml:space="preserve">
     <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
   </data>
-        <data name="value_table_11" xml:space="preserve">
+  <data name="value_table_11" xml:space="preserve">
     <value>11 lentelė. Eksportas į ES nepriklausančias šalis ir teritorijas, esančias už geografinių ES ribų. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_12_makeup" xml:space="preserve">
+  <data name="value_table_12_makeup" xml:space="preserve">
     <value>12 lentelė. Ataskaitą teikiančios įmonės OAM naudojimas. Papildomas kiekis. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_12_emission" xml:space="preserve">
+  <data name="value_table_12_emission" xml:space="preserve">
     <value>12 lentelė. Ataskaitą teikiančios įmonės OAM naudojimas. Išmestas kiekis. Turėtų būti įrašytas ne neigiamas sveikasis skaičius. Vertė „0“ netinka.</value>
   </data>
-        <data name="value_table_13" xml:space="preserve">
+  <data name="value_table_13" xml:space="preserve">
     <value>13 lentelė. Ataskaitą teikiančios įmonės OAM naudojimas. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="value_table_14" xml:space="preserve">
+  <data name="value_table_14" xml:space="preserve">
     <value>14 lentelė. Naikinimas. Turėtų būti įrašytas ne neigiamas sveikasis skaičius.</value>
   </data>
-        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+  <data name="table_16_comments_incomplete_error" xml:space="preserve">
     <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
   </data>
-        <data name="company_information" xml:space="preserve">
+  <data name="company_information" xml:space="preserve">
     <value>Informacija apie bendrovę</value>
   </data>
-        <data name="transaction_info" xml:space="preserve">
+  <data name="transaction_info" xml:space="preserve">
     <value>Sandorių, apie kuriuos pranešama, informacija (metai, veikla)</value>
   </data>
-        <data name="msg_fix_validation_errors" xml:space="preserve">
+  <data name="msg_fix_validation_errors" xml:space="preserve">
     <value>Prieš uždarydami formą ištaisykite jos viršuje nurodytas tvirtinimo klaidas.</value>
   </data>
-        <data name="msg_fix_cert_errors" xml:space="preserve">
+  <data name="msg_fix_cert_errors" xml:space="preserve">
     <value>Prieš patvirtindami duomenis ištaisykite tvirtinimo klaidas.</value>
   </data>
-        <data name="msg_save_error" xml:space="preserve">
+  <data name="msg_save_error" xml:space="preserve">
     <value>Išsaugant duomenis įvyko klaida.</value>
   </data>
-        <data name="msg_loading_error" xml:space="preserve">
+  <data name="msg_loading_error" xml:space="preserve">
     <value>Įkeliant duomenų rinkmeną įvyko klaida.</value>
   </data>
-        <data name="msg_missing_value" xml:space="preserve">
+  <data name="msg_missing_value" xml:space="preserve">
     <value>Neužpildytas privalomas užpildyti laukelis.</value>
   </data>
-        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+  <data name="msg_solvent_usetype_warning" xml:space="preserve">
     <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
   </data>
-        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+  <data name="msg_imports_exports_halon_warning" xml:space="preserve">
     <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
   </data>
-        <data name="msg_table12_factor" xml:space="preserve">
+  <data name="msg_table12_factor" xml:space="preserve">
     <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
   </data>
-        <data name="form_validation" xml:space="preserve">
+  <data name="form_validation" xml:space="preserve">
     <value>Formos patvirtinimas</value>
   </data>
-        <data name="hint_help" xml:space="preserve">
+  <data name="hint_help" xml:space="preserve">
     <value>Pagalba</value>
   </data>
-        <data name="msg_substance_alrady_added" xml:space="preserve">
+  <data name="msg_substance_alrady_added" xml:space="preserve">
     <value>Ši medžiaga į sąrašą jau įtraukta.</value>
   </data>
-        <data name="delete_in_progress" xml:space="preserve">
+  <data name="delete_in_progress" xml:space="preserve">
     <value>Medžiaga šalinama...</value>
   </data>
-        <data name="msg_cannot_select_nil" xml:space="preserve">
+  <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>
-        <data name="msg_activity_or_nil" xml:space="preserve">
+  <data name="msg_activity_or_nil" xml:space="preserve">
     <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
   </data>
-        <data name="msg_sub_cannot_empty" xml:space="preserve">
+  <data name="msg_sub_cannot_empty" xml:space="preserve">
     <value>The substance code cannot be empty.</value>
-  </data>
-        <data name="msg_generalInfo_transactionYear" xml:space="preserve">
-    <value>Cannot complete company data. Transaction year must be an integer between 2007 and the present reporting year</value>
   </data>
 </root>
