@@ -232,7 +232,7 @@
     }
 
     function updateQuantitiesTableOverrideOrigins() {
-        var pairs = []; // Array para almacenar los pares
+        var pairs = [];
         var rows = $("#dataTable tbody tr");
 
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
@@ -336,7 +336,7 @@
                                         {
                                             valueByP = Model.DataTableByP.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP") ? Model.DataTableByP[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP"].ToString() : "";
 
-                                            if (valueByP == "-1")
+                                            if (valueByP == "-1" || valueByP == "0")
                                             {
                                                 valueByP = "";
                                             }
@@ -348,10 +348,31 @@
                                         {
                                             valueEq = Model.DataTableEq.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq") ? Model.DataTableEq[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq"].ToString() : "";
 
-                                            if (valueEq == "-1")
+                                            if (valueEq == "-1" || valueEq == "0")
                                             {
                                                 valueEq = "";
                                             }
+
+                                        }
+
+                                        var value = "";
+
+                                        //If a value is selected without checks
+                                        if (valueByP == "" && valueEq == "") {
+                                            if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())) {
+                                                value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
+                                                if (value == "-1") {
+                                                    value = "";
+                                                }
+                                            }
+                                        }
+
+                                        var valueOnlyOnecheck = "";
+
+                                        //Eq check only
+                                        if (valueByP == "" && valueEq != "")
+                                        {
+                                            valueOnlyOnecheck = valueEq;
                                         }
 
                                         <td>
@@ -362,7 +383,7 @@
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_byP"
                                                            name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_byP"
-                                                           value="@valueByP"
+                                                           value="@((!string.IsNullOrEmpty(valueOnlyOnecheck)) ? valueOnlyOnecheck : ((!string.IsNullOrEmpty(valueByP)) ? valueByP : value))"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
                                                            onblur="updateQuantitiesTableOverrideOrigins()"
@@ -371,12 +392,12 @@
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_eq"
                                                            name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_eq"
-                                                           value="@valueEq"
+                                                           value="@((!string.IsNullOrEmpty(valueOnlyOnecheck)) ? "" : valueEq)"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
                                                            onblur="updateQuantitiesTableOverrideOrigins()"
                                                            style="margin-bottom: 5px;"
-                                                           @(string.IsNullOrEmpty(Convert.ToString(@valueEq)) || Convert.ToString(@valueEq) == "-1" ? "disabled" : "") />
+                                                           @(string.IsNullOrEmpty(Convert.ToString(@valueEq)) || Convert.ToString(@valueEq) == "-1" || !string.IsNullOrEmpty(Convert.ToString(@valueOnlyOnecheck)) ? "disabled" : "") />
                                                     
                                                 </div>
                                                 <!-- Second input / checkbox container -->
@@ -446,7 +467,7 @@
                                         }
                                     }
 
-                                    <td><input type="text" min="0" step="1" class="quantity" id="emissions_@substance.Id.ToString()" name="emissions_@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                    <td><input type="text" min="0" step="1" id="emissions_@substance.Id.ToString()" name="emissions_@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                 }
                                 <td>&nbsp;</td>
                             </tr>

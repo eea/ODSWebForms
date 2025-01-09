@@ -70,7 +70,7 @@ namespace ODSForms.Controllers
                 else {
                     row.RowCode = rowsByDestructionTech[row.Code.ToString() + row.OtherDescription];
                 }
-                //myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
+                myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
                 myModel.DataTableByP.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_ByP", (int)record.DestructionByq.GetValueOrDefault());
                 myModel.DataTableEq.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_Eq", (int)record.DestructionEq.GetValueOrDefault());
                 //myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (record.comment != null)?record.comment:"");
@@ -157,12 +157,15 @@ namespace ODSForms.Controllers
                         mySubstance.DestructionByq = DestructionByP;
                         if (pForm[key.Replace("val_", "checkbox_").Replace("_byP", "_eq")] == "on")
                         {
-                            DestructionEq = !string.IsNullOrEmpty(pForm[key.Replace("val_", "").Replace("_byP", "_eq")]) ? decimal.Parse(pForm[key.Replace("val_", "").Replace("_byP", "_eq")].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;                           
+                            if (pForm[key.Replace("val_", "checkbox_")] == "on")
+                                DestructionEq = !string.IsNullOrEmpty(pForm[key.Replace("val_", "").Replace("_byP", "_eq")]) ? decimal.Parse(pForm[key.Replace("val_", "").Replace("_byP", "_eq")].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;            
+                            else
+                                DestructionEq = Convert.ToDecimal(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
                         }
                         mySubstance.DestructionEq = DestructionEq;
                         mySubstance.quantity = (DestructionByP == -1 ? 0 : DestructionByP) + (DestructionEq == -1 ? 0 : DestructionEq);
                         if (DestructionByP == -1 && DestructionEq == -1)
-                            mySubstance.quantity = -1;
+                            mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture); // always store the main value of exists
                     }
                     newSubstances.Add(mySubstance);
                 }
