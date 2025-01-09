@@ -385,7 +385,7 @@
     <value>3. Total production</value>
   </data>
   <data name="p3_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types and emissions linked to production in which case use a point to indicate decimal)</value>
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
   <data name="p4_h2" xml:space="preserve">
     <value>4. Production under industrial rationalisation</value>

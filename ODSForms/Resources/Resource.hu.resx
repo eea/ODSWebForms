@@ -120,814 +120,818 @@
   <data name="msg_generalInfo_transactionYear" xml:space="preserve">
     <value>A társaságra vonatkozó adatok nem rögzíthetők. Az ügylet évének 2007 és a jelentéstételi év közötti egész számnak kell lennie.</value>
   </data>
-  <data name="h1" xml:space="preserve">
+    
+        <data name="h1" xml:space="preserve">
     <value>Jelentés az ózonréteget lebontó anyagokról</value>
   </data>
-  <data name="h_language" xml:space="preserve">
+        <data name="h_language" xml:space="preserve">
     <value>Language:</value>
   </data>
-  <data name="total" xml:space="preserve">
+        <data name="total" xml:space="preserve">
     <value>Összesen</value>
   </data>
-  <data name="usetype" xml:space="preserve">
+        <data name="usetype" xml:space="preserve">
     <value>A felhasználás típusa</value>
   </data>
-  <data name="comments" xml:space="preserve">
+        <data name="comments" xml:space="preserve">
     <value>Megjegyzések</value>
   </data>
-  <data name="comments_heding" xml:space="preserve">
+        <data name="comments_heding" xml:space="preserve">
     <value>Kérjük, indokolja az eltérést:</value>
   </data>
-  <data name="p_nostocks" xml:space="preserve">
+        <data name="p_nostocks" xml:space="preserve">
     <value>nincsenek készletek</value>
   </data>
-  <data name="explanation" xml:space="preserve">
+        <data name="explanation" xml:space="preserve">
     <value>Kérjük, indokolja az eltérést:</value>
   </data>
-  <data name="p1_h2" xml:space="preserve">
+        <data name="p1_h2" xml:space="preserve">
     <value>A társaságra vonatkozó információk</value>
   </data>
-  <data name="companyId" xml:space="preserve">
+        <data name="companyId" xml:space="preserve">
     <value>A társaság azonosítója</value>
   </data>
-  <data name="selectCompany" xml:space="preserve">
+        <data name="selectCompany" xml:space="preserve">
     <value>A társaság kiválasztása</value>
   </data>
-  <data name="companyName" xml:space="preserve">
+        <data name="companyName" xml:space="preserve">
     <value>A társaság neve</value>
   </data>
-  <data name="companyAddress" xml:space="preserve">
+        <data name="companyAddress" xml:space="preserve">
     <value>A társaság címe</value>
   </data>
-  <data name="postalCode" xml:space="preserve">
+        <data name="postalCode" xml:space="preserve">
     <value>Irányítószám</value>
   </data>
-  <data name="country" xml:space="preserve">
+        <data name="country" xml:space="preserve">
     <value>Ország</value>
   </data>
-  <data name="city" xml:space="preserve">
+        <data name="city" xml:space="preserve">
     <value>Város/település</value>
   </data>
-  <data name="p_EoriCode" xml:space="preserve">
+        <data name="p_EoriCode" xml:space="preserve">
     <value>EORI_kód:</value>
   </data>
-  <data name="p_EoriCode_helpText_title" xml:space="preserve">
+        <data name="p_EoriCode_helpText_title" xml:space="preserve">
     <value>Gazdasági szereplők nyilvántartási és azonosító száma (EORI)</value>
   </data>
-  <data name="p_EoriCode_helpText" xml:space="preserve">
+        <data name="p_EoriCode_helpText" xml:space="preserve">
     <value>Minden gazdasági szereplőnek, amelynek a székhelye valamelyik EU_országban van, rendelkeznie kell EORI_számmal. Ha Ön nem ismeri a vállalkozásának EORI_számát, kérjük, forduljon a cég logisztikai/vámügyi részlegéhez (az áruk befogadását és elküldését intéző részleghez).</value>
   </data>
-  <data name="p_EoriCode_message" xml:space="preserve">
+        <data name="p_EoriCode_message" xml:space="preserve">
     <value>Önnek szüksége lesz az EORI_kódra, ha import_ vagy expottevékenységről kíván jelentést tenni!</value>
   </data>
-  <data name="p_EoriCode_helpdesk" xml:space="preserve">
+        <data name="p_EoriCode_helpdesk" xml:space="preserve">
     <value>Ha további segítségre van szüksége, forduljon bizalommal a</value>
   </data>
-  <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
+        <data name="p_EoriCode_helpdesk_link" xml:space="preserve">
     <value> BDR_ügyfélszolgálathoz.</value>
   </data>
-  <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
+        <data name="p_EoriCode_info_popup_for_importers_exportes" xml:space="preserve">
     <value>Azoknak a vállalkozásoknak, amelyek importtal/exporttal kapcsolatos tevékenységet folytattak a jelentéstételi évben, kötelező megadniuk az EORI_kódot. Kérjük, mielőtt továbblépne, ellenőrizze vállalkozásának adatait.</value>
   </data>
-  <data name="p_more_details" xml:space="preserve">
+        <data name="p_more_details" xml:space="preserve">
     <value>További részletek</value>
   </data>
-  <data name="p_VatCode" xml:space="preserve">
+        <data name="p_VatCode" xml:space="preserve">
     <value>Héa_azonosító:</value>
   </data>
-  <data name="p_Close_btn" xml:space="preserve">
+        <data name="p_Close_btn" xml:space="preserve">
     <value>Bezárás</value>
   </data>
-  <data name="p_complete_company_info_btn" xml:space="preserve">
+        <data name="p_complete_company_info_btn" xml:space="preserve">
     <value>Az ügyletekre vonatkozó információk (év, tevékenységek) megerősítése</value>
   </data>
-  <data name="p_complete_company_info_text" xml:space="preserve">
+        <data name="p_complete_company_info_text" xml:space="preserve">
     <value>Ahhoz, hogy meg tudja erősíteni az ügyletekre vonatkozó adatokat, Önnek először meg kell erősítenie a vállalkozására vonatkozó információkat.</value>
   </data>
-  <data name="contactPerson" xml:space="preserve">
+        <data name="contactPerson" xml:space="preserve">
     <value>Kapcsolattartó személy</value>
   </data>
-  <data name="phoneNumber" xml:space="preserve">
+        <data name="phoneNumber" xml:space="preserve">
     <value>Telefonszám</value>
   </data>
-  <data name="faxNumber" xml:space="preserve">
+        <data name="faxNumber" xml:space="preserve">
     <value>Fax</value>
   </data>
-  <data name="emailAddress" xml:space="preserve">
+        <data name="emailAddress" xml:space="preserve">
     <value>E_mail cím</value>
   </data>
-  <data name="transactionYear" xml:space="preserve">
+        <data name="transactionYear" xml:space="preserve">
     <value>Az ügylet éve</value>
   </data>
-  <data name="transactionYear_hint" xml:space="preserve">
+        <data name="transactionYear_hint" xml:space="preserve">
     <value>(az az év, amelyre e jelentés vonatkozik)</value>
   </data>
-  <data name="alert_generalInfo_transactionYear" xml:space="preserve">
+        <data name="alert_generalInfo_transactionYear" xml:space="preserve">
     <value>2007 &lt;= ÉV &lt;= </value>
   </data>
-  <data name="dateOfSubmission" xml:space="preserve">
+        <data name="dateOfSubmission" xml:space="preserve">
     <value>A benyújtás időpontja:</value>
   </data>
-  <data name="sub_transactions" xml:space="preserve">
+        <data name="sub_transactions" xml:space="preserve">
     <value>Az ózonréteget lebontó anyagokkal kapcsolatos ügyletek</value>
   </data>
-  <data name="producion" xml:space="preserve">
+        <data name="producion" xml:space="preserve">
     <value>Előállítás</value>
   </data>
-  <data name="import" xml:space="preserve">
+        <data name="import" xml:space="preserve">
     <value>Behozatal</value>
   </data>
-  <data name="export" xml:space="preserve">
+        <data name="export" xml:space="preserve">
     <value>Kivitel</value>
   </data>
-  <data name="noreporting" xml:space="preserve">
+        <data name="noreporting" xml:space="preserve">
     <value>Nullás jelentés (ha nincs jelentéstételi kötelezettség)</value>
   </data>
-  <data name="noreporting_text" xml:space="preserve">
+        <data name="noreporting_text" xml:space="preserve">
     <value>*Az Ön társasága nem folytatott semmilyen tevékenységet a fentiek közül a jelentéstételi évben. Ezt a négyzetet jelölje be akkor is, ha olyan terméket vagy berendezést importált és/vagy exportált, mely ózonréteg_lebontó anyagot tartalmaz vagy azon alapul.</value>
   </data>
-  <data name="destruction" xml:space="preserve">
+        <data name="destruction" xml:space="preserve">
     <value>Megsemmisítés</value>
   </data>
-  <data name="Feedstock" xml:space="preserve">
+        <data name="Feedstock" xml:space="preserve">
     <value>Alapanyagként való felhasználás</value>
   </data>
-  <data name="ProcessAgent" xml:space="preserve">
+        <data name="ProcessAgent" xml:space="preserve">
     <value>Reakcióközegként való felhasználás</value>
   </data>
-  <data name="p1_modify" xml:space="preserve">
+        <data name="p1_modify" xml:space="preserve">
     <value>A jelentéstétel itt véget ért. A rendszer Önt átirányítja egy másik weboldalra, ahol lehetőség van a társaságra vonatkozó információk módosítására. Biztos abban, hogy módosítani kívánja a társaságra vonatkozó információkat?</value>
   </data>
-  <data name="p1_usertext1" xml:space="preserve">
+        <data name="p1_usertext1" xml:space="preserve">
     <value>1. Jelentéstevő társaság</value>
   </data>
-  <data name="p1_usertext2" xml:space="preserve">
+        <data name="p1_usertext2" xml:space="preserve">
     <value>Csak a lent említett jogi személy adatait adja meg a jelentésben (pl. a leányvállalatokét, testvérvállalatokét ne). Minden jogi személynek külön formanyomtatványt kell kitöltenie.</value>
   </data>
-  <data name="p1_certify" xml:space="preserve">
+        <data name="p1_certify" xml:space="preserve">
     <value>Igazolom, hogy e társaság felhatalmazott képviselője vagyok, és személyesen megvizsgáltam az e dokumentumban és valamennyi mellékelt dokumentumban benyújtott információt, és az számomra ismert. Legjobb ismereteim szerint a benyújtott valamennyi információ hiteles, pontos és teljes.</value>
   </data>
-  <data name="p_certified_h2" xml:space="preserve">
+        <data name="p_certified_h2" xml:space="preserve">
     <value>A jelentés hitelesítve van.</value>
   </data>
-  <data name="p_certified_text" xml:space="preserve">
+        <data name="p_certified_text" xml:space="preserve">
     <value>A jelentés hitelesítve van, és a rendszer azt sikeresen eltárolta a BDR_borítékban. Folytassa a jelentés véglegesítését a BDR_borítékban. Futtassa le az automatikus minőségellenőrző alkalmazást, és nyújtsa be a borítékot. A jelentés szerkesztéséhez kattintson a „Formanyomtatvány újbóli megnyitása” gombra.</value>
   </data>
-  <data name="p_note1" xml:space="preserve">
+        <data name="p_note1" xml:space="preserve">
     <value>Figyelem:</value>
   </data>
-  <data name="p_note2" xml:space="preserve">
+        <data name="p_note2" xml:space="preserve">
     <value>Mielőtt rákattint a „Megerősítés” gombra, győződjön meg arról, hogy az ezen az oldalon megadott összes információ helyes. Ezután már nem lesz lehetősége arra, hogy megváltoztassa a társaságra (a vállalkozására) vonatkozó adatokat.</value>
   </data>
-  <data name="p_note3" xml:space="preserve">
+        <data name="p_note3" xml:space="preserve">
     <value>Ha módosítani kíván a megadott információkon, kérjük, kattintson a „Módosítás” gombra. A társaságra vonatkozó adatok helyesbítése után folytathatja a kérdőív kitöltését a BDR_borítékban.</value>
   </data>
-  <data name="p_info_text" xml:space="preserve">
+        <data name="p_info_text" xml:space="preserve">
     <value> Az adatok hitelesítése után a jelentést a rendszer el fogja tárolni a BDR_borítékban. A jelentés véglegesítéséhez folytassa a műveletet a BDR_borítékban. A jelentés benyújtásához kattintson a „Benyújtás az Éghajlat_politikai Főigazgatóságnak/az Európai Környezetvédelmi Ügynökségnek” gombra.</value>
   </data>
-  <data name="btn_save" xml:space="preserve">
+        <data name="btn_save" xml:space="preserve">
     <value>Mentés</value>
   </data>
-  <data name="btn_saveAndClose" xml:space="preserve">
+        <data name="btn_saveAndClose" xml:space="preserve">
     <value>Mentés és bezárás</value>
   </data>
-  <data name="btn_getXml" xml:space="preserve">
+        <data name="btn_getXml" xml:space="preserve">
     <value>XML_fájl létrehozása</value>
   </data>
-  <data name="btn_backToEnvelope1" xml:space="preserve">
+        <data name="btn_backToEnvelope1" xml:space="preserve">
     <value>Mégsem</value>
   </data>
-  <data name="btn_backToEnvelope2" xml:space="preserve">
+        <data name="btn_backToEnvelope2" xml:space="preserve">
     <value>Folytatás a BDR_borítékban</value>
   </data>
-  <data name="btn_page1" xml:space="preserve">
+        <data name="btn_page1" xml:space="preserve">
     <value>A társaság adatai</value>
   </data>
-  <data name="btn_page2" xml:space="preserve">
+        <data name="btn_page2" xml:space="preserve">
     <value>Anyagok</value>
   </data>
-  <data name="btn_page999" xml:space="preserve">
+        <data name="btn_page999" xml:space="preserve">
     <value>|-|. táblázat</value>
   </data>
-  <data name="btn_page3" xml:space="preserve">
+        <data name="btn_page3" xml:space="preserve">
     <value>3. táblázat</value>
   </data>
-  <data name="btn_page4" xml:space="preserve">
+        <data name="btn_page4" xml:space="preserve">
     <value>4. táblázat</value>
   </data>
-  <data name="btn_page5" xml:space="preserve">
+        <data name="btn_page5" xml:space="preserve">
     <value>5. táblázat</value>
   </data>
-  <data name="btn_page6" xml:space="preserve">
+        <data name="btn_page6" xml:space="preserve">
     <value>6. táblázat</value>
   </data>
-  <data name="btn_page7" xml:space="preserve">
+        <data name="btn_page7" xml:space="preserve">
     <value>7. táblázat</value>
   </data>
-  <data name="btn_page8" xml:space="preserve">
+        <data name="btn_page8" xml:space="preserve">
     <value>8. táblázat</value>
   </data>
-  <data name="btn_page9" xml:space="preserve">
+        <data name="btn_page9" xml:space="preserve">
     <value>9. táblázat</value>
   </data>
-  <data name="btn_page10" xml:space="preserve">
+        <data name="btn_page10" xml:space="preserve">
     <value>10. táblázat</value>
   </data>
-  <data name="btn_page11" xml:space="preserve">
+        <data name="btn_page11" xml:space="preserve">
     <value>11. táblázat</value>
   </data>
-  <data name="btn_page12a" xml:space="preserve">
+        <data name="btn_page12a" xml:space="preserve">
     <value>12. táblázat</value>
   </data>
-  <data name="btn_page12" xml:space="preserve">
+        <data name="btn_page12" xml:space="preserve">
     <value>13. táblázat</value>
   </data>
-  <data name="btn_page13" xml:space="preserve">
+        <data name="btn_page13" xml:space="preserve">
     <value>14. táblázat</value>
   </data>
-  <data name="btn_page14" xml:space="preserve">
+        <data name="btn_page14" xml:space="preserve">
     <value>Elszámolás</value>
   </data>
-  <data name="btn_page15" xml:space="preserve">
+        <data name="btn_page15" xml:space="preserve">
     <value>Megjegyzések</value>
   </data>
-  <data name="btn_page16" xml:space="preserve">
+        <data name="btn_page16" xml:space="preserve">
     <value>Befejezés</value>
   </data>
-  <data name="btn_page17" xml:space="preserve">
+        <data name="btn_page17" xml:space="preserve">
     <value>Bevezetés</value>
   </data>
-  <data name="btn_confirm" xml:space="preserve">
+        <data name="btn_confirm" xml:space="preserve">
     <value>Megerősítés</value>
   </data>
-  <data name="btn_modify" xml:space="preserve">
+        <data name="btn_modify" xml:space="preserve">
     <value>Módosítás</value>
   </data>
-  <data name="btn_yes" xml:space="preserve">
+        <data name="btn_yes" xml:space="preserve">
     <value>Igen</value>
   </data>
-  <data name="btn_no" xml:space="preserve">
+        <data name="btn_no" xml:space="preserve">
     <value>Nem</value>
   </data>
-  <data name="p2_h2" xml:space="preserve">
-    <value>2. Anyagok meghatározása</value>
-  </data>
-  <data name="p2_formHelpText" xml:space="preserve">
-    <value>Jelentéstétel tárgyát képező anyagok hozzáadása/törlése</value>
-  </data>
-  <data name="p2_substances_list" xml:space="preserve">
-    <value>Anyag kiválasztása</value>
-  </data>
-  <data name="p2_other_substance" xml:space="preserve">
-    <value>Egyéb anyag</value>
-  </data>
-  <data name="p3_h2" xml:space="preserve">
-    <value>3. Összes előállított mennyiség</value>
-  </data>
-  <data name="p3_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types and emissions linked to production in which case use a point to indicate decimal)</value>
-  </data>
-  <data name="p4_h2" xml:space="preserve">
-    <value>4. Előállítás ipari racionalizáció keretében</value>
-  </data>
-  <data name="p4_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
-  </data>
-  <data name="p4_undertaking" xml:space="preserve">
-    <value>Átruházó vállalkozás</value>
-  </data>
-  <data name="p4_use" xml:space="preserve">
-    <value>Felhasználás</value>
-  </data>
-  <data name="p5_h2" xml:space="preserve">
-    <value>5. Gyártók általi újrahasznosítás és regenerálás</value>
-  </data>
-  <data name="p5_th1" xml:space="preserve">
-    <value>Újrahasznosítás és regenerálás (bármilyen, EU_beli vagy az EU_n kívüli felhasználásra)</value>
-  </data>
-  <data name="p5_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt)</value>
-  </data>
-  <data name="p5_recycled" xml:space="preserve">
-    <value>Összes újrahasznosított mennyiség</value>
-  </data>
-  <data name="p5_reclaimed" xml:space="preserve">
-    <value>Összes regenerált mennyiség</value>
-  </data>
-  <data name="p6_h2" xml:space="preserve">
-    <value>6. EU_beli vállalkozásoktól átvett mennyiségek (vásárlások stb.)</value>
-  </data>
-  <data name="p6_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
-  </data>
-  <data name="p6_supplier" xml:space="preserve">
-    <value>Szállító</value>
-  </data>
-  <data name="p7_h2" xml:space="preserve">
-    <value>7. Az EU_n kívüli országokból vagy területekről származó import összes mennyisége</value>
-  </data>
-  <data name="p7_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
-  </data>
-  <data name="p7_title1" xml:space="preserve">
-    <value>Vámeljárás</value>
-  </data>
-  <data name="p7_title2" xml:space="preserve">
-    <value>Exportáló ország</value>
-  </data>
-  <data name="p8_h2" xml:space="preserve">
-    <value>8. Teljes készlet</value>
-  </data>
-  <data name="p8_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
-  </data>
-  <data name="p8_label_CommentText" xml:space="preserve">
-    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
-  </data>
-  <data name="p8_Total_stocks" xml:space="preserve">
-    <value>Az összes készleten tartott mennyiség a jelentéstételi év elején/végén</value>
-  </data>
-  <data name="p8_total_january" xml:space="preserve">
-    <value>Teljes készlet január 1_jén</value>
-  </data>
-  <data name="p8_total_december" xml:space="preserve">
-    <value>Teljes készlet december 31_én</value>
-  </data>
-  <data name="p8_Stocks_consumed" xml:space="preserve">
-    <value>A készletből felhasznált mennyiségek</value>
-  </data>
-  <data name="p8_prevyear_stocks_description1" xml:space="preserve">
-    <value> és az előző év</value>
-  </data>
-  <data name="p8_prevyear_stocks_description2" xml:space="preserve">
-    <value> meg kell egyeznie. Ha nincs egyezés, akkor helyesbítse a január 1_jei készlet mennyiségét vagy indokolja meg itt, miért van eltérés.</value>
-  </data>
-  <data name="p8_1January" xml:space="preserve">
-    <value>A január 1_jei készletnek</value>
-  </data>
-  <data name="p8_31December" xml:space="preserve">
-    <value>december 31_i készletnek</value>
-  </data>
-  <data name="p8_prevyear_stocks_value" xml:space="preserve">
-    <value>December 31_i készlet (az előző évi jelentés szerint) =</value>
-  </data>
-  <data name="p8_thisyear_stocks_value" xml:space="preserve">
-    <value>Január 1_jei készlet (a jelentés szerint) =</value>
-  </data>
-  <data name="p8_description_hint" xml:space="preserve">
-    <value>Kattintson a szövegmezőre a leírás szerkesztéséhez.</value>
-  </data>
-  <data name="p9_h2" xml:space="preserve">
-    <value>9. Bizonyos felhasználásokra szánt gyártói készletek</value>
-  </data>
-  <data name="p9_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
-  </data>
-  <data name="p9_Stocks_reported" xml:space="preserve">
-    <value>A 8. táblázatban megadott készletek: a jelentéstételi évben előállított mennyiségek</value>
-  </data>
-  <data name="p9_total_december" xml:space="preserve">
-    <value>Összes mennyiség december 31_én</value>
-  </data>
-  <data name="p10_h2" xml:space="preserve">
-    <value>10. A jelentéstételi évben az uniós piacon forgalomba hozott mennyiségek (értékesítések stb.)</value>
-  </data>
-  <data name="p10_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
-  </data>
-  <data name="p10_recipient" xml:space="preserve">
-    <value>Címzett</value>
-  </data>
-  <data name="p10_total_sales" xml:space="preserve">
-    <value>Összes értékesítés (az EU_ban)</value>
-  </data>
-  <data name="p11_h2" xml:space="preserve">
-    <value>11. Az EU_n kívüli országokba és területekre irányuló export mennyisége</value>
-  </data>
-  <data name="p11_destination_country" xml:space="preserve">
-    <value>Rendeltetési ország</value>
-  </data>
-  <data name="p11_formHelpText" xml:space="preserve">
-    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
-  </data>
-  <data name="p11_note" xml:space="preserve">
-    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
-  </data>
-  <data name="p12_h2" xml:space="preserve">
-    <value>12. A jelentést tevő társaság általi, alapanyagként vagy reakcióközegként történő felhasználás</value>
-  </data>
-  <data name="p12_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
-  </data>
-  <data name="p12_protcesses" xml:space="preserve">
-    <value>Folyamatok</value>
-  </data>
-  <data name="p12_description_hint" xml:space="preserve">
-    <value>Kattintson a szövegmezőre a leírás szerkesztéséhez.</value>
-  </data>
-  <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
-    <value>A következő jelentéstételi évre vonatkozó becslés</value>
-  </data>
-  <data name="p12_estimated_value_emission_hint" xml:space="preserve">
-    <value>A következő jelentéstételi évre vonatkozó becslés</value>
-  </data>
-  <data name="p12_emissions_description" xml:space="preserve">
-    <value>Megjegyzés a kibocsátási értékkel kapcsolatban</value>
-  </data>
-  <data name="p12_makeup_description" xml:space="preserve">
-    <value>Megjegyzés a feltöltési értékkel kapcsolatban</value>
-  </data>
-  <data name="p12_restrictions_of_EC" xml:space="preserve">
-    <value>A Bizottság általi korlátozások</value>
-  </data>
-  <data name="p12_makeup" xml:space="preserve">
-    <value>Feltöltés</value>
-  </data>
-  <data name="p12_emission" xml:space="preserve">
-    <value>Kibocsátás</value>
-  </data>
-  <data name="p12_containment" xml:space="preserve">
-    <value>Containment technologies used to minimise emissions(if applicable)</value>
-  </data>
-  <data name="p13_h2" xml:space="preserve">
-    <value>14. Az Ön létesítményében megsemmisített mennyiségek</value>
-  </data>
-  <data name="p13_formHelpText" xml:space="preserve">
-    <value>Csak az Ön létesítménye által megsemmisített mennyiségekről jelentsen. A megsemmisítés céljából máshova küldött mennyiségekről a 10. táblázatban kell jelenteni.</value>
-  </data>
-  <data name="p13_formHelpText2" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt)</value>
-  </data>
-  <data name="p13_destruction" xml:space="preserve">
-    <value>Megsemmisítési technológia</value>
-  </data>
-  <data name="p13_destruction_technology" xml:space="preserve">
-    <value>Megsemmisítési technológia</value>
-  </data>
-  <data name="p13_label_textarea_comment" xml:space="preserve">
-    <value>Kérjük, szolgáljon bővebb magyarázattal az alapanyagként vagy reakcióközegként történő felhasználásról:</value>
-  </data>
-  <data name="p12a_warning" xml:space="preserve">
-    <value>Table 13 is no longer applicable</value>
-  </data>
-  <data name="p12a_h2" xml:space="preserve">
-    <value>13. A jelentést tevő vállalkozás általi, nem alapanyagként vagy reakcióközegként történő felhasználás</value>
-  </data>
-  <data name="p12a_formHelpText" xml:space="preserve">
-    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
-  </data>
-  <data name="p16_h2" xml:space="preserve">
-    <value>Az adatok hitelesítése</value>
-  </data>
-  <data name="p16_success" xml:space="preserve">
-    <value>A benyújtás sikeres volt.</value>
-  </data>
-  <data name="p16_submitted_text" xml:space="preserve">
-    <value>A jelentésben foglalt adatokat a rendszer eltárolta a BDR_borítékban. Véglegesítse a jelentést a BDR_borítékban. Futtassa le az automatikus minőségellenőrző alkalmazást és nyújtsa be a borítékot.</value>
-  </data>
-  <data name="p16_comment" xml:space="preserve">
-    <value>Kérjük, hogy az alapanyagként vagy reakcióközegként történő felhasználással kapcsolatos megjegyzéseit, indoklásait közölje itt:</value>
-  </data>
-  <data name="p17_h2" xml:space="preserve">
-    <value>Bevezetés</value>
-  </data>
-  <data name="p17_introtext_1" xml:space="preserve">
-    <value>Akiknek a formanyomtatványt ki kell tölteniük:</value>
-  </data>
-  <data name="p17_producers" xml:space="preserve">
-    <value>gyártók</value>
-  </data>
-  <data name="p17_producers_text" xml:space="preserve">
-    <value>(szabályozott anyagok gyártói)</value>
-  </data>
-  <data name="p17_importers" xml:space="preserve">
-    <value>importőrök</value>
-  </data>
-  <data name="p17_importers_text" xml:space="preserve">
-    <value>(szabályozott és új anyagok importőrei, ideértve a megsemmisítés céljából behozott anyagok importőreit is)</value>
-  </data>
-  <data name="p17_exporters" xml:space="preserve">
-    <value>exportőrök</value>
-  </data>
-  <data name="p17_exporters_text" xml:space="preserve">
-    <value>(szabályozott és új anyagok exportőrei)</value>
-  </data>
-  <data name="p17_dest" xml:space="preserve">
-    <value>megsemmisítő létesítmények</value>
-  </data>
-  <data name="p17_dest_text" xml:space="preserve">
-    <value>(szabályozott anyagokat megsemmisítő létesítmények)</value>
-  </data>
-  <data name="p17_fdstpau" xml:space="preserve">
-    <value>alapanyag_ és/vagy reakcióközeg_felhasználók</value>
-  </data>
-  <data name="p17_fdstpau_text" xml:space="preserve">
-    <value>(szabályozott anyagokat alapanyagként és/vagy reakcióközegként felhasználó vállalkozások)</value>
-  </data>
-  <data name="p17_introtext_2" xml:space="preserve">
-    <value>A kiválasztott tevékenységtől vagy tevékenységektől függően ezt a formanyomtatványt kell használni az egyes anyagok gyártásával, értékesítésével, behozatalával, készleten tartásával, kivitelével, felhasználásával és megsemmisítésével kapcsolatos jelentéstételre. Önnek csak azokat a táblázatokat kell kitöltenie, amelyek megnyithatók.</value>
-  </data>
-  <data name="p17_introtext_3" xml:space="preserve">
-    <value>Az itt használt fogalmakat és rövidítéseket a rendelet tartalmazza, mely itt érhető el:</value>
-  </data>
-  <data name="p17_introtext_4" xml:space="preserve">
-    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
-  </data>
-  <data name="p17_introtext_5" xml:space="preserve">
-    <value>A formanyomtatvány kitöltése előtt kérjük, olvassa el a jelentéstétellel kapcsolatos ismertetőt, amely a weboldalunkon található:</value>
-  </data>
-  <data name="p17_introtext_6" xml:space="preserve">
-    <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
-  </data>
-  <data name="p_first_select_use" xml:space="preserve">
-    <value>Első lépésként a „Hozzáadás” gombra kattintva válassza ki valamelyik felhasználást.</value>
-  </data>
-  <data name="p_first_select_process" xml:space="preserve">
-    <value>Első lépésként a „Hozzáadás” gombra kattintva válassza ki valamelyik folyamatot.</value>
-  </data>
-  <data name="p_first_select_destruction" xml:space="preserve">
-    <value>Első lépésként a „Hozzáadás” gombra kattintva válassza ki valamelyik megsemmisítési módot.</value>
-  </data>
-  <data name="no_err" xml:space="preserve">
-    <value>A rendszer nem talált hibát.</value>
-  </data>
-  <data name="err_numberField" xml:space="preserve">
-    <value>Nulla vagy pozitív egész szám lehet.</value>
-  </data>
-  <data name="err_numberFieldNonNeg" xml:space="preserve">
-    <value>Nulla vagy pozitív egész szám</value>
-  </data>
-  <data name="err_removeRow" xml:space="preserve">
-    <value>A sor törlése előtt törölni kell a már jelentett értékeket.</value>
-  </data>
-  <data name="alert_without_decimal_digits" xml:space="preserve">
-    <value>Figyelem! Egész számot kell megadni. Ne használjon vesszőt, pontot vagy szóközt!</value>
-  </data>
-  <data name="alert_non_negative_without_decimal" xml:space="preserve">
-    <value>Figyelem! Nullát vagy pozitív egész számot kell megadni. Ne használjon vesszőt, pontot vagy szóközt! Kibocsátási terület: Nem lehet nulla.</value>
-  </data>
-  <data name="alert_non_negative_figure" xml:space="preserve">
-    <value>Figyelem! Nullát vagy pozitív számot kell megadni.</value>
-  </data>
-  <data name="alert_should_be_figure" xml:space="preserve">
-    <value>Figyelem! Számot kell megadni.</value>
-  </data>
-  <data name="alert_contains_more_digits" xml:space="preserve">
-    <value>Figyelem! A megadott szám a megengedettnél több tizedesjegyet tartalmaz. A szám legfeljebb 3 tizedesjegyet tartalmazhat.</value>
-  </data>
-  <data name="context_lable_confirmed" xml:space="preserve">
-    <value>Megerősítve</value>
-  </data>
-  <data name="context_lable_modified" xml:space="preserve">
-    <value>Módosítva</value>
-  </data>
-  <data name="context_lable_confirm_or_modify" xml:space="preserve">
-    <value>Megerősítés vagy módosítás</value>
-  </data>
-  <data name="vat_missing" xml:space="preserve">
-    <value>VAT Code is missing. Please update the company info.</value>
-  </data>
-  <data name="customprocedure_free_circulation" xml:space="preserve">
-    <value>Szabad forgalmazás</value>
-  </data>
-  <data name="customprocedure_re_export" xml:space="preserve">
-    <value>Újrakivitel</value>
-  </data>
-  <data name="customprocedure_re_import" xml:space="preserve">
-    <value>Újrabehozatal</value>
-  </data>
-  <data name="customprocedure_transit" xml:space="preserve">
-    <value>Tranzit</value>
-  </data>
-  <data name="label_content_saved" xml:space="preserve">
-    <value>Elmentett tartalom:</value>
-  </data>
-  <data name="labe_save_failed" xml:space="preserve">
-    <value>A mentés nem sikerült:</value>
-  </data>
-  <data name="span_language" xml:space="preserve">
-    <value>Nyelv</value>
-  </data>
-  <data name="label_validation_errors" xml:space="preserve">
-    <value>Formanyomtatvány_érvényesítési hibák</value>
-  </data>
-  <data name="label_hide" xml:space="preserve">
-    <value>Elrejtés</value>
-  </data>
-  <data name="label_complete_info" xml:space="preserve">
-    <value>A társaságra vonatkozó információk megadása</value>
-  </data>
-  <data name="label_edit_info" xml:space="preserve">
-    <value>A társaságra vonatkozó információk szerkesztése</value>
-  </data>
-  <data name="label_substances" xml:space="preserve">
-    <value>Anyagok</value>
-  </data>
-  <data name="label_substance" xml:space="preserve">
-    <value>Anyag</value>
-  </data>
-  <data name="hint_delete_substance" xml:space="preserve">
-    <value>Kijelölt anyagok törlése</value>
-  </data>
-  <data name="label_add" xml:space="preserve">
-    <value>Hozzáadás</value>
-  </data>
-  <data name="alert_already_added" xml:space="preserve">
-    <value>A kiválasztott anyag már szerepel a listán.</value>
-  </data>
-  <data name="hint_insert_other" xml:space="preserve">
-    <value>Egyéb anyag felvétele</value>
-  </data>
-  <data name="label_add_other" xml:space="preserve">
-    <value>Egyéb hozzáadása</value>
-  </data>
-  <data name="label_delete_subs" xml:space="preserve">
-    <value>Anyag törlése</value>
-  </data>
-  <data name="span_subs_deleted_succsessfully" xml:space="preserve">
-    <value>Az anyag törlése sikerült.</value>
-  </data>
-  <data name="label_ok" xml:space="preserve">
-    <value> OK</value>
-  </data>
-  <data name="div_deleting_in_progress" xml:space="preserve">
-    <value>Az anyag törlése folyamatban van...</value>
-  </data>
-  <data name="span_selected_subs_is" xml:space="preserve">
-    <value>Biztos abban, hogy törölni akarja a kiválasztott anyagot az összes formanyomtatványról? A kiválasztott anyag:</value>
-  </data>
-  <data name="label_delete" xml:space="preserve">
-    <value>Törlés</value>
-  </data>
-  <data name="label_cancle" xml:space="preserve">
-    <value>Mégsem</value>
-  </data>
-  <data name="label_inportant" xml:space="preserve">
-    <value>Fontos!</value>
-  </data>
-  <data name="span_remove_subs" xml:space="preserve">
-    <value>Ön törölni akar egy anyagot</value>
-  </data>
-  <data name="span_delete_values" xml:space="preserve">
-    <value>. Ehhez törölnie kell a formanyomtatványokban már megadott értékeket:</value>
-  </data>
-  <data name="hint_delete_selected" xml:space="preserve">
-    <value>Kijelölt elemek törlése</value>
-  </data>
-  <data name="label_add_row" xml:space="preserve">
-    <value>Új sor hozzáadása</value>
-  </data>
-  <data name="label_other" xml:space="preserve">
-    <value>Egyéb</value>
-  </data>
-  <data name="td_strong_make_up" xml:space="preserve">
-    <value>Feltöltés</value>
-  </data>
-  <data name="td_estimation_next_year" xml:space="preserve">
-    <value>Becslés a jövő évre</value>
-  </data>
-  <data name="td_strong_emission" xml:space="preserve">
-    <value>Kibocsátás</value>
-  </data>
-  <data name="label_certify_correctness" xml:space="preserve">
-    <value>Az adatok hitelesítése</value>
-  </data>
-  <data name="hint_save_envelope" xml:space="preserve">
-    <value>Az adatokat a rendszer érvényesíteni fogja, és el fogja tárolni a BDR_borítékban.</value>
-  </data>
-  <data name="div_certifyied_and_save_envelope" xml:space="preserve">
-    <value>Az adatok hitelesítése után a jelentést a rendszer érvényesíteni fogja és el fogja tárolni a BDR_borítékban.</value>
-  </data>
-  <data name="hint_continue_envelope" xml:space="preserve">
+        <data name="btn_backToEnvelope2" xml:space="preserve">
     <value>Folytatás a BDR_borítékban</value>
   </data>
-  <data name="span_or" xml:space="preserve">
-    <value> vagy</value>
+        <data name="p2_h2" xml:space="preserve">
+    <value>2. Anyagok meghatározása</value>
   </data>
-  <data name="label_reopen_form" xml:space="preserve">
-    <value>A formanyomtatvány újbóli megnyitása</value>
+        <data name="p2_formHelpText" xml:space="preserve">
+    <value>Jelentéstétel tárgyát képező anyagok hozzáadása/törlése</value>
   </data>
-  <data name="label_previous_form" xml:space="preserve">
-    <value>Előző formanyomtatvány</value>
+        <data name="p2_substances_list" xml:space="preserve">
+    <value>Anyag kiválasztása</value>
   </data>
-  <data name="label_next_form" xml:space="preserve">
-    <value>Következő formanyomtatvány</value>
+        <data name="p2_other_substance" xml:space="preserve">
+    <value>Egyéb anyag</value>
   </data>
-  <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
-    <value>A rendszer elmenti a fájlt a BDR_borítékban, de nem irányítja át Önt.</value>
+        <data name="p3_h2" xml:space="preserve">
+    <value>3. Összes előállított mennyiség</value>
   </data>
-  <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
-    <value>A rendszer elmenti a fáljt a BDR_borítékban, és átirányítja Önt a boríték oldalára.</value>
+        <data name="p3_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
-  <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
-    <value>Visszatérés a BDR_borítékhoz mentés nélkül</value>
+        <data name="p4_h2" xml:space="preserve">
+    <value>4. Előállítás ipari racionalizáció keretében</value>
   </data>
-  <data name="label_print_preview" xml:space="preserve">
-    <value>Nyomtatási előnézet</value>
+        <data name="p4_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals)</value>
   </data>
-  <data name="label_run_qa" xml:space="preserve">
-    <value>Minőségellenőrző alkalmazás futtatása</value>
+        <data name="p4_undertaking" xml:space="preserve">
+    <value>Átruházó vállalkozás</value>
   </data>
-  <data name="value_table_3" xml:space="preserve">
-    <value>3. táblázat: Összes előállított mennyiség – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p4_use" xml:space="preserve">
+    <value>Felhasználás</value>
   </data>
-  <data name="value_table_4" xml:space="preserve">
-    <value>4. táblázat: Előállítás ipari racionalizáció keretében – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p5_h2" xml:space="preserve">
+    <value>5. Gyártók általi újrahasznosítás és regenerálás</value>
   </data>
-  <data name="value_table_5" xml:space="preserve">
-    <value>5. táblázat: Gyártók általi újrahasznosítás és regenerálás – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p5_th1" xml:space="preserve">
+    <value>Újrahasznosítás és regenerálás (bármilyen, EU_beli vagy az EU_n kívüli felhasználásra)</value>
   </data>
-  <data name="value_table_6" xml:space="preserve">
-    <value>6. táblázat: EU_beli vállalkozásoktól átvett mennyiségek (vásárlások stb.) – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p5_formHelpText" xml:space="preserve">
+    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt)</value>
   </data>
-  <data name="usetype_value_table_6" xml:space="preserve">
-    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+        <data name="p5_recycled" xml:space="preserve">
+    <value>Összes újrahasznosított mennyiség</value>
   </data>
-  <data name="value_table_7" xml:space="preserve">
-    <value>7. táblázat: Az EU_n kívüli országokból vagy területekről származó import összes mennyisége – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p5_reclaimed" xml:space="preserve">
+    <value>Összes regenerált mennyiség</value>
   </data>
-  <data name="value_table_8_non_negative" xml:space="preserve">
-    <value>8. táblázat: Teljes készlet – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p6_h2" xml:space="preserve">
+    <value>6. EU_beli vállalkozásoktól átvett mennyiségek (vásárlások stb.)</value>
   </data>
-  <data name="value_table_8_january_not_equal_december" xml:space="preserve">
-    <value>8. táblázat: Teljes készlet – A január 1_jei készlet nem egyezik az előző év december 31_i készlettel. Kérjük, indokolja meg, miért nem.</value>
+        <data name="p6_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-  <data name="value_table_9" xml:space="preserve">
-    <value>9. táblázat: Bizonyos felhasználásokra szánt gyártói készletek – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p6_supplier" xml:space="preserve">
+    <value>Szállító</value>
   </data>
-  <data name="value_table_10" xml:space="preserve">
-    <value>10. táblázat: A jelentéstételi évben az uniós piacon forgalomba hozott mennyiségek (értékesítések stb.) – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p7_h2" xml:space="preserve">
+    <value>7. Az EU_n kívüli országokból vagy területekről származó import összes mennyisége</value>
   </data>
-  <data name="usetype_value_table_10" xml:space="preserve">
-    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+        <data name="p7_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
   </data>
-  <data name="value_table_11" xml:space="preserve">
-    <value>11. táblázat: Az EU_n kívüli országokba és területekre irányuló export mennyisége – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p7_title1" xml:space="preserve">
+    <value>Vámeljárás</value>
   </data>
-  <data name="value_table_12_makeup" xml:space="preserve">
-    <value>12. táblázat: A jelentést tevő társaság általi felhasználás (feltöltésre) – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p7_title2" xml:space="preserve">
+    <value>Exportáló ország</value>
   </data>
-  <data name="value_table_12_emission" xml:space="preserve">
-    <value>12. táblázat: A jelentést tevő társaság általi felhasználás (kibocsátás) – Az értéknek nullának vagy pozitív egész számnak kell lennie. 0 nem lehet.</value>
+        <data name="p8_h2" xml:space="preserve">
+    <value>8. Teljes készlet</value>
   </data>
-  <data name="value_table_13" xml:space="preserve">
-    <value>13. táblázat: A jelentést tevő társaság általi felhasználás – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p8_formHelpText" xml:space="preserve">
+    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
   </data>
-  <data name="value_table_14" xml:space="preserve">
-    <value>14. táblázat: Megsemmisítés – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+        <data name="p8_label_CommentText" xml:space="preserve">
+    <value>Please note: in case the reported stock for the beginning of the reporting year does not align with the database stock information on the preceding year, please include a comment in the green field under your reported value.</value>
   </data>
-  <data name="table_16_comments_incomplete_error" xml:space="preserve">
-    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+        <data name="p8_Total_stocks" xml:space="preserve">
+    <value>Az összes készleten tartott mennyiség a jelentéstételi év elején/végén</value>
   </data>
-  <data name="company_information" xml:space="preserve">
-    <value>A társaságra vonatkozó információk</value>
+        <data name="p8_total_january" xml:space="preserve">
+    <value>Teljes készlet január 1_jén</value>
   </data>
-  <data name="transaction_info" xml:space="preserve">
-    <value>A jelentéstétel tárgyát képező ügyletekre vonatkozó információk (év, tevékenységek):</value>
+        <data name="p8_total_december" xml:space="preserve">
+    <value>Teljes készlet december 31_én</value>
   </data>
-  <data name="msg_fix_validation_errors" xml:space="preserve">
-    <value>Kérjük, továbblépés előtt javítsa a formanyomtatvány felső részén feltüntetett érvényesítési hibákat.</value>
+        <data name="p8_Stocks_consumed" xml:space="preserve">
+    <value>A készletből felhasznált mennyiségek</value>
   </data>
-  <data name="msg_fix_cert_errors" xml:space="preserve">
-    <value>Kérjük, az adatok hitelesítése előtt javítsa az érvényesítési hibákat.</value>
+        <data name="p8_prevyear_stocks_description1" xml:space="preserve">
+    <value> és az előző év</value>
   </data>
-  <data name="msg_save_error" xml:space="preserve">
-    <value>Hiba történt az adatok mentése közben.</value>
+        <data name="p8_prevyear_stocks_description2" xml:space="preserve">
+    <value> meg kell egyeznie. Ha nincs egyezés, akkor helyesbítse a január 1_jei készlet mennyiségét vagy indokolja meg itt, miért van eltérés.</value>
   </data>
-  <data name="msg_loading_error" xml:space="preserve">
-    <value>Hiba történt az adatok betöltése közben.</value>
+        <data name="p8_1January" xml:space="preserve">
+    <value>A január 1_jei készletnek</value>
   </data>
-  <data name="msg_missing_value" xml:space="preserve">
-    <value>Kötelező értékek hiányoznak.</value>
+        <data name="p8_31December" xml:space="preserve">
+    <value>december 31_i készletnek</value>
   </data>
-  <data name="msg_solvent_usetype_warning" xml:space="preserve">
-    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+        <data name="p8_prevyear_stocks_value" xml:space="preserve">
+    <value>December 31_i készlet (az előző évi jelentés szerint) =</value>
   </data>
-  <data name="msg_imports_exports_halon_warning" xml:space="preserve">
-    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+        <data name="p8_thisyear_stocks_value" xml:space="preserve">
+    <value>Január 1_jei készlet (a jelentés szerint) =</value>
   </data>
-  <data name="msg_table12_factor" xml:space="preserve">
-    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+        <data name="p8_description_hint" xml:space="preserve">
+    <value>Kattintson a szövegmezőre a leírás szerkesztéséhez.</value>
   </data>
-  <data name="form_validation" xml:space="preserve">
-    <value>Formanyomtatvány érvényesítése</value>
+        <data name="p9_h2" xml:space="preserve">
+    <value>9. Bizonyos felhasználásokra szánt gyártói készletek</value>
   </data>
-  <data name="hint_help" xml:space="preserve">
-    <value>Súgó</value>
+        <data name="p9_formHelpText" xml:space="preserve">
+    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
   </data>
-  <data name="msg_substance_alrady_added" xml:space="preserve">
+        <data name="p9_Stocks_reported" xml:space="preserve">
+    <value>A 8. táblázatban megadott készletek: a jelentéstételi évben előállított mennyiségek</value>
+  </data>
+        <data name="p9_total_december" xml:space="preserve">
+    <value>Összes mennyiség december 31_én</value>
+  </data>
+        <data name="p10_h2" xml:space="preserve">
+    <value>10. A jelentéstételi évben az uniós piacon forgalomba hozott mennyiségek (értékesítések stb.)</value>
+  </data>
+        <data name="p10_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately)</value>
+  </data>
+        <data name="p10_recipient" xml:space="preserve">
+    <value>Címzett</value>
+  </data>
+        <data name="p10_total_sales" xml:space="preserve">
+    <value>Összes értékesítés (az EU_ban)</value>
+  </data>
+        <data name="p11_h2" xml:space="preserve">
+    <value>11. Az EU_n kívüli országokba és területekre irányuló export mennyisége</value>
+  </data>
+        <data name="p11_destination_country" xml:space="preserve">
+    <value>Rendeltetési ország</value>
+  </data>
+        <data name="p11_formHelpText" xml:space="preserve">
+    <value>(all quantities to be provided in kilograms, except for laboratory use types in which case use a point to indicate decimals; please indicate quantities of non-virgin materials separately) (One line per destination country. Add lines as necessary if you have more than one destination country)</value>
+  </data>
+        <data name="p11_note" xml:space="preserve">
+    <value>For export (Table 11) the following uses: foam blowing, solvent, refrigeration (supply to non-EU vessels in EU ports), refrigeration (other) applies to HCFC which was exported after being imported or produced in the EU.</value>
+  </data>
+		<data name="p12_h2" xml:space="preserve">
+    <value>12. A jelentést tevő társaság általi, alapanyagként vagy reakcióközegként történő felhasználás</value>
+  </data>
+        <data name="p12_formHelpText" xml:space="preserve">
+    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
+  </data>
+        <data name="p12_protcesses" xml:space="preserve">
+    <value>Folyamatok</value>
+  </data>
+        <data name="p12_description_hint" xml:space="preserve">
+    <value>Kattintson a szövegmezőre a leírás szerkesztéséhez.</value>
+  </data>
+        <data name="p12_estimated_value_make_up_hint" xml:space="preserve">
+    <value>A következő jelentéstételi évre vonatkozó becslés</value>
+  </data>
+        <data name="p12_estimated_value_emission_hint" xml:space="preserve">
+    <value>A következő jelentéstételi évre vonatkozó becslés</value>
+  </data>
+        <data name="p12_emissions_description" xml:space="preserve">
+    <value>Megjegyzés a kibocsátási értékkel kapcsolatban</value>
+  </data>
+        <data name="p12_makeup_description" xml:space="preserve">
+    <value>Megjegyzés a feltöltési értékkel kapcsolatban</value>
+  </data>
+        <data name="p12_restrictions_of_EC" xml:space="preserve">
+    <value>A Bizottság általi korlátozások</value>
+  </data>
+        <data name="p12_makeup" xml:space="preserve">
+    <value>Feltöltés</value>
+  </data>
+        <data name="p12_emission" xml:space="preserve">
+    <value>Kibocsátás</value>
+  </data>
+        <data name="p12_containment" xml:space="preserve">
+    <value>Containment technologies used to minimise emissions(if applicable)</value>
+  </data>
+        <data name="p13_h2" xml:space="preserve">
+    <value>14. Az Ön létesítményében megsemmisített mennyiségek</value>
+  </data>
+        <data name="p13_formHelpText" xml:space="preserve">
+    <value>Csak az Ön létesítménye által megsemmisített mennyiségekről jelentsen. A megsemmisítés céljából máshova küldött mennyiségekről a 10. táblázatban kell jelenteni.</value>
+  </data>
+        <data name="p13_formHelpText2" xml:space="preserve">
+    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt)</value>
+  </data>
+        <data name="p13_destruction" xml:space="preserve">
+    <value>Megsemmisítési technológia</value>
+  </data>
+        <data name="p13_destruction_technology" xml:space="preserve">
+    <value>Megsemmisítési technológia</value>
+  </data>
+        <data name="p13_label_textarea_comment" xml:space="preserve">
+    <value>Kérjük, szolgáljon bővebb magyarázattal az alapanyagként vagy reakcióközegként történő felhasználásról:</value>
+  </data>
+        <data name="p12a_warning" xml:space="preserve">
+    <value>Table 13 is no longer applicable</value>
+  </data>
+        <data name="p12a_h2" xml:space="preserve">
+    <value>13. A jelentést tevő vállalkozás általi, nem alapanyagként vagy reakcióközegként történő felhasználás</value>
+  </data>
+        <data name="p12a_formHelpText" xml:space="preserve">
+    <value>(minden mennyiséget kg_ban kell megadni; ne használjon vesszőt, pontot vagy szóközt; a nem új anyagok mennyiségeit külön adja meg)</value>
+  </data>
+        <data name="p16_h2" xml:space="preserve">
+    <value>Az adatok hitelesítése</value>
+  </data>
+        <data name="p16_success" xml:space="preserve">
+    <value>A benyújtás sikeres volt.</value>
+  </data>
+        <data name="p16_submitted_text" xml:space="preserve">
+    <value>A jelentésben foglalt adatokat a rendszer eltárolta a BDR_borítékban. Véglegesítse a jelentést a BDR_borítékban. Futtassa le az automatikus minőségellenőrző alkalmazást és nyújtsa be a borítékot.</value>
+  </data>
+        <data name="p16_comment" xml:space="preserve">
+    <value>Kérjük, hogy az alapanyagként vagy reakcióközegként történő felhasználással kapcsolatos megjegyzéseit, indoklásait közölje itt:</value>
+  </data>
+        <data name="p17_h2" xml:space="preserve">
+    <value>Bevezetés</value>
+  </data>
+        <data name="p17_introtext_1" xml:space="preserve">
+    <value>Akiknek a formanyomtatványt ki kell tölteniük:</value>
+  </data>
+        <data name="p17_producers" xml:space="preserve">
+    <value>gyártók</value>
+  </data>
+        <data name="p17_producers_text" xml:space="preserve">
+    <value>(szabályozott anyagok gyártói)</value>
+  </data>
+        <data name="p17_importers" xml:space="preserve">
+    <value>importőrök</value>
+  </data>
+        <data name="p17_importers_text" xml:space="preserve">
+    <value>(szabályozott és új anyagok importőrei, ideértve a megsemmisítés céljából behozott anyagok importőreit is)</value>
+  </data>
+        <data name="p17_exporters" xml:space="preserve">
+    <value>exportőrök</value>
+  </data>
+        <data name="p17_exporters_text" xml:space="preserve">
+    <value>(szabályozott és új anyagok exportőrei)</value>
+  </data>
+        <data name="p17_dest" xml:space="preserve">
+    <value>megsemmisítő létesítmények</value>
+  </data>
+        <data name="p17_dest_text" xml:space="preserve">
+    <value>(szabályozott anyagokat megsemmisítő létesítmények)</value>
+  </data>
+        <data name="p17_fdstpau" xml:space="preserve">
+    <value>alapanyag_ és/vagy reakcióközeg_felhasználók</value>
+  </data>
+        <data name="p17_fdstpau_text" xml:space="preserve">
+    <value>(szabályozott anyagokat alapanyagként és/vagy reakcióközegként felhasználó vállalkozások)</value>
+  </data>
+        <data name="p17_introtext_2" xml:space="preserve">
+    <value>A kiválasztott tevékenységtől vagy tevékenységektől függően ezt a formanyomtatványt kell használni az egyes anyagok gyártásával, értékesítésével, behozatalával, készleten tartásával, kivitelével, felhasználásával és megsemmisítésével kapcsolatos jelentéstételre. Önnek csak azokat a táblázatokat kell kitöltenie, amelyek megnyithatók.</value>
+  </data>
+        <data name="p17_introtext_3" xml:space="preserve">
+    <value>Az itt használt fogalmakat és rövidítéseket a rendelet tartalmazza, mely itt érhető el:</value>
+  </data>
+        <data name="p17_introtext_4" xml:space="preserve">
+    <value>This report shall not contain data from any facility in a different Member State of the European Union even if owned by the reporting undertaking. All figures shall be reported in kilograms with an accuracy of ± 1 kg, except for use type laboratory uses*, in which case the form allows up to seven decimal places to be entered. Use a point to indicate decimals for laboratory uses. When this does not apply, always round up to the next kg.</value>
+  </data>
+        <data name="p17_introtext_5" xml:space="preserve">
+    <value>A formanyomtatvány kitöltése előtt kérjük, olvassa el a jelentéstétellel kapcsolatos ismertetőt, amely a weboldalunkon található:</value>
+  </data>
+        <data name="p17_introtext_6" xml:space="preserve">
+    <value>* Tables affected: Table 3, 6, 7, 10 and 11</value>
+  </data>
+		<data name="p_first_select_use" xml:space="preserve">
+    <value>Első lépésként a „Hozzáadás” gombra kattintva válassza ki valamelyik felhasználást.</value>
+  </data>
+        <data name="p_first_select_process" xml:space="preserve">
+    <value>Első lépésként a „Hozzáadás” gombra kattintva válassza ki valamelyik folyamatot.</value>
+  </data>
+        <data name="p_first_select_destruction" xml:space="preserve">
+    <value>Első lépésként a „Hozzáadás” gombra kattintva válassza ki valamelyik megsemmisítési módot.</value>
+  </data>
+        <data name="no_err" xml:space="preserve">
+    <value>A rendszer nem talált hibát.</value>
+  </data>
+        <data name="err_numberField" xml:space="preserve">
+    <value>Nulla vagy pozitív egész szám lehet.</value>
+  </data>
+        <data name="err_numberFieldNonNeg" xml:space="preserve">
+    <value>Nulla vagy pozitív egész szám</value>
+  </data>
+        <data name="err_removeRow" xml:space="preserve">
+    <value>A sor törlése előtt törölni kell a már jelentett értékeket.</value>
+  </data>
+        <data name="alert_without_decimal_digits" xml:space="preserve">
+    <value>Figyelem! Egész számot kell megadni. Ne használjon vesszőt, pontot vagy szóközt!</value>
+  </data>
+        <data name="alert_non_negative_without_decimal" xml:space="preserve">
+    <value>Figyelem! Nullát vagy pozitív egész számot kell megadni. Ne használjon vesszőt, pontot vagy szóközt! Kibocsátási terület: Nem lehet nulla.</value>
+  </data>
+        <data name="alert_non_negative_figure" xml:space="preserve">
+    <value>Figyelem! Nullát vagy pozitív számot kell megadni.</value>
+  </data>
+        <data name="alert_should_be_figure" xml:space="preserve">
+    <value>Figyelem! Számot kell megadni.</value>
+  </data>
+        <data name="alert_contains_more_digits" xml:space="preserve">
+    <value>Figyelem! A megadott szám a megengedettnél több tizedesjegyet tartalmaz. A szám legfeljebb 3 tizedesjegyet tartalmazhat.</value>
+  </data>
+        <data name="context_lable_confirmed" xml:space="preserve">
+    <value>Megerősítve</value>
+  </data>
+        <data name="context_lable_modified" xml:space="preserve">
+    <value>Módosítva</value>
+  </data>
+        <data name="context_lable_confirm_or_modify" xml:space="preserve">
+    <value>Megerősítés vagy módosítás</value>
+  </data>
+        <data name="vat_missing" xml:space="preserve">
+    <value>VAT Code is missing. Please update the company info.</value>
+  </data>
+        <data name="customprocedure_free_circulation" xml:space="preserve">
+    <value>Szabad forgalmazás</value>
+  </data>
+        <data name="customprocedure_re_export" xml:space="preserve">
+    <value>Újrakivitel</value>
+  </data>
+        <data name="customprocedure_re_import" xml:space="preserve">
+    <value>Újrabehozatal</value>
+  </data>
+        <data name="customprocedure_transit" xml:space="preserve">
+    <value>Tranzit</value>
+  </data>
+        <data name="label_content_saved" xml:space="preserve">
+    <value>Elmentett tartalom:</value>
+  </data>
+        <data name="labe_save_failed" xml:space="preserve">
+    <value>A mentés nem sikerült:</value>
+  </data>
+        <data name="span_language" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+        <data name="label_validation_errors" xml:space="preserve">
+    <value>Formanyomtatvány_érvényesítési hibák</value>
+  </data>
+        <data name="label_hide" xml:space="preserve">
+    <value>Elrejtés</value>
+  </data>
+        <data name="label_complete_info" xml:space="preserve">
+    <value>A társaságra vonatkozó információk megadása</value>
+  </data>
+        <data name="label_edit_info" xml:space="preserve">
+    <value>A társaságra vonatkozó információk szerkesztése</value>
+  </data>
+        <data name="label_substances" xml:space="preserve">
+    <value>Anyagok</value>
+  </data>
+        <data name="label_substance" xml:space="preserve">
+    <value>Anyag</value>
+  </data>
+        <data name="hint_delete_substance" xml:space="preserve">
+    <value>Kijelölt anyagok törlése</value>
+  </data>
+        <data name="label_add" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+        <data name="alert_already_added" xml:space="preserve">
     <value>A kiválasztott anyag már szerepel a listán.</value>
   </data>
-  <data name="delete_in_progress" xml:space="preserve">
+        <data name="hint_insert_other" xml:space="preserve">
+    <value>Egyéb anyag felvétele</value>
+  </data>
+        <data name="label_add_other" xml:space="preserve">
+    <value>Egyéb hozzáadása</value>
+  </data>
+        <data name="label_delete_subs" xml:space="preserve">
+    <value>Anyag törlése</value>
+  </data>
+        <data name="span_subs_deleted_succsessfully" xml:space="preserve">
+    <value>Az anyag törlése sikerült.</value>
+  </data>
+        <data name="label_ok" xml:space="preserve">
+    <value> OK</value>
+  </data>
+        <data name="div_deleting_in_progress" xml:space="preserve">
     <value>Az anyag törlése folyamatban van...</value>
   </data>
-  <data name="msg_cannot_select_nil" xml:space="preserve">
+        <data name="span_selected_subs_is" xml:space="preserve">
+    <value>Biztos abban, hogy törölni akarja a kiválasztott anyagot az összes formanyomtatványról? A kiválasztott anyag:</value>
+  </data>
+        <data name="label_delete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+        <data name="label_cancle" xml:space="preserve">
+    <value>Mégsem</value>
+  </data>
+        <data name="label_inportant" xml:space="preserve">
+    <value>Fontos!</value>
+  </data>
+        <data name="span_remove_subs" xml:space="preserve">
+    <value>Ön törölni akar egy anyagot</value>
+  </data>
+        <data name="span_delete_values" xml:space="preserve">
+    <value>. Ehhez törölnie kell a formanyomtatványokban már megadott értékeket:</value>
+  </data>
+        <data name="hint_delete_selected" xml:space="preserve">
+    <value>Kijelölt elemek törlése</value>
+  </data>
+        <data name="label_add_row" xml:space="preserve">
+    <value>Új sor hozzáadása</value>
+  </data>
+        <data name="label_other" xml:space="preserve">
+    <value>Egyéb</value>
+  </data>
+        <data name="td_strong_make_up" xml:space="preserve">
+    <value>Feltöltés</value>
+  </data>
+        <data name="td_estimation_next_year" xml:space="preserve">
+    <value>Becslés a jövő évre</value>
+  </data>
+        <data name="td_strong_emission" xml:space="preserve">
+    <value>Kibocsátás</value>
+  </data>
+        <data name="label_certify_correctness" xml:space="preserve">
+    <value>Az adatok hitelesítése</value>
+  </data>
+        <data name="hint_save_envelope" xml:space="preserve">
+    <value>Az adatokat a rendszer érvényesíteni fogja, és el fogja tárolni a BDR_borítékban.</value>
+  </data>
+        <data name="div_certifyied_and_save_envelope" xml:space="preserve">
+    <value>Az adatok hitelesítése után a jelentést a rendszer érvényesíteni fogja és el fogja tárolni a BDR_borítékban.</value>
+  </data>
+        <data name="hint_continue_envelope" xml:space="preserve">
+    <value>Folytatás a BDR_borítékban</value>
+  </data>
+        <data name="span_or" xml:space="preserve">
+    <value> vagy</value>
+  </data>
+        <data name="label_reopen_form" xml:space="preserve">
+    <value>A formanyomtatvány újbóli megnyitása</value>
+  </data>
+        <data name="label_previous_form" xml:space="preserve">
+    <value>Előző formanyomtatvány</value>
+  </data>
+        <data name="label_next_form" xml:space="preserve">
+    <value>Következő formanyomtatvány</value>
+  </data>
+        <data name="hint_saves_without_moving_away_from_web_form" xml:space="preserve">
+    <value>A rendszer elmenti a fájlt a BDR_borítékban, de nem irányítja át Önt.</value>
+  </data>
+        <data name="hint_saves_and_open_BDR_envelope" xml:space="preserve">
+    <value>A rendszer elmenti a fáljt a BDR_borítékban, és átirányítja Önt a boríték oldalára.</value>
+  </data>
+        <data name="hint_back_to_BDR_without_saveing" xml:space="preserve">
+    <value>Visszatérés a BDR_borítékhoz mentés nélkül</value>
+  </data>
+        <data name="label_print_preview" xml:space="preserve">
+    <value>Nyomtatási előnézet</value>
+  </data>
+        <data name="label_run_qa" xml:space="preserve">
+    <value>Minőségellenőrző alkalmazás futtatása</value>
+  </data>
+        <data name="value_table_3" xml:space="preserve">
+    <value>3. táblázat: Összes előállított mennyiség – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_4" xml:space="preserve">
+    <value>4. táblázat: Előállítás ipari racionalizáció keretében – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_5" xml:space="preserve">
+    <value>5. táblázat: Gyártók általi újrahasznosítás és regenerálás – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_6" xml:space="preserve">
+    <value>6. táblázat: EU_beli vállalkozásoktól átvett mennyiségek (vásárlások stb.) – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="usetype_value_table_6" xml:space="preserve">
+    <value>Table 6: Quantities received from undertakings in the EU (e.g. purchases) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_7" xml:space="preserve">
+    <value>7. táblázat: Az EU_n kívüli országokból vagy területekről származó import összes mennyisége – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_8_non_negative" xml:space="preserve">
+    <value>8. táblázat: Teljes készlet – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_8_january_not_equal_december" xml:space="preserve">
+    <value>8. táblázat: Teljes készlet – A január 1_jei készlet nem egyezik az előző év december 31_i készlettel. Kérjük, indokolja meg, miért nem.</value>
+  </data>
+        <data name="value_table_9" xml:space="preserve">
+    <value>9. táblázat: Bizonyos felhasználásokra szánt gyártói készletek – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_10" xml:space="preserve">
+    <value>10. táblázat: A jelentéstételi évben az uniós piacon forgalomba hozott mennyiségek (értékesítések stb.) – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="usetype_value_table_10" xml:space="preserve">
+    <value>Table 10: Placing on the EU market during the reporting year (sales etc.) _ Declared use types must be used at least for one reported substance.</value>
+  </data>
+        <data name="value_table_11" xml:space="preserve">
+    <value>11. táblázat: Az EU_n kívüli országokba és területekre irányuló export mennyisége – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_12_makeup" xml:space="preserve">
+    <value>12. táblázat: A jelentést tevő társaság általi felhasználás (feltöltésre) – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_12_emission" xml:space="preserve">
+    <value>12. táblázat: A jelentést tevő társaság általi felhasználás (kibocsátás) – Az értéknek nullának vagy pozitív egész számnak kell lennie. 0 nem lehet.</value>
+  </data>
+        <data name="value_table_13" xml:space="preserve">
+    <value>13. táblázat: A jelentést tevő társaság általi felhasználás – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="value_table_14" xml:space="preserve">
+    <value>14. táblázat: Megsemmisítés – Az értéknek nullának vagy pozitív egész számnak kell lennie.</value>
+  </data>
+        <data name="table_16_comments_incomplete_error" xml:space="preserve">
+    <value>Please provide a comment why your company submitted a NIL report and why you are not obliged to report.</value>
+  </data>
+        <data name="company_information" xml:space="preserve">
+    <value>A társaságra vonatkozó információk</value>
+  </data>
+        <data name="transaction_info" xml:space="preserve">
+    <value>A jelentéstétel tárgyát képező ügyletekre vonatkozó információk (év, tevékenységek):</value>
+  </data>
+        <data name="msg_fix_validation_errors" xml:space="preserve">
+    <value>Kérjük, továbblépés előtt javítsa a formanyomtatvány felső részén feltüntetett érvényesítési hibákat.</value>
+  </data>
+        <data name="msg_fix_cert_errors" xml:space="preserve">
+    <value>Kérjük, az adatok hitelesítése előtt javítsa az érvényesítési hibákat.</value>
+  </data>
+        <data name="msg_save_error" xml:space="preserve">
+    <value>Hiba történt az adatok mentése közben.</value>
+  </data>
+        <data name="msg_loading_error" xml:space="preserve">
+    <value>Hiba történt az adatok betöltése közben.</value>
+  </data>
+        <data name="msg_missing_value" xml:space="preserve">
+    <value>Kötelező értékek hiányoznak.</value>
+  </data>
+        <data name="msg_solvent_usetype_warning" xml:space="preserve">
+    <value>The use of HCFC for refrigeration, solvent use and foam blowing is prohibited in the EU. Please remember to report related exports in Table 11.</value>
+  </data>
+        <data name="msg_imports_exports_halon_warning" xml:space="preserve">
+    <value>Please note that the quantity you report should relate to halon in bulk containers. Halon in products and equipment should not be reported.</value>
+  </data>
+        <data name="msg_table12_factor" xml:space="preserve">
+    <value>Emission factor (emission/make_up) below 0.1%. Make sure to use the comment box below the tables to explain.</value>
+  </data>
+        <data name="form_validation" xml:space="preserve">
+    <value>Formanyomtatvány érvényesítése</value>
+  </data>
+        <data name="hint_help" xml:space="preserve">
+    <value>Súgó</value>
+  </data>
+        <data name="msg_substance_alrady_added" xml:space="preserve">
+    <value>A kiválasztott anyag már szerepel a listán.</value>
+  </data>
+        <data name="delete_in_progress" xml:space="preserve">
+    <value>Az anyag törlése folyamatban van...</value>
+  </data>
+        <data name="msg_cannot_select_nil" xml:space="preserve">
     <value>Cannot select NIL report if any activity is already selected.</value>
   </data>
-  <data name="msg_activity_or_nil" xml:space="preserve">
+        <data name="msg_activity_or_nil" xml:space="preserve">
     <value>At least one activity or NIL report have to be selected to confirm the information on transactions.</value>
   </data>
-  <data name="msg_sub_cannot_empty" xml:space="preserve">
+        <data name="msg_sub_cannot_empty" xml:space="preserve">
     <value>The substance code cannot be empty.</value>
   </data>
 </root>
