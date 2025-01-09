@@ -3552,6 +3552,8 @@ namespace ODSForms.Models
         private string valueField;
         private string table14Emissions;
         private string table14EmissionsComment;
+        private string byP;
+        private string eq;
 
         /// <remarks/>
         public ODSReportingODSQuantitiesDestructionDestructionQuantityQuantitySubstanceCode SubstanceCode
@@ -3602,6 +3604,32 @@ namespace ODSForms.Models
             set
             {
                 this.table14EmissionsComment = value;
+            }
+        }
+
+        /// <remarks/>
+        public string ByP
+        {
+            get
+            {
+                return this.byP;
+            }
+            set
+            {
+                this.byP = value;
+            }
+        }
+
+        /// <remarks/>
+        public string Eq
+        {
+            get
+            {
+                return this.eq;
+            }
+            set
+            {
+                this.eq = value;
             }
         }
     }

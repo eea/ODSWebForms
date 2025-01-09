@@ -1113,6 +1113,8 @@ namespace ODSForms.Controllers
                                 estimatedQuantity = (ls == null ? null : ls.estimatedQuantity),
                                 code = sir.Substances.code,
                                 quantity = (ls == null ? -1 : ls.quantity),
+                                byP = (ls == null ? -1 : ls.DestructionByq),
+                                eq = (ls == null ? -1 : ls.DestructionEq),
                                 virgin = sir.Substances.virgin,
                                 col = sir.col,
                                 destructionTechs_code = destruction.destructionCode,
@@ -1167,12 +1169,26 @@ namespace ODSForms.Controllers
                         emissions = ((int)reportSubstance.emissions).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
+                    var byP = "";
+                    if (reportSubstance.byP != null && reportSubstance.byP != -1 && reportSubstance.byP != (decimal)-1.0000000)
+                    {
+                        byP = ((int)reportSubstance.byP).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
+                    var eq = "";
+                    if (reportSubstance.eq != null && reportSubstance.eq != -1 && reportSubstance.eq != (decimal)-1.0000000)
+                    {
+                        eq = ((int)reportSubstance.eq).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.SubstanceCode.virgin = reportSubstance.virgin;
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Value = quantity;
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Table14Emissions = emissions;
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Table14EmissionsComment = reportSubstance.emissionsComment != null ? reportSubstance.emissionsComment : "";
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.ByP = byP;
+                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Eq = eq;
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantity.Quantity.Add(oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity);
                 }

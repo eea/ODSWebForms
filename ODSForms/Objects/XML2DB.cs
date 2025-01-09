@@ -1322,6 +1322,8 @@ namespace ODSForms.Objects
                                     myElement.quantity = (quantity.SelectSingleNode("Value").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Value").InnerText);
                                     myElement.Table14Emissions = (quantity.SelectSingleNode("Table14Emissions").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Table14Emissions").InnerText);
                                     myElement.Table14EmissionsComment = quantity.SelectSingleNode("Table14EmissionsComment").InnerText;
+                                    myElement.DestructionByq = (quantity.SelectSingleNode("ByP").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("ByP").InnerText);
+                                    myElement.DestructionEq = (quantity.SelectSingleNode("Eq").InnerText == "") ? (decimal?)(-1) : decimal.Parse(quantity.SelectSingleNode("Eq").InnerText);
                                     records.Add(myElement);
                                     
                                 }
