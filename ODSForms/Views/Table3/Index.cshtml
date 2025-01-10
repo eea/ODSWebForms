@@ -66,14 +66,21 @@
 
                     $("#dataTable tbody").append(newRow);
 
-                    if ($("#selUseTypes option[value=" + 4 + "]").is(":enabled")) {
+                    var rows = $("#dataTable tbody tr");
+                    var emissionsExist = false;
+                    for(let i = 0; i < rows.length ; i++){
+                        if(rows[i].id.includes("row_4"))
+                            emissionsExist = true;
+                    }
+
+                    if (/*$("#selUseTypes option[value=" + 4 + "]").is(":enabled")*/!emissionsExist) {
                         var emissionsText = $("#selUseTypes option[value='4']").text();
                         var emissionsRow = "<tr id=\"row_4\"><td>" + emissionsText + "</td>";
 
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances) {
                             <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" /></td>";</text>
                         }
-                        emissionsRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_4" + "','4')\"></span></td></tr>";
+                        //emissionsRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_4" + "','4')\"></span></td></tr>";
 
                         $("#selUseTypes option[value=" + 4 + "]").attr('disabled', '');
                         $("#dataTable tbody").append(emissionsRow);
@@ -139,6 +146,11 @@
             $(document.getElementById("row_" + pThis)).remove();
             $(document.getElementById("row_" + pCode)).remove();
             updateQuantitiesTable3('datatable');//updateQuantitiesTable("dataTable");
+
+            var rows = $("#dataTable tbody tr");
+            if (rows.length === 1 && rows[0].id.includes("row_4")) {
+                $(document.getElementById("row_4")).remove();
+            }
         }
         else {
             alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
@@ -338,7 +350,10 @@
                                         }
 
                                     }
-                                    <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@rowCode, @row.Id, @row.UseType)" /></td>
+                                    @if (row.UseType != 4)
+                                    {
+                                        <td><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="refreshOptions(@rowCode, @row.Id, @row.UseType)" /></td>
+                                    }
                                 </tr>
                             }
                         </tbody>
@@ -378,7 +393,13 @@
                                     <select id="selUseTypes" onchange="openOther();" style="width:100%;">
                                         @foreach (ODSEntities.UseTypes usetype in Model.UseTypes)
                                         {
-                                            <option id="optUT_@usetype.id" onclick="enableCommentIfIsOther()" value="@usetype.id" @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")>@usetype.usetype</option>
+                                            <option id="optUT_@usetype.id"
+                                                    onclick="enableCommentIfIsOther()"
+                                                    value="@usetype.id"
+                                                    @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")
+                                                    @(usetype.usetype == "Emissions linked to production" ? "hidden" : "")>
+                                                @usetype.usetype
+                                            </option>
                                         }
                                     </select>
                                 </div>
