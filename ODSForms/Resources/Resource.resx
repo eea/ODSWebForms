@@ -1197,4 +1197,7 @@
   <data name="table8_emissions_transport" xml:space="preserve">
     <value>Emissions from transport, including the transfer from one container to another</value>
   </data>
+  <data name="p3_label_textarea_comment" xml:space="preserve">
+    <value>Please provide here any further explanations related to production.</value>
+  </data>
 </root>

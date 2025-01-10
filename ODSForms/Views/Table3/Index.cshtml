@@ -225,7 +225,7 @@
                 if (rowIndex === 0) {
                     totals.push(0);
                 }
-                if (!inputs[j].disabled && inputs[j].value !== "" && emissionsUsetypeNewRow.length != 1 ) {
+                if (!inputs[j].disabled && inputs[j].value !== "" && /*emissionsUsetypeNewRow.length != 1*/ !inputs[j].id.includes("val_4")) {
                     totals[j] += parseFloat(inputs[j].value);
                 }
             }
@@ -420,7 +420,7 @@
         <div class="row">
             <div class="cal-lg-12">
                 <fieldset>
-                    <h2>@ODSForms.Resources.Resource.p14_label_textarea_comment</h2>
+                    <h2>@ODSForms.Resources.Resource.p3_label_textarea_comment</h2>
                     <div class="row">
                         <div class="col-lg-12">
                             <textarea id="txtDestructionComments3" name="txtDestructionComments3" maxlength="2000" cols="100" rows="5" style="width:100%">@Model.Comments</textarea>

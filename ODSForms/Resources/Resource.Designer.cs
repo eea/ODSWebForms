@@ -2374,6 +2374,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please provide here any further explanations related to production..
+        /// </summary>
+        public static string p3_label_textarea_comment {
+            get {
+                return ResourceManager.GetString("p3_label_textarea_comment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The combination of company, country and use type already exists in the data table..
         /// </summary>
         public static string p4_CombinationExists {
