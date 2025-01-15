@@ -346,7 +346,7 @@
                     <table id="dataTable" class="table" border="1" style="width:100%;">
                         <thead>
                             <tr>
-                                <th style="min-width:400px;">@ODSForms.Resources.Resource.p8_Total_stocks</th><!--Create the header-->
+                                <th style="min-width: 400px; position: sticky; left: 0; background-color: white; z-index: 2;">@ODSForms.Resources.Resource.p8_Total_stocks</th><!--Create the header-->
                                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                 {
                                     <th style="text-align:center;">@((substance.Code == "Complex and inconsistent mixture of fluorinated hydrocarbons") ? "Complex and inconsistent mixture containing ODS" : substance.Code) @((substance.Virgin) ? "(virgin)" : "(non-virgin)")</th>
@@ -359,7 +359,7 @@
                             @foreach (ODSEntities.UseTypes row in Model.UseTypes)
                             {
                                 <tr>
-                                    <td>
+                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">
                                         @ODSForms.Resources.Resource.p8_At01January @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
                                     </td>
 
@@ -386,7 +386,7 @@
 
                                 <tr>
 
-                                    <td>@ODSForms.Resources.Resource.comments<input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" /></td>
+                                    <td style="position: sticky; left: 0;  background-color: white; z-index: 1;">@ODSForms.Resources.Resource.comments<input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var comment = "";
@@ -408,8 +408,8 @@
 
 
                             }
-                            <tr>
-                                <td><b>@ODSForms.Resources.Resource.p8_total_january</b></td>
+                            <tr style="border-bottom: 1px double black;">
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.p8_total_january</b></td>
                                 @if (@Model.TotalJanuaryRow != null)
                                 {
 
@@ -428,7 +428,7 @@
                             @foreach (ODSEntities.UseTypes row in Model.UseTypes)
                             {
                                 <tr>
-                                    <td>
+                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">
                                         @ODSForms.Resources.Resource.p8_At31December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
                                     </td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -452,8 +452,8 @@
                                     }
                                 </tr>
                             }
-                            <tr>
-                                <td><b>@ODSForms.Resources.Resource.p8_total_december</b></td>
+                            <tr style="border-bottom: 1px double black;">
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.p8_total_december</b></td>
                                 @if (@Model.TotalDecemberRow != null)
                                 {
 
@@ -468,7 +468,7 @@
                                 <!--<td>&nbsp;</td>-->
                             </tr>   
                                 <tr>
-                                    <td><b>@ODSForms.Resources.Resource.table8_emissions_storage</b></td>
+                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.table8_emissions_storage</b></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
@@ -489,7 +489,7 @@
                                 </tr>
                                 <tr>
 
-                                    <td>@ODSForms.Resources.Resource.comments</td>
+                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">@ODSForms.Resources.Resource.comments</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var comment = "";
@@ -504,7 +504,7 @@
                                     }
                                 </tr>
                                 <tr>
-                                    <td><b>@ODSForms.Resources.Resource.table8_emissions_transport</b></td>
+                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.table8_emissions_transport_p1</b><br><p>@ODSForms.Resources.Resource.table8_emissions_transport_p2</p></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = "";
@@ -525,7 +525,7 @@
                                 </tr>
                                 <tr>
 
-                                    <td>@ODSForms.Resources.Resource.comments</td>
+                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">@ODSForms.Resources.Resource.comments</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var comment = "";
@@ -542,7 +542,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><b>@ODSForms.Resources.Resource.p8_Stocks_consumed</b></td>
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.p8_Stocks_consumed</b></td>
                                 @if (@Model.TotalRow != null)
                                 {
 

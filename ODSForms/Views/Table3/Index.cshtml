@@ -397,7 +397,7 @@
                                                     onclick="enableCommentIfIsOther()"
                                                     value="@usetype.id"
                                                     @((Model.SelectedUseTypes.Any(sut => sut.UseType == usetype.id && usetype.usetype != "other")) ? " disabled=disabled" : "")
-                                                    @(usetype.usetype == "Emissions linked to production" ? "hidden" : "")>
+                                                    @(usetype.usetype == "emissions linked to production" ? "hidden" : "")>
                                                 @usetype.usetype
                                             </option>
                                         }

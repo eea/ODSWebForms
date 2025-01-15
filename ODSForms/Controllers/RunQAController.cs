@@ -693,7 +693,7 @@ namespace ODSForms.Controllers
                                         providedCommentaries = true;
                                     }
 
-                                    if (!providedCommentaries && (row2.ErrCode.Equals("001402") || row2.ErrCode.Equals("001406")))
+                                    if (!providedCommentaries && (row2.ErrCode.Equals("001402") || row2.ErrCode.Equals("001406") || row2.ErrCode.Equals("001407")))
                                     {
                                         rowReport.Containment = commentTable14;
                                     }

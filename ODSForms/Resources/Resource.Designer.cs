@@ -3049,11 +3049,20 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Emissions from transport, including the transfer from one container to another.
+        ///   Looks up a localized string similar to Emissions from transport.
         /// </summary>
-        public static string table8_emissions_transport {
+        public static string table8_emissions_transport_p1 {
             get {
-                return ResourceManager.GetString("table8_emissions_transport", resourceCulture);
+                return ResourceManager.GetString("table8_emissions_transport_p1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (including the transfer from one container to another).
+        /// </summary>
+        public static string table8_emissions_transport_p2 {
+            get {
+                return ResourceManager.GetString("table8_emissions_transport_p2", resourceCulture);
             }
         }
         
