@@ -103,6 +103,11 @@
             var newRow = "<tr id=\"row_" + rowId + "\">";
             //rowId = rowId + "." + $("#selDesctTech option:selected").val();
             newRow += "<td>" + text ;
+            newRow += "<br>";
+            newRow += "<br>" + "<strong>" + "Total amount destroyed" + "</strong>";
+            newRow += "<br>" + "Thereof: from by-production" ;
+            newRow += "<br>" + "Thereof: from equipment" ;
+            newRow += "<br>" + "Thereof: emissions during destruction" ;
             newRow += "<input type=\"hidden\" id=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#otherType").val() + "\"/>";
@@ -111,28 +116,16 @@
             @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 //var currentId = substance.Id;
                 <text>
-                newRow += "<td><div style=\"display: flex; align-items: center; justify-content: space-evenly;\">" +
+                newRow += "<td><div style=\"display: flex; align-items: center; justify-content: space-evenly; padding-top: 10%;\">" +
                     "<div style=\"display: flex; flex-direction: column; align-items: flex-start;\">" +
-                        "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_byP\" " +
-                        "name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_byP\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateQuantitiesTableOverrideOrigins()\" style=\"margin-bottom: 5px;\" />" +
-                        "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_eq\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_eq\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateQuantitiesTableOverrideOrigins()\" disabled />" +
-                    "</div>" +
-                    "<div style=\"display: flex; flex-direction: column;\">" +
-                        "<label style=\"display: flex; align-items: center;\" title=\"Generated as by-product and destroyed\">" +
-                            "<input type=\"checkbox\" id=\"checkbox_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_byP\" " +
-                            "name=\"checkbox_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_byP\" style=\"margin-right: 5px; cursor: pointer;\" " +
-                            "data-id=\"@substance.Id\" " +
-                            "data-val='" + $("#selDesctTech option:selected").val() + "' onchange=\"toggleSecondInput('" + rowId + "', '" + $("#selDesctTech option:selected").val() + "', '" + @substance.Id + "')\" />" +
-                            "by - p" +
-                        "</label>" +
-                        "<label style=\"display: flex; align-items: center;\" title=\"Contained products or equipment\">" +
-                            "<input type=\"checkbox\" id=\"checkbox_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_eq\" " +
-                            "name=\"checkbox_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_eq\" style=\"margin-right: 5px; cursor: pointer;\" " +
-                            "data-id=\"@substance.Id\" " +
-                            "data-val='" + $("#selDesctTech option:selected").val() + "' onchange=\"toggleSecondInput('" + rowId + "', '" + $("#selDesctTech option:selected").val() + "', '" + @substance.Id + "')\" />" +
-                            "eq" +
-                        "</label>" +
+                        "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" " +
+                        "name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" style=\"margin-bottom: 5px;\" readonly />" +
+                        "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" " +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" " +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" " +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
                     "</div>" +
                 "</div></td>";
                 </text>
@@ -231,7 +224,7 @@
         }
     }
 
-    function updateQuantitiesTableOverrideOrigins() {
+    /*function updateQuantitiesTableOverrideOrigins() {
         var pairs = [];
         var rows = $("#dataTable tbody tr");
 
@@ -266,6 +259,45 @@
                 }
             }
             $(ths[i]).html(storingTotals);
+        }
+    }*/
+    function updateTotalperUseTypeAndSubstance(id){
+
+        var totals = [];
+        var rows = $("#dataTable tbody tr");
+        //Update quantities as sum of emissions + eq + ByP
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
+
+            for (j = 0; j < inputs.length; j++) {
+                if(inputs[j].id.includes("_total")){
+                    var byP = parseFloat(inputs[j + 1]?.value) || 0;
+                    var eq = parseFloat(inputs[j + 2]?.value) || 0;
+                    var emissions = parseFloat(inputs[j + 3]?.value) || 0;
+                    if(byP != 0 || eq != 0 || emissions != 0)
+                        inputs[j].value = byP + eq + emissions;
+                }
+            }
+        }
+
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
+            var totalInputs = inputs.filter(function() {
+                return this.id.includes("_total");
+            });
+            for (j = 0; j < totalInputs.length; j++) {
+                if (rowIndex === 0) {
+                    totals.push(0);
+                }
+                if (!totalInputs[j].disabled && totalInputs[j].value !== "") {
+                    totals[j] += parseFloat(totalInputs[j].value);
+                }
+            }
+        }
+
+        var ths = $("#dataTable tfoot th");
+        for (var i = 0; i < ths.length; i++) {
+            $(ths[i]).html(totals[i]);
         }
     }
 </script>
@@ -321,6 +353,10 @@
                                     <td>
 
                                         @row.getDesctruction()
+                                        <br />
+                                        <br />
+                                        <strong>Total amount destroyed</strong>
+                                        <p>Thereof: from by-production <br /> Thereof: from equipment <br /> Thereof: emissions during destruction</p>
                                         <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
                                         <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
                                         <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />
@@ -355,73 +391,74 @@
 
                                         }
 
-                                        var value = "";
+                                        var valueEmissions = "";
 
-                                        //If a value is selected without checks
-                                        if (valueByP == "" && valueEq == "") {
-                                            if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString())) {
-                                                value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()) ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString()].ToString() : "";
-                                                if (value == "-1") {
-                                                    value = "";
-                                                }
+                                        //Calculated value : byp + eq
+                                        if (Model.EmissionsLinkedDestruction.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"))
+                                        {
+                                            valueEmissions = Model.EmissionsLinkedDestruction.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions") ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"].ToString() : "";
+                                            if (valueEmissions == "-1")
+                                            {
+                                                valueEmissions = "";
                                             }
                                         }
 
-                                        var valueOnlyOnecheck = "";
+                                        var value = "";
 
-                                        //Eq check only
-                                        if (valueByP == "" && valueEq != "")
+                                        //Calculated value : byp + eq + emissions
+                                        if (valueByP != "" || valueEq != "" || valueEmissions != "")
                                         {
-                                            valueOnlyOnecheck = valueEq;
+                                            int auxValueByP = valueByP != "" ? Model.DataTableByP[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP"] : 0;
+                                            int auxValueEq = valueEq != "" ? Model.DataTableEq[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq"] : 0;
+                                            int auxEmissions = valueEmissions != "" ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"] : 0;
+                                            value = (auxValueByP + auxValueEq + auxEmissions).ToString();
+                                        } else if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total")) {
+                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total") ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total"].ToString() : "";
+                                            if (value == "-1") {
+                                                value = "";
+                                            }
                                         }
 
                                         <td>
-                                            <div style="display: flex; align-items: center; justify-content: space-evenly;">
+                                            <div style="display: flex; align-items: center; justify-content: space-evenly; padding-top: 10%;">
                                                 <!-- First input / checkbox container -->
                                                 <div style="display: flex; flex-direction: column; align-items: flex-start;">
                                                     <!-- First input -->
                                                     <input type="text" class="quantity" min="0" step="1"
-                                                           id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_byP"
-                                                           name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_byP"
-                                                           value="@((!string.IsNullOrEmpty(valueOnlyOnecheck)) ? valueOnlyOnecheck : ((!string.IsNullOrEmpty(valueByP)) ? valueByP : value))"
+                                                           id="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_total"
+                                                           name="val_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_total"
+                                                           value="@value"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateQuantitiesTableOverrideOrigins()"
-                                                           style="margin-bottom: 5px;" />
+                                                           style="margin-bottom: 5px;" readonly/>
                                                     <!-- Second input -->
                                                     <input type="text" class="quantity" min="0" step="1"
-                                                           id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_eq"
-                                                           name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_eq"
-                                                           value="@((!string.IsNullOrEmpty(valueOnlyOnecheck)) ? "" : valueEq)"
+                                                           id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_ByP"
+                                                           name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_ByP"
+                                                           value="@valueByP"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateQuantitiesTableOverrideOrigins()"
-                                                           style="margin-bottom: 5px;"
-                                                           @(string.IsNullOrEmpty(Convert.ToString(@valueEq)) || Convert.ToString(@valueEq) == "-1" || !string.IsNullOrEmpty(Convert.ToString(@valueOnlyOnecheck)) ? "disabled" : "") />
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
+                                                           style="margin-bottom: 5px;"/>
+                                                    <!-- Third input -->
+                                                    <input type="text" class="quantity" min="0" step="1"
+                                                           id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_Eq"
+                                                           name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_Eq"
+                                                           value="@valueEq"
+                                                           onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                                                           onpaste="decimalsNotAllowedOnPasteV2(this.id)"
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
+                                                           style="margin-bottom: 5px;" />
+                                                    <!-- Fourth input -->
+                                                    <input type="text" class="quantity" min="0" step="1"
+                                                           id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
+                                                           name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
+                                                           value="@valueEmissions"
+                                                           onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                                                           onpaste="decimalsNotAllowedOnPasteV2(this.id)"
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
+                                                           style="margin-bottom: 5px;" />
                                                     
-                                                </div>
-                                                <!-- Second input / checkbox container -->
-                                                <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                                                    <!-- Checkbox by-p -->
-                                                    <label style="display: flex; align-items: center;" title="Generated as by-product and destroyed">
-                                                        <input type="checkbox"
-                                                               id="checkbox_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_byP"
-                                                               name="checkbox_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_byP"
-                                                               style="margin-right: 5px; cursor: pointer;"
-                                                               onchange="toggleSecondInput('@row.RowCode', '@row.Code', '@substance.Id')"
-                                                               @(string.IsNullOrEmpty(Convert.ToString(@valueByP)) || Convert.ToString(@valueByP) == "-1" ? "" : "checked") />
-                                                        by - p
-                                                    </label>
-                                                    <!-- Checkbox eq -->
-                                                    <label style="display: flex; align-items: center;" title="Contained products or equipment">
-                                                        <input type="checkbox"
-                                                               id="checkbox_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_eq"
-                                                               name="checkbox_@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_eq"
-                                                               style="margin-right: 5px; cursor: pointer;"
-                                                               onchange="toggleSecondInput('@row.RowCode', '@row.Code', '@substance.Id')"
-                                                               @(string.IsNullOrEmpty(Convert.ToString(@valueEq)) || Convert.ToString(@valueEq) == "-1" ? "" : "checked") />
-                                                        eq
-                                                    </label>
                                                 </div>
                                             </div>
                                         </td>
@@ -446,7 +483,7 @@
                                 }
                                 <td>&nbsp;</td>
                             </tr>
-                            <tr>
+                            <!--<tr>
                                 <td>
                                     <b>Emissions linked to destruction</b>
                                 </td>
@@ -471,7 +508,7 @@
                                 }
                                 <td>&nbsp;</td>
                             </tr>
-                            <!--<tr>
+                            <tr>
                                 <td>
                                     <b>Comments</b>
                                 </td>

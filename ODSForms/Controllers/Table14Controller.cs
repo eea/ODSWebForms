@@ -69,11 +69,7 @@ namespace ODSForms.Controllers
                 }
                 else {
                     row.RowCode = rowsByDestructionTech[row.Code.ToString() + row.OtherDescription];
-                }
-                myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (int)record.quantity.GetValueOrDefault());
-                myModel.DataTableByP.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_ByP", (int)record.DestructionByq.GetValueOrDefault());
-                myModel.DataTableEq.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_Eq", (int)record.DestructionEq.GetValueOrDefault());
-                //myModel.DataTableComment.Add(record.destructionCode.ToString() + "." + record.idSubstance.ToString(), (record.comment != null)?record.comment:"");
+                }               
 
                 if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
                     myModel.TotalRow.Add(record.idSubstance, 0);
@@ -87,17 +83,30 @@ namespace ODSForms.Controllers
                      myModel.TotalRow[record.idSubstance] = 0;
                  }
 
-                if (!myModel.EmissionsLinkedDestruction.ContainsKey("emissions_" + record.idSubstance.ToString()))
+                if (!myModel.DataTable.ContainsKey(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_total"))
                 {
-                    myModel.EmissionsLinkedDestruction.Add("emissions_" + record.idSubstance.ToString(), 0);
+                    myModel.DataTable.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_total", 0);
                 }
-                myModel.EmissionsLinkedDestruction["emissions_" + record.idSubstance.ToString()] = (int)record.Table14Emissions.GetValueOrDefault();              
+                myModel.DataTable[row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_total"] = (int)record.quantity.GetValueOrDefault();
 
-                /*if (!myModel.EmissionsComments.ContainsKey("commentsEmissions_" + record.idSubstance.ToString()))
+                if (!myModel.DataTableByP.ContainsKey(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_ByP"))
                 {
-                    myModel.EmissionsComments.Add("commentsEmissions_" + record.idSubstance.ToString(), "");
+                    myModel.DataTableByP.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_ByP", 0);
                 }
-                myModel.EmissionsComments["commentsEmissions_" + record.idSubstance.ToString()] = record.Table14EmissionsComment;*/
+                myModel.DataTableByP[row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_ByP"] = (int)record.DestructionByq.GetValueOrDefault();
+
+                if (!myModel.DataTableEq.ContainsKey(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_Eq"))
+                {
+                    myModel.DataTableEq.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_Eq", 0);
+                }
+                myModel.DataTableEq[row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_Eq"] = (int)record.DestructionEq.GetValueOrDefault();
+
+                if (!myModel.EmissionsLinkedDestruction.ContainsKey(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_emissions"))
+                {
+                    myModel.EmissionsLinkedDestruction.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_emissions", 0);
+                }
+                myModel.EmissionsLinkedDestruction[row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_emissions"] = (int)record.Table14Emissions.GetValueOrDefault();
+                
             }
 
             return View(myModel);
@@ -124,8 +133,6 @@ namespace ODSForms.Controllers
                     string code = key.Replace("val_", "").Replace("." + sKey, "");
                     int destructionCode = int.Parse(sKey.Replace("val_", "").Split('.')[0]);
                     int substance = int.Parse(sKey.Replace("val_", "").Split('.')[1]);
-                    decimal DestructionByP = -1;
-                    decimal DestructionEq = -1;
 
                     if (!order.ContainsKey(code))
                     {
@@ -139,11 +146,8 @@ namespace ODSForms.Controllers
                     mySubstance.useType = 3;
                     mySubstance.idSubstance = substance;
                     mySubstance.destructionCode = destructionCode;
-                    //mySubstance.subject = pForm["hdnC_" + code + "." + destructionCode.ToString()];
                     mySubstance.subject = (destructionCode == Constants.cteDestructionOther) ? pForm["hdnOD_" + code + "." + destructionCode].ToString() : "";
-                    mySubstance.col = order[code];
-                    mySubstance.Table14Emissions = !string.IsNullOrEmpty(pForm["emissions_" + substance]) ? decimal.Parse(pForm["emissions_" + substance].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;
-                    //mySubstance.Table14EmissionsComment = !string.IsNullOrEmpty("commentsEmissions_" + substance) ? pForm["commentsEmissions_" + substance] : "";
+                    mySubstance.col = order[code];                   
                     if (string.IsNullOrEmpty(pForm[key]))
                     {
                         ViewBag.EmptyQty = true;
@@ -151,22 +155,38 @@ namespace ODSForms.Controllers
                     }
                     else
                     {
-                        if (pForm[key.Replace("val_", "checkbox_")] == "on") {
-                            DestructionByP = !string.IsNullOrEmpty(pForm[key]) ? decimal.Parse(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;
-                        }
-                        mySubstance.DestructionByq = DestructionByP;
-                        if (pForm[key.Replace("val_", "checkbox_").Replace("_byP", "_eq")] == "on")
-                        {
-                            if (pForm[key.Replace("val_", "checkbox_")] == "on")
-                                DestructionEq = !string.IsNullOrEmpty(pForm[key.Replace("val_", "").Replace("_byP", "_eq")]) ? decimal.Parse(pForm[key.Replace("val_", "").Replace("_byP", "_eq")].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture) : -1;            
-                            else
-                                DestructionEq = Convert.ToDecimal(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
-                        }
-                        mySubstance.DestructionEq = DestructionEq;
-                        mySubstance.quantity = (DestructionByP == -1 ? 0 : DestructionByP) + (DestructionEq == -1 ? 0 : DestructionEq);
-                        if (DestructionByP == -1 && DestructionEq == -1)
-                            mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture); // always store the main value of exists
+                        mySubstance.quantity = Convert.ToDecimal(pForm[key].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
                     }
+
+                    if (string.IsNullOrEmpty(pForm[key.Replace("val_", "").Replace("_total", "_ByP")]))
+                    {
+                        ViewBag.EmptyQty = true;
+                        mySubstance.DestructionByq = -1;
+                    }
+                    else
+                    {
+                        mySubstance.DestructionByq = Convert.ToDecimal(pForm[key.Replace("val_", "").Replace("_total", "_ByP")].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
+                    if (string.IsNullOrEmpty(pForm[key.Replace("val_", "").Replace("_total", "_Eq")]))
+                    {
+                        ViewBag.EmptyQty = true;
+                        mySubstance.DestructionEq = -1;
+                    }
+                    else
+                    {
+                        mySubstance.DestructionEq = Convert.ToDecimal(pForm[key.Replace("val_", "").Replace("_total", "_Eq")].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
+                    if (string.IsNullOrEmpty(pForm[key.Replace("val_", "").Replace("_total", "_emissions")]))
+                    {
+                        ViewBag.EmptyQty = true;
+                        mySubstance.Table14Emissions = -1;
+                    }
+                    else
+                    {
+                        mySubstance.Table14Emissions = Convert.ToDecimal(pForm[key.Replace("val_", "").Replace("_total", "_emissions")].ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
+                    }                   
                     newSubstances.Add(mySubstance);
                 }
                 db.ReportSubstances.AddRange(newSubstances);

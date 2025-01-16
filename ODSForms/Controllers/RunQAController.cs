@@ -367,12 +367,12 @@ namespace ODSForms.Controllers
                                     {
                                         rowReport.UseType = rowReport.UseType.Replace("(specify in comments field)", "") + ": " + row2.Subject;
                                     }
-                                    if ((row2.ErrCode.Equals("000303") ||row2.ErrCode.Equals("000304") || row2.ErrCode.Equals("000305")) && (commentTable3 == null || commentTable3 == ""))
+                                    if ((row2.ErrCode.Equals("000303") ||row2.ErrCode.Equals("000304") || row2.ErrCode.Equals("000305") || row2.ErrCode.Equals("000306")) && (commentTable3 == null || commentTable3 == ""))
                                     {
                                         providedCommentaries = true;
                                     }
 
-                                    if (!providedCommentaries && row2.ErrCode.Equals("000305"))
+                                    if (!providedCommentaries && (row2.ErrCode.Equals("000305") || row2.ErrCode.Equals("000306")))
                                     {
                                         rowReport.Containment = commentTable3;
                                     }
