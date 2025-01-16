@@ -104,10 +104,10 @@
             //rowId = rowId + "." + $("#selDesctTech option:selected").val();
             newRow += "<td>" + text ;
             newRow += "<br>";
-            newRow += "<br>" + "<strong>" + "Total amount destroyed" + "</strong>";
-            newRow += "<br>" + "Thereof: from by-production" ;
-            newRow += "<br>" + "Thereof: from equipment" ;
-            newRow += "<br>" + "Thereof: emissions during destruction" ;
+            newRow += "<br>" + "<strong>" + "@ODSForms.Resources.Resource.table14_field1_total" + "</strong>";
+            newRow += "<br>" + "@ODSForms.Resources.Resource.table14_field2_ByP" ;
+            newRow += "<br>" + "@ODSForms.Resources.Resource.table14_field3_Eq" ;
+            newRow += "<br>" + "@ODSForms.Resources.Resource.table14_field3_emissions" ;
             newRow += "<input type=\"hidden\" id=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#otherType").val() + "\"/>";
@@ -355,8 +355,8 @@
                                         @row.getDesctruction()
                                         <br />
                                         <br />
-                                        <strong>Total amount destroyed</strong>
-                                        <p>Thereof: from by-production <br /> Thereof: from equipment <br /> Thereof: emissions during destruction</p>
+                                        <strong>@ODSForms.Resources.Resource.table14_field1_total</strong>
+                                        <p>@ODSForms.Resources.Resource.table14_field2_ByP <br /> @ODSForms.Resources.Resource.table14_field3_Eq <br /> @ODSForms.Resources.Resource.table14_field3_emissions</p>
                                         <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
                                         <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
                                         <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />

@@ -3022,6 +3022,42 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Total amount destroyed.
+        /// </summary>
+        public static string table14_field1_total {
+            get {
+                return ResourceManager.GetString("table14_field1_total", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thereof: from by-production.
+        /// </summary>
+        public static string table14_field2_ByP {
+            get {
+                return ResourceManager.GetString("table14_field2_ByP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thereof: emissions during destruction.
+        /// </summary>
+        public static string table14_field3_emissions {
+            get {
+                return ResourceManager.GetString("table14_field3_emissions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thereof: from equipment.
+        /// </summary>
+        public static string table14_field3_Eq {
+            get {
+                return ResourceManager.GetString("table14_field3_Eq", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Did you correctly indicate the final recipient? Please do not list intermediates! Report the address in this order: Street, street number, city, country..
         /// </summary>
         public static string table6_10_popup {

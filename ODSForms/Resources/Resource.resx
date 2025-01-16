@@ -1203,4 +1203,16 @@
   <data name="table8_emissions_transport_p2" xml:space="preserve">
     <value>(including the transfer from one container to another)</value>
   </data>
+  <data name="table14_field1_total" xml:space="preserve">
+    <value>Total amount destroyed</value>
+  </data>
+  <data name="table14_field2_ByP" xml:space="preserve">
+    <value>Thereof: from by-production</value>
+  </data>
+  <data name="table14_field3_emissions" xml:space="preserve">
+    <value>Thereof: emissions during destruction</value>
+  </data>
+  <data name="table14_field3_Eq" xml:space="preserve">
+    <value>Thereof: from equipment</value>
+  </data>
 </root>
