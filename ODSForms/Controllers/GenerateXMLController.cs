@@ -1186,7 +1186,7 @@ namespace ODSForms.Controllers
 
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Value = quantity;
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Table14Emissions = emissions;
-                    oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Table14EmissionsComment = reportSubstance.emissionsComment != null ? reportSubstance.emissionsComment : "";
+                    //oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Table14EmissionsComment = reportSubstance.emissionsComment != null ? reportSubstance.emissionsComment : "";
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.ByP = byP;
                     oDSReportingODSQuantitiesDestructionDestructionQuantityQuantity.Eq = eq;
 

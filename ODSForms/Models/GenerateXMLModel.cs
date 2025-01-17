@@ -3595,7 +3595,7 @@ namespace ODSForms.Models
         }
 
         /// <remarks/>
-        public string Table14EmissionsComment
+        /*public string Table14EmissionsComment
         {
             get
             {
@@ -3605,7 +3605,7 @@ namespace ODSForms.Models
             {
                 this.table14EmissionsComment = value;
             }
-        }
+        }*/
 
         /// <remarks/>
         public string ByP
