@@ -146,7 +146,7 @@ namespace ODSForms.Controllers
                     mySubstance.useType = 3;
                     mySubstance.idSubstance = substance;
                     mySubstance.destructionCode = destructionCode;
-                    mySubstance.subject = (destructionCode == Constants.cteDestructionOther) ? pForm["hdnOD_" + code + "." + destructionCode].ToString() : "";
+                    mySubstance.subject = (destructionCode == Constants.cteDestructionOther) ? pForm["hdnOD_" + code.Replace("_total", "") + "." + destructionCode].ToString() : "";
                     mySubstance.col = order[code];                   
                     if (string.IsNullOrEmpty(pForm[key]))
                     {
