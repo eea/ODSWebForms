@@ -276,6 +276,8 @@
                     var emissions = parseFloat(inputs[j + 3]?.value) || 0;
                     if(byP != 0 || eq != 0 || emissions != 0)
                         inputs[j].value = byP + eq + emissions;
+                    if(byP == 0 && eq == 0 && emissions == 0)
+                        inputs[j].value = null
                 }
             }
         }
