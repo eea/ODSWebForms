@@ -119,13 +119,13 @@
                 newRow += "<td><div style=\"display: flex; align-items: center; justify-content: space-evenly; padding-top: 10%;\">" +
                     "<div style=\"display: flex; flex-direction: column; align-items: flex-start;\">" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" " +
-                        "name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" style=\"margin-bottom: 5px;\" readonly />" +
+                        "name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false; \" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_total', '')); updateTotalperUseTypeAndSubstance(this.id) \" style=\"margin-bottom: 5px;\" />" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_ByP', '')); updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_Eq', '')); updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false; \" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_emissions', '')); updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
                     "</div>" +
                 "</div></td>";
                 </text>
@@ -224,48 +224,11 @@
         }
     }
 
-    /*function updateQuantitiesTableOverrideOrigins() {
-        var pairs = [];
-        var rows = $("#dataTable tbody tr");
-
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-            var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
-            var tempPair = [];
-
-            for (var j = 0; j < inputs.length; j++) {
-
-                    if(!inputs[j].disabled && inputs[j].value !== "" && inputs[j].value !== -1)
-                        tempPair.push(parseFloat(inputs[j].value) || 0);
-                    else
-                        tempPair.push(0);
-
-                    if (tempPair.length === 2) {
-                        tempPair.push(inputs[j].id.replace("_byP", "").replace("_eq", "").split(".")[2]);
-                        pairs.push(tempPair);
-                        tempPair = [];
-                    }
-
-            }
-        }
-
-        var ths = $("#dataTable tfoot th");
-        for (var i = 0; i < ths.length; i++) {
-            var storingTotals = 0;
-            var substance = pairs[i][2];
-            for(var j = 0; j < pairs.length; j++){
-                for(var z = 0; z < 2; z++){
-                    if(pairs[j][2] == substance)
-                        storingTotals += pairs[j][z]
-                }
-            }
-            $(ths[i]).html(storingTotals);
-        }
-    }*/
     function updateTotalperUseTypeAndSubstance(id){
 
         var totals = [];
         var rows = $("#dataTable tbody tr");
-        //Update quantities as sum of emissions + eq + ByP
+        //Update quantities as sum of eq + ByP
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
 
@@ -273,11 +236,8 @@
                 if(inputs[j].id.includes("_total")){
                     var byP = parseFloat(inputs[j + 1]?.value) || 0;
                     var eq = parseFloat(inputs[j + 2]?.value) || 0;
-                    var emissions = parseFloat(inputs[j + 3]?.value) || 0;
-                    if(byP != 0 || eq != 0 || emissions != 0)
-                        inputs[j].value = byP + eq + emissions;
-                    if(byP == 0 && eq == 0 && emissions == 0)
-                        inputs[j].value = null
+                    if(byP != 0 || eq != 0)
+                        inputs[j].value = byP + eq;
                 }
             }
         }
@@ -302,6 +262,40 @@
             $(ths[i]).html(totals[i]);
         }
     }
+
+    function toggleReadonly(currentId) {
+        const idShared = currentId.startsWith("val_") ? currentId.replace("val_", "") : currentId;
+
+        const totalField = document.getElementById(`val_${idShared}_total`);
+        const byPField = document.getElementById(`${idShared}_ByP`);
+        const eqField = document.getElementById(`${idShared}_Eq`);
+
+        const isTotalEmpty = totalField.value === "";
+        const isByPEmpty = byPField.value === "";
+        const isEqEmpty = eqField.value === "";
+
+        if (!isByPEmpty || !isEqEmpty) {
+            setReadonlyState(totalField, true, "lightblue");
+            setReadonlyState(byPField, false, "white");
+            setReadonlyState(eqField, false, "white");
+        } else if (!isTotalEmpty) {
+            setReadonlyState(totalField, false, "white");
+            setReadonlyState(byPField, true, "lightblue");
+            setReadonlyState(eqField, true, "lightblue");
+        } else {
+            setReadonlyState(totalField, false, "white");
+            setReadonlyState(byPField, false, "white");
+            setReadonlyState(eqField, false, "white");
+        }
+    }
+
+    function setReadonlyState(field, isReadonly, backgroundColor) {
+        if (field) {
+            field.readOnly = isReadonly;
+            field.style.backgroundColor = backgroundColor;
+        }
+    }
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -395,7 +389,6 @@
 
                                         var valueEmissions = "";
 
-                                        //Calculated value : byp + eq
                                         if (Model.EmissionsLinkedDestruction.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"))
                                         {
                                             valueEmissions = Model.EmissionsLinkedDestruction.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions") ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"].ToString() : "";
@@ -407,13 +400,13 @@
 
                                         var value = "";
 
-                                        //Calculated value : byp + eq + emissions
-                                        if (valueByP != "" || valueEq != "" || valueEmissions != "")
+                                        //Calculated value : byp + eq
+                                        if (valueByP != "" || valueEq != "")
                                         {
                                             int auxValueByP = valueByP != "" ? Model.DataTableByP[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP"] : 0;
                                             int auxValueEq = valueEq != "" ? Model.DataTableEq[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq"] : 0;
-                                            int auxEmissions = valueEmissions != "" ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"] : 0;
-                                            value = (auxValueByP + auxValueEq + auxEmissions).ToString();
+                                            //int auxEmissions = valueEmissions != "" ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"] : 0;
+                                            value = (auxValueByP + auxValueEq/* + auxEmissions*/).ToString();
                                         } else if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total")) {
                                             value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total") ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total"].ToString() : "";
                                             if (value == "-1") {
@@ -432,7 +425,9 @@
                                                            value="@value"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           style="margin-bottom: 5px;" readonly/>
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_total', ''))"
+                                                           readonly="@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "false" : "true")"
+                                                           style="background-color:@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "white" : "lightblue"); margin-bottom: 5px;"/>
                                                     <!-- Second input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_ByP"
@@ -440,8 +435,9 @@
                                                            value="@valueByP"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
-                                                           style="margin-bottom: 5px;"/>
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_ByP', ''))"
+                                                           readonly="@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "true" : "false")"
+                                                           style="background-color:@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "lightblue" : "white"); margin-bottom: 5px;"/>
                                                     <!-- Third input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_Eq"
@@ -449,8 +445,9 @@
                                                            value="@valueEq"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
-                                                           style="margin-bottom: 5px;" />
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_Eq', ''))"
+                                                           readonly="@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "true" : "false")"
+                                                           style="background-color:@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "lightblue" : "white"); margin-bottom: 5px;"/>
                                                     <!-- Fourth input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
@@ -458,7 +455,7 @@
                                                            value="@valueEmissions"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_emissions', ''))"
                                                            style="margin-bottom: 5px;" />
                                                     
                                                 </div>
