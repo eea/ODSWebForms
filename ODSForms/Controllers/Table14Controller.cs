@@ -103,8 +103,8 @@ namespace ODSForms.Controllers
                 }
                 //Add to the total of the susbtance
                 myModel.TotalRow[record.idSubstance] += (int)record.quantity.GetValueOrDefault() != -1 ? (int)record.quantity.GetValueOrDefault() : 0;
-                if((int)record.DestructionEq.GetValueOrDefault() == -1 && (int)record.DestructionByq.GetValueOrDefault() == -1 && (int)record.quantity.GetValueOrDefault() != -1)
-                    myModel.TotalRow[record.idSubstance] += (int)record.Table14Emissions.GetValueOrDefault() != -1 ? (int)record.Table14Emissions.GetValueOrDefault() : 0;
+                /*if((int)record.DestructionEq.GetValueOrDefault() == -1 && (int)record.DestructionByq.GetValueOrDefault() == -1 && (int)record.quantity.GetValueOrDefault() != -1)
+                    myModel.TotalRow[record.idSubstance] += (int)record.Table14Emissions.GetValueOrDefault() != -1 ? (int)record.Table14Emissions.GetValueOrDefault() : 0;*/
                 if (myModel.TotalRow[record.idSubstance] < 0)
                 {
                     myModel.TotalRow[record.idSubstance] = 0;

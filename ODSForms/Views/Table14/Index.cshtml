@@ -118,13 +118,13 @@
                 newRow += "<td><div style=\"display: flex; align-items: center; justify-content: space-evenly; padding-top: 10%;\">" +
                     "<div style=\"display: flex; flex-direction: column; align-items: flex-start;\">" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" " +
-                        "name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false; \" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_total', '')); updateTotalperUseTypeAndSubstance(this.id) \" style=\"margin-bottom: 5px;\" />" +
+                        "name=\"val_" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_total\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false; \" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id) \" style=\"margin-bottom: 5px;\" />" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_ByP', '')); updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_ByP\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_Eq', '')); updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
                         "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false; \" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"toggleReadonly(this.id.replace('_emissions', '')); updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false; \" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" style=\"margin-bottom: 5px;\" />" +
                     "</div>" +
                 "</div></td>";
                 </text>
@@ -187,6 +187,7 @@
         $(".qtyError").css("display", "hidden");
         var rows = $("#dataTable tbody tr"); //Select each row in the table
         var anyRowEmpty = false;
+        var anyEmissionEmpty = false;
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var emptyRow = true; //We supouse it will be empty
             $(rows[rowIndex]).find("td input:not([readonly])[type='text']").each(function () {
@@ -207,10 +208,24 @@
                 });
             }
         }
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+            var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
+            var totalInputs = inputs.filter(function() {
+                return this.id.includes("_emissions");
+            });
+            for (j = 0; j < totalInputs.length; j++) {
+                if (isNaN(parseFloat(totalInputs[j].value))) {
+                    anyEmissionEmpty = true;
+                }
+            }
+        }
         //If any of the rows is empty
-        if (anyRowEmpty) {
+        if (anyRowEmpty || anyEmissionEmpty) {
             $(".qtyError").css("display", "block");
-            var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo_t14)");
+            if(anyRowEmpty)
+                var btnRes = confirm("@Html.Raw(ODSForms.Resources.Resource.p_ConfirmToGo_t14)");
+            else if(anyEmissionEmpty)
+                var btnRes = confirm("@Html.Raw("Some emissions have not been entered. Do you want to continue?")");
             if (!btnRes) {
                 return false;
             }
@@ -218,7 +233,7 @@
                 return true
         }
         else {
-            //No rows empty
+            //No rows empty or emissions empty
             return true;
         }
     }
@@ -228,7 +243,7 @@
         var totals = [];
         var rows = $("#dataTable tbody tr");
         //Update quantities as sum of eq + ByP
-        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+        /*for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
 
             for (j = 0; j < inputs.length; j++) {
@@ -240,21 +255,12 @@
                         inputs[j].value = byP + eq + emissions;
                 }
             }
-        }
+        }*/
 
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
             var totalInputs = inputs.filter(function() {
                 return this.id.includes("_total");
-            });
-            var byPInputs = inputs.filter(function() {
-                return this.id.includes("_ByP");
-            });
-            var eqInputs = inputs.filter(function() {
-                return this.id.includes("_Eq");
-            });
-            var emissionInputs = inputs.filter(function() {
-                return this.id.includes("_emissions");
             });
             for (j = 0; j < totalInputs.length; j++) {
                 if (rowIndex === 0) {
@@ -262,8 +268,8 @@
                 }
                 if (/*!totalInputs[j].disabled && totalInputs[j].value !== "" && */totalInputs[j].id.includes("_total")) {
                     totals[j] += isNaN(parseFloat(totalInputs[j].value)) ? 0 : parseFloat(totalInputs[j].value);
-                    if((byPInputs[j].value === "" && eqInputs[j].value === "") && totalInputs[j].value !== "")
-                        totals[j] += isNaN(parseFloat(emissionInputs[j].value)) ? 0 : parseFloat(emissionInputs[j].value);
+                    /*if((byPInputs[j].value === "" && eqInputs[j].value === "") && totalInputs[j].value !== "")
+                        totals[j] += isNaN(parseFloat(emissionInputs[j].value)) ? 0 : parseFloat(emissionInputs[j].value);*/
                 }
             }
         }
@@ -415,8 +421,17 @@
 
                                         var value = "";
 
+                                        if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total"))
+                                        {
+                                            value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total") ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total"].ToString() : "";
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
+                                        }
+
                                         //Calculated value : byp + eq + emissions
-                                        if (valueByP != "" || valueEq != "")
+                                        /*if (valueByP != "" || valueEq != "")
                                         {
                                             int auxValueByP = valueByP != "" ? Model.DataTableByP[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP"] : 0;
                                             int auxValueEq = valueEq != "" ? Model.DataTableEq[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq"] : 0;
@@ -427,7 +442,7 @@
                                             if (value == "-1") {
                                                 value = "";
                                             }
-                                        }
+                                        }*/
 
                                         <td>
                                             <div style="display: flex; align-items: center; justify-content: space-evenly; padding-top: 10%;">
@@ -440,9 +455,8 @@
                                                            value="@value"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_total', ''))"
-                                                           readonly="@((!string.IsNullOrWhiteSpace(valueByP) || !string.IsNullOrWhiteSpace(valueEq)) && !string.IsNullOrWhiteSpace(valueEmissions) ? true : false)"
-                                                           style="background-color:@((!string.IsNullOrWhiteSpace(valueByP) || !string.IsNullOrWhiteSpace(valueEq)) && !string.IsNullOrWhiteSpace(valueEmissions) ? "lightblue" : "white"); margin-bottom: 5px;"/>
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
+                                                           style="margin-bottom: 5px;"/>
                                                     <!-- Second input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_ByP"
@@ -450,7 +464,7 @@
                                                            value="@valueByP"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_ByP', ''))"                                                       
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"                                                       
                                                            style="margin-bottom: 5px;"/>
                                                     <!-- Third input -->
                                                     <input type="text" class="quantity" min="0" step="1"
@@ -459,7 +473,7 @@
                                                            value="@valueEq"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_Eq', ''))"
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
                                                            style="margin-bottom: 5px;"/>
                                                     <!-- Fourth input -->
                                                     <input type="text" class="quantity" min="0" step="1"
@@ -468,7 +482,7 @@
                                                            value="@valueEmissions"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_emissions', ''))"
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id)"
                                                            style="margin-bottom: 5px;" />
                                                     
                                                 </div>
