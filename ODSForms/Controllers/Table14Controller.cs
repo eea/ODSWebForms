@@ -71,17 +71,7 @@ namespace ODSForms.Controllers
                     row.RowCode = rowsByDestructionTech[row.Code.ToString() + row.OtherDescription];
                 }               
 
-                if (!myModel.TotalRow.ContainsKey(record.idSubstance)) {
-                    myModel.TotalRow.Add(record.idSubstance, 0);
-                }
-                //Add to the total of the susbtance
-                if(record.quantity != null && record.quantity != -1) { 
-                    myModel.TotalRow[record.idSubstance] +=  (int)record.quantity.GetValueOrDefault();
-                }
-                if (myModel.TotalRow[record.idSubstance] < 0)
-                 {
-                     myModel.TotalRow[record.idSubstance] = 0;
-                 }
+                
 
                 if (!myModel.DataTable.ContainsKey(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_total"))
                 {
@@ -106,7 +96,20 @@ namespace ODSForms.Controllers
                     myModel.EmissionsLinkedDestruction.Add(row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_emissions", 0);
                 }
                 myModel.EmissionsLinkedDestruction[row.RowCode + "." + record.destructionCode.ToString() + "." + record.idSubstance.ToString() + "_emissions"] = (int)record.Table14Emissions.GetValueOrDefault();
-                
+
+                if (!myModel.TotalRow.ContainsKey(record.idSubstance))
+                {
+                    myModel.TotalRow.Add(record.idSubstance, 0);
+                }
+                //Add to the total of the susbtance
+                myModel.TotalRow[record.idSubstance] += (int)record.quantity.GetValueOrDefault() != -1 ? (int)record.quantity.GetValueOrDefault() : 0;
+                if((int)record.DestructionEq.GetValueOrDefault() == -1 && (int)record.DestructionByq.GetValueOrDefault() == -1 && (int)record.quantity.GetValueOrDefault() != -1)
+                    myModel.TotalRow[record.idSubstance] += (int)record.Table14Emissions.GetValueOrDefault() != -1 ? (int)record.Table14Emissions.GetValueOrDefault() : 0;
+                if (myModel.TotalRow[record.idSubstance] < 0)
+                {
+                    myModel.TotalRow[record.idSubstance] = 0;
+                }
+
             }
 
             return View(myModel);

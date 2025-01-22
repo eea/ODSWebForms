@@ -102,12 +102,11 @@
             var rowId = Date.now();
             var newRow = "<tr id=\"row_" + rowId + "\">";
             //rowId = rowId + "." + $("#selDesctTech option:selected").val();
-            newRow += "<td>" + text ;
-            newRow += "<br>";
-            newRow += "<br>" + "<strong>" + "@ODSForms.Resources.Resource.table14_field1_total" + "</strong>";
-            newRow += "<br>" + "&nbsp;&nbsp;&nbsp;&nbsp;" + "@ODSForms.Resources.Resource.table14_field2_ByP" ;
-            newRow += "<br>" + "&nbsp;&nbsp;&nbsp;&nbsp;" + "@ODSForms.Resources.Resource.table14_field3_Eq" ;
-            newRow += "<br>" + "&nbsp;&nbsp;&nbsp;&nbsp;" + "@ODSForms.Resources.Resource.table14_field3_emissions" ;
+            newRow += "<td>" + "<p>" + text + "</p>";
+            newRow += "<strong>" + "@ODSForms.Resources.Resource.table14_field1_total" + "</strong>";
+            newRow += "<p style=\"margin-left: 2%; margin-top: 1%;\">" + "@ODSForms.Resources.Resource.table14_field2_ByP" + "</p>";
+            newRow += "<p style=\"margin-left: 2%; margin-top: 1%;\">" + "@ODSForms.Resources.Resource.table14_field3_Eq" + "</p>";
+            newRow += "<p style=\"margin-left: 2%; margin-top: 1%;\">" + "@ODSForms.Resources.Resource.table14_field3_emissions" + "</p>";
             newRow += "<input type=\"hidden\" id=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#otherType").val() + "\"/>";
@@ -236,8 +235,9 @@
                 if(inputs[j].id.includes("_total")){
                     var byP = parseFloat(inputs[j + 1]?.value) || 0;
                     var eq = parseFloat(inputs[j + 2]?.value) || 0;
-                    if(byP != 0 || eq != 0)
-                        inputs[j].value = byP + eq;
+                    var emissions = parseFloat(inputs[j + 3]?.value) || 0;
+                    if((byP != 0 || eq != 0) && emissions != 0)
+                        inputs[j].value = byP + eq + emissions;
                 }
             }
         }
@@ -247,12 +247,23 @@
             var totalInputs = inputs.filter(function() {
                 return this.id.includes("_total");
             });
+            var byPInputs = inputs.filter(function() {
+                return this.id.includes("_ByP");
+            });
+            var eqInputs = inputs.filter(function() {
+                return this.id.includes("_Eq");
+            });
+            var emissionInputs = inputs.filter(function() {
+                return this.id.includes("_emissions");
+            });
             for (j = 0; j < totalInputs.length; j++) {
                 if (rowIndex === 0) {
                     totals.push(0);
                 }
-                if (!totalInputs[j].disabled && totalInputs[j].value !== "") {
-                    totals[j] += parseFloat(totalInputs[j].value);
+                if (/*!totalInputs[j].disabled && totalInputs[j].value !== "" && */totalInputs[j].id.includes("_total")) {
+                    totals[j] += isNaN(parseFloat(totalInputs[j].value)) ? 0 : parseFloat(totalInputs[j].value);
+                    if((byPInputs[j].value === "" && eqInputs[j].value === "") && totalInputs[j].value !== "")
+                        totals[j] += isNaN(parseFloat(emissionInputs[j].value)) ? 0 : parseFloat(emissionInputs[j].value);
                 }
             }
         }
@@ -269,23 +280,28 @@
         const totalField = document.getElementById(`val_${idShared}_total`);
         const byPField = document.getElementById(`${idShared}_ByP`);
         const eqField = document.getElementById(`${idShared}_Eq`);
+        const emissionsField = document.getElementById(`${idShared}_emissions`);
 
         const isTotalEmpty = totalField.value === "";
         const isByPEmpty = byPField.value === "";
         const isEqEmpty = eqField.value === "";
+        const isEmissionsEmpty = emissionsField.value === "";
 
-        if (!isByPEmpty || !isEqEmpty) {
+        if ((!isByPEmpty || !isEqEmpty) && !isEmissionsEmpty) {
             setReadonlyState(totalField, true, "lightblue");
             setReadonlyState(byPField, false, "white");
             setReadonlyState(eqField, false, "white");
-        } else if (!isTotalEmpty) {
+            setReadonlyState(emissionsField, false, "white");
+        }/* else if (!isTotalEmpty && (isByPEmpty && isEqEmpty && isEmissionsEmpty)) {
             setReadonlyState(totalField, false, "white");
             setReadonlyState(byPField, true, "lightblue");
             setReadonlyState(eqField, true, "lightblue");
-        } else {
+            setReadonlyState(emissionsField, true, "lightblue");
+        } */else {
             setReadonlyState(totalField, false, "white");
             setReadonlyState(byPField, false, "white");
             setReadonlyState(eqField, false, "white");
+            setReadonlyState(emissionsField, false, "white");
         }
     }
 
@@ -348,11 +364,10 @@
                                 <tr id="row_@row.RowCode">
                                     <td>
 
-                                        @row.getDesctruction()
-                                        <br />
-                                        <br />
+                                        <p>@row.getDesctruction()</p>
+                                        
                                         <strong>@ODSForms.Resources.Resource.table14_field1_total</strong>
-                                        <p>&nbsp;&nbsp;&nbsp;&nbsp;@ODSForms.Resources.Resource.table14_field2_ByP <br /> &nbsp;&nbsp;&nbsp;&nbsp;@ODSForms.Resources.Resource.table14_field3_Eq <br /> &nbsp;&nbsp;&nbsp;&nbsp;@ODSForms.Resources.Resource.table14_field3_emissions</p>
+                                        <p style="margin-left: 2%; margin-top: 1%">@ODSForms.Resources.Resource.table14_field2_ByP</p> <p style="margin-left: 2%">@ODSForms.Resources.Resource.table14_field3_Eq</p><p style="margin-left: 2%">@ODSForms.Resources.Resource.table14_field3_emissions</p>
                                         <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
                                         <input type="hidden" id="hdnC_@row.RowCode.@row.Code.ToString()" name="hdnC_@row.RowCode.@row.Code.ToString()" value="@row.Comment" />
                                         <input type="hidden" id="hdnOD_@row.RowCode.@row.Code.ToString()" name="hdnOD_@row.RowCode.@row.Code.ToString()" value="@row.OtherDescription" />
@@ -400,13 +415,13 @@
 
                                         var value = "";
 
-                                        //Calculated value : byp + eq
+                                        //Calculated value : byp + eq + emissions
                                         if (valueByP != "" || valueEq != "")
                                         {
                                             int auxValueByP = valueByP != "" ? Model.DataTableByP[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP"] : 0;
                                             int auxValueEq = valueEq != "" ? Model.DataTableEq[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq"] : 0;
-                                            //int auxEmissions = valueEmissions != "" ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"] : 0;
-                                            value = (auxValueByP + auxValueEq/* + auxEmissions*/).ToString();
+                                            int auxEmissions = valueEmissions != "" ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"] : 0;
+                                            value = (auxValueByP + auxValueEq + auxEmissions).ToString();
                                         } else if (Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total")) {
                                             value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total") ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total"].ToString() : "";
                                             if (value == "-1") {
@@ -426,8 +441,8 @@
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
                                                            onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_total', ''))"
-                                                           readonly="@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "false" : "true")"
-                                                           style="background-color:@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "white" : "lightblue"); margin-bottom: 5px;"/>
+                                                           readonly="@((!string.IsNullOrWhiteSpace(valueByP) || !string.IsNullOrWhiteSpace(valueEq)) && !string.IsNullOrWhiteSpace(valueEmissions) ? true : false)"
+                                                           style="background-color:@((!string.IsNullOrWhiteSpace(valueByP) || !string.IsNullOrWhiteSpace(valueEq)) && !string.IsNullOrWhiteSpace(valueEmissions) ? "lightblue" : "white"); margin-bottom: 5px;"/>
                                                     <!-- Second input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_ByP"
@@ -435,9 +450,8 @@
                                                            value="@valueByP"
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_ByP', ''))"
-                                                           readonly="@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "true" : "false")"
-                                                           style="background-color:@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "lightblue" : "white"); margin-bottom: 5px;"/>
+                                                           onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_ByP', ''))"                                                       
+                                                           style="margin-bottom: 5px;"/>
                                                     <!-- Third input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_Eq"
@@ -446,8 +460,7 @@
                                                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
                                                            onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_Eq', ''))"
-                                                           readonly="@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "true" : "false")"
-                                                           style="background-color:@(string.IsNullOrWhiteSpace(valueByP) && string.IsNullOrWhiteSpace(valueEq) ? "lightblue" : "white"); margin-bottom: 5px;"/>
+                                                           style="margin-bottom: 5px;"/>
                                                     <!-- Fourth input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
