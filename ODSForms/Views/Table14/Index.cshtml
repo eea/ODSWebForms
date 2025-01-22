@@ -288,15 +288,15 @@
         const isEmissionsEmpty = emissionsField.value === "";
 
         if ((!isByPEmpty || !isEqEmpty) && !isEmissionsEmpty) {
-            setReadonlyState(totalField, true, "lightblue");
+            setReadonlyState(totalField, true, "buttonface");
             setReadonlyState(byPField, false, "white");
             setReadonlyState(eqField, false, "white");
             setReadonlyState(emissionsField, false, "white");
         }/* else if (!isTotalEmpty && (isByPEmpty && isEqEmpty && isEmissionsEmpty)) {
             setReadonlyState(totalField, false, "white");
-            setReadonlyState(byPField, true, "lightblue");
-            setReadonlyState(eqField, true, "lightblue");
-            setReadonlyState(emissionsField, true, "lightblue");
+            setReadonlyState(byPField, true, "buttonface");
+            setReadonlyState(eqField, true, "buttonface");
+            setReadonlyState(emissionsField, true, "buttonface");
         } */else {
             setReadonlyState(totalField, false, "white");
             setReadonlyState(byPField, false, "white");
@@ -442,7 +442,7 @@
                                                            onpaste="decimalsNotAllowedOnPasteV2(this.id)"
                                                            onblur="updateTotalperUseTypeAndSubstance(this.id); toggleReadonly(this.id.replace('_total', ''))"
                                                            readonly="@((!string.IsNullOrWhiteSpace(valueByP) || !string.IsNullOrWhiteSpace(valueEq)) && !string.IsNullOrWhiteSpace(valueEmissions) ? true : false)"
-                                                           style="background-color:@((!string.IsNullOrWhiteSpace(valueByP) || !string.IsNullOrWhiteSpace(valueEq)) && !string.IsNullOrWhiteSpace(valueEmissions) ? "lightblue" : "white"); margin-bottom: 5px;"/>
+                                                           style="background-color:@((!string.IsNullOrWhiteSpace(valueByP) || !string.IsNullOrWhiteSpace(valueEq)) && !string.IsNullOrWhiteSpace(valueEmissions) ? "buttonface" : "white"); margin-bottom: 5px;"/>
                                                     <!-- Second input -->
                                                     <input type="text" class="quantity" min="0" step="1"
                                                            id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_ByP"
