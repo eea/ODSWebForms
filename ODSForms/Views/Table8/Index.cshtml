@@ -250,9 +250,9 @@
             }
         }
         if(fId.includes("emissions"))
-            $(document.getElementById("tot_" + totalName)).html(total - (emissionsStorageTotal + emissionsTransportTotal));
+            $(document.getElementById("tot_" + totalName)).html(total/* - (emissionsStorageTotal + emissionsTransportTotal)*/);
         else if(fId.includes("12-31"))
-            $(document.getElementById("tot_" + totalName)).html(total - (emissionsStorageTotal + emissionsTransportTotal));
+            $(document.getElementById("tot_" + totalName)).html(total/* - (emissionsStorageTotal + emissionsTransportTotal)*/);
         else
             $(document.getElementById("tot_" + totalName)).html(total);
 
@@ -424,49 +424,7 @@
                                 <!--<td>&nbsp;</td>-->
                             </tr>
 
-                            <!-- Stocks at 12-31 -->
-                            @foreach (ODSEntities.UseTypes row in Model.UseTypes)
-                            {
-                                <tr>
-                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">
-                                        @ODSForms.Resources.Resource.p8_At31December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
-                                    </td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var value = "";
-
-
-                                        if (Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
-                                        {
-                                            if (Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
-                                            {
-                                                value = Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString() : "";
-                                                if (value == "-1")
-                                                {
-                                                    value = "";
-                                                }
-                                            }
-                                        }
-
-                                        <td><input type="text" class="quantity" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
-                                    }
-                                </tr>
-                            }
-                            <tr style="border-bottom: 1px double black;">
-                                <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.p8_total_december</b></td>
-                                @if (@Model.TotalDecemberRow != null)
-                                {
-
-                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        <th style="text-align:right" id="tot_12-31.@substance.Id.ToString()">
-                                            @if (Model.TotalDecemberRow.ContainsKey(substance.Id))
-                                            {@Model.TotalDecemberRow[substance.Id]}
-                                        </th>
-                                    }
-                                }
-                                <!--<td>&nbsp;</td>-->
-                            </tr>   
+                               
                                 <tr>
                                     <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.table8_emissions_storage</b></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -523,7 +481,7 @@
                                     }
                                     <!--<td>&nbsp;</td>-->
                                 </tr>
-                                <tr>
+                                <tr style="border-bottom: 1px double black;">
 
                                     <td style="position: sticky; left: 0; background-color: white; z-index: 1;">@ODSForms.Resources.Resource.comments</td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
@@ -539,6 +497,49 @@
                                         <td><input type="text" id="comment_emissionsFromTransport.@substance.Id.ToString()" name="comment_emissionsFromTransport.@substance.Id.ToString()" value="@comment" /></td>
                                     }
                                 </tr>
+                            <!-- Stocks at 12-31 -->
+                            @foreach (ODSEntities.UseTypes row in Model.UseTypes)
+                            {
+                                <tr>
+                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">
+                                        @ODSForms.Resources.Resource.p8_At31December @row.usetype <input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" />
+                                    </td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        var value = "";
+
+
+                                        if (Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
+                                        {
+                                            if (Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()))
+                                            {
+                                                value = Model.DataTable.ContainsKey(row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()) ? (Model.DataTable[row.id.ToString() + "." + "12-31" + "." + substance.Id.ToString()]).ToString() : "";
+                                                if (value == "-1")
+                                                {
+                                                    value = "";
+                                                }
+                                            }
+                                        }
+
+                                        <td><input type="text" class="quantity" min="0" step="1" id="val_@row.id.ToString().12-31.@substance.Id.ToString()" name="val_@row.id.ToString().12-31.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                    }
+                                </tr>
+                            }
+                            <tr style="border-bottom: 1px double black;">
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.p8_total_december</b></td>
+                                @if (@Model.TotalDecemberRow != null)
+                                {
+
+                                    foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <th style="text-align:right" id="tot_12-31.@substance.Id.ToString()">
+                                            @if (Model.TotalDecemberRow.ContainsKey(substance.Id))
+                                            {@Model.TotalDecemberRow[substance.Id]}
+                                        </th>
+                                    }
+                                }
+                                <!--<td>&nbsp;</td>-->
+                            </tr>
                         </tbody>
                         <tfoot>
                             <tr>

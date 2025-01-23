@@ -121,8 +121,8 @@ namespace ODSForms.Controllers
                 var useType = db.UseTypes.Where(e => e.id == record.useType).First().usetype;
                 myModel.DataTable.Add((useType == "Emissions from storage" ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString() , (int)(record.quantity.GetValueOrDefault()));
                 myModel.DataTableCommnet.Add("comment_" + (useType == "Emissions from storage" ? "emissionsFromStorage" : "emissionsFromTransport") + "." + record.idSubstance.ToString(), ((record.comment != null) ? record.comment : ""));
-                if (record.quantity != null && record.quantity != -1)
-                    myModel.TotalDecemberRow[record.idSubstance] -= ((int)record.quantity.GetValueOrDefault());
+                /*if (record.quantity != null && record.quantity != -1)
+                    myModel.TotalDecemberRow[record.idSubstance] -= ((int)record.quantity.GetValueOrDefault());*/
             }
 
                 foreach (long key in myModel.TotalJanuaryRow.Keys)
