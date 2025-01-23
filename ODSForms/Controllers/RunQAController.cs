@@ -254,7 +254,7 @@ namespace ODSForms.Controllers
 
                     }
 
-                    if (record.idSection == 14 && (record.errCode.Equals("001402") || record.errCode.Equals("001403")))
+                    if (record.idSection == 14 && (record.errCode.Equals("001402") || record.errCode.Equals("001403") || record.errCode.Equals("001404") || record.errCode.Equals("001407") || record.errCode.Equals("001405") || record.errCode.Equals("001406")))
                     {
                         //customsProcedure = record.customsProcedure;
                         //destinationCountry = record.destinationCountry;
