@@ -262,16 +262,16 @@
             var totalInputs = inputs.filter(function() {
                 return this.id.includes("_total");
             });
-            var totalInputsEmissions = inputs.filter(function() {
+            /*var totalInputsEmissions = inputs.filter(function() {
                 return this.id.includes("_emissions");
-            });
+            });*/
             for (j = 0; j < totalInputs.length; j++) {
                 if (rowIndex === 0) {
                     totals.push(0);
                 }
                 if (/*!totalInputs[j].disabled && totalInputs[j].value !== "" && */totalInputs[j].id.includes("_total")) {
                     totals[j] += isNaN(parseFloat(totalInputs[j].value)) ? 0 : parseFloat(totalInputs[j].value);
-                    totals[j] += isNaN(parseFloat(totalInputsEmissions[j].value)) ? 0 : parseFloat(totalInputsEmissions[j].value);
+                    //totals[j] += isNaN(parseFloat(totalInputsEmissions[j].value)) ? 0 : parseFloat(totalInputsEmissions[j].value);
                     /*if((byPInputs[j].value === "" && eqInputs[j].value === "") && totalInputs[j].value !== "")
                         totals[j] += isNaN(parseFloat(emissionInputs[j].value)) ? 0 : parseFloat(emissionInputs[j].value);*/
                 }
