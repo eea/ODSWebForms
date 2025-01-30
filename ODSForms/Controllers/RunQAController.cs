@@ -221,7 +221,7 @@ namespace ODSForms.Controllers
                         useType = db.UseTypes.Where(rs => rs.id == record.idUsetype).FirstOrDefault().usetype;
                     }
 
-                    if (record.errCode.Equals("000801") || record.errCode.Equals("000802"))
+                    if (record.errCode.Equals("000801") || record.errCode.Equals("000802") || record.errCode.Equals("000807") || record.errCode.Equals("000808") || record.errCode.Equals("000809") || record.errCode.Equals("000810"))
                     {
                         var idSectionTable8 = db.ReportSections.Where(num => num.num == ODSForms.Objects.Constants.cteNumSectionForTable8).FirstOrDefault().id;
                         var commentTable8 = db.ReportSubstances.Where(rs => rs.idODSReporting == pModel.ReportId && rs.idSubstance == record.idSubstance && rs.useType == record.idUsetype && rs.idSection == idSectionTable8).FirstOrDefault();
@@ -229,30 +229,16 @@ namespace ODSForms.Controllers
                     }
 
                     
-                    if (record.errCode.Equals("000007") || record.errCode.Equals("000008"))
+                    /*if (record.errCode.Equals("000007") || record.errCode.Equals("000008"))
                     {
-                        /*string commentTable3 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table3Comments;
-                        string commentTable14 = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().Table14Comments;
-                      
-                        if ((!string.IsNullOrEmpty(commentTable3) )&& (!string.IsNullOrEmpty(commentTable14)))
-                        {
-                            comment = Resources.Resource.comments_table3 + commentTable3 + "." + Resources.Resource.comments_table14 + commentTable14;
-                        }
-                        else if ((!string.IsNullOrEmpty(commentTable3)) && (string.IsNullOrEmpty(commentTable14)))
-                        {
-                            comment = Resources.Resource.comments_table3 + commentTable3 + ".";
-                        }
-                        else if ((string.IsNullOrEmpty(commentTable3)) && (!string.IsNullOrEmpty(commentTable14)))
-                        {
-                            comment = Resources.Resource.comments_table14 + commentTable14 + ".";
-                        }*/
+                        
                         string commentFinish = db.ODSReporting.Where(rs => rs.idODSReporting == pModel.ReportId).FirstOrDefault().comments;
                         if ((!string.IsNullOrEmpty(commentFinish)))
                         {
                             comment = commentFinish;
                         }
 
-                    }
+                    }*/
 
                     if (record.idSection == 14 && (record.errCode.Equals("001402") || record.errCode.Equals("001403") || record.errCode.Equals("001404") || record.errCode.Equals("001407") || record.errCode.Equals("001405") || record.errCode.Equals("001406")))
                     {
@@ -505,13 +491,13 @@ namespace ODSForms.Controllers
                                         }
                                         rowReport.Comment = row2.Comment;
                                     }
-                                    else if ((row2.ErrCode == "000807" || row2.ErrCode == "000808"))
+                                    else if ((row2.ErrCode == "000807" || row2.ErrCode == "000808" || row2.ErrCode == "000809"))
                                     {
                                         if (myModel.Comment == null || myModel.Comment == "")
                                         {
                                             providedCommentaries = false;
                                         }
-                                        rowReport.Comment = null;
+                                        rowReport.Comment = row2.Comment;
                                     }
                                     else
                                     {
