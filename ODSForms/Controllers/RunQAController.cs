@@ -471,7 +471,7 @@ namespace ODSForms.Controllers
                                     rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
                                     rowReport.Message = row2.Message;
 
-                                    if (row2.ErrCode.Equals("000808") || row2.ErrCode.Equals("000807"))
+                                    if (row2.ErrCode.Equals("000808") || row2.ErrCode.Equals("000807") || row2.ErrCode.Equals("000809") || row2.ErrCode.Equals("000810"))
                                     {
                                         rowReport.Quantity = "No quantity";
                                     }
