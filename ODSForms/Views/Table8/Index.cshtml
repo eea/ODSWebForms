@@ -387,7 +387,7 @@
 
                                 <tr>
 
-                                    <td style="position: sticky; left: 0;  background-color: white; z-index: 1;">@ODSForms.Resources.Resource.comments<input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" /></td>
+                                    <td style="position: sticky; left: 0;  background-color: white; z-index: 1; padding-left: 15px;">@ODSForms.Resources.Resource.comments<input type="hidden" id="hdn_@row.id" name="hdn_@row.id" value="" /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var comment = "";
@@ -426,78 +426,7 @@
                             </tr>
 
                                
-                                <tr>
-                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.table8_emissions_storage</b></td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var value = "";
-                                        if (Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()))
-                                        {
-                                            if (Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()))
-                                            {
-                                                value = Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()) ? (Model.DataTable["emissionsFromStorage." + substance.Id.ToString()]).ToString() : "";
-                                                if (value == "-1")
-                                                {
-                                                    value = "";
-                                                }
-                                            }
-                                        }
-                                        <td><input type="text" class="quantity" min="0" step="1" id="emissionsFromStorage.@substance.Id.ToString()" name="emissionsFromStorage.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
-                                    }
-                                    <!--<td>&nbsp;</td>-->
-                                </tr>
-                                <tr>
-
-                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">@ODSForms.Resources.Resource.comments</td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var comment = "";
-                                        if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromStorage." + substance.Id.ToString()))
-                                        {
-                                            if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromStorage." + substance.Id.ToString()))
-                                            {
-                                                comment = (Model.DataTableCommnet["comment_emissionsFromStorage." + substance.Id.ToString()]).ToString();
-                                            }
-                                        }
-                                        <td><input type="text" class="tab8comment" id="comment_emissionsFromStorage.@substance.Id.ToString()" name="comment_emissionsFromStorage.@substance.Id.ToString()" value="@comment" style="background-color: #add8e6"/></td>
-                                    }
-                                </tr>
-                                <tr>
-                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.table8_emissions_transport_p1</b><br><p>@ODSForms.Resources.Resource.table8_emissions_transport_p2</p></td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var value = "";
-                                        if (Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()))
-                                        {
-                                            if (Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()))
-                                            {
-                                                value = Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()) ? (Model.DataTable["emissionsFromTransport." + substance.Id.ToString()]).ToString() : "";
-                                                if (value == "-1")
-                                                {
-                                                    value = "";
-                                                }
-                                            }
-                                        }
-                                        <td><input type="text" class="quantity" min="0" step="1" id="emissionsFromTransport.@substance.Id.ToString()" name="emissionsFromTransport.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
-                                    }
-                                    <!--<td>&nbsp;</td>-->
-                                </tr>
-                                <tr style="border-bottom: 1px double black;">
-
-                                    <td style="position: sticky; left: 0; background-color: white; z-index: 1;">@ODSForms.Resources.Resource.comments</td>
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var comment = "";
-                                        if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromTransport." + substance.Id.ToString()))
-                                        {
-                                            if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromTransport." + substance.Id.ToString()))
-                                            {
-                                                comment = (Model.DataTableCommnet["comment_emissionsFromTransport." + substance.Id.ToString()]).ToString();
-                                            }
-                                        }
-                                        <td><input type="text" class="tab8comment" id="comment_emissionsFromTransport.@substance.Id.ToString()" name="comment_emissionsFromTransport.@substance.Id.ToString()" value="@comment" style="background-color: #add8e6"/></td>
-                                    }
-                                </tr>
+                                
                             <!-- Stocks at 12-31 -->
                             @foreach (ODSEntities.UseTypes row in Model.UseTypes)
                             {
@@ -526,6 +455,79 @@
                                     }
                                 </tr>
                             }
+                            <tr style="border-top: 1px double black;">
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>Emissions </b><span>@ODSForms.Resources.Resource.table8_emissions_storage</span></td>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var value = "";
+                                    if (Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()))
+                                    {
+                                        if (Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()))
+                                        {
+                                            value = Model.DataTable.ContainsKey("emissionsFromStorage." + substance.Id.ToString()) ? (Model.DataTable["emissionsFromStorage." + substance.Id.ToString()]).ToString() : "";
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
+                                        }
+                                    }
+                                    <td><input type="text" class="quantity" min="0" step="1" id="emissionsFromStorage.@substance.Id.ToString()" name="emissionsFromStorage.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" title="Please make sure that emissions are deducted from quantity 31 December" /></td>
+                                }
+                                <!--<td>&nbsp;</td>-->
+                            </tr>
+                            <tr>
+
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1; padding-left: 15px;">@ODSForms.Resources.Resource.comments</td>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var comment = "";
+                                    if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromStorage." + substance.Id.ToString()))
+                                    {
+                                        if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromStorage." + substance.Id.ToString()))
+                                        {
+                                            comment = (Model.DataTableCommnet["comment_emissionsFromStorage." + substance.Id.ToString()]).ToString();
+                                        }
+                                    }
+                                    <td><input type="text" class="tab8comment" id="comment_emissionsFromStorage.@substance.Id.ToString()" name="comment_emissionsFromStorage.@substance.Id.ToString()" value="@comment" style="background-color: #add8e6" /></td>
+                                }
+                            </tr>
+                            <tr>
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>Emissions </b><span>@ODSForms.Resources.Resource.table8_emissions_transport_p1</span><p>@ODSForms.Resources.Resource.table8_emissions_transport_p2</p></td>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var value = "";
+                                    if (Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()))
+                                    {
+                                        if (Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()))
+                                        {
+                                            value = Model.DataTable.ContainsKey("emissionsFromTransport." + substance.Id.ToString()) ? (Model.DataTable["emissionsFromTransport." + substance.Id.ToString()]).ToString() : "";
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
+                                        }
+                                    }
+                                    <td><input type="text" class="quantity" min="0" step="1" id="emissionsFromTransport.@substance.Id.ToString()" name="emissionsFromTransport.@substance.Id.ToString()" value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" title="Please make sure that emissions are deducted from quantity 31 December" /></td>
+                                }
+                                <!--<td>&nbsp;</td>-->
+                            </tr>
+                            <tr style="border-bottom: 1px double black;">
+
+                                <td style="position: sticky; left: 0; background-color: white; z-index: 1; padding-left: 15px;">@ODSForms.Resources.Resource.comments</td>
+                                @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                {
+                                    var comment = "";
+                                    if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromTransport." + substance.Id.ToString()))
+                                    {
+                                        if (Model.DataTableCommnet.ContainsKey("comment_emissionsFromTransport." + substance.Id.ToString()))
+                                        {
+                                            comment = (Model.DataTableCommnet["comment_emissionsFromTransport." + substance.Id.ToString()]).ToString();
+                                        }
+                                    }
+                                    <td><input type="text" class="tab8comment" id="comment_emissionsFromTransport.@substance.Id.ToString()" name="comment_emissionsFromTransport.@substance.Id.ToString()" value="@comment" style="background-color: #add8e6" /></td>
+                                }
+                            </tr>
+
                             <tr style="border-bottom: 1px double black;">
                                 <td style="position: sticky; left: 0; background-color: white; z-index: 1;"><b>@ODSForms.Resources.Resource.p8_total_december</b></td>
                                 @if (@Model.TotalDecemberRow != null)
