@@ -1021,7 +1021,7 @@
     <value>The description of the "Other" type cannot be duplicated</value>
   </data>
   <data name="p_OtherTypeRequires_Msg" xml:space="preserve">
-    <value>The type other requires a description</value>
+    <value>Please specify the final intended use type of the quantity produced under use type 'other'.</value>
   </data>
   <data name="p_QuantitiesNoEmpty" xml:space="preserve">
     <value>Quantities cannot be empty</value>
@@ -1192,16 +1192,16 @@
     <value>Alternatives available</value>
   </data>
   <data name="table8_emissions_storage" xml:space="preserve">
-    <value>Emissions from storage</value>
+    <value>to air from storage</value>
   </data>
   <data name="table8_emissions_transport_p1" xml:space="preserve">
-    <value>Emissions from transport</value>
+    <value>to air from transport</value>
   </data>
   <data name="p3_label_textarea_comment" xml:space="preserve">
     <value>Please provide here any further explanations related to production.</value>
   </data>
   <data name="table8_emissions_transport_p2" xml:space="preserve">
-    <value>(including the transfer from one container to another)</value>
+    <value>(including the transport from one container to the other)</value>
   </data>
   <data name="table14_field1_total" xml:space="preserve">
     <value>Total amount destroyed</value>
@@ -1214,5 +1214,8 @@
   </data>
   <data name="table14_field3_Eq" xml:space="preserve">
     <value>Thereof: from equipment</value>
+  </data>
+  <data name="table14_field3_emissions_p2" xml:space="preserve">
+    <value>(Please note that decimals reported for emissions are rounded to the next natural number in 'total quantity destroyed')</value>
   </data>
 </root>

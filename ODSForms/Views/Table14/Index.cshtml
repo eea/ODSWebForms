@@ -103,11 +103,11 @@
             var newRow = "<tr id=\"row_" + rowId + "\" style=\"border-bottom: 1px double black\">";
             //rowId = rowId + "." + $("#selDesctTech option:selected").val();
             newRow += "<td>" + "<table  style=\"width: 100%\">";
-            newRow += "<tr style=\"border: none\">" + "<td style=\"border: none\" class=\"dynamic-height-source\">" + "<p>" + text + "</p>" + "</td>" + "</tr>";
+            newRow += "<tr style=\"border: none\">" + "<td style=\"border: none\" class=\"dynamic-height-source\">" + "<p style=\"font-weight: bold\">" + text + "</p>" + "</td>" + "</tr>";
             newRow += "<tr style=\"border: none\">" + "<td style=\"border: none\" class=\"dynamic-height-source_total\">" + "<p style=\"font-weight: bold\">" + "@ODSForms.Resources.Resource.table14_field1_total" + "</p>" + "</td>" + "</tr>";
             newRow += "<tr>" + "<td class=\"dynamic-height-source_byP\">" + "<p style=\"margin-left: 2%;\">" + "@ODSForms.Resources.Resource.table14_field2_ByP" + "</p>" + "</td>" + "</tr>";
             newRow += "<tr>" + "<td class=\"dynamic-height-source_eq\">" + "<p style=\"margin-left: 2%;\">" + "@ODSForms.Resources.Resource.table14_field3_Eq" + "</p>" + "</td>" + "</tr>";
-            newRow += "<tr>" + "<td class=\"dynamic-height-source_emissions\">" + "<p style=\"margin-left: 2%;\">" + "@ODSForms.Resources.Resource.table14_field3_emissions" + "</p>" + "</td>" + "</tr>" + "</table>";
+            newRow += "<tr>" + "<td class=\"dynamic-height-source_emissions\">" + "<spam style=\"margin-left: 2%;\">" + "@ODSForms.Resources.Resource.table14_field3_emissions" + "</spam>" + "<p style=\"margin-left: 2%;\">" + "@ODSForms.Resources.Resource.table14_field3_emissions_p2" + "</p>" + "</td>" + "</tr>" + "</table>";
             newRow += "<input type=\"hidden\" id=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdn_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnC_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#selDesctTech option:selected").val()+ "\"/>";
             newRow += "<input type=\"hidden\" id=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" name=\"hdnOD_" + rowId + "." + $("#selDesctTech option:selected").val() + "\" value=\"" + $("#otherType").val() + "\"/>";
@@ -125,7 +125,7 @@
                         "<tr>" + "<td class=\"dynamic-height-target_eq\">" + "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" " +
                         "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\"/>" + "</td>" + "</tr>" +
                         "<tr>" + "<td class=\"dynamic-height-target_emissions\">" + "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false; \" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\"/>" + "</td>" + "</tr>" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress='return countCommas(this.id, event.charCode)' oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" />" + "</td>" + "</tr>" +
                 "</table></td>";
                 </text>
 
@@ -238,26 +238,39 @@
     }
 
     function updateTotalperUseTypeAndSubstance(id){
-
         var totals = [];
         var initialRows = $("#dataTable tbody tr");
         var rows = initialRows.filter(function() {
                 return this.id !== "";
             });
-        //Update quantities as sum of eq + ByP
-        /*for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+        //Update _total quantities as sum of eq + ByP + emissions
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
-
             for (j = 0; j < inputs.length; j++) {
                 if(inputs[j].id.includes("_total")){
                     var byP = parseFloat(inputs[j + 1]?.value) || 0;
                     var eq = parseFloat(inputs[j + 2]?.value) || 0;
-                    var emissions = parseFloat(inputs[j + 3]?.value) || 0;
-                    if((byP != 0 || eq != 0) && emissions != 0)
+                    var emissionsRaw = parseFloat(inputs[j + 3]?.value) || 0;
+                    var emissions = Math.ceil(emissionsRaw); // Round emissions value to the next natural number for calculations
+                    if(byP != 0 || eq != 0){
                         inputs[j].value = byP + eq + emissions;
+                        inputs[j].readOnly = true;
+                        inputs[j].style.backgroundColor = "lightblue";
+                        // Attribute to flag the _total input value as automatically calculated
+                        inputs[j].dataset.auto = "1";
+                    }
+                    else{
+                        inputs[j].readOnly = false;
+
+                        if (inputs[j].dataset.auto === "1") // Only reset the value if is automatically calculated
+                            inputs[j].value = ""
+                            inputs[j].style.backgroundColor = "white";
+                        // delete the flag
+                        delete inputs[j].dataset.auto;
+                    }
                 }
             }
-        }*/
+        }
 
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
@@ -371,11 +384,11 @@
                                 <tr id="row_@row.RowCode" style="border-bottom: 1px double black;">
                                     <td>
                                         <table style="width: 100%">
-                                            <tr style="border: none"><td style="border: none" class="dynamic-height-source"><p>@row.getDesctruction()<br/></p></td></tr> <!-- Heigh to share td-->
+                                            <tr style="border: none"><td style="border: none" class="dynamic-height-source"><p style="font-weight: bold">@row.getDesctruction()<br/></p></td></tr> <!-- Heigh to share td-->
                                             <tr style="border: none"><td style="border: none" class="dynamic-height-source_total"><p style="font-weight: bold">@ODSForms.Resources.Resource.table14_field1_total</p></td></tr>
                                             <tr><td class="dynamic-height-source_byP"><p style="margin-left: 2%;">@ODSForms.Resources.Resource.table14_field2_ByP</p></td></tr>
                                             <tr><td class="dynamic-height-source_eq"><p style="margin-left: 2%">@ODSForms.Resources.Resource.table14_field3_Eq</p></td></tr>
-                                            <tr><td class="dynamic-height-source_emissions"><p style="margin-left: 2%">@ODSForms.Resources.Resource.table14_field3_emissions</p></td></tr>
+                                            <tr><td class="dynamic-height-source_emissions"><spam style="margin-left: 2%">@ODSForms.Resources.Resource.table14_field3_emissions</spam><p style="margin-left: 2%; font-size: 0.9em;">@ODSForms.Resources.Resource.table14_field3_emissions_p2</p></td></tr>
                                         </table>
                                         
                                         <input type="hidden" id="hdn_@row.RowCode.@row.Code.ToString()" name="hdn_@row.RowCode.@row.Code.ToString()" value="@row.Code.ToString()" />
@@ -417,7 +430,7 @@
                                         if (Model.EmissionsLinkedDestruction.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"))
                                         {
                                             valueEmissions = Model.EmissionsLinkedDestruction.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions") ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"].ToString() : "";
-                                            if (valueEmissions == "-1")
+                                            if (valueEmissions == "-1" || valueEmissions == "-1.0000000")
                                             {
                                                 valueEmissions = "";
                                             }
@@ -430,7 +443,17 @@
                                             value = Model.DataTable.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total") ? Model.DataTable[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_total"].ToString() : "";
                                             if (value == "-1")
                                             {
-                                                value = "";
+                                                if ((valueByP != "-1" && valueByP != "0" && valueByP != "") || (valueEq != "-1" && valueEq != "0" && valueEq != ""))
+                                                {
+                                                    var byP = valueByP != "" ? Model.DataTableByP[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP"] : 0;
+                                                    var eq = valueEq != "" ? Model.DataTableEq[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq"] : 0;
+                                                    var emissions = valueEmissions != "" ? Model.EmissionsLinkedDestruction[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_emissions"] : 0;
+                                                    var total = byP + eq + emissions;
+                                                    value = total.ToString();
+                                                }
+                                                else {
+                                                    value = "";
+                                                }
                                             }
                                         }
 
@@ -448,7 +471,8 @@
                                                                    value="@value"
                                                                    onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                                    onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                                   onblur="updateTotalperUseTypeAndSubstance(this.id)" />
+                                                                   onblur="updateTotalperUseTypeAndSubstance(this.id)"
+                                                                   style="background-color:@((!string.IsNullOrEmpty(valueByP) || !string.IsNullOrEmpty(valueEq)) ? "lightblue" : "white");"/>
                                                         </td>
                                                     </tr>
                                                     <tr>
@@ -482,9 +506,11 @@
                                                                    id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
                                                                    name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
                                                                    value="@valueEmissions"
-                                                                   onkeypress="return event.charCode >= 48 && event.charCode <= 57"
-                                                                   onpaste="decimalsNotAllowedOnPasteV2(this.id)"
-                                                                   onblur="updateTotalperUseTypeAndSubstance(this.id)" />
+                                                                   oninput="decimalsLimit(this.id)" 
+                                                                   onkeypress='return countCommas(this.id, event.charCode)' 
+                                                                   onclick="avoidScientificNotation(this.id)" 
+                                                                   onpaste="lettersNotAllowedOnPaste(this.id)"
+                                                                   onblur="updateTotalperUseTypeAndSubstance(this.id)"/>
                                                         </td>
                                                     </tr>
                                                 </table>

@@ -20,7 +20,7 @@ namespace ODSForms.Models
         Dictionary<string, string> _dataTableComment = new Dictionary<string, string>();
         List<Objects.DestructionLazy> _selectedDestruction = new List<Objects.DestructionLazy>();
         Dictionary<long, int> _totalRow = new Dictionary<long, int>();
-        Dictionary<string, int> _emissionsLinkedDestruction = new Dictionary<string, int>();
+        Dictionary<string, decimal> _emissionsLinkedDestruction = new Dictionary<string, decimal>();
         Dictionary<string, string> _emissionsComments = new Dictionary<string, string>();
 
         private string _rowCode = "";
@@ -166,7 +166,7 @@ namespace ODSForms.Models
             }
         }
 
-        public Dictionary<string, int> EmissionsLinkedDestruction
+        public Dictionary<string, decimal> EmissionsLinkedDestruction
         {
             get
             {
