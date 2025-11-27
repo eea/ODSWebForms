@@ -281,6 +281,13 @@
             return true;
         }
     }
+
+    //Enable searching option in processes dropdown:
+    $(document).ready(function () {
+        //change selectboxes to selectize mode to be searchable
+        $("select").select2();
+    });
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -528,3 +535,4 @@
         @Html.Partial("_FooterButtons")
     }
 </div>
+@section Scripts { @Scripts.Render("~/bundles/select2") }
