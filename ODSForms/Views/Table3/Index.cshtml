@@ -28,17 +28,21 @@
         var submit_clicked = false;
         var submitted = "";
 
+        $("#selUseTypes").on("change", function () {
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {//ODSForms.Objects.Constants.cteOtherOption
+                alert("@Html.Raw(ODSForms.Resources.Resource.p_OtherTypeRequires_Msg)");
+                return false;
+            }
+            else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
+                text = text + ": "+ $("#otherType").val();
+            }
+        });
+
         $("#addUseType").on("click", function () {
             if (integrity()) {
                 if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null) {
                     var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
-                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {//ODSForms.Objects.Constants.cteOtherOption
-                        alert("@Html.Raw(ODSForms.Resources.Resource.p_OtherTypeRequires_Msg)");
-                        return false;
-                    }
-                    else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                        text = text + ": "+ $("#otherType").val();
-                    }
+                    //Ln 32-38
 
                     var rowId = Date.now();
                     var newRow = "<tr id=\"row_" + $("#selUseTypes option:selected").val() + "\"><td>" + text;
@@ -78,7 +82,7 @@
                         var emissionsRow = "<tr id=\"row_4\"><td>" + emissionsText + "</td>";
 
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances) {
-                            <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" /></td>";</text>
+                            <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"0.0000001\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress='return countCommas(this.id, event.charCode)' oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" /></td>";</text>
                         }
                         //emissionsRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_4" + "','4')\"></span></td></tr>";
 
@@ -341,7 +345,7 @@
                                         {
                                             if (row.UseType == 4)
                                             {
-                                                <td><input type="text" min="0" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                                <td><input type="text" min="0" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimit(this.id)" onkeypress='return countCommas(this.id, event.charCode)' onclick="avoidScientificNotation(this.id)" onpaste="lettersNotAllowedOnPaste(this.id)" /></td>
                                             }
                                             else
                                             {

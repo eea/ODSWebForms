@@ -342,13 +342,24 @@ namespace ODSForms.Controllers
                             {
                                 foreach (var row2 in row)
                                 {
-                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    //var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                    var quantityNoDec = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
                                     rowReport = new Objects.ValidationLazy();
                                     rowReport.Substance = row2.Substance;
                                     rowReport.UseType = row2.UseType;
-                                    rowReport.Quantity = quantity;
+                                    //rowReport.Quantity = quantity;
                                     rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
                                     rowReport.Message = row2.Message;
+                                    if (row2.UseType == "emissions linked to production")
+                                    {
+                                        rowReport.Quantity = quantity;
+                                    }
+                                    else
+                                    {
+                                        rowReport.Quantity = quantityNoDec.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    }
                                     if (row2.UseType.Contains("Other"))
                                     {
                                         rowReport.UseType = rowReport.UseType.Replace("(specify in comments field)", "") + ": " + row2.Subject;
@@ -667,13 +678,17 @@ namespace ODSForms.Controllers
                             {
                                 foreach (var row2 in row)
                                 {
-                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    //var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : ((int)(Decimal.Parse(row2.Quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                                    var correctQuantity = row2.CorrectQuantity.Equals("-1.0000000") ? "0" : row2.CorrectQuantity;
+                                    var quantity = row2.Quantity.Equals("-1.0000000") ? "0" : row2.Quantity;
+                                    var quantityNoDec = (int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1);
                                     rowReport = new Objects.ValidationLazy();
                                     rowReport.Substance = row2.Substance;
                                     rowReport.UseType = row2.UseType;
-                                    rowReport.Quantity = quantity;
+                                    //rowReport.Quantity = quantity;
                                     rowReport.ErrCode = row2.ErrCode + ((row2.ErrLevel == "BLOCKER") ? " (Blocker)" : " (Warning)");
                                     rowReport.Message = row2.Message;
+                                    rowReport.Quantity = row2.ErrCode.Equals("001405") || row2.ErrCode.Equals("001406") ? quantity : quantityNoDec.ToString(System.Globalization.CultureInfo.InvariantCulture);
                                     if (row2.UseType.Contains("Other"))
                                     {
                                         rowReport.UseType = rowReport.UseType.Replace("(specify in comments field)", "") + ": " + row2.Subject;
