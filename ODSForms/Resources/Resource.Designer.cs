@@ -1537,7 +1537,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The type other requires a description.
+        ///   Looks up a localized string similar to Please specify the final intended use type of the quantity produced under use type &apos;other&apos;..
         /// </summary>
         public static string p_OtherTypeRequires_Msg {
             get {
@@ -3004,6 +3004,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please note that quantities referring to solvent use of ODS, specifically Annex II substances, may not be reported under Table 12. Unbalanced accounting framework will be accepted..
+        /// </summary>
+        public static string t12_info_popup {
+            get {
+                return ResourceManager.GetString("t12_info_popup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Please provide a comment why your company submitted a NIL report and why you are not obliged to report..
         /// </summary>
         public static string table_16_comments_incomplete_error {
@@ -3049,6 +3058,15 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (Please note that decimals reported for emissions are rounded to the next natural number in &apos;total quantity destroyed&apos;).
+        /// </summary>
+        public static string table14_field3_emissions_p2 {
+            get {
+                return ResourceManager.GetString("table14_field3_emissions_p2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Thereof: from equipment.
         /// </summary>
         public static string table14_field3_Eq {
@@ -3076,7 +3094,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Emissions from storage.
+        ///   Looks up a localized string similar to to air from storage.
         /// </summary>
         public static string table8_emissions_storage {
             get {
@@ -3085,7 +3103,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Emissions from transport.
+        ///   Looks up a localized string similar to to air from transport.
         /// </summary>
         public static string table8_emissions_transport_p1 {
             get {
@@ -3094,7 +3112,7 @@ namespace ODSForms.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to (including the transfer from one container to another).
+        ///   Looks up a localized string similar to (including the transport from one container to the other).
         /// </summary>
         public static string table8_emissions_transport_p2 {
             get {
