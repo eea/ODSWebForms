@@ -1218,4 +1218,7 @@
   <data name="table14_field3_emissions_p2" xml:space="preserve">
     <value>(Please note that decimals reported for emissions are rounded to the next natural number in 'total quantity destroyed')</value>
   </data>
+  <data name="t12_info_popup" xml:space="preserve">
+    <value>Please note that quantities referring to solvent use of ODS, specifically Annex II substances, may not be reported under Table 12. Unbalanced accounting framework will be accepted.</value>
+  </data>
 </root>

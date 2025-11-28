@@ -13,7 +13,14 @@
 </style>
 <script>
 
+    function showInfoPopup() {
+        alert('@Html.Raw(ODSForms.Resources.Resource.t12_info_popup)');
+    }
 
+    // on form load
+    window.onload = function() {
+        showInfoPopup();
+    };
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field") || $("#selUseTypes option:selected").text().includes("FDST CTC - Aluminiumtrichloride")) {
             $("#txtComments").removeAttr("hidden")
