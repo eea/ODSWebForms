@@ -187,7 +187,7 @@ namespace ODSForms.Controllers
                     var quantity = "";
                     if (reportSubstances.quantity != null && reportSubstances.quantity != -1  && reportSubstances.quantity != (decimal)-1.0000000)
                     {
-                        if (ut == Constants.cteUseTypeLabUseInEUText || ut == Constants.cteUseTypeLabUseOutsideEUText)
+                        if (ut == Constants.cteUseTypeLabUseInEUText || ut == Constants.cteUseTypeLabUseOutsideEUText || ut == Constants.cteUseTypeEmissions)
                         {
                             quantity = (reportSubstances.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
@@ -1166,7 +1166,7 @@ namespace ODSForms.Controllers
                     var emissions = "";
                     if (reportSubstance.emissions != null && reportSubstance.emissions != -1 && reportSubstance.emissions != (decimal)-1.0000000)
                     {
-                        emissions = ((int)reportSubstance.emissions).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                        emissions = (reportSubstance.emissions).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     var byP = "";

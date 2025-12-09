@@ -62,6 +62,7 @@ namespace ODSForms.Objects
         public const string cteUseTypeLabUseText = "lab use"; //Table 6 and Table 10
         public const string cteUseTypeLabUseInEUText = "lab use in EU"; //Table 3
         public const string cteUseTypeLabUseOutsideEUText = "lab use outside EU"; //Table 3
+        public const string cteUseTypeEmissions = "emissions linked to production"; //Table 3 emissions
         public const string cteUseTypeLaboratoryUsesText = "laboratory uses"; //Table 7 and Table 11
 
         public const int cteNumSectionForTable8 = 8;
@@ -81,7 +82,8 @@ namespace ODSForms.Objects
         public const string cteMakeUp = "4";
         public const string cteEmmisions = "5";
 
-        public const string schemaODSReporting = "http://dd.eionet.europa.eu/schemas/ods-2024/ODSReport.xsd"; 
+        //public static string schemaODSReporting = ConfigurationManager.AppSettings["ODSXSD"];
+        public const string schemaODSReporting = "http://dd.eionet.europa.eu/schemas/ods-2024/ODSReport.xsd";
         public const string schemaODSNIL = "http://dd.eionet.europa.eu/schemas/bdr/NILReporting.xsd"; 
 
     }
