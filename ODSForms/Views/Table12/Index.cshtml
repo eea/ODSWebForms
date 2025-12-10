@@ -98,7 +98,7 @@
         if (checkCompleteness() && integrity()) {
             var rowId = Date.now();
             var rowCode = rowId + "." + $("#selUseTypes option:selected").val()
-            var pattern = "<tr id=\"row5_[ROWPROCESSCODE]\"><td rowspan=\"5\">[PROCESSDESC]<input type=\"hidden\" class=\"[CLASS]\" id=\"hdn_[PROCESSCODE]\" name=\"hdn_[PROCESSCODE]\" value=\"[DESC]\"><input type=\"hidden\" id=\"hdnC_[PROCESSCODE]\" name=\"hdnC_[PROCESSCODE]\" value=\"[CONTAINMENT]\"><br><input type=\"hidden\" id=\"hdnA_[PROCESSCODE]\" name=\"hdnA_[PROCESSCODE]\" value=\"[ALTERNATIVES]\"/></td><td rowspan=\"1\"><b>Total per process</b></td>[TOTALPERPROCESS]</tr><tr id=\"row1_[ROWPROCESSCODE]\"><td rowspan=\"1\"><b>Make-up</b></td>[MAKEUPS]<td rowspan=\"5\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[ROWPROCESSCODE]','[PROCCODE]')\"></span></td></tr><tr id=\"row3_[ROWPROCESSCODE]\" style=\"border-bottom: 1px double black;\"><td rowspan=\"1\"><b>Emissions</b></td>[EMISSIONS]</tr>"; //NEW
+            var pattern = "<tr id=\"row5_[ROWPROCESSCODE]\"><td rowspan=\"3\">[PROCESSDESC]<input type=\"hidden\" class=\"[CLASS]\" id=\"hdn_[PROCESSCODE]\" name=\"hdn_[PROCESSCODE]\" value=\"[DESC]\"><input type=\"hidden\" id=\"hdnC_[PROCESSCODE]\" name=\"hdnC_[PROCESSCODE]\" value=\"[CONTAINMENT]\"><br><input type=\"hidden\" id=\"hdnA_[PROCESSCODE]\" name=\"hdnA_[PROCESSCODE]\" value=\"[ALTERNATIVES]\"/></td><td rowspan=\"1\"><b>Total per process</b></td>[TOTALPERPROCESS]<td rowspan=\"3\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[ROWPROCESSCODE]','[PROCCODE]')\"></span></td></tr><tr id=\"row1_[ROWPROCESSCODE]\"><td rowspan=\"1\"><b>Make-up</b></td>[MAKEUPS]</tr><tr id=\"row3_[ROWPROCESSCODE]\" style=\"border-bottom: 1px double black;\"><td rowspan=\"1\"><b>Emissions</b></td>[EMISSIONS]</tr>";
 
             var newRow = pattern.replace(/\[PROCESSCODE\]/g, rowCode);
             newRow = newRow.replace(/\[ROWPROCESSCODE\]/g, rowCode.replace(".","_"));
@@ -415,6 +415,8 @@
                                             @value
                                         </td>
                                     }
+
+                                    <td rowspan="5" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
                                 </tr>
 
                                 <tr id="row1_@rowCode.Replace(".","_")">
@@ -430,7 +432,6 @@
                                         }
                                         <td><input type="text" class="quantity" id="val_@rowCode.4.@substance.Id.ToString()" name="val_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                     }
-                                    <td rowspan="5" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
                                 </tr>
                                 <tr id="row2_@rowCode.Replace(".","_")">
                                     <!-- Estimation -->
