@@ -1012,15 +1012,15 @@ namespace ODSForms.Controllers
                         emissionsValue = ((int)reportSubstaceProcess.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
-                    var emissionsEstimatedValue = "";
+                    /*var emissionsEstimatedValue = "";
                     //-1 is a value like the null
                     if (reportSubstaceProcess.estimatedQuantity != null && reportSubstaceProcess.estimatedQuantity != -1 && reportSubstaceProcess.estimatedQuantity != (decimal)-1.0000000)
                     {
                         emissionsEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                    }
+                    }*/
 
                     reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.Value = emissionsValue;
-                    reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.EstimatedValue = emissionsEstimatedValue;
+                    //reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity.EstimatedValue = emissionsEstimatedValue;
 
                     reportingODSQuantitiesPauFdstProcessQuantity.Emissions.Add(reportingODSQuantitiesPauFdstProcessQuantityEmissionsQuantity);
 
@@ -1067,14 +1067,14 @@ namespace ODSForms.Controllers
                         makeUpValue = ((int)reportSubstaceProcess.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     }
 
-                    var makeUpEstimatedValue = "";
+                    /*var makeUpEstimatedValue = "";
                     //-1 is like null
                     if (reportSubstaceProcess.estimatedQuantity != null && reportSubstaceProcess.estimatedQuantity != -1 && reportSubstaceProcess.estimatedQuantity != (decimal)-1.0000000)
                     {
                         makeUpEstimatedValue = ((int)reportSubstaceProcess.estimatedQuantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                    }
+                    }*/
                     reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.Value = makeUpValue;
-                    reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.EstimatedValue = makeUpEstimatedValue;
+                    //reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity.EstimatedValue = makeUpEstimatedValue;
 
                     reportingODSQuantitiesPauFdstProcessQuantity.MakeUp.Add(reportingODSQuantitiesPauFdstProcessQuantityMakeUpsQuantity);
                 }
