@@ -82,7 +82,7 @@
                         var emissionsRow = "<tr id=\"row_4\"><td>" + emissionsText + "</td>";
 
                         @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances) {
-                            <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"0.0000001\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress='return countCommas(this.id, event.charCode)' oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" /></td>";</text>
+                            <text>emissionsRow += "<td><input type=\"text\" class=\"quantity\" min=\"0\" step=\"0.0000001\" id=\"val_4.@substance.Id." + rowId + "\" " + ("@substance.Virgin" == "False" ? " style =color:graytext;background:buttonface; readonly " : "") + " name=\"val_4.@substance.Id." + rowId + "\" onfocusout=\"updateQuantitiesTable3('dataTable')\" onkeypress='return countCommas(this.id, event.charCode)' oninput=\"decimalsLimitEmissions(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" /></td>";</text>
                         }
                         //emissionsRow += "<td><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"refreshOptions('row_4" + "','4')\"></span></td></tr>";
 
@@ -246,6 +246,27 @@
         }
     }
 
+    function decimalsLimitEmissions(id) {
+        var value = document.getElementById(id).value;
+        if(!value.match(/^\d+(\.\d*)?$/) && value != "") {
+                    value="";
+                    //alert("This value is not valid, the correct format is to use use a point to indicate decimals(DECIMALS)");
+        }else{
+            var integerPart = value.split(".")[0] || value.split(",")[0] || value;
+            var decimalPart = value.split(".")[1] || value.split(",")[1] || 0;
+            var numMaxDecimals = 1;
+            var numDecimals = countDecimals(value);
+            var decimalDotIndex = value.indexOf(".");
+            if (numDecimals > 0 && numDecimals > numMaxDecimals) {
+                decimalPart = value.slice(decimalDotIndex + 1, decimalDotIndex + 1 + numMaxDecimals);
+            }
+            if (numDecimals > 0) {
+                value = integerPart + '.' + decimalPart;
+            }
+        }
+        document.getElementById(id).value = value;
+    }
+
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
 <div class="container-fluid" id="workarea">
@@ -345,7 +366,7 @@
                                         {
                                             if (row.UseType == 4)
                                             {
-                                                <td><input type="text" min="0" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimit(this.id)" onkeypress='return countCommas(this.id, event.charCode)' onclick="avoidScientificNotation(this.id)" onpaste="lettersNotAllowedOnPaste(this.id)" /></td>
+                                                <td><input type="text" min="0" class="quantity" id="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" @disabled name="val_@row.UseType.ToString().@substance.Id.ToString().@row.RowCode" value="@value" onfocusout="updateQuantitiesTable3('dataTable')" oninput="decimalsLimitEmissions(this.id)" onkeypress='return countCommas(this.id, event.charCode)' onclick="avoidScientificNotation(this.id)" onpaste="lettersNotAllowedOnPaste(this.id)" /></td>
                                             }
                                             else
                                             {

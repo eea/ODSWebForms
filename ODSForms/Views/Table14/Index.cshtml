@@ -125,7 +125,7 @@
                         "<tr>" + "<td class=\"dynamic-height-target_eq\">" + "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" " +
                         "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_Eq\" onkeypress=\"if (event.charCode < 48 || event.charCode > 57) return false;\" onpaste=\"decimalsNotAllowedOnPasteV2(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\"/>" + "</td>" + "</tr>" +
                         "<tr>" + "<td class=\"dynamic-height-target_emissions\">" + "<input type=\"text\" class=\"quantity\" min=\"0\" step=\"1\" id=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" " +
-                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress='return countCommas(this.id, event.charCode)' oninput=\"decimalsLimit(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" />" + "</td>" + "</tr>" +
+                        "name=\"" + rowId + "." + $("#selDesctTech option:selected").val() + "." + @substance.Id + "_emissions\" onkeypress='return countCommas(this.id, event.charCode)' oninput=\"decimalsLimitEmissions(this.id)\" onclick=\"avoidScientificNotation(this.id)\" onpaste=\"lettersNotAllowedOnPaste(this.id)\" onblur=\"updateTotalperUseTypeAndSubstance(this.id)\" />" + "</td>" + "</tr>" +
                 "</table></td>";
                 </text>
 
@@ -308,27 +308,48 @@
     }
 
     function adjustHeights() {
-    $("tr[id^='row_']").each(function () {
-        let adjustHeight = (source, target) => {
-            if (source.length && target.length) {
-                if(target.selector === ".dynamic-height-target" || target.selector === ".dynamic-height-target_total"){
-                    let height = source.outerHeight();
-                    target.attr("style", `height: ${height}px; border: none !important`);
-                }else{
-                    let height = source.outerHeight();
-                    target.attr("style", `height: ${height}px !important`);
+        $("tr[id^='row_']").each(function () {
+            let adjustHeight = (source, target) => {
+                if (source.length && target.length) {
+                    if(target.selector === ".dynamic-height-target" || target.selector === ".dynamic-height-target_total"){
+                        let height = source.outerHeight();
+                        target.attr("style", `height: ${height}px; border: none !important`);
+                    }else{
+                        let height = source.outerHeight();
+                        target.attr("style", `height: ${height}px !important`);
+                    }
+
                 }
+            };
 
+            adjustHeight($(this).find(".dynamic-height-source"), $(this).find(".dynamic-height-target"));
+            adjustHeight($(this).find(".dynamic-height-source_total"), $(this).find(".dynamic-height-target_total"));
+            adjustHeight($(this).find(".dynamic-height-source_byP"), $(this).find(".dynamic-height-target_byP"));
+            adjustHeight($(this).find(".dynamic-height-source_eq"), $(this).find(".dynamic-height-target_eq"));
+            adjustHeight($(this).find(".dynamic-height-source_emissions"), $(this).find(".dynamic-height-target_emissions"));
+        });
+    }
+
+    function decimalsLimitEmissions(id) {
+        var value = document.getElementById(id).value;
+        if(!value.match(/^\d+(\.\d*)?$/) && value != "") {
+                    value="";
+                    //alert("This value is not valid, the correct format is to use use a point to indicate decimals(DECIMALS)");
+        }else{
+            var integerPart = value.split(".")[0] || value.split(",")[0] || value;
+            var decimalPart = value.split(".")[1] || value.split(",")[1] || 0;
+            var numMaxDecimals = 1;
+            var numDecimals = countDecimals(value);
+            var decimalDotIndex = value.indexOf(".");
+            if (numDecimals > 0 && numDecimals > numMaxDecimals) {
+                decimalPart = value.slice(decimalDotIndex + 1, decimalDotIndex + 1 + numMaxDecimals);
             }
-        };
-
-        adjustHeight($(this).find(".dynamic-height-source"), $(this).find(".dynamic-height-target"));
-        adjustHeight($(this).find(".dynamic-height-source_total"), $(this).find(".dynamic-height-target_total"));
-        adjustHeight($(this).find(".dynamic-height-source_byP"), $(this).find(".dynamic-height-target_byP"));
-        adjustHeight($(this).find(".dynamic-height-source_eq"), $(this).find(".dynamic-height-target_eq"));
-        adjustHeight($(this).find(".dynamic-height-source_emissions"), $(this).find(".dynamic-height-target_emissions"));
-    });
-}
+            if (numDecimals > 0) {
+                value = integerPart + '.' + decimalPart;
+            }
+        }
+        document.getElementById(id).value = value;
+    }
 
     $(document).ready(adjustHeights);
 
@@ -506,7 +527,7 @@
                                                                    id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
                                                                    name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_emissions"
                                                                    value="@valueEmissions"
-                                                                   oninput="decimalsLimit(this.id)" 
+                                                                   oninput="decimalsLimitEmissions(this.id)" 
                                                                    onkeypress='return countCommas(this.id, event.charCode)' 
                                                                    onclick="avoidScientificNotation(this.id)" 
                                                                    onpaste="lettersNotAllowedOnPaste(this.id)"
