@@ -19,6 +19,7 @@ namespace ODSForms.Models
         Dictionary<string, string> _dataTableEstimated = new Dictionary<string, string>();
         List<Objects.ProcessLazy> _selectedProcess= new List<Objects.ProcessLazy>();
         Dictionary<string, int> _totalRow = new Dictionary<string, int>();
+        Dictionary<string, int> _totalRowPerProcess = new Dictionary<string, int>();
 
         private string _comments = "";
 
@@ -137,6 +138,19 @@ namespace ODSForms.Models
             set
             {
                 _comments = value;
+            }
+        }
+
+        public Dictionary<string, int> TotalRowPerProcess
+        {
+            get
+            {
+                return _totalRowPerProcess;
+            }
+
+            set
+            {
+                _totalRowPerProcess = value;
             }
         }
 

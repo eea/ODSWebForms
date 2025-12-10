@@ -3011,6 +3011,15 @@ namespace ODSForms.Resources {
                 return ResourceManager.GetString("t12_info_popup", resourceCulture);
             }
         }
+		
+        /// <summary>
+        ///   DISCLAIMER: Please be aware that input logic for make-up and emissions has been changed!
+        /// </summary>
+        public static string t12_disclaimer_popup {
+            get {
+                return ResourceManager.GetString("t12_disclaimer_popup", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Please provide a comment why your company submitted a NIL report and why you are not obliged to report..

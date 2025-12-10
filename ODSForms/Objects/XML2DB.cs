@@ -1192,14 +1192,14 @@ namespace ODSForms.Objects
                                     {
                                         myElementChild.quantity = -1;
                                     }
-                                    if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
+                                    /*if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
                                     {
                                         myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
                                     }
                                     else
                                     {
                                         myElementChild.estimatedQuantity = -1;
-                                    }
+                                    }*/
                                     records.Add(myElementChild);
                                     //db.ReportSubstancesProcess.Add(myElementChild);
                                 }
@@ -1233,14 +1233,14 @@ namespace ODSForms.Objects
                                     {
                                         myElementChild.quantity = -1;
                                     }
-                                    if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
+                                    /*if (quantity.SelectSingleNode("EstimatedValue").InnerText != "")
                                     {
                                         myElementChild.estimatedQuantity = decimal.Parse(quantity.SelectSingleNode("EstimatedValue").InnerText);
                                     }
                                     else
                                     {
                                         myElementChild.estimatedQuantity = -1;
-                                    }
+                                    }*/
                                     records.Add(myElementChild);
                                     
                                 }

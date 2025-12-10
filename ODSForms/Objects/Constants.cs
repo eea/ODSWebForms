@@ -82,8 +82,7 @@ namespace ODSForms.Objects
         public const string cteMakeUp = "4";
         public const string cteEmmisions = "5";
 
-        //public static string schemaODSReporting = ConfigurationManager.AppSettings["ODSXSD"];
-        public const string schemaODSReporting = "http://dd.eionet.europa.eu/schemas/ods-2024/ODSReport.xsd";
+        public const string schemaODSReporting = "http://dd.eionet.europa.eu/schemas/ods-2025/ODSReport.xsd"; 
         public const string schemaODSNIL = "http://dd.eionet.europa.eu/schemas/bdr/NILReporting.xsd"; 
 
     }

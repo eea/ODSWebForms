@@ -57,7 +57,7 @@ namespace ODSForms.Controllers
                 {
                     
                     myModel.DataTable.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance , (record.quantity!=null && record.quantity !=-1) ? ((int)record.quantity.GetValueOrDefault()).ToString():"");
-                    myModel.DataTableEstimated.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance, (record.estimatedQuantity != null && record.quantity != -1) ? ((int)record.estimatedQuantity.GetValueOrDefault()).ToString():"");
+                    //myModel.DataTableEstimated.Add(rowCode + "." + record.idSection.ToString() + "." + record.idSubstance, (record.estimatedQuantity != null && record.quantity != -1) ? ((int)record.estimatedQuantity.GetValueOrDefault()).ToString():"");
 
                     if (!myModel.TotalRow.ContainsKey(record.idSection.ToString() + "." + record.idSubstance))
                     {
@@ -74,8 +74,27 @@ namespace ODSForms.Controllers
                     {
                         myModel.TotalRow[record.idSection.ToString() + "." + record.idSubstance] = 0;
                     }
-
                 }
+
+                foreach (ReportSubstancesProcess record in records)
+                {
+                    if (!myModel.TotalRowPerProcess.ContainsKey(record.idProcessByQty.ToString() + "." + record.idSubstance.ToString()))
+                    {
+                        myModel.TotalRowPerProcess.Add(record.idProcessByQty.ToString() + "." + record.idSubstance.ToString(), 0);
+                    }
+
+                    //Add to the total of the process by susbtance (Make up + Emissions per substance and process)
+                    if (record.quantity != null && record.quantity != -1)
+                    {
+                        myModel.TotalRowPerProcess[record.idProcessByQty.ToString() + "." + record.idSubstance.ToString()] += (int)record.quantity.GetValueOrDefault();
+                    }
+
+                    if (myModel.TotalRowPerProcess[record.idProcessByQty.ToString() + "." + record.idSubstance.ToString()] < 0)
+                    {
+                        myModel.TotalRowPerProcess[record.idProcessByQty.ToString() + "." + record.idSubstance.ToString()] = 0;
+                    }
+                }
+
             }
 
             return View(myModel);
@@ -142,10 +161,10 @@ namespace ODSForms.Controllers
                     {
                         newSubstance.quantity = decimal.Parse(pForm[key]);
                     }
-                    if (pForm[key.Replace("val_", "valE_")] != "")
+                    /*if (pForm[key.Replace("val_", "valE_")] != "")
                     {
                         newSubstance.estimatedQuantity = decimal.Parse(pForm[key.Replace("val_", "valE_")]);
-                    }
+                    }*/
                     db.ReportSubstancesProcess.Add(newSubstance);
                     storeInDB();
                 }

@@ -17,10 +17,16 @@
         alert('@Html.Raw(ODSForms.Resources.Resource.t12_info_popup)');
     }
 
+    function showDisclaimerPopup() {
+        alert('@Html.Raw(ODSForms.Resources.Resource.t12_disclaimer_popup)');
+    }
+
     // on form load
     window.onload = function() {
         showInfoPopup();
+        showDisclaimerPopup();
     };
+
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteProcessOther" || $("#selUseTypes option:selected").text().includes("comments field") || $("#selUseTypes option:selected").text().includes("FDST CTC - Aluminiumtrichloride")) {
             $("#txtComments").removeAttr("hidden")
@@ -92,7 +98,7 @@
         if (checkCompleteness() && integrity()) {
             var rowId = Date.now();
             var rowCode = rowId + "." + $("#selUseTypes option:selected").val()
-            var pattern = "<tr id=\"row1_[ROWPROCESSCODE]\"><td rowspan=\"4\">[PROCESSDESC]<input type=\"hidden\" class=\"[CLASS]\" id=\"hdn_[PROCESSCODE]\" name=\"hdn_[PROCESSCODE]\" value=\"[DESC]\"><input type=\"hidden\" id=\"hdnC_[PROCESSCODE]\" name=\"hdnC_[PROCESSCODE]\" value=\"[CONTAINMENT]\"><br><input type=\"hidden\" id=\"hdnA_[PROCESSCODE]\" name=\"hdnA_[PROCESSCODE]\" value=\"[ALTERNATIVES]\"/></td><td rowspan=\"2\"><b>Make-up</b><br><br>Estimation next year</td>[MAKEUPS]<td rowspan=\"4\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[ROWPROCESSCODE]','[PROCCODE]')\"></span></td></tr><tr id=\"row2_[ROWPROCESSCODE]\">[MAKEUPSESTIMATED]</tr><tr id=\"row3_[ROWPROCESSCODE]\"><td rowspan=\"2\"><b>Emissions</b><br><br>Estimation next year</td>[EMISSIONS]</tr><tr  id=\"row4_[ROWPROCESSCODE]\">[EMISSIONSESTIMATED]</tr>";
+            var pattern = "<tr id=\"row5_[ROWPROCESSCODE]\"><td rowspan=\"5\">[PROCESSDESC]<input type=\"hidden\" class=\"[CLASS]\" id=\"hdn_[PROCESSCODE]\" name=\"hdn_[PROCESSCODE]\" value=\"[DESC]\"><input type=\"hidden\" id=\"hdnC_[PROCESSCODE]\" name=\"hdnC_[PROCESSCODE]\" value=\"[CONTAINMENT]\"><br><input type=\"hidden\" id=\"hdnA_[PROCESSCODE]\" name=\"hdnA_[PROCESSCODE]\" value=\"[ALTERNATIVES]\"/></td><td rowspan=\"1\"><b>Total per process</b></td>[TOTALPERPROCESS]</tr><tr id=\"row1_[ROWPROCESSCODE]\"><td rowspan=\"1\"><b>Make-up</b></td>[MAKEUPS]<td rowspan=\"5\" style=\"width:2%;\"><span class=\"glyphicon glyphicon-remove\" style=\"cursor:pointer;\" onclick=\"removeTR('[ROWPROCESSCODE]','[PROCCODE]')\"></span></td></tr><tr id=\"row3_[ROWPROCESSCODE]\" style=\"border-bottom: 1px double black;\"><td rowspan=\"1\"><b>Emissions</b></td>[EMISSIONS]</tr>"; //NEW
 
             var newRow = pattern.replace(/\[PROCESSCODE\]/g, rowCode);
             newRow = newRow.replace(/\[ROWPROCESSCODE\]/g, rowCode.replace(".","_"));
@@ -134,6 +140,7 @@
             var makeupE = "";
             var emission = "";
             var emissionE = "";
+            var totalPerProcess = "";
 
                 @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances){
                 <text>
@@ -142,15 +149,17 @@
             makeupE += "<td><input type=\"text\" class=\"quantity\" name=\"valE_" + rowCode + ".4.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + " onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.name)\" ></td>";
             emission += "<td><input type=\"text\" class=\"quantity\" name=\"val_" + rowCode + ".5.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\"1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + " onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.name)\" ></td>";
             emissionE += "<td><input type=\"text\" class=\"quantity\" name=\"valE_" + rowCode + ".5.@substance.Id" + "\" lang=\"en-EN\" min=\"0\" step=\1\" value=\"\" " + ((!isTheProper && !isOther) ? " style=\"color: graytext;background: buttonface;\" readonly " : "") + " onkeypress=\"return event.charCode >= 48 && event.charCode <= 57\" onpaste=\"decimalsNotAllowedOnPasteV2(this.name)\" ></td>";
+            totalPerProcess += "<td id=\"totPerProcess_" + rowCode + ".@substance.Id" + "\" style=\"text-align:right;padding-right:5px;\ onblur=\"updateTotalPerProcess(this.id)\">0</td>";
                 </text>
                 }
 
-            newRow = newRow.replace("[MAKEUPS]", makeup).replace("[MAKEUPSESTIMATED]", makeupE).replace("[EMISSIONS]", emission).replace("[EMISSIONSESTIMATED]", emissionE);
+            newRow = newRow.replace("[MAKEUPS]", makeup).replace("[EMISSIONS]", emission).replace("[TOTALPERPROCESS]", totalPerProcess); 
 
             $("#dataTable tbody").append(newRow);
 
             $(document).on("blur", "#dataTable tbody tr:last input.quantity[type='text'][name ^='val_']:not('[readonly]')", function (e) {
                 updateQuantities(this.name);
+                updateTotalPerProcess(this.name);
                 e.preventDefault();
             });
 
@@ -214,6 +223,7 @@
             $("#dataTable tbody #row2_" + pThis).remove();
             $("#dataTable tbody #row3_" + pThis).remove();
             $("#dataTable tbody #row4_" + pThis).remove();
+            $("#dataTable tbody #row5_" + pThis).remove();
         }
         else {
             alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
@@ -228,6 +238,7 @@
         //replace with a custom function. Try to use only the those inputs you need.
         $(document).on("blur", "#dataTable input.quantity[type='text'][name ^='val_']:not('[readonly]')",function (e) {
             updateQuantities(this.name);
+            updateTotalPerProcess(this.name);
             e.preventDefault();
         });
         $("#selUseTypes").val(-1);
@@ -246,6 +257,23 @@
         }
         //I don't know why but the usual formula $("#tot_" + pattern) doesn't return the element. So...
         $(document.getElementById("tot_" + pattern)).html(total);
+    };
+
+    function updateTotalPerProcess(pId) {
+        //Getting make up and emission quantities per substance and process to calculate the sum: 
+        var total = 0.0;
+        var quantityMakeUp = 0;
+        var quantityEmissions = 0;
+        var elements = pId.split('.');
+        var patternMakeUp = elements[0].split('_')[1] + "." + elements[1] + ".4." + elements[3];
+        var patternEmissions = elements[0].split('_')[1] + "." + elements[1] + ".5." + elements[3];
+        var patternTotal = elements[0].split('_')[1] + "." + elements[1] + "." + elements[3];
+        var inputMakeUp = $("#dataTable tbody tr td input[name ^='val_'][name*='" + patternMakeUp + "']:not('[readonly]')");
+        quantityMakeUp = $(inputMakeUp[0]).val() != "" ? parseFloat($(inputMakeUp[0]).val()) : 0;
+        var inputEmissions = $("#dataTable tbody tr td input[name ^='val_'][name*='" + patternEmissions + "']:not('[readonly]')");
+        quantityEmissions = $(inputEmissions[0]).val() != "" ? parseFloat($(inputEmissions[0]).val()) : 0;
+        total = quantityMakeUp + quantityEmissions;
+        $(document.getElementById("totPerProcess_" + patternTotal)).html(total);
     };
 
     function formIsValid() {
@@ -346,8 +374,8 @@
                             {
                                 var rowCode = row.id.ToString() + "." + row.idProcessCode.ToString();
 
-                                <tr id="row1_@rowCode.Replace(".","_")">
-                                    <td rowspan="4">
+                                <tr id="row5_@rowCode.Replace(".","_")">
+                                    <td rowspan="5">
                                         @Model.clearDescription(row.Process.description.Trim()) <br />
 
                                         @if (row.comment != null && row.comment != "")
@@ -373,7 +401,24 @@
                                         <input type="hidden" class="hiddenDescription" name="hdnA_@rowCode" id="hdnA_@rowCode" value="@row.alternatives" />
                                     </td>
 
-                                    <td rowspan="2" style="text-align:left; margin-top:10%; "><b>@ODSForms.Resources.Resource.td_strong_make_up</b><br /><br style="line-height:2em;" />@ODSForms.Resources.Resource.td_estimation_next_year</td>
+                                    <td rowspan="1" style="text-align:left;"><b>Total per process</b><br /></td>
+                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    {
+                                        <!-- Quantity -->
+                                        var value = Model.TotalRowPerProcess[row.id.ToString() + "." + substance.Id.ToString()].ToString().Trim();
+
+                                        if (value == "-1")
+                                        {
+                                            value = "";
+                                        }
+                                        <td id="totPerProcess_@row.id.@row.idProcessCode.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
+                                            @value
+                                        </td>
+                                    }
+                                </tr>
+
+                                <tr id="row1_@rowCode.Replace(".","_")">
+                                    <td rowspan="2" style="text-align:left; margin-top:10%; "><b>@ODSForms.Resources.Resource.td_strong_make_up</b><br />
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
@@ -385,11 +430,11 @@
                                         }
                                         <td><input type="text" class="quantity" id="val_@rowCode.4.@substance.Id.ToString()" name="val_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                     }
-                                    <td rowspan="4" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
+                                    <td rowspan="5" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
                                 </tr>
                                 <tr id="row2_@rowCode.Replace(".","_")">
                                     <!-- Estimation -->
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
+                                    @* @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         var value = ((Model.DataTableEstimated.ContainsKey(rowCode + ".4." + substance.Id.ToString()) ? Model.DataTableEstimated[rowCode + ".4." + substance.Id.ToString()].ToString() : ""));
 
@@ -398,10 +443,10 @@
                                             value = "";
                                         }
                                         <td><input type="text" class="quantity" id="valE_@rowCode.4.@substance.Id.ToString()" name="valE_@rowCode.4.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
-                                    }
+                                    } *@
                                 </tr>
                                 <tr id="row3_@rowCode.Replace(".","_")">
-                                    <td rowspan="2" style="text-align:left;"><b>@ODSForms.Resources.Resource.td_strong_emission</b><br /><br style="line-height:2em;" />@ODSForms.Resources.Resource.td_estimation_next_year</td>
+                                    <td rowspan="2" style="text-align:left;"><b>@ODSForms.Resources.Resource.td_strong_emission</b><br /></td>
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
@@ -414,18 +459,18 @@
                                         <td><input type="text" class="quantity" id="val_@rowCode.5.@substance.Id.ToString()" name="val_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" step="1" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
                                     }
                                 </tr>
-                                <tr id="row4_@rowCode.Replace(".","_")">
+                                <tr id="row4_@rowCode.Replace(".","_")" style="border-bottom: 1px double black;">
                                     <!-- Estimation -->
-                                    @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
-                                    {
-                                        var value = ((Model.DataTableEstimated.ContainsKey(rowCode + ".5." + substance.Id.ToString()) ? Model.DataTableEstimated[rowCode + ".5." + substance.Id.ToString()].ToString() : ""));
-
-                                        if (value == "-1")
+                                    @*  @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                         {
-                                            value = "";
-                                        }
-                                        <td><input type="text" class="quantity" id="valE_@rowCode.5.@substance.Id.ToString()" name="valE_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
-                                    }
+                                            var value = ((Model.DataTableEstimated.ContainsKey(rowCode + ".5." + substance.Id.ToString()) ? Model.DataTableEstimated[rowCode + ".5." + substance.Id.ToString()].ToString() : ""));
+
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
+                                            <td><input type="text" class="quantity" id="valE_@rowCode.5.@substance.Id.ToString()" name="valE_@rowCode.5.@substance.Id.ToString()" lang="en-EN" min="0" @((row.Process.SubstanceCode != substance.Code && ODSForms.Objects.Constants.cteProcessOther != @row.idProcessCode) ? " style=color:graytext;background:buttonface; readonly " : "") value="@value" onkeypress="return event.charCode >= 48 && event.charCode <= 57" onpaste="decimalsNotAllowedOnPasteV2(this.id)" /></td>
+                                        } *@
                                 </tr>
                             }
                         </tbody>
