@@ -29,12 +29,8 @@
         var submitted = "";
 
         $("#selUseTypes").on("change", function () {
-            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {//ODSForms.Objects.Constants.cteOtherOption
+            if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {
                 alert("@Html.Raw(ODSForms.Resources.Resource.p_OtherTypeRequires_Msg)");
-                return false;
-            }
-            else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
-                text = text + ": "+ $("#otherType").val();
             }
         });
 
@@ -42,6 +38,12 @@
             if (integrity()) {
                 if ($("#selUseTypes option:selected").val() != 1 && $("#selUseTypes option:selected").val() != null) {
                     var text = $("#selUseTypes option:selected").text().replace('(specify)', '');
+                    if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther" && $("#otherType").val().trim() == "") {//ODSForms.Objects.Constants.cteOtherOption
+                        return false;
+                    }
+                    else if ($("#selUseTypes option:selected").val() == 15 && $("#otherType").val() != "") {
+                        text = text + ": "+ $("#otherType").val();
+                    }
                     //Ln 32-38
 
                     var rowId = Date.now();
