@@ -5,6 +5,11 @@
 }
 
 <script>
+
+    $(document).ready(function () {
+        updateEmissionDecimals();
+    });
+
     function openOther(pStatus) {
         if ($("#selUseTypes option:selected").val() == "@ODSForms.Objects.Constants.cteUseTypeOther") {
             $("#otherType").removeAttr("hidden")
@@ -103,6 +108,7 @@
 
                     updateQuantitiesTable3($("datatable"));//updateQuantitiesTable($("dataTable"));
                     refreshPatternV2();
+                    updateEmissionDecimals();
                 }
                 else {
                     alert("@ODSForms.Resources.Resource.p_SelectUseType");
@@ -161,7 +167,7 @@
         else {
             alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
         }
-
+        updateEmissionDecimals();
     }
 
     function integrity() {
@@ -249,6 +255,17 @@
     }
 
     function decimalsLimitEmissions(id) {
+
+        const rows = $("#dataTable tbody tr");
+
+        let labsExist = false;
+
+        rows.each(function () {
+            if (this.innerText.includes("lab use in EU") || this.innerText.includes("lab use outside EU")) {
+                labsExist = true;
+            }
+        });
+
         var value = document.getElementById(id).value;
         if(!value.match(/^\d+(\.\d*)?$/) && value != "") {
                     value="";
@@ -256,7 +273,7 @@
         }else{
             var integerPart = value.split(".")[0] || value.split(",")[0] || value;
             var decimalPart = value.split(".")[1] || value.split(",")[1] || 0;
-            var numMaxDecimals = 1;
+            var numMaxDecimals = labsExist ? 7 : 1;
             var numDecimals = countDecimals(value);
             var decimalDotIndex = value.indexOf(".");
             if (numDecimals > 0 && numDecimals > numMaxDecimals) {
@@ -268,6 +285,57 @@
         }
         document.getElementById(id).value = value;
     }
+
+    function updateEmissionDecimals() {
+
+        const rows = $("#dataTable tbody tr");
+
+        let labsExist = false;
+
+        rows.each(function () {
+            if (this.innerText.includes("lab use in EU") || this.innerText.includes("lab use outside EU")) {
+                labsExist = true;
+            }
+        });
+
+        const emissionInputs = $("#dataTable tbody tr#row_4 input.quantity");
+
+        emissionInputs.each(function () {
+
+            let val = $(this).val().trim();
+
+            if (val !== "" && !isNaN(val)) {
+
+                let num = parseFloat(val);
+
+                if (labsExist) {
+                    // Labs - 7 decimals
+                    num = parseFloat(num.toFixed(7));
+                    $(this).val(num);
+                    $(this).attr("step", "0.0000001");
+                    this.oninput = function () { decimalsLimit(this.id); };
+
+                } else {
+                    // No labs -  1 decimal
+                    num = parseFloat(num.toFixed(1));
+                    $(this).val(num);
+                    $(this).attr("step", "0.1");
+                    this.oninput = function () { decimalsLimitEmissions(this.id); };
+                }
+
+            } else {
+                // no value
+                if (labsExist) {
+                    $(this).attr("step", "0.0000001");
+                    this.oninput = function () { decimalsLimit(this.id); };
+                } else {
+                    $(this).attr("step", "0.1");
+                    this.oninput = function () { decimalsLimitEmissions(this.id); };
+                }
+            }
+        });
+    }
+
 
 </script>
 @Scripts.Render("~/Scripts/CommonFunctions.js")
