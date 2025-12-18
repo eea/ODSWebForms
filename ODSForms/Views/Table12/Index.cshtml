@@ -405,15 +405,24 @@
                                     @foreach (ODSForms.Objects.SubstanceLazy substance in Model.Substances)
                                     {
                                         <!-- Quantity -->
-                                        var value = Model.TotalRowPerProcess[row.id.ToString() + "." + substance.Id.ToString()].ToString().Trim();
-
-                                        if (value == "-1")
+                                        if (Model.TotalRowPerProcess.ContainsKey(row.id.ToString() + "." + substance.Id.ToString()))
                                         {
-                                            value = "";
+                                            var value = Model.TotalRowPerProcess[row.id.ToString() + "." + substance.Id.ToString()].ToString().Trim();
+
+                                            if (value == "-1")
+                                            {
+                                                value = "";
+                                            }
+                                            <td id="totPerProcess_@row.id.@row.idProcessCode.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
+                                                @value 
+                                            </td>
                                         }
-                                        <td id="totPerProcess_@row.id.@row.idProcessCode.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
-                                            @value
-                                        </td>
+                                        else
+                                        {
+                                            <td id="totPerProcess_@row.id.@row.idProcessCode.@substance.Id.ToString()" style="text-align:right;padding-right:5px;">
+                                                0
+                                            </td>
+                                        }
                                     }
 
                                     <td rowspan="5" style="width:4%;"><span class="glyphicon glyphicon-remove" style="cursor:pointer;" onclick="removeTR('@rowCode.Replace(".","_")','@row.Process.code')" /></td>
