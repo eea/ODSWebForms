@@ -541,7 +541,10 @@
 
                                             if (odsReporting.actorFeedstock == true && odsReporting.actor_ProcessAgent == true)
                                             {
-                                                <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                                if (process.code != "C5871" && process.code != "C5891" && process.code != "C5901")
+                                                {
+                                                    <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                                }
                                             }
                                             else if (odsReporting.actorFeedstock == true && odsReporting.actor_ProcessAgent == false && process.type == "FDST")
                                             {
@@ -549,7 +552,10 @@
                                             }
                                             else if (odsReporting.actorFeedstock == false && odsReporting.actor_ProcessAgent == true && process.type == "PAU")
                                             {
-                                                <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                                if (process.code != "C5871" && process.code != "C5891" && process.code != "C5901")
+                                                {
+                                                    <option id="optUT_@process.id" data-substance="@process.SubstanceCode" data-code="@process.code" value="@process.id" @(Model.ProcessByQyts.Any(pqty => pqty.code == process.code && process.id != ODSForms.Objects.Constants.cteProcessOther) ? " disabled=disabled" : "")>@process.description</option>
+                                                }
                                             }
                                         }
                                     </select>
