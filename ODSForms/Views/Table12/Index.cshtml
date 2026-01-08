@@ -153,7 +153,7 @@
                 </text>
                 }
 
-            newRow = newRow.replace("[MAKEUPS]", makeup).replace("[EMISSIONS]", emission).replace("[TOTALPERPROCESS]", totalPerProcess); 
+            newRow = newRow.replace("[MAKEUPS]", makeup).replace("[EMISSIONS]", emission).replace("[TOTALPERPROCESS]", totalPerProcess);
 
             $("#dataTable tbody").append(newRow);
 
@@ -168,7 +168,8 @@
                 $("#selUseTypes option[value=" + $("#selUseTypes option:selected").val() + "]").attr('disabled', '');
             }
 
-            $("#selUseTypes").val(-1);
+            //$("#selUseTypes").val(-1);
+            $("#selUseTypes").val(null).trigger("change");
             $("#txtComments").val("");
             $("#txtComments").attr("hidden", "true");
             $("#otherTypeLa").attr("hidden", "true");
@@ -260,7 +261,7 @@
     };
 
     function updateTotalPerProcess(pId) {
-        //Getting make up and emission quantities per substance and process to calculate the sum: 
+        //Getting make up and emission quantities per substance and process to calculate the sum:
         var total = 0.0;
         var quantityMakeUp = 0;
         var quantityEmissions = 0;

@@ -354,7 +354,8 @@ namespace ODSForms.Controllers
                                     rowReport.Message = row2.Message;
                                     if (row2.UseType == "emissions linked to production")
                                     {
-                                        rowReport.Quantity = quantity;
+                                        //rowReport.Quantity = quantity;
+                                        rowReport.Quantity = decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture).ToString("G29", System.Globalization.CultureInfo.InvariantCulture);
                                     }
                                     else
                                     {

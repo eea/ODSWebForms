@@ -187,14 +187,20 @@ namespace ODSForms.Controllers
                     var quantity = "";
                     if (reportSubstances.quantity != null && reportSubstances.quantity != -1  && reportSubstances.quantity != (decimal)-1.0000000)
                     {
-                        if (ut == Constants.cteUseTypeLabUseInEUText || ut == Constants.cteUseTypeLabUseOutsideEUText || ut == Constants.cteUseTypeEmissions)
+                        if (ut == Constants.cteUseTypeLabUseInEUText || ut == Constants.cteUseTypeLabUseOutsideEUText)
                         {
+
                             quantity = (reportSubstances.quantity).Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                            
+                        } else if (ut == Constants.cteUseTypeEmissions)
+                        {
+                            quantity = (reportSubstances.quantity).Value.ToString("G29", System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {
                             quantity = ((int)reportSubstances.quantity).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         }
+                            
                     }
                     oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.Value = substanceCode;
                     oDSReportingODSQuantitiesTotalProductionProductionQuantityQuantity.SubstanceCode.virgin = reportSubstances.virgin;

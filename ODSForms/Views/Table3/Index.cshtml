@@ -8,6 +8,7 @@
 
     $(document).ready(function () {
         updateEmissionDecimals();
+        updateQuantitiesTable3();
     });
 
     function openOther(pStatus) {
@@ -228,6 +229,15 @@
     function updateQuantitiesTable3(table) {
         var totals = [];
         var rows = $("#dataTable tbody tr");
+
+        let labsExist = false;
+
+        rows.each(function () {
+            if (this.innerText.includes("lab use in EU") || this.innerText.includes("lab use outside EU")) {
+                labsExist = true;
+            }
+        });
+
         //check if there are use-type rows without quantities
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var inputs = $(rows[rowIndex]).find("input.quantity[type='text']");
@@ -244,10 +254,11 @@
         }
 
         var ths = $("#dataTable tfoot th");
+        var numMaxDecimals = labsExist ? 7 : 1;
         for (var i = 0; i < ths.length; i++) {
             //if (totals[i] != null && totals[i] != "" && totals[i] != 0) {
             if (totals[i] !== undefined) {
-                $(ths[i]).html((Math.round(totals[i] * 10000000) / 10000000).toFixed(7));
+                $(ths[i]).html((Math.round(totals[i] * 10000000) / 10000000).toFixed(numMaxDecimals));
             } else {
                 $(ths[i]).html(0);
             }
