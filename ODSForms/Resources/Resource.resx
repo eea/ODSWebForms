@@ -1224,4 +1224,7 @@
   <data name="t12_disclaimer_popup" xml:space="preserve">
     <value>DISCLAIMER: Please be aware that input logic for make-up and emissions has been changed!</value>
   </data>
+  <data name="t7_customProcedures_excluded" xml:space="preserve">
+    <value>Please note: customs procedures warehousing, free zones and temporary admission are not part of the Total calculation.</value>
+  </data>
 </root>

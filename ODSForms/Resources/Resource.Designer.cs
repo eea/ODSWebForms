@@ -3101,6 +3101,15 @@ namespace ODSForms.Resources {
                 return ResourceManager.GetString("table6_10_popup_DontShowAgain", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Please note: customs procedures warehousing, free zones and temporary admission are not part of the Total calculation.
+        /// </summary>
+        public static string t7_customProcedures_excluded {
+            get {
+                return ResourceManager.GetString("t7_customProcedures_excluded", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to to air from storage.
