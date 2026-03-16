@@ -19,6 +19,7 @@ using System.Data;
 using System.Reflection;
 using Microsoft.Reporting.WebForms;
 using System.Web.UI.WebControls;
+using Newtonsoft.Json.Linq; //test multi-year licences
 
 namespace ODSForms.Controllers
 {
@@ -462,6 +463,13 @@ namespace ODSForms.Controllers
                                     {
                                         rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 7.";
                                     }
+                                    if (row2.ErrCode.Equals("000704") || row2.ErrCode.Equals("000705"))
+                                    {
+                                        rowReport.Substance = rowReport.Substance
+                                        .Replace("(Virgin)", "")
+                                        .Replace("(non-virgin)", "")
+                                        .Trim();
+                                    }
                                     listReport7.Add(rowReport);
                                 }
                             }
@@ -622,6 +630,15 @@ namespace ODSForms.Controllers
                                     if (providedCommentaries)
                                     {
                                         rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 11.";
+                                    }
+                                    if (row2.ErrCode.Equals("001104") || row2.ErrCode.Equals("001105") || row2.ErrCode.Equals("001106") || row2.ErrCode.Equals("001107") || row2.ErrCode.Equals("001108")) {
+                                        rowReport.Substance = rowReport.Substance
+                                        .Replace("(Virgin)", "")
+                                        .Replace("(non-virgin)", "")
+                                        .Trim();
+                                    }
+                                    if (row2.ErrCode.Equals("001108")) { // For certex data we dont have a correct value
+                                        rowReport.Quantity = ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
                                     }
                                     listReport11.Add(rowReport);
                                 }
@@ -856,7 +873,8 @@ namespace ODSForms.Controllers
             string companyCode = ((Traveler)Session["TRAVELER"]).CompanyCode;
             string year = ((Traveler)Session["TRAVELER"]).ReportYear;
             Log.info("loadLicenses: Calling the api from " + ((Traveler)Session["TRAVELER"]).Envelope);
-            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSESDATA"].Replace("{0}", year));
+            //Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSESDATA"].Replace("{0}", year));
+            Newtonsoft.Json.Linq.JObject jObject = callJson(ConfigurationManager.AppSettings["LICENSESDATA_MULTI"].Replace("{0}", year));
 
             License newLicense = null;
             
@@ -884,6 +902,10 @@ namespace ODSForms.Controllers
                         newLicense.Lic_Use_Kind = (string)license["use_kind"];
                         newLicense.Lic_Use_Desc = (string)license["use_desc"];
                         newLicense.Lic_Type = (string)license["type"];
+                        //Multi year License values
+                        newLicense.is_multi_year_licence = (string)license["is_multi_year_licence"];
+                        newLicense.has_certex_data = (string)license["has_certex_data"];
+                        newLicense.reserved = (string)license["reserved"];
 
                         try
                         {
@@ -894,6 +916,18 @@ namespace ODSForms.Controllers
                             Log.error("loadStores: wrong value " + license["quantity"].ToString() + " for the company(" + companyCode + ") and year(" + year + ")");
                             newLicense.licences = 0;
                         }
+
+                        if (newLicense.Sub_Name != "" && newLicense.Sub_Name != null) {
+                            for (int i = 0; i < jObject["licences"].Count(); i++)
+                            {
+                                var l = jObject["licences"][i];
+                                if (((string)l["substance"] != null && (string)l["substance"] != "") && ((string)l["substance"]).Replace("(virgin)", "").Replace("(non-virgin)", "").Trim() == newLicense.Sub_Name.Replace("(virgin)", "").Replace("(non-virgin)", "").Trim() && (string)l["s_orig_country_name"] == newLicense.country && (string)l["use_kind"] == newLicense.Lic_Use_Kind && (string)l["use_desc"] == newLicense.Lic_Use_Desc && (string)l["is_multi_year_licence"] != newLicense.is_multi_year_licence)
+                                {
+                                    newLicense.multi_single_sum = (decimal)l["quantity"] + newLicense.licences;
+                                }
+                            }
+                        }
+
                         db.License.Add(newLicense);
 
                     }
