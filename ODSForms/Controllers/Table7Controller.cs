@@ -73,7 +73,13 @@ namespace ODSForms.Controllers
                 
                 //specific info of this table
                 row.CustomProcess = record.customProcedure;
-                row.CustomProcessCode = (Constants.cteCustomProcedures.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;
+                if (year < 2025)
+                {
+                    row.CustomProcessCode = (Constants.cteCustomProcedures.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;
+                }
+                else {
+                    row.CustomProcessCode = (Constants.cteCustomProcedures2025onwards.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;
+                }
                 row.CPCountryId = (int)record.country;
                 row.CPCountryCode = record.Countries.code;
                 row.CPCountry = record.Countries.name;

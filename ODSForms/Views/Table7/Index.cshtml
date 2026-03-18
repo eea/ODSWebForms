@@ -404,7 +404,16 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-4">@ODSForms.Resources.Resource.p7_title1:</div>
-                                    <div class="col-lg-8">@Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures, "Key", "Value"), new { @style = "width:100%;" })</div>
+                                    <div class="col-lg-8">
+                                        @if (Convert.ToInt32(Model.Year) < 2025)
+                                        {
+                                            @Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures, "Key", "Value"), new { @style = "width:100%;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.DropDownList("customsProcedure", new SelectList(ODSForms.Objects.Constants.cteCustomProcedures2025onwards, "Key", "Value"), new { @style = "width:100%;" })
+                                        }
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-4">@ODSForms.Resources.Resource.country:</div>

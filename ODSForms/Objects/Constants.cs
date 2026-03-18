@@ -52,8 +52,10 @@ namespace ODSForms.Objects
         public const int cteProcessOther = 79;
         public const int cteDestructionOther = 12;
 
-        public static Dictionary<int,string> cteCustomProcedures = new Dictionary<int,string>{ { -1, "" }, { 0, "Free circulation" }, { 1, "Re-export" }, { 2, "Re-import" }, { 3, "Transit" }, { 4, "Inward processing" }, { 5, "warehousing" }, { 6, "free zones" }, { 7, "temporary admission" }, { 8, "End-use" } };
-        public static Dictionary<int, string> cteCustomProceduresTable11 = new Dictionary<int, string> { { -1, "" }, { 0, "Export / Temporary export / Re-export / Permanent export" } }; //{ { -1, "" }, { 0, "Permanent export" }, { 1, "Re-export" } }
+        public static Dictionary<int, string> cteCustomProcedures = new Dictionary<int, string> { { -1, "" }, { 0, "Free circulation" }, { 1, "Re-export" }, { 2, "Re-import" }, { 3, "Transit" }, { 4, "Inward processing" } };
+        public static Dictionary<int, string> cteCustomProcedures2025onwards = new Dictionary<int, string> { { -1, "" }, { 0, "Free circulation" }, { 1, "Re-export" }, { 2, "Transit" }, { 3, "Inward processing" }, { 4, "warehousing" }, { 5, "free zones" }, { 6, "temporary admission" }, { 7, "End-use" } };
+        public static Dictionary<int, string> cteCustomProceduresTable11 = new Dictionary<int, string> { { -1, "" }, { 0, "Permanent export" }, { 1, "Re-export" } };
+        public static Dictionary<int, string> cteCustomProceduresTable112025onwards = new Dictionary<int, string> { { -1, "" }, { 0, "Export / Temporary export / Re-export / Permanent export" } }; 
 
         public const int cteUseTypeLabUse = 11; //Table 6 and Table 10
         public const int cteUseTypeLabUseInEU = 12; //Table 3

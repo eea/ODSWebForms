@@ -71,7 +71,14 @@ namespace ODSForms.Controllers
 
 				//custom procedure
                 row.CustomProcess = record.customProcedure;
-                row.CustomProcessCode = (Constants.cteCustomProcedures.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;				  
+                if (year < 2025)
+                {
+                    row.CustomProcessCode = (Constants.cteCustomProcedures.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;
+                }
+                else
+                {
+                    row.CustomProcessCode = (Constants.cteCustomProcedures2025onwards.FirstOrDefault(x => x.Value == row.CustomProcess)).Key;
+                }
                 //If doesn't exist in the relation of usetypes. In addition we will check if the combination of the UseType and Country. 
                 //The goal is add it, no doesn't matter if the use type is repeated
                 if (!myModel.SelectedUseTypes.Any(sut => sut.UseType == row.UseType && sut.OtherDescription == row.OtherDescription &&  sut.Country == row.Country && sut.CustomProcess == row.CustomProcess))
