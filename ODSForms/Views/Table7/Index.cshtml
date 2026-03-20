@@ -194,7 +194,7 @@
             $(document.getElementById(pThis)).remove();
             $(document.getElementById("row_" + pThis)).remove();
             $(document.getElementById("row_" + pCode)).remove();
-            updateQuantitiesTableTypeTextTable7("dataTable"); //updateQuantitiesTableTypeText("dataTable");
+            updateQuantitiesTableTypeText("dataTable"); //updateQuantitiesTableTypeTextTable7("dataTable");
         }
         else {
             alert("@Html.Raw(ODSForms.Resources.Resource.err_removeRow)");
@@ -211,7 +211,7 @@
         } else if (substanceCode.startsWith("Halon") && value == "" && halonInputNum > 0 && isChecked == false || substanceCode.startsWith("Halon") && value == undefined && halonInputNum > 0 && isChecked == false) {
             $("#myModal2").modal();
         }
-        updateQuantitiesTableTypeTextTable7("dataTable");
+        //updateQuantitiesTableTypeTextTable7("dataTable");
     }
 
     function updateQuantitiesTableTypeTextTable7(table) {
@@ -286,11 +286,11 @@
                     @ODSForms.Resources.Resource.p_first_select_use
                 </div>
             </div>-->
-            <div class="row">
+            <!--<div class="row">
                 <div class="col-lg-12" style="color:red; font-weight: bold;">
                     @ODSForms.Resources.Resource.t7_customProcedures_excluded
                 </div>
-            </div>
+            </div>-->
             <hr style="border-color:transparent;">
             <div class="row">
                 <!--<div class="col-lg-1"></div>-->

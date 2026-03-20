@@ -112,10 +112,11 @@ namespace ODSForms.Controllers
                     myModel.TotalRow.Add(record.idSubstance, 0);
                 }
                 //Add to the total of the susbtance
-                List<string> customProceduresExcluded = new List<string> { "warehousing", "free zones", "temporary admission" };
+                /*List<string> customProceduresExcluded = new List<string> { "warehousing", "free zones", "temporary admission" };
                 var customProcedureExcludedFound = customProceduresExcluded.FirstOrDefault(x => x == record.customProcedure);
                 if (record.quantity != null && record.quantity != -1 && record.customProcedure != customProcedureExcludedFound)
-                { 
+                { */
+                if (record.quantity != null && record.quantity != -1){
                     if (record.useType == Constants.cteUseTypeLaboratoryUses)
                     {
                         myModel.TotalRow[record.idSubstance] += ((decimal)record.quantity.GetValueOrDefault());
