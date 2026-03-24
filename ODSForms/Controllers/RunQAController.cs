@@ -921,8 +921,8 @@ namespace ODSForms.Controllers
                             for (int i = 0; i < jObject["licences"].Count(); i++)
                             {
                                 var l = jObject["licences"][i];
-                                var l_use_kind = (string)l["use_kind"] == "Export / Temporary export / Re-export" ? "permanent export" : (string)l["use_kind"];
-                                var newLicense_Lic_Use_Kind = newLicense.Lic_Use_Kind == "Export / Temporary export / Re-export" ? "permanent export" : newLicense.Lic_Use_Kind;
+                                var l_use_kind = (string)l["use_kind"] == ODSForms.Objects.Constants.cteNewCompCustomProcedure ? "permanent export" : (string)l["use_kind"];
+                                var newLicense_Lic_Use_Kind = newLicense.Lic_Use_Kind == ODSForms.Objects.Constants.cteNewCompCustomProcedure ? "permanent export" : newLicense.Lic_Use_Kind;
 
                                 if (((string)l["substance"] != null && (string)l["substance"] != "") && ((string)l["substance"]).Replace("(virgin)", "").Replace("(non-virgin)", "").Trim() == newLicense.Sub_Name.Replace("(virgin)", "").Replace("(non-virgin)", "").Trim() && (string)l["s_orig_country_name"] == newLicense.country && l_use_kind == newLicense_Lic_Use_Kind && (string)l["use_desc"] == newLicense.Lic_Use_Desc && (string)l["is_multi_year_licence"] != newLicense.is_multi_year_licence)
                                 {

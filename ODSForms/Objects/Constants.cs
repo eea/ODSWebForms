@@ -66,6 +66,7 @@ namespace ODSForms.Objects
         public const string cteUseTypeLabUseOutsideEUText = "lab use outside EU"; //Table 3
         public const string cteUseTypeEmissions = "emissions linked to production"; //Table 3 emissions
         public const string cteUseTypeLaboratoryUsesText = "laboratory uses"; //Table 7 and Table 11
+        public const string cteNewCompCustomProcedure = "Permanent Export / Temporary export / Re-export / Transit (exit)";
 
         public const int cteNumSectionForTable8 = 8;
 
