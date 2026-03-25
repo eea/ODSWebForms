@@ -463,12 +463,16 @@ namespace ODSForms.Controllers
                                     {
                                         rowReport.Containment = "There is a lack of information which requires a justification in the Comments field of Table 7.";
                                     }
-                                    if (row2.ErrCode.Equals("000704") || row2.ErrCode.Equals("000705"))
+                                    if (row2.ErrCode.Equals("000704") || row2.ErrCode.Equals("000705") || row2.ErrCode.Equals("000706") || row2.ErrCode.Equals("000707") || row2.ErrCode.Equals("000708"))
                                     {
                                         rowReport.Substance = rowReport.Substance
                                         .Replace("(Virgin)", "")
                                         .Replace("(non-virgin)", "")
                                         .Trim();
+                                    }
+                                    if (row2.ErrCode.Equals("000708"))
+                                    { // For certex data we dont have a correct value
+                                        rowReport.Quantity = ((int)(Decimal.Parse(quantity, System.Globalization.CultureInfo.InvariantCulture) / 1)).ToString(System.Globalization.CultureInfo.InvariantCulture);
                                     }
                                     listReport7.Add(rowReport);
                                 }
@@ -917,7 +921,7 @@ namespace ODSForms.Controllers
                             newLicense.licences = 0;
                         }
 
-                        if (newLicense.Sub_Name != "" && newLicense.Sub_Name != null) {
+                        /*if (newLicense.Sub_Name != "" && newLicense.Sub_Name != null) {
                             for (int i = 0; i < jObject["licences"].Count(); i++)
                             {
                                 var l = jObject["licences"][i];
@@ -929,7 +933,7 @@ namespace ODSForms.Controllers
                                     newLicense.multi_single_sum = (decimal)l["quantity"] + newLicense.licences;
                                 }
                             }
-                        }
+                        }*/
 
                         db.License.Add(newLicense);
 
