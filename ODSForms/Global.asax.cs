@@ -36,6 +36,7 @@ namespace ODSForms
 
         protected void Session_Start(object sender, EventArgs e)
         {
+            Session["TRAVELLER"] = "";
             if (Session["DOOMREQUEST"] != null)
                 Session["DOOMREQUEST"] += "/Session_Start: " + Request.Url.ToString();
             else
@@ -74,11 +75,11 @@ namespace ODSForms
             {
                 if (Request.Cookies.Get("__ginger_snap") != null)
                 {
-                    Session.Add("GINGERSNAP", Request.Cookies.Get("__ginger_snap").Value);
+                    Session.Add("GINGERSNAP", Request.Cookies.Get("__ginger_snap").Value + Request.Url.ToString());
                 }
                 if (Request.Cookies.Get("beaker.session") != null)
                 {
-                    Session.Add("BEAKERSESSION", Request.Cookies.Get("beaker.session").Value);
+                    Session.Add("BEAKERSESSION", Request.Cookies.Get("beaker.session").Value + Request.Url.ToString());
                     
                 }
             }
@@ -87,6 +88,9 @@ namespace ODSForms
         protected void Session_End(Object sender, EventArgs E)
         {
             // Clean up session resources
+            //HttpContext.Current.Session.Clear();
+            //HttpContext.Current.Session.Abandon();
+            //HttpContext.Current.Response.Cookies.Add(new HttpCookie("ASP.NET_SessionId", ""));
             Session.Clear();
         }
     }
