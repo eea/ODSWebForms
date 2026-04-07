@@ -36,7 +36,6 @@ namespace ODSForms
 
         protected void Session_Start(object sender, EventArgs e)
         {
-            Session["TRAVELLER"] = "";
             if (Session["DOOMREQUEST"] != null)
                 Session["DOOMREQUEST"] += "/Session_Start: " + Request.Url.ToString();
             else
@@ -75,11 +74,11 @@ namespace ODSForms
             {
                 if (Request.Cookies.Get("__ginger_snap") != null)
                 {
-                    Session.Add("GINGERSNAP", Request.Cookies.Get("__ginger_snap").Value + Request.Url.ToString());
+                    Session.Add("GINGERSNAP", Request.Cookies.Get("__ginger_snap").Value);
                 }
                 if (Request.Cookies.Get("beaker.session") != null)
                 {
-                    Session.Add("BEAKERSESSION", Request.Cookies.Get("beaker.session").Value + Request.Url.ToString());
+                    Session.Add("BEAKERSESSION", Request.Cookies.Get("beaker.session").Value);
                     
                 }
             }
