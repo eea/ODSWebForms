@@ -118,7 +118,7 @@
         <div class="row">
             <div class="col-lg-2"></div>
             <div class="col-lg-8">
-                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer)
+                @Html.ReportViewer(Session["ReportViewer"] as Microsoft.Reporting.WebForms.ReportViewer)
             </div>
             <div class="col-lg-2"></div>
         </div>

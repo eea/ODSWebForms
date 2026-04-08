@@ -860,7 +860,7 @@ namespace ODSForms.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable15", listReport15));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetTable16", listReport16));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DataSetCommentsFinish", commentsFinish));
-            ViewBag.ReportViewer = reportViewer;
+            Session["ReportViewer"] = reportViewer;
             return pModel;
         }
         
