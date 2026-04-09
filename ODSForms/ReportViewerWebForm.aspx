@@ -1,6 +1,6 @@
-﻿<%@ Page Language="C#" AutoEventWireup="True" CodeBehind="ReportViewerWebForm.aspx.cs" Inherits="ReportViewerForMvc.ReportViewerWebForm" %>
-
+﻿<%@ Page Language="C#" AutoEventWireup="True" %>
 <%@ Register Assembly="Microsoft.ReportViewer.WebForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" Namespace="Microsoft.Reporting.WebForms" TagPrefix="rsweb" %>
+<%@ Import Namespace="ReportViewerForMvc" %>
 
 <!DOCTYPE html>
 
@@ -26,3 +26,17 @@
     </form>
 </body>
 </html>
+<script runat="server">
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            var rv = Session["ReportViewer"] as Microsoft.Reporting.WebForms.ReportViewer;
+            if (rv != null)
+            {
+                rv.ID = ReportViewer1.ID;
+                ReportViewer1.SetProperties(rv);
+            }
+        }
+    }
+</script>
