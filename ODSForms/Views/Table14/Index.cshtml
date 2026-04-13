@@ -189,7 +189,7 @@
         var anyEmissionEmpty = false;
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
             var emptyRow = true; //We supouse it will be empty
-            $(rows[rowIndex]).find("td input:not([readonly])[type='text']").each(function () {
+            $(rows[rowIndex]).find("td input[type='text']").each(function () {
                 if (this.value != "") {
                     emptyRow = false; //One of then has value, go to next row
                     return emptyRow;
