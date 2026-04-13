@@ -184,7 +184,7 @@
 
     function formIsValid() {
         $(".qtyError").css("display", "hidden");
-        var rows = $("#dataTable tbody tr"); //Select each row in the table
+        var rows = $("#dataTable tbody tr").has("td input.quantity"); //Select each row in the table
         var anyRowEmpty = false;
         var anyEmissionEmpty = false;
         for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
@@ -427,7 +427,7 @@
                                         {
                                             valueByP = Model.DataTableByP.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP") ? Model.DataTableByP[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_ByP"].ToString() : "";
 
-                                            if (valueByP == "-1" || valueByP == "0")
+                                            if (valueByP == "-1" || valueByP == "-1.0000000")
                                             {
                                                 valueByP = "";
                                             }
@@ -439,11 +439,10 @@
                                         {
                                             valueEq = Model.DataTableEq.ContainsKey(row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq") ? Model.DataTableEq[row.RowCode + "." + row.Code.ToString() + "." + substance.Id.ToString() + "_Eq"].ToString() : "";
 
-                                            if (valueEq == "-1" || valueEq == "0")
+                                            if (valueEq == "-1" || valueEq == "-1.0000000")
                                             {
                                                 valueEq = "";
                                             }
-
                                         }
 
                                         var valueEmissions = "";
@@ -506,11 +505,11 @@
                                                                    onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                                    onpaste="decimalsNotAllowedOnPasteV2(this.id)"
                                                                    onblur="updateTotalperUseTypeAndSubstance(this.id)" />
-                                                            <!-- Third input -->
                                                         </td>
                                                     </tr>
                                                     <tr>
                                                         <td class="dynamic-height-target_eq">
+                                                            <!-- Third input -->
                                                             <input type="text" class="quantity" min="0" step="1"
                                                                    id="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_Eq"
                                                                    name="@row.RowCode.@row.Code.ToString().@substance.Id.ToString()_Eq"
